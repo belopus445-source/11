@@ -35,7 +35,7 @@ jobs:
           echo "uploaded"
 
       - name: drop bus ref
-        if: always()
+        if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/mod-upload" || true
