@@ -1,0 +1,41 @@
+name: bench-modupload
+# Assembles gilla-mod.apk from the mod-upload bus ref and attaches it to the
+# latest release. Re-trigger: commit any change to modupload.cmd (content must
+# tr-strip to "upload"). The bus ref is deleted by the job after upload.
+on:
+  push:
+    branches: [arena/d5474938-11]
+    paths: [modupload.cmd]
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch chunks
+        uses: actions/checkout@v4
+        with:
+          ref: mod-upload
+          fetch-depth: 1
+          path: bus
+
+      - name: assemble + verify + upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          cd bus
+          cat apk.part_* > gilla-mod.apk
+          sha256sum -c --quiet SHA256SUMS
+          echo "assembled $(stat -c%s gilla-mod.apk) bytes"
+          gh release upload mod-menu-v1 gilla-mod.apk \
+            --repo "$GITHUB_REPOSITORY" --clobber
+          echo "uploaded"
+
+      - name: drop bus ref
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/mod-upload" || true
