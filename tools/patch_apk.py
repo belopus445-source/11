@@ -439,10 +439,10 @@ def axml_patch_activity(xml: bytes, old: str, new: str) -> bytes:
         e = enc_str(raw)
         sd += e
         cur += len(e)
-    new_pool = struct.pack("<HHIIIIII", 0x0001, 28, 0, scount, stcount, flags,
-                           28 + 4 * scount + 4 * stcount,
-                           (28 + 4 * scount + 4 * stcount + len(sd)) if stcount else 0)
-    # fix chunk size
+    # pad string data to 4 bytes so the chunk (and every chunk after it)
+    # stays 4-byte aligned - the Android parser rejects unaligned AXML chunks
+    if len(sd) % 4:
+        sd += b"\x00" * (4 - len(sd) % 4)
     pool_body = struct.pack("<IIIII", scount, stcount, flags,
                             28 + 4 * scount + 4 * stcount,
                             (28 + 4 * scount + 4 * stcount + len(sd)) if stcount else 0)
@@ -457,6 +457,17 @@ def axml_patch_activity(xml: bytes, old: str, new: str) -> bytes:
     rest = xml[8 + psz:]
     out = xml[:8] + new_pool + rest
     out = struct.pack("<HHI", 0x0003, 8, len(out)) + out[8:]
+    if len(new_pool) % 4:
+        raise SystemExit("manifest: pool chunk not 4-aligned")
+    # walk every chunk; Android's parser needs 4-aligned, size-consistent chunks
+    q = 8
+    while q < len(out):
+        ct, chs, cs = struct.unpack_from("<HHI", out, q)
+        if q % 4 or cs < 8 or q + cs > len(out):
+            raise SystemExit("manifest: bad chunk @0x%x type=0x%x size=%d" % (q, ct, cs))
+        q += cs
+    if q != len(out):
+        raise SystemExit("manifest: chunk walk overruns")
     return out
 
 
