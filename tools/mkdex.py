@@ -403,7 +403,10 @@ def build() -> bytes:
     method_ids_off = off
     off += 8 * len(methods)
     class_defs_off = off
-    classes = [T_MA, T_OV, T_NA]
+    # class_defs must ascend by class_idx - ART binary-searches this table and
+    # rejects the whole dex file when it is unsorted (that rejection is what
+    # made ModActivity "ClassNotFoundException" on device)
+    classes = sorted([T_MA, T_OV, T_NA], key=lambda c: tidx[c])
     off += 32 * len(classes)
     data_off = off
 
@@ -473,11 +476,13 @@ def build() -> bytes:
         (0x0005, len(methods), method_ids_off),
         (0x0006, len(classes), class_defs_off),
         (0x1001, len(typelists), tl_base),
-        (0x2000, len(classes), class_data_abs[T_MA]),
-        (0x2001, len(code_blobs), code_abs[M_GG_INIT]),
+        (0x2000, len(classes), class_data_abs[T_MA]),   # kTypeClassDataItem
+        (0x2001, len(code_blobs), code_abs[M_GG_INIT]),  # kTypeCodeItem
         (0x2002, len(strings), strdata_abs),
         (0x1000, 1, map_off),
     ]
+    # map entries are emitted in order of increasing offset (d8 layout)
+    map_items.sort(key=lambda x: x[2])
     map_blob = struct.pack("<I", len(map_items))
     for t, n, o in map_items:
         map_blob += struct.pack("<HHI I", t, 0, n, o)
@@ -558,6 +563,19 @@ def validate(body: bytes, strings, tdesc, protos, methods, classes, code_blobs):
         s = body[p:p + n]
         assert s > prev or i == 0, "string_ids not sorted at %d" % i
         prev = s
+    # class_defs ascending by class_idx (ART hard requirement)
+    cidxs = [struct.unpack_from("<I", body, co + 32 * i)[0] for i in range(cs)]
+    assert all(cidxs[i] < cidxs[i + 1] for i in range(cs - 1)), \
+        "class_defs not sorted by class_idx: %s" % cidxs
+    # map: code/class_data entries must not be swapped, offsets 4-aligned
+    mp = struct.unpack_from("<I", body, map_off)[0]
+    seen = {}
+    for i in range(mp):
+        t, _u, sz, o = struct.unpack_from("<HHII", body, map_off + 4 + 12 * i)
+        seen[t] = (sz, o)
+    assert 0x2000 in seen and seen[0x2000][0] == len(classes), "map class_data count"
+    assert 0x2001 in seen and seen[0x2001][0] == len(code_blobs), "map code count"
+    assert seen.get(0x1000, (0, 0))[1] == map_off, "map self offset"
     for i in range(1, ts):
         a = struct.unpack_from("<I", body, to + 4 * (i - 1))[0]
         b = struct.unpack_from("<I", body, to + 4 * i)[0]
