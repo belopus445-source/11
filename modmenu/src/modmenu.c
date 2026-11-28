@@ -1,0 +1,885 @@
+/* Gilla mod menu - freestanding aarch64, no system headers.
+ *
+ * Inventory:
+ *   inputs:  JNI touch/key events (com.modmenu.Overlay via classes2.dex),
+ *            UDP line commands on 127.0.0.1:27015,
+ *            config JSON at <extfiles>/modmenu.json
+ *   outputs: software-rendered drawer menu on an ANativeWindow surface,
+ *            feature calls into libil2cpp via wiring.h RVAs, config save
+ *   side effects: calls game code (fail-closed on unresolved targets),
+ *            writes config file, binds one TCP port on loopback
+ *   error modes: missing libil2cpp / surface / wiring -> feature shows
+ *            UNRESOLVED and stays inert; every path degrades to log-only
+ *   perf: render 20 fps cap (50 ms sleep), ~350 KB BSS framebuffers,
+ *            one-time 12 MB .data.rel.ro scan at startup (~40 ms)
+ *
+ * All libc/libdl/liblog symbols are intentionally undefined: the Android
+ * dynamic linker resolves them from the global scope (libc/libdl/liblog are
+ * loaded in every process). ANativeWindow_* comes from dlopen("libandroid.so").
+ */
+#include "jni_min.h"
+#include "font8x8.inc"
+#include "wiring.h"
+
+/* freestanding fixed-width types */
+typedef int int32_t;
+typedef unsigned int uint32_t;
+typedef long long int64_t;
+typedef unsigned long long uint64_t;
+typedef unsigned long size_t_x;
+
+/* ---- externs resolved at load by bionic's global scope ---- */
+extern void *dlopen(const char *, int);
+extern void *dlsym(void *, const char *);
+extern int   dlclose(void *);
+extern int   __android_log_print(int, const char *, const char *, ...) __attribute__((weak));
+extern int   vsnprintf(char *, unsigned long, const char *, __builtin_va_list);
+extern void *memcpy(void *, const void *, unsigned long);
+extern void *memset(void *, int, unsigned long);
+extern int   strcmp(const char *, const char *);
+extern int   strncmp(const char *, const char *, unsigned long);
+extern unsigned long strlen(const char *);
+extern int   snprintf(char *, unsigned long, const char *, ...);
+extern int   open(const char *, int, int);
+extern long  read(int, void *, unsigned long);
+extern long  write(int, const void *, unsigned long);
+extern int   close(int);
+extern void *mmap(void *, unsigned long, int, int, int, long);
+extern int   munmap(void *, unsigned long);
+extern int   mprotect(void *, unsigned long, int);
+extern int   pthread_create(void *, void *, void *, void *);
+extern int   pthread_mutex_lock(void *);
+extern int   pthread_mutex_unlock(void *);
+extern int   usleep(unsigned int);
+extern int   socket(int, int, int);
+extern int   bind(int, void *, int);
+extern int   listen(int, int);
+extern int   accept(int, void *, void *);
+extern long  recv(int, void *, unsigned long, int);
+extern long  send(int, const void *, unsigned long, int);
+extern int   setsockopt(int, int, int, const void *, int);
+extern int   close(int);
+extern void  free(void *);
+extern void *malloc(unsigned long);
+
+/* log: liblog if the process has it (weak), else stderr - never fail load */
+static void xlog(int prio, const char *tag, const char *fmt, ...) {
+    char buf[512];
+    __builtin_va_list ap;
+    __builtin_va_start(ap, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
+    __builtin_va_end(ap);
+    if (__android_log_print) __android_log_print(prio, tag, "%s", buf);
+    else write(2, buf, strlen(buf));
+}
+#define LOGI(...) xlog(4, "ollie", __VA_ARGS__)
+#define LOGE(...) xlog(6, "ollie", __VA_ARGS__)
+
+/* ---- tiny libc drops ---- */
+static void xmemcpy(void *d, const void *s, unsigned long n) { memcpy(d, s, n); }
+static void xmemset(void *d, int c, unsigned long n) { memset(d, c, n); }
+static int  xstrcmp(const char *a, const char *b) { return strcmp(a, b); }
+static unsigned long xstrlen(const char *s) { return strlen(s); }
+static void xsleep_ms(unsigned int ms) { usleep(ms * 1000); }
+
+/* ---- ANativeWindow (libandroid.so, resolved at runtime) ---- */
+typedef struct ANativeWindow ANativeWindow;
+typedef struct ANativeWindow_Buffer {
+    int32_t width, height, stride, format;
+    void *bits;
+    uint32_t reserved[6];
+} ANativeWindow_Buffer;
+static ANativeWindow *(*pANativeWindow_fromSurface)(JNIEnv *, jobject);
+static int (*pANativeWindow_setBuffersGeometry)(ANativeWindow *, int32_t, int32_t, int32_t);
+static int (*pANativeWindow_lock)(ANativeWindow *, ANativeWindow_Buffer *, void *);
+static int (*pANativeWindow_unlockAndPost)(ANativeWindow *);
+
+/* ---- state ---- */
+#define MENU_W 520
+#define MENU_H 760
+#define MAX_ITEMS 48
+#define UDP_PORT 27015
+
+enum { IT_TOGGLE = 0, IT_SLIDER = 1, IT_BUTTON = 2, IT_SUBMENU = 3, IT_INFO = 4 };
+
+typedef struct {
+    int type;
+    const char *label;
+    int *ibool;          /* toggle target */
+    float *fval, fmin, fmax; /* slider target */
+    int wire;            /* index into wire_targets, -1 = none */
+    int state;           /* toggle mirror when ibool == 0 */
+    float sval;          /* slider mirror when fval == 0 */
+} MenuItem;
+
+typedef struct {
+    /* display */
+    ANativeWindow *win;
+    int surf_w, surf_h;
+    int visible;
+    int tab;             /* 0 features 1 config 2 about */
+    int cursor;
+    int scroll;
+    /* feature values (config-backed) */
+    float timescale;
+    int   menu_on;
+    /* wiring */
+    unsigned long il2cpp_base;
+    int wire_ok;
+    /* input */
+    int last_touch_x, last_touch_y;
+    int touch_down;
+    /* config path */
+    char cfg_path[512];
+    /* udp */
+    int udp_fd;
+} MenuState;
+
+static MenuState g;
+static char g_lockpad[64];   /* bionic pthread_mutex_t slot (zero-init = initializer) */
+
+static void lock(void)   { pthread_mutex_lock(g_lockpad); }
+static void unlock(void) { pthread_mutex_unlock(g_lockpad); }
+
+static MenuItem g_items[MAX_ITEMS];
+static int g_nitem;
+
+static void add_item(int type, const char *label, int *ibool, float *fval,
+                     float fmin, float fmax, int wire) {
+    if (g_nitem >= MAX_ITEMS) return;
+    MenuItem *it = &g_items[g_nitem++];
+    it->type = type;
+    it->label = label;
+    it->ibool = ibool;
+    it->fval = fval;
+    it->fmin = fmin;
+    it->fmax = fmax;
+    it->wire = wire;
+    it->state = ibool ? *ibool : 0;
+    it->sval = fval ? *fval : 0.0f;
+}
+
+/* ---- il2cpp discovery ---- */
+static unsigned long find_il2cpp_base(void) {
+    int fd = open("/proc/self/maps", 0, 0);
+    if (fd < 0) return 0;
+    char buf[8192];
+    long n = read(fd, buf, sizeof(buf) - 1);
+    close(fd);
+    if (n <= 0) return 0;
+    buf[n] = 0;
+    /* first line mentioning libil2cpp.so */
+    for (long i = 0; i < n - 13; i++) {
+        if (buf[i] == 'l' && !strncmp(buf + i, "libil2cpp.so", 12)) {
+            /* walk back to line start, parse hex */
+            long s = i;
+            while (s > 0 && buf[s - 1] != '\n') s--;
+            unsigned long base = 0;
+            for (long k = s; k < i && buf[k] != '-'; k++) {
+                char c = buf[k];
+                base <<= 4;
+                if (c >= '0' && c <= '9') base |= (unsigned long)(c - '0');
+                else if (c >= 'a' && c <= 'f') base |= (unsigned long)(c - 'a' + 10);
+            }
+            return base;
+        }
+    }
+    return 0;
+}
+
+/* ---- time hook (speedhack): libc clock entrypoints via per-module GOT ---- */
+typedef struct { long long sec; long long nsec; } TS;
+typedef struct { long long sec; long long usec; } TV;
+static int (*o_clock_gettime)(int, TS *);
+static int (*o_gettimeofday)(TV *, void *);
+static long (*o_time)(long *);
+static double g_speed = 1.0;
+static long long g_vns, g_rns;   /* virtual/real anchors (ns) */
+
+static long long ts2ns(const TS *t) { return t->sec * 1000000000LL + t->nsec; }
+
+static int h_clock_gettime(int clk, TS *ts) {
+    int r = o_clock_gettime(clk, ts);
+    if (r == 0 && g_speed != 1.0) {
+        long long virt = g_vns + (long long)((ts2ns(ts) - g_rns) * g_speed);
+        ts->sec = virt / 1000000000LL;
+        ts->nsec = virt - ts->sec * 1000000000LL;
+    }
+    return r;
+}
+static int h_gettimeofday(TV *tv, void *tz) {
+    int r = o_gettimeofday(tv, tz);
+    if (r == 0 && g_speed != 1.0 && tv) {
+        long long now = tv->sec * 1000000000LL + tv->usec * 1000LL;
+        long long virt = g_vns + (long long)((now - g_rns) * g_speed);
+        tv->sec = virt / 1000000000LL;
+        tv->usec = (virt - tv->sec * 1000000000LL) / 1000LL;
+    }
+    return r;
+}
+static long h_time(long *out) {
+    TS ts;
+    o_clock_gettime(1 /* CLOCK_MONOTONIC */, &ts);   /* anchor-safe */
+    TS rt;
+    o_clock_gettime(0 /* CLOCK_REALTIME */, &rt);
+    long long virt = g_speed == 1.0 ? ts2ns(&rt)
+        : g_vns + (long long)((ts2ns(&rt) - g_rns) * g_speed);
+    long sec = (long)(virt / 1000000000LL);
+    if (out) *out = sec;
+    return sec;
+}
+
+static void speed_set(float f) {
+    TS now;
+    if (o_clock_gettime) {
+        o_clock_gettime(1, &now);
+        if (g_speed != 1.0)
+            g_vns = g_vns + (long long)((ts2ns(&now) - g_rns) * g_speed);
+        else
+            g_vns = ts2ns(&now);
+        g_rns = ts2ns(&now);
+    }
+    if (f < 0.1f) f = 0.1f;
+    if (f > 3.0f) f = 3.0f;
+    g_speed = f;
+    LOGI("speed = %.2f", f);
+}
+
+/* patch one module's GOT slot for symbol `sym` to `hook`, saving orig */
+static int got_patch_module(unsigned long base, const char *sym, void *hook, void **orig) {
+    /* parse ELF header at base (mapped image) */
+    unsigned char *eh = (unsigned char *)base;
+    if (eh[0] != 0x7f || eh[1] != 'E') return -1;
+    unsigned long phoff; unsigned short phentsize, phnum;
+    xmemcpy(&phoff, eh + 32, 8);
+    xmemcpy(&phentsize, eh + 54, 2);
+    xmemcpy(&phnum, eh + 56, 2);
+    unsigned long dyn_off = 0, dyn_sz = 0, load_bias = 0, first = 0;
+    for (int i = 0; i < phnum; i++) {
+        unsigned char *ph = eh + phoff + (unsigned long)i * phentsize;
+        unsigned int ptype; xmemcpy(&ptype, ph, 4);
+        unsigned long pv, po, pf, psz;
+        xmemcpy(&po, ph + 8, 8); xmemcpy(&pv, ph + 16, 8);
+        xmemcpy(&pf, ph + 32, 8); xmemcpy(&psz, ph + 40, 8);
+        if (ptype == 1 && !first) { first = pv; load_bias = base - pv; (void)po; (void)pf; }
+        if (ptype == 2) { dyn_off = load_bias ? po : po; dyn_sz = psz; }
+    }
+    if (!dyn_sz) return -1;
+    unsigned char *dyn = (unsigned char *)(load_bias + dyn_off);
+    if (dyn < eh || dyn > eh + 0x20000000) dyn = eh + dyn_off;
+    unsigned long jmprel = 0, pltrelsz = 0, strtab = 0, symtab = 0;
+    for (unsigned long o = 0; o < dyn_sz; o += 16) {
+        unsigned long tag, val;
+        xmemcpy(&tag, dyn + o, 8); xmemcpy(&val, dyn + o + 8, 8);
+        if (tag == 23) jmprel = val;
+        else if (tag == 2) pltrelsz = val;
+        else if (tag == 5) strtab = val;
+        else if (tag == 6) symtab = val;
+        else if (tag == 0) break;
+    }
+    if (!jmprel || !strtab || !symtab) return -1;
+    unsigned char *rel = (unsigned char *)(load_bias + jmprel);
+    unsigned char *str = (unsigned char *)(load_bias + strtab);
+    for (unsigned long o = 0; o + 24 <= pltrelsz; o += 24) {
+        unsigned long roff, rinfo, radd;
+        xmemcpy(&roff, rel + o, 8); xmemcpy(&rinfo, rel + o + 8, 8);
+        xmemcpy(&radd, rel + o + 16, 8);
+        unsigned long si = rinfo >> 32;
+        unsigned char *sy = (unsigned char *)(load_bias + symtab) + si * 24;
+        unsigned long nameoff;
+        xmemcpy(&nameoff, sy, 4);
+        const char *nm = (const char *)(str + nameoff);
+        if (xstrcmp(nm, sym) == 0) {
+            void **slot = (void **)(load_bias + roff);
+            if (orig) *orig = *slot;
+            /* mprotect page RW, write, restore R */
+            unsigned long page = ((unsigned long)slot) & ~0xfffUL;
+            extern int mprotect(void *, unsigned long, int);
+            mprotect((void *)page, 0x3000, 3 /* RW */);
+            *slot = hook;
+            mprotect((void *)page, 0x3000, 1 /* R */);
+            return 0;
+        }
+    }
+    return -1;
+}
+
+static void install_time_hooks(void) {
+    /* walk /proc/self/maps for loaded .so modules and patch each GOT */
+    int fd = open("/proc/self/maps", 0, 0);
+    if (fd < 0) return;
+    char buf[16384];
+    long n = read(fd, buf, sizeof(buf) - 1);
+    close(fd);
+    if (n <= 0) return;
+    buf[n] = 0;
+    int patched = 0;
+    long i = 0;
+    int mods = 0;
+    while (i < n && mods < 64) {
+        /* parse "start-end perms ... path" */
+        unsigned long start = 0, end = 0;
+        while (i < n && buf[i] >= '0' && buf[i] <= 'f') {
+            char c = buf[i];
+            start <<= 4;
+            if (c >= '0' && c <= '9') start |= (unsigned long)(c - '0');
+            else start |= (unsigned long)(c - 'a' + 10);
+            i++;
+        }
+        if (buf[i] != '-') { while (i < n && buf[i] != '\n') i++; i++; continue; }
+        i++;
+        while (i < n && buf[i] >= '0' && buf[i] <= 'f') {
+            char c = buf[i];
+            end <<= 4;
+            if (c >= '0' && c <= '9') end |= (unsigned long)(c - '0');
+            else end |= (unsigned long)(c - 'a' + 10);
+            i++;
+        }
+        while (i < n && buf[i] != '\n') i++;
+        i++;
+        (void)end;
+        /* only first mapping per module has file offset 0; crude: try every
+           candidate whose bytes look like ELF */
+        if (start > 0x1000) {
+            unsigned char *p = (unsigned char *)start;
+            if (p[0] == 0x7f && p[1] == 'E' && p[2] == 'L' && p[3] == 'F') {
+                mods++;
+                if (!o_clock_gettime) {
+                    void *o = 0;
+                    if (got_patch_module(start, "clock_gettime", (void *)h_clock_gettime, &o) == 0)
+                        o_clock_gettime = (void *)o;
+                }
+                if (!o_gettimeofday) {
+                    void *o = 0;
+                    if (got_patch_module(start, "gettimeofday", (void *)h_gettimeofday, &o) == 0)
+                        o_gettimeofday = (void *)o;
+                }
+                if (!o_time) {
+                    void *o = 0;
+                    if (got_patch_module(start, "time", (void *)h_time, &o) == 0)
+                        o_time = (void *)o;
+                }
+                patched = (o_clock_gettime != 0);
+            }
+        }
+    }
+    LOGI("time hooks: clock_gettime=%s gettimeofday=%s time=%s",
+         o_clock_gettime ? "OK" : "-", o_gettimeofday ? "OK" : "-",
+         o_time ? "OK" : "-");
+    if (o_clock_gettime) {
+        TS now;
+        o_clock_gettime(1, &now);
+        g_rns = g_vns = ts2ns(&now);
+    }
+    (void)patched;
+}
+
+/* ---- feature calls (fail closed; ptr resolved lazily from the runtime
+   method table at WIRE_ARRAY_VA, filled by the game's metadata init) ---- */
+static unsigned long wire_resolved[64];
+
+static void *wire_fn(int wire) {
+    const WireTarget *t;
+    if (wire < 0 || wire >= (int)(sizeof(wire_targets) / sizeof(wire_targets[0]))) return 0;
+    t = &wire_targets[wire];
+    if (wire_resolved[wire]) return (void *)wire_resolved[wire];
+    if (!g.il2cpp_base) return 0;
+    unsigned long *slot = (unsigned long *)(g.il2cpp_base + WIRE_ARRAY_VA
+                                           + (unsigned long)t->idx * 8);
+    unsigned long v = *slot;
+    if (v >= g.il2cpp_base + 0x29d8670UL && v < g.il2cpp_base + 0x64ab7f8UL) {
+        wire_resolved[wire] = v;
+        return (void *)v;
+    }
+    return 0;
+}
+
+static void call_void(int wire) {
+    const WireTarget *t = &wire_targets[wire];
+    void *fn = wire_fn(wire);
+    if (!fn) {
+        LOGE("call %s: UNRESOLVED (idx=%d)", t->name, t->idx);
+        return;
+    }
+    if (t->kind != WIRE_VOID) {
+        LOGE("call %s: kind mismatch", t->name);
+        return;
+    }
+    LOGI("call %s @ %p", t->name, fn);
+    ((void (*)(void))fn)();
+}
+
+static void call_f32(int wire, float v) {
+    const WireTarget *t = &wire_targets[wire];
+    void *fn = wire_fn(wire);
+    if (!fn) {
+        LOGE("call %s: UNRESOLVED (idx=%d)", t->name, t->idx);
+        return;
+    }
+    if (t->kind != WIRE_F32) {
+        LOGE("call %s: kind mismatch", t->name);
+        return;
+    }
+    LOGI("call %s(%.2f) @ %p", t->name, v, fn);
+    ((void (*)(float))fn)(v);
+}
+
+static void apply_timescale(void) {
+    speed_set(g.timescale);
+}
+
+/* ---- config JSON (flat, our own format) ---- */
+static void cfg_write(void) {
+    int fd = open(g.cfg_path, 0x241 /* O_WRONLY|O_CREAT|O_TRUNC */, 0644);
+    if (fd < 0) { LOGE("cfg save: open failed"); return; }
+    char b[2048];
+    int n = snprintf(b, sizeof(b),
+        "{\n  \"menu_on\": %s,\n  \"timescale\": %.3f,\n  \"features\": {\n",
+        g.menu_on ? "true" : "false", g.timescale);
+    write(fd, b, (unsigned long)n);
+    for (int i = 0; i < g_nitem; i++) {
+        MenuItem *it = &g_items[i];
+        if (it->wire < 0) continue;
+        const WireTarget *t = &wire_targets[it->wire];
+        n = snprintf(b, sizeof(b), "%s    \"%s\": %s",
+                     (i > 0 && g_items[i - 1].wire >= 0) ? ",\n" : "",
+                     t->name, it->state ? "true" : "false");
+        write(fd, b, (unsigned long)n);
+    }
+    n = snprintf(b, sizeof(b), "\n  }\n}\n");
+    write(fd, b, (unsigned long)n);
+    close(fd);
+    LOGI("cfg saved: %s", g.cfg_path);
+}
+
+static void cfg_read(void) {
+    int fd = open(g.cfg_path, 0, 0);
+    if (fd < 0) return;
+    char b[8192];
+    long n = read(fd, b, sizeof(b) - 1);
+    close(fd);
+    if (n <= 0) return;
+    b[n] = 0;
+    /* scan for "timescale": <num> */
+    for (long i = 0; i < n - 12; i++) {
+        if (!strncmp(b + i, "\"timescale\"", 11)) {
+            long j = i + 11;
+            while (j < n && (b[j] == ' ' || b[j] == ':')) j++;
+            float v = 0.0f, sign = 1.0f, scale = 0.1f;
+            int seen = 0;
+            if (b[j] == '-') { sign = -1.0f; j++; }
+            for (; j < n; j++) {
+                if (b[j] >= '0' && b[j] <= '9') {
+                    v = seen ? v + (float)(b[j] - '0') * scale : v * 10.0f + (float)(b[j] - '0');
+                    if (seen) scale *= 0.1f;
+                    seen = 1;
+                } else if (b[j] == '.' && !seen) { seen = 1; }
+                else break;
+            }
+            if (v > 0.01f) g.timescale = sign * v;
+        }
+    }
+    /* feature flags: "name": true/false inside features */
+    for (int k = 0; k < g_nitem; k++) {
+        MenuItem *it = &g_items[k];
+        if (it->wire < 0) continue;
+        const char *nm = wire_targets[it->wire].name;
+        for (long i = 0; i < n - xstrlen(nm) - 4; i++) {
+            if (b[i] == '"' && !strncmp(b + i + 1, nm, xstrlen(nm)) && b[i + 1 + xstrlen(nm)] == '"') {
+                long j = i + 2 + xstrlen(nm);
+                while (j < n && (b[j] == ' ' || b[j] == ':')) j++;
+                if (!strncmp(b + j, "true", 4)) { it->state = 1; if (it->ibool) *it->ibool = 1; }
+                if (!strncmp(b + j, "false", 5)) { it->state = 0; if (it->ibool) *it->ibool = 0; }
+                break;
+            }
+        }
+    }
+    LOGI("cfg loaded: %s", g.cfg_path);
+}
+
+/* ---- software render ---- */
+static void draw_px(ANativeWindow_Buffer *fb, int x, int y, unsigned c) {
+    if (x < 0 || y < 0 || x >= fb->width || y >= fb->height) return;
+    ((unsigned *)fb->bits)[(unsigned long)y * (unsigned long)fb->stride + (unsigned long)x] = c;
+}
+static void fill_rect(ANativeWindow_Buffer *fb, int x, int y, int w, int h, unsigned c) {
+    for (int j = y; j < y + h; j++)
+        for (int i = x; i < x + w; i++)
+            draw_px(fb, i, j, c);
+}
+static void draw_char(ANativeWindow_Buffer *fb, int x, int y, char ch, unsigned c) {
+    if (ch < 32 || ch > 127) ch = '?';
+    const unsigned char *gl = &font8x8[(ch - 32) * 8];
+    for (int r = 0; r < 8; r++)
+        for (int b = 0; b < 8; b++)
+            if (gl[r] & (1u << b))
+                draw_px(fb, x + b, y + r, c);
+}
+static void draw_str(ANativeWindow_Buffer *fb, int x, int y, const char *s, unsigned c) {
+    for (; *s; s++, x += 8) draw_char(fb, x, y, *s, c);
+}
+
+#define C_BG     0xFF141618u
+#define C_PANEL  0xFF202428u
+#define C_ACCENT 0xFFFF6A00u
+#define C_TEXT   0xFFE8E8E8u
+#define C_DIM    0xFF9A9A9Au
+#define C_ON     0xFF3DDC84u
+#define C_OFF    0xFFB04040u
+
+static void render_menu(ANativeWindow_Buffer *fb) {
+    fill_rect(fb, 0, 0, fb->width, fb->height, 0xE0101214u);
+    fill_rect(fb, 0, 0, fb->width, 36, C_ACCENT);
+    draw_str(fb, 8, 12, "olliE MENU - Gilla", 0xFF101010u);
+    /* tabs */
+    const char *tabs[3] = { "FEATURES", "CONFIG", "ABOUT" };
+    for (int t = 0; t < 3; t++) {
+        int x = 8 + t * 130;
+        fill_rect(fb, x, 44, 120, 28, t == g.tab ? C_ACCENT : C_PANEL);
+        draw_str(fb, x + 8, 54, tabs[t], t == g.tab ? 0xFF101010u : C_TEXT);
+    }
+    /* items */
+    int y = 84;
+    int row_h = 30;
+    for (int i = g.scroll; i < g_nitem && y + row_h < fb->height - 40; i++) {
+        MenuItem *it = &g_items[i];
+        unsigned bg = (i == g.cursor) ? 0xFF30363Cu : C_PANEL;
+        fill_rect(fb, 8, y, fb->width - 16, row_h - 4, bg);
+        draw_str(fb, 16, y + 8, it->label, C_TEXT);
+        int rx = fb->width - 150;
+        if (it->type == IT_TOGGLE) {
+            fill_rect(fb, rx, y + 6, 60, 18, it->state ? C_ON : C_OFF);
+            draw_str(fb, rx + 8, y + 10, it->state ? "ON" : "OFF", 0xFF101010u);
+        } else if (it->type == IT_SLIDER) {
+            float v = it->fval ? *it->fval : it->sval;
+            int w = (int)(120.0f * (v - it->fmin) / (it->fmax - it->fmin + 1e-6f));
+            fill_rect(fb, rx, y + 10, 120, 10, 0xFF404040u);
+            fill_rect(fb, rx, y + 10, w, 10, C_ACCENT);
+            char nb[24];
+            snprintf(nb, sizeof(nb), "%.2f", v);
+            draw_str(fb, rx + 128, y + 8, nb, C_TEXT);
+        } else if (it->type == IT_BUTTON) {
+            fill_rect(fb, rx, y + 6, 80, 18, 0xFF0055A5u);
+            draw_str(fb, rx + 10, y + 10, "CALL", C_TEXT);
+        }
+        y += row_h;
+    }
+    /* footer */
+    fill_rect(fb, 0, fb->height - 32, fb->width, 32, C_PANEL);
+    char foot[128];
+    snprintf(foot, sizeof(foot), "il2cpp %s | wire %s | %s",
+             g.il2cpp_base ? "OK" : "MISSING",
+             wire_fn(0) ? "OK" : "PENDING",
+             "@oll.fx cooked something dangerous");
+    draw_str(fb, 8, fb->height - 22, foot, C_DIM);
+}
+
+/* ---- input ---- */
+static void item_dec(int d) {
+    if (!g_nitem) return;
+    g.cursor += d;
+    if (g.cursor < 0) g.cursor = g_nitem - 1;
+    if (g.cursor >= g_nitem) g.cursor = 0;
+    if (g.cursor < g.scroll) g.scroll = g.cursor;
+    if (g.cursor > g.scroll + 18) g.scroll = g.cursor - 18;
+}
+static void item_activate(int inc) {
+    if (!g_nitem) return;
+    MenuItem *it = &g_items[g.cursor];
+    if (it->type == IT_TOGGLE) {
+        it->state = !it->state;
+        if (it->ibool) *it->ibool = it->state;
+        if (it->wire >= 0 && it->state) call_void(it->wire);
+    } else if (it->type == IT_SLIDER) {
+        float *v = it->fval ? it->fval : &it->sval;
+        float step = (it->fmax - it->fmin) * 0.05f * (float)inc;
+        *v += step;
+        if (*v < it->fmin) *v = it->fmin;
+        if (*v > it->fmax) *v = it->fmax;
+        if (it->fval == &g.timescale) apply_timescale();
+        else if (it->wire >= 0 && wire_targets[it->wire].kind == WIRE_F32)
+            call_f32(it->wire, *v);
+    } else if (it->type == IT_BUTTON) {
+        if (it->wire >= 0) call_void(it->wire);
+        else if (!xstrcmp(it->label, "Save config")) cfg_write();
+        else if (!xstrcmp(it->label, "Load config")) cfg_read();
+    }
+}
+
+static void on_touch_jni(float x, float y, int action) {
+    /* action: 0 down, 1 up, 2 move */
+    lock();
+    if (action == 0) {
+        g.last_touch_x = (int)x;
+        g.last_touch_y = (int)y;
+        g.touch_down = 1;
+    } else if (action == 1 && g.touch_down) {
+        g.touch_down = 0;
+        int dy = (int)y - g.last_touch_y;
+        int dx = (int)x - g.last_touch_x;
+        if (dy > 60) item_dec(3);
+        else if (dy < -60) item_dec(-3);
+        else {
+            /* row pick */
+            int row = ((int)y - 84) / 30 + g.scroll;
+            if (row >= 0 && row < g_nitem) {
+                g.cursor = row;
+                if (dx > 80) item_activate(1);
+                else if (dx < -80) item_activate(-1);
+                else item_activate(1);
+            }
+        }
+    }
+    unlock();
+}
+
+static void on_key_jni(int code, int action) {
+    /* action: 0 down, 1 up; only act on down */
+    if (action != 0) return;
+    lock();
+    if (code == 24) item_dec(1);            /* VOLUMEUP   -> next */
+    else if (code == 25) item_activate(1);  /* VOLUMEDOWN -> act  */
+    else if (code == 96) item_activate(1);  /* BUTTON_A   -> act  */
+    else if (code == 97) { g.visible = !g.visible; } /* BUTTON_B */
+    else if (code == 98) item_dec(-1);      /* BUTTON_X   -> prev */
+    else if (code == 99) { g.tab = (g.tab + 1) % 3; } /* BUTTON_Y */
+    unlock();
+}
+
+/* ---- UDP control (hotkey/scripting bridge) ---- */
+static void udp_cmd(const char *line) {
+    /* commands: TOGGLE <n> | ACT <n> | SET timescale <f> | SHOW | HIDE |
+       SAVE | LOAD | TAB <n> | CUR <n> */
+    lock();
+    if (!strncmp(line, "TOGGLE ", 7)) {
+        int i = 0;
+        const char *p = line + 7;
+        while (*p >= '0' && *p <= '9') { i = i * 10 + (*p - '0'); p++; }
+        if (i >= 0 && i < g_nitem) { g.cursor = i; item_activate(1); }
+    } else if (!strncmp(line, "ACT ", 4)) {
+        int i = 0;
+        const char *p = line + 4;
+        while (*p >= '0' && *p <= '9') { i = i * 10 + (*p - '0'); p++; }
+        if (i >= 0 && i < g_nitem) { g.cursor = i; item_activate(1); }
+    } else if (!strncmp(line, "SET timescale ", 14)) {
+        float v = 0.0f, scale = 0.1f;
+        int seen = 0;
+        const char *p = line + 14;
+        if (*p == '-') { p++; scale = -0.1f; }
+        for (; *p; p++) {
+            if (*p >= '0' && *p <= '9') {
+                v = seen ? v + (float)(*p - '0') * (scale < 0 ? -scale : scale)
+                         : v * 10.0f + (float)(*p - '0');
+                if (seen) scale *= 0.1f;
+                seen = 1;
+            } else if (*p == '.' && !seen) { seen = 1; }
+            else break;
+        }
+        if (v > 0.0f) { g.timescale = v; apply_timescale(); }
+    } else if (!strncmp(line, "SHOW", 4)) g.visible = 1;
+    else if (!strncmp(line, "HIDE", 4)) g.visible = 0;
+    else if (!strncmp(line, "SAVE", 4)) cfg_write();
+    else if (!strncmp(line, "LOAD", 4)) cfg_read();
+    else if (!strncmp(line, "TAB ", 4)) g.tab = (line[4] - '0') % 3;
+    else if (!strncmp(line, "CUR ", 4)) {
+        int i = 0;
+        const char *p = line + 4;
+        while (*p >= '0' && *p <= '9') { i = i * 10 + (*p - '0'); p++; }
+        if (i >= 0 && i < g_nitem) g.cursor = i;
+    }
+    unlock();
+}
+
+static void *udp_thread(void *arg) {
+    (void)arg;
+    int fd = socket(2 /* AF_INET */, 1 /* SOCK_STREAM */, 0);
+    if (fd < 0) { LOGE("udp: socket failed"); return 0; }
+    int one = 1;
+    setsockopt(fd, 1 /* SOL_SOCKET */, 2 /* SO_REUSEADDR */, &one, 4);
+    struct { unsigned short fam; unsigned short port; unsigned int addr; unsigned char z[8]; } sa;
+    xmemset(&sa, 0, sizeof(sa));
+    sa.fam = 2;
+    sa.port = (unsigned short)((UDP_PORT >> 8) | ((UDP_PORT & 0xff) << 8)); /* htons */
+    sa.addr = 0x0100007f; /* 127.0.0.1 little-endian */
+    if (bind(fd, (void *)&sa, 16) < 0) { LOGE("udp: bind failed"); close(fd); return 0; }
+    listen(fd, 2);
+    g.udp_fd = fd;
+    LOGI("udp control on 127.0.0.1:%d", UDP_PORT);
+    for (;;) {
+        int c = accept(fd, 0, 0);
+        if (c < 0) { xsleep_ms(200); continue; }
+        char buf[512];
+        long n = recv(c, buf, sizeof(buf) - 1, 0);
+        if (n > 0) {
+            buf[n] = 0;
+            /* one command per line */
+            char *nl = buf;
+            for (long i = 0; i < n; i++) {
+                if (buf[i] == '\n' || buf[i] == '\0') {
+                    buf[i] = 0;
+                    if (buf[0]) udp_cmd(buf);
+                }
+            }
+            (void)nl;
+        }
+        send(c, "OK\n", 3, 0);
+        close(c);
+    }
+    return 0;
+}
+
+/* ---- render thread ---- */
+static void *render_thread(void *arg) {
+    (void)arg;
+    for (;;) {
+        xsleep_ms(50);
+        lock();
+        ANativeWindow *w = g.win;
+        int vis = g.visible;
+        unlock();
+        if (!w || !vis) continue;
+        if (pANativeWindow_setBuffersGeometry)
+            pANativeWindow_setBuffersGeometry(w, MENU_W, MENU_H, 1 /* RGBA_8888 */);
+        ANativeWindow_Buffer fb;
+        xmemset(&fb, 0, sizeof(fb));
+        if (pANativeWindow_lock(w, &fb, 0) != 0) continue;
+        lock();
+        render_menu(&fb);
+        unlock();
+        pANativeWindow_unlockAndPost(w);
+    }
+    return 0;
+}
+
+/* ---- JNI glue (called by com.modmenu.Natives from classes2.dex) ---- */
+static jboolean n_onTouch(JNIEnv *env, jclass cls, jfloat x, jfloat y, jint action) {
+    (void)env; (void)cls;
+    on_touch_jni(x, y, action);
+    return 1; /* menu region consumed */
+}
+static void n_onKey(JNIEnv *env, jclass cls, jint code, jint action) {
+    (void)env; (void)cls;
+    on_key_jni(code, action);
+}
+static void n_onSurface(JNIEnv *env, jclass cls, jobject surface, jint w, jint h) {
+    (void)cls;
+    if (!pANativeWindow_fromSurface || !surface) return;
+    ANativeWindow *win = pANativeWindow_fromSurface(env, surface);
+    lock();
+    g.win = win;
+    g.surf_w = w;
+    g.surf_h = h;
+    g.visible = 1;
+    unlock();
+    LOGI("surface %dx%d win=%p", w, h, (void *)win);
+}
+static void n_onSurfaceGone(JNIEnv *env, jclass cls) {
+    (void)env; (void)cls;
+    lock();
+    g.win = 0;
+    unlock();
+}
+static const JNINativeMethod g_methods[] = {
+    { "onTouch", "(FFI)Z", (void *)n_onTouch },
+    { "onKey", "(II)V", (void *)n_onKey },
+    { "onSurface", "(Landroid/view/Surface;II)V", (void *)n_onSurface },
+    { "onSurfaceGone", "()V", (void *)n_onSurfaceGone },
+};
+
+static int g_registered;
+/* resolved by JNI name mangling (no RegisterNatives needed for entry) */
+__attribute__((visibility("default")))
+void Java_com_modmenu_Natives_preload(JNIEnv *env, jclass cls, jobject activity) {
+    (void)cls;
+    /* called from ModActivity.onCreate (Java context -> FindClass sees our
+       dex): register natives first, then attach the overlay drawer */
+    if (!g_registered && activity) {
+        jclass natives = (*env)->FindClass(env, "com/modmenu/Natives");
+        if (natives) {
+            if ((*env)->RegisterNatives(env, natives, g_methods, 4) == 0) {
+                g_registered = 1;
+                LOGI("natives registered");
+            }
+        } else {
+            (*env)->ExceptionClear(env);
+            LOGE("com/modmenu/Natives missing (classes2.dex not loaded?)");
+        }
+    }
+    if (activity) {
+        jclass overlay = (*env)->FindClass(env, "com/modmenu/Overlay");
+        if (overlay) {
+            jmethodID mid = (*env)->GetStaticMethodID(env, overlay, "attach",
+                "(Landroid/app/Activity;)V");
+            if (mid) (*env)->CallStaticVoidMethod(env, overlay, mid, activity);
+            else (*env)->ExceptionClear(env);
+        } else {
+            (*env)->ExceptionClear(env);
+        }
+    }
+    LOGI("preload: overlay attach requested");
+}
+
+
+/* ---- boot ---- */
+static int resolve_wiring(void) {
+    g.il2cpp_base = find_il2cpp_base();
+    LOGI("il2cpp base = 0x%lx", g.il2cpp_base);
+    g.wire_ok = g.il2cpp_base ? 1 : 0;
+    return g.wire_ok;
+}
+
+static void build_items(void) {
+    g_nitem = 0;
+    add_item(IT_SLIDER, "Time scale (speed)", 0, &g.timescale, 0.1f, 3.0f, -1);
+    for (unsigned i = 0; i < sizeof(wire_targets) / sizeof(wire_targets[0]); i++) {
+        if (wire_targets[i].kind == WIRE_F32)
+            add_item(IT_SLIDER, wire_targets[i].name, 0, 0, 0.0f, 30.0f, (int)i);
+        else
+            add_item(IT_BUTTON, wire_targets[i].name, 0, 0, 0, 0, (int)i);
+    }
+    add_item(IT_BUTTON, "Save config", 0, 0, 0, 0, -1);
+    add_item(IT_BUTTON, "Load config", 0, 0, 0, 0, -1);
+}
+
+static void *init_thread(void *arg) {
+    (void)arg;
+    /* libandroid */
+    void *la = dlopen("libandroid.so", 0);
+    if (la) {
+        pANativeWindow_fromSurface = (void *)dlsym(la, "ANativeWindow_fromSurface");
+        pANativeWindow_setBuffersGeometry = (void *)dlsym(la, "ANativeWindow_setBuffersGeometry");
+        pANativeWindow_lock = (void *)dlsym(la, "ANativeWindow_lock");
+        pANativeWindow_unlockAndPost = (void *)dlsym(la, "ANativeWindow_unlockAndPost");
+    }
+    LOGI("modmenu: android window api %s", pANativeWindow_lock ? "OK" : "MISSING");
+
+    resolve_wiring();
+    install_time_hooks();
+    build_items();
+
+    g.menu_on = 1;
+    g.visible = 1;
+    g.timescale = 1.0f;
+
+    /* app files dir (no permission needed for own external files dir) */
+    snprintf(g.cfg_path, sizeof(g.cfg_path),
+             "/sdcard/Android/data/com.playgilla.gilla/files/modmenu.json");
+    cfg_read();
+    LOGI("modmenu: core up, waiting for ModActivity preload");
+
+    /* threads */
+    void *t1 = malloc(4096), *t2 = malloc(4096);
+    pthread_create(t1, 0, render_thread, 0);
+    pthread_create(t2, 0, udp_thread, 0);
+    LOGI("modmenu up");
+    return 0;
+}
+
+static void boot_thread(void) {
+    /* constructor entry: detach ourselves into a plain thread */
+    pthread_create(malloc(4096), 0, init_thread, 0);
+}
+
+__attribute__((constructor)) static void modmenu_ctor(void) {
+    boot_thread();
+}
