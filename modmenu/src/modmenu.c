@@ -344,12 +344,17 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook, voi
         if (xstrcmp(nm, sym) == 0) {
             void **slot = (void **)(load_bias + roff);
             if (orig) *orig = *slot;
-            /* mprotect page RW, write, restore R */
-            unsigned long page = ((unsigned long)slot) & ~0xfffUL;
+            /* mprotect ONLY the pages holding the 8-byte slot (never a fixed
+               0x3000 span: that froze neighboring .data to read-only and
+               SIGSEGV'd the game at startup). Restore RW, not R: an RW GOT
+               page is harmless, a frozen .data page is fatal. */
             extern int mprotect(void *, unsigned long, int);
-            mprotect((void *)page, 0x3000, 3 /* RW */);
+            unsigned long p1 = ((unsigned long)slot) & ~0xfffUL;
+            unsigned long p2 = ((unsigned long)slot + 7) & ~0xfffUL;
+            unsigned long span = p2 - p1 + 0x1000;
+            if (mprotect((void *)p1, span, 3 /* RW */) != 0) return -1;
             *slot = hook;
-            mprotect((void *)page, 0x3000, 1 /* R */);
+            /* leave it RW: restoring R here would refreeze adjacent data */
             return 0;
         }
     }
@@ -995,8 +1000,15 @@ void Java_com_modmenu_Natives_preload(JNIEnv *env, jclass cls, jobject activity)
         if (overlay) {
             jmethodID mid = (*env)->GetStaticMethodID(env, overlay, "attach",
                 "(Landroid/app/Activity;)V");
-            if (mid) (*env)->CallStaticVoidMethod(env, overlay, mid, activity);
-            else (*env)->ExceptionClear(env);
+            if (mid) {
+                (*env)->CallStaticVoidMethod(env, overlay, mid, activity);
+                /* menu is optional, the game is not: never let an attach
+                   exception propagate into ModActivity.onCreate */
+                if ((*env)->ExceptionOccurred(env)) {
+                    (*env)->ExceptionClear(env);
+                    LOGE("overlay attach threw - menu disabled, game continues");
+                }
+            } else (*env)->ExceptionClear(env);
         } else {
             (*env)->ExceptionClear(env);
         }

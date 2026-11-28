@@ -504,7 +504,31 @@ def _lp(buf: bytes, pos: int, what: str) -> tuple[bytes, int]:
     return buf[pos:pos + ln], pos + ln
 
 
-def sign_v2_unsigned(apk: Path, out: Path, key: Path, cert_der: bytes) -> bytes:
+def carry_foreign_pairs(src: Path) -> bytes:
+    """Copy every non-v2 signing-block pair (e.g. the packer's SDKP/Brew
+    metadata) out of an existing APK so the rebuilt block keeps them."""
+    raw = src.read_bytes()
+    eocd = raw.rfind(b"PK\x05\x06")
+    if eocd < 0:
+        return b""
+    cd_off, = struct.unpack_from("<I", raw, eocd + 16)
+    block_size, = struct.unpack_from("<Q", raw, cd_off - 24)
+    start = cd_off - 8 - block_size
+    if start < 0 or raw[cd_off - 16:cd_off] != APK_SIG_MAGIC:
+        return b""
+    out = b""
+    pos = start + 8
+    while pos < cd_off - 24:
+        plen, = struct.unpack_from("<Q", raw, pos)
+        pid, = struct.unpack_from("<I", raw, pos + 8)
+        if pid != APK_SIG_V2_ID:
+            out += raw[pos:pos + 8 + plen]
+        pos += 8 + plen
+    return out
+
+
+def sign_v2_unsigned(apk: Path, out: Path, key: Path, cert_der: bytes,
+                     carry_src: Path | None = None) -> bytes:
     """Write a standard APK Signature Scheme v2 signing block. Layout follows
     AOSP tools/apksig V2SchemeSigner.generateSignerBlock exactly:
       pair value = [u32 seq_len][u32 signer_len | signer]
@@ -554,8 +578,9 @@ def sign_v2_unsigned(apk: Path, out: Path, key: Path, cert_der: bytes) -> bytes:
     value = struct.pack("<I", len(signer_record)) + signer_record
 
     pair = struct.pack("<Q", 4 + len(value)) + struct.pack("<I", APK_SIG_V2_ID) + value
-    block_size = len(pair) + 8 + 16
-    block = struct.pack("<Q", block_size) + pair + struct.pack("<Q", block_size) + APK_SIG_MAGIC
+    pairs = pair + (carry_foreign_pairs(carry_src) if carry_src else b"")
+    block_size = len(pairs) + 8 + 16
+    block = struct.pack("<Q", block_size) + pairs + struct.pack("<Q", block_size) + APK_SIG_MAGIC
 
     new_cd_off = cd_off + len(block)
     out_raw = raw[:cd_off] + block + raw[cd_off:]
@@ -728,7 +753,7 @@ def main() -> int:
         rebuild_zip(args.apk, unsigned, adds, replaces)
         log("repacked: %s" % unsigned.stat().st_size)
         digest = sign_v2_unsigned(unsigned, args.out, args.key,
-                                  args.cert.read_bytes())
+                                  args.cert.read_bytes(), carry_src=args.apk)
     log("signed v2 -> %s" % args.out)
     verify_v2(args.out, args.cert.read_bytes())
 
