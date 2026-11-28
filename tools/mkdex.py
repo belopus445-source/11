@@ -241,7 +241,7 @@ def build() -> bytes:
     # defined methods with code (symbolic regs resolved later via method idx maps)
     # ModActivity.<init>()V : regs=1 ins=1 outs=1
     code_gg_init = {"regs": 1, "ins": 1, "outs": 1, "ops": [
-        lambda midx: asm([inv_super(midx[R_GG_INIT], [0]), ret_void()])]}
+        lambda midx: asm([inv_direct(midx[R_GG_INIT], [0]), ret_void()])]}
     # ModActivity.onCreate(Bundle)V : regs=2 ins=2 outs=2
     code_oc = {"regs": 2, "ins": 2, "outs": 2, "ops": [
         lambda midx: asm([inv_static(midx[R_NA_PRE], [0]),
@@ -260,7 +260,7 @@ def build() -> bytes:
                         ret_v(0)])]}
     # Overlay.<init>(Context)V : regs=3 ins=2 (p0=v1,p1=v2) outs=2
     code_ov_init = {"regs": 3, "ins": 2, "outs": 2, "ops": [
-        lambda midx: asm([inv_super(midx[R_SV_INIT], [1, 2]),
+        lambda midx: asm([inv_direct(midx[R_SV_INIT], [1, 2]),
                         c4(0, 1),
                         inv_virt(midx[R_V_FOCUS], [1, 0]),
                         inv_virt(midx[R_SV_HOLD], [1]),
