@@ -117,6 +117,10 @@ typedef struct {
     ANativeWindow *win;
     int surf_w, surf_h;
     int visible;
+    /* launcher ("mini location"): shown at start until a mode is picked */
+    int launcher;        /* 1 = lobby screen active */
+    int mode_sel;        /* preselected button 0 online 1 offline (config) */
+    int mode_offline;    /* ARMED offline: non-loopback sockets blocked */
     int tab;             /* 0 features 1 config 2 about */
     int cursor;
     int scroll;
@@ -185,6 +189,54 @@ static unsigned long find_il2cpp_base(void) {
         }
     }
     return 0;
+}
+
+/* ---- offline mode: non-loopback socket block via per-module GOT ----
+   inventory: inputs  - connect/sendto/sendmsg GOT slots of every loaded ELF
+              outputs - hooked calls pass loopback + AF_UNIX, refuse the rest
+              errors  - ECONNREFUSED/EPERM set via __errno, return -1 fail
+                        closed; hooks inert unless mode_offline is armed        */
+extern int *__errno(void);
+static int (*o_connect)(int, const void *, unsigned int);
+static long (*o_sendto)(int, const void *, unsigned long, int, const void *, unsigned int);
+static long (*o_sendmsg)(int, const void *, int);
+
+static int net_blocked(const void *sa) {
+    unsigned short fam;
+    const unsigned char *p;
+    if (!sa || !g.mode_offline) return 0;
+    xmemcpy(&fam, sa, 2);
+    p = (const unsigned char *)sa;
+    if (fam == 2)                      /* AF_INET: 127/8 has first addr byte 0x7f */
+        return p[4] != 0x7f;
+    if (fam == 10) {                   /* AF_INET6: ::1 and ::ffff:127/8 pass */
+        int i, loop = 1;
+        for (i = 0; i < 15; i++) if (p[8 + i] != 0) { loop = 0; break; }
+        if (loop && p[8 + 15] == 1) return 0;
+        if (p[8] == 0 && p[9] == 0 && p[10] == 0xff && p[11] == 0xff
+            && p[12] == 0x7f) return 0;
+        return 1;
+    }
+    return 0;                          /* AF_UNIX / netlink = local, allowed */
+}
+
+static int h_connect(int fd, const void *sa, unsigned int len) {
+    if (net_blocked(sa)) { *__errno() = 111; return -1; }   /* ECONNREFUSED */
+    return o_connect ? o_connect(fd, sa, len) : -1;
+}
+static long h_sendto(int fd, const void *buf, unsigned long n, int fl,
+                     const void *sa, unsigned int len) {
+    if (net_blocked(sa)) { *__errno() = 1; return -1; }     /* EPERM */
+    return o_sendto ? o_sendto(fd, buf, n, fl, sa, len) : -1;
+}
+static long h_sendmsg(int fd, const void *mh, int fl) {
+    if (mh) {
+        const void *name; unsigned int nlen;
+        xmemcpy(&name, mh, 8);
+        xmemcpy(&nlen, (const char *)mh + 8, 4);
+        if (name && nlen >= 2 && net_blocked(name)) { *__errno() = 1; return -1; }
+    }
+    return o_sendmsg ? o_sendmsg(fd, mh, fl) : -1;
 }
 
 /* ---- time hook (speedhack): libc clock entrypoints via per-module GOT ---- */
@@ -359,13 +411,29 @@ static void install_time_hooks(void) {
                     if (got_patch_module(start, "time", (void *)h_time, &o) == 0)
                         o_time = (void *)o;
                 }
+                if (!o_connect) {
+                    void *o = 0;
+                    if (got_patch_module(start, "connect", (void *)h_connect, &o) == 0)
+                        o_connect = (void *)o;
+                }
+                if (!o_sendto) {
+                    void *o = 0;
+                    if (got_patch_module(start, "sendto", (void *)h_sendto, &o) == 0)
+                        o_sendto = (void *)o;
+                }
+                if (!o_sendmsg) {
+                    void *o = 0;
+                    if (got_patch_module(start, "sendmsg", (void *)h_sendmsg, &o) == 0)
+                        o_sendmsg = (void *)o;
+                }
                 patched = (o_clock_gettime != 0);
             }
         }
     }
-    LOGI("time hooks: clock_gettime=%s gettimeofday=%s time=%s",
+    LOGI("hooks: clock_gettime=%s gettimeofday=%s time=%s connect=%s sendto=%s sendmsg=%s",
          o_clock_gettime ? "OK" : "-", o_gettimeofday ? "OK" : "-",
-         o_time ? "OK" : "-");
+         o_time ? "OK" : "-", o_connect ? "OK" : "-",
+         o_sendto ? "OK" : "-", o_sendmsg ? "OK" : "-");
     if (o_clock_gettime) {
         TS now;
         o_clock_gettime(1, &now);
@@ -428,6 +496,15 @@ static void apply_timescale(void) {
     speed_set(g.timescale);
 }
 
+static void mode_choose(int online) {
+    g.mode_offline = online ? 0 : 1;
+    g.mode_sel = online ? 0 : 1;
+    g.launcher = 0;
+    g.visible = 0;
+    if (!online) install_time_hooks();   /* catch late-loaded libs */
+    LOGI("mode: %s", online ? "ONLINE" : "OFFLINE (non-loopback net blocked)");
+}
+
 /* ---- config JSON (flat, our own format) ---- */
 static void cfg_write(void) {
     int fd = open(g.cfg_path, 0x241 /* O_WRONLY|O_CREAT|O_TRUNC */, 0644);
@@ -460,6 +537,16 @@ static void cfg_read(void) {
     close(fd);
     if (n <= 0) return;
     b[n] = 0;
+    /* "mode": "online"/"offline" -> preselect only; launcher arms on pick */
+    for (long i = 0; i < n - 8; i++) {
+        if (!strncmp(b + i, "\"mode\"", 6)) {
+            long j = i + 6;
+            while (j < n && b[j] != '"') j++;
+            if (!strncmp(b + j, "\"offline\"", 9)) g.mode_sel = 1;
+            else if (!strncmp(b + j, "\"online\"", 8)) g.mode_sel = 0;
+            break;
+        }
+    }
     /* scan for "timescale": <num> */
     for (long i = 0; i < n - 12; i++) {
         if (!strncmp(b + i, "\"timescale\"", 11)) {
@@ -527,6 +614,75 @@ static void draw_str(ANativeWindow_Buffer *fb, int x, int y, const char *s, unsi
 #define C_ON     0xFF3DDC84u
 #define C_OFF    0xFFB04040u
 
+/* launcher "mini location": sky gradient + perspective grid + two podium
+   buttons. Rects shared with touch hit-testing via launcher_btn_rects. */
+static void launcher_btn_rects(int w, int h, int *rx, int *ry1, int *ry2,
+                               int *rw, int *rh) {
+    int horizon = h * 55 / 100;
+    *rw = w * 2 / 3;
+    *rh = 72;
+    *rx = (w - *rw) / 2;
+    *ry1 = horizon + (h - horizon) / 4;
+    *ry2 = *ry1 + *rh + 28;
+}
+
+static void render_launcher(ANativeWindow_Buffer *fb) {
+    int w = fb->width, h = fb->height;
+    int horizon = h * 55 / 100;
+    int x, y;
+    /* sky gradient */
+    for (y = 0; y < horizon; y++) {
+        unsigned r = 0x14 + (unsigned)(y * 0x28 / horizon);
+        unsigned gc = 0x22 + (unsigned)(y * 0x44 / horizon);
+        unsigned b = 0x44 + (unsigned)(y * 0x58 / horizon);
+        fill_rect(fb, 0, y, w, 1, 0xFF000000u | (r << 16) | (gc << 8) | b);
+    }
+    /* sun */
+    for (y = -28; y <= 28; y++)
+        for (x = -28; x <= 28; x++)
+            if (x * x + y * y <= 28 * 28)
+                draw_px(fb, w * 72 / 100 + x, h * 16 / 100 + y, 0xFFFFD27Fu);
+    /* ground */
+    fill_rect(fb, 0, horizon, w, h - horizon, 0xFF131E18u);
+    for (y = 1; y <= 7; y++) {                     /* horizon-crowded lines */
+        int ly = horizon + (y * y) * (h - horizon) / 64;
+        fill_rect(fb, 0, ly, w, 1, 0xFF24382Eu);
+    }
+    for (x = 0; x <= 8; x++) {                     /* converging lines */
+        int x0 = x * w / 8, steps = h - horizon;
+        for (int st = 0; st <= steps; st++) {
+            int px = x0 + (w / 2 - x0) * st / steps;
+            int py = h - (h - horizon) * st / steps;
+            draw_px(fb, px, py, 0xFF24382Eu);
+        }
+    }
+    /* title */
+    fill_rect(fb, 0, 0, w, 36, C_ACCENT);
+    draw_str(fb, 8, 12, "GILLA - SELECT MODE", 0xFF101010u);
+    draw_str(fb, 8, 48, "MINI LOBBY // olliE", C_TEXT);
+    /* buttons */
+    int rx, ry1, ry2, rw, rh;
+    launcher_btn_rects(w, h, &rx, &ry1, &ry2, &rw, &rh);
+    const int ys[2] = { ry1, ry2 };
+    const char *labels[2] = { "1  ONLINE MODE", "2  OFFLINE MODE" };
+    const char *subs[2] = { "normal play, net open", "net blocked, safe mods" };
+    for (int b = 0; b < 2; b++) {
+        int by = ys[b];
+        fill_rect(fb, rx + 6, by + 6, rw, rh, 0xFF0C1210u);          /* shadow */
+        fill_rect(fb, rx, by, rw, rh, 0xFF20282Cu);
+        unsigned bord = (g.mode_sel == b) ? C_ACCENT : 0xFF4A5A66u;
+        fill_rect(fb, rx, by, rw, 3, bord);
+        fill_rect(fb, rx, by + rh - 3, rw, 3, bord);
+        fill_rect(fb, rx, by, 3, rh, bord);
+        fill_rect(fb, rx + rw - 3, by, 3, rh, bord);
+        draw_str(fb, rx + 16, by + 18, labels[b], C_TEXT);
+        draw_str(fb, rx + 16, by + 40, subs[b], C_DIM);
+    }
+    draw_str(fb, 8, h - 44, "TAP BUTTON OR PRESS A/B", C_DIM);
+    draw_str(fb, 8, h - 30, "X OPENS THE MENU", C_DIM);
+    draw_str(fb, 8, h - 14, "@oll.fx cooked something dangerous https://discord.gg/ojailbreaks", C_DIM);
+}
+
 static void render_menu(ANativeWindow_Buffer *fb) {
     fill_rect(fb, 0, 0, fb->width, fb->height, 0xE0101214u);
     fill_rect(fb, 0, 0, fb->width, 36, C_ACCENT);
@@ -565,13 +721,14 @@ static void render_menu(ANativeWindow_Buffer *fb) {
         y += row_h;
     }
     /* footer */
-    fill_rect(fb, 0, fb->height - 32, fb->width, 32, C_PANEL);
+    fill_rect(fb, 0, fb->height - 34, fb->width, 34, C_PANEL);
     char foot[128];
-    snprintf(foot, sizeof(foot), "il2cpp %s | wire %s | %s",
+    snprintf(foot, sizeof(foot), "il2cpp %s | wire %s | MODE %s",
              g.il2cpp_base ? "OK" : "MISSING",
              wire_fn(0) ? "OK" : "PENDING",
-             "@oll.fx cooked something dangerous");
-    draw_str(fb, 8, fb->height - 22, foot, C_DIM);
+             g.launcher ? "PICK" : (g.mode_offline ? "OFFLINE" : "ONLINE"));
+    draw_str(fb, 8, fb->height - 28, foot, C_DIM);
+    draw_str(fb, 8, fb->height - 14, "@oll.fx cooked something dangerous https://discord.gg/ojailbreaks", C_DIM);
 }
 
 /* ---- input ---- */
@@ -607,21 +764,40 @@ static void item_activate(int inc) {
 }
 
 static void on_touch_jni(float x, float y, int action) {
-    /* action: 0 down, 1 up, 2 move */
+    /* action: 0 down, 1 up, 2 move; coords arrive in surface space and are
+       scaled into the MENU_W x MENU_H render buffer */
+    int bx, by;
     lock();
+    if (g.surf_w > 0 && g.surf_h > 0) {
+        bx = (int)(x * (float)MENU_W / (float)g.surf_w);
+        by = (int)(y * (float)MENU_H / (float)g.surf_h);
+    } else {
+        bx = (int)x;
+        by = (int)y;
+    }
     if (action == 0) {
-        g.last_touch_x = (int)x;
-        g.last_touch_y = (int)y;
+        g.last_touch_x = bx;
+        g.last_touch_y = by;
         g.touch_down = 1;
     } else if (action == 1 && g.touch_down) {
         g.touch_down = 0;
-        int dy = (int)y - g.last_touch_y;
-        int dx = (int)x - g.last_touch_x;
-        if (dy > 60) item_dec(3);
+        int dy = by - g.last_touch_y;
+        int dx = bx - g.last_touch_x;
+        if (g.launcher && !g.visible) {
+            int rx, ry1, ry2, rw, rh;
+            launcher_btn_rects(MENU_W, MENU_H, &rx, &ry1, &ry2, &rw, &rh);
+            if (bx >= rx && bx <= rx + rw && by >= ry1 && by <= ry1 + rh) {
+                mode_choose(1);
+            } else if (bx >= rx && bx <= rx + rw && by >= ry2 && by <= ry2 + rh) {
+                mode_choose(0);
+            } else if (by < MENU_H * 55 / 100) {
+                g.mode_sel = 1 - g.mode_sel;   /* sky tap flips selection */
+            }
+        } else if (dy > 60) item_dec(3);
         else if (dy < -60) item_dec(-3);
         else {
             /* row pick */
-            int row = ((int)y - 84) / 30 + g.scroll;
+            int row = (by - 84) / 30 + g.scroll;
             if (row >= 0 && row < g_nitem) {
                 g.cursor = row;
                 if (dx > 80) item_activate(1);
@@ -637,11 +813,15 @@ static void on_key_jni(int code, int action) {
     /* action: 0 down, 1 up; only act on down */
     if (action != 0) return;
     lock();
-    if (code == 24) item_dec(1);            /* VOLUMEUP   -> next */
+    if (code == 98) { g.visible = !g.visible; } /* BUTTON_X -> open/close menu */
+    else if (g.launcher && !g.visible && (code == 96 || code == 8))
+        mode_choose(1);                     /* A or 1 -> ONLINE  */
+    else if (g.launcher && !g.visible && (code == 97 || code == 9))
+        mode_choose(0);                     /* B or 2 -> OFFLINE */
+    else if (code == 24) item_dec(1);            /* VOLUMEUP   -> next */
     else if (code == 25) item_activate(1);  /* VOLUMEDOWN -> act  */
     else if (code == 96) item_activate(1);  /* BUTTON_A   -> act  */
-    else if (code == 97) { g.visible = !g.visible; } /* BUTTON_B */
-    else if (code == 98) item_dec(-1);      /* BUTTON_X   -> prev */
+    else if (code == 97) item_dec(-1);      /* BUTTON_B   -> prev */
     else if (code == 99) { g.tab = (g.tab + 1) % 3; } /* BUTTON_Y */
     unlock();
 }
@@ -676,7 +856,10 @@ static void udp_cmd(const char *line) {
             else break;
         }
         if (v > 0.0f) { g.timescale = v; apply_timescale(); }
-    } else if (!strncmp(line, "SHOW", 4)) g.visible = 1;
+    } else if (!strncmp(line, "MODE online", 11)) mode_choose(1);
+    else if (!strncmp(line, "MODE offline", 12)) mode_choose(0);
+    else if (!strncmp(line, "LAUNCHER", 8)) { g.launcher = 1; g.visible = 0; }
+    else if (!strncmp(line, "SHOW", 4)) g.visible = 1;
     else if (!strncmp(line, "HIDE", 4)) g.visible = 0;
     else if (!strncmp(line, "SAVE", 4)) cfg_write();
     else if (!strncmp(line, "LOAD", 4)) cfg_read();
@@ -736,15 +919,17 @@ static void *render_thread(void *arg) {
         lock();
         ANativeWindow *w = g.win;
         int vis = g.visible;
+        int lch = g.launcher;
         unlock();
-        if (!w || !vis) continue;
+        if (!w || (!vis && !lch)) continue;
         if (pANativeWindow_setBuffersGeometry)
             pANativeWindow_setBuffersGeometry(w, MENU_W, MENU_H, 1 /* RGBA_8888 */);
         ANativeWindow_Buffer fb;
         xmemset(&fb, 0, sizeof(fb));
         if (pANativeWindow_lock(w, &fb, 0) != 0) continue;
         lock();
-        render_menu(&fb);
+        if (lch) render_launcher(&fb);
+        if (vis) render_menu(&fb);
         unlock();
         pANativeWindow_unlockAndPost(w);
     }
@@ -858,7 +1043,8 @@ static void *init_thread(void *arg) {
     build_items();
 
     g.menu_on = 1;
-    g.visible = 1;
+    g.visible = 0;       /* drawer opens on X */
+    g.launcher = 1;      /* mini-lobby first, pick online/offline */
     g.timescale = 1.0f;
 
     /* app files dir (no permission needed for own external files dir) */
