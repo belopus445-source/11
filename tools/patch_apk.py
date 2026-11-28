@@ -472,33 +472,66 @@ def axml_patch_activity(xml: bytes, old: str, new: str) -> bytes:
 
 
 # ---------- 5. APK sig v2 ----------
-def chunked_sha256(data: bytes) -> bytes:
-    h = hashlib.sha256()
-    for i in range(0, len(data), CHUNK):
-        chunk = data[i:i + CHUNK]
-        prefix = b"\xa5" if len(chunk) == CHUNK else b"\x5a"
-        h.update(prefix + struct.pack("<I", len(chunk)))
-        h.update(hashlib.sha256(chunk).digest())
-    return h.digest()
+def content_digest(sections: list[bytes]) -> bytes:
+    """APK Sig Scheme v2 content digest, byte-faithful to apksig
+    ApkSigningBlockUtils.computeOneMbChunkContentDigests:
+      - each section is chunked SEPARATELY into 1 MiB chunks (last chunk
+        shorter iff the section is not a multiple; empty sections make none)
+      - chunk digest = SHA-256( 0xa5 | u32le chunk_len | chunk_bytes )
+      - final        = SHA-256( 0x5a | u32le chunk_count | concat(chunk digests) )
+    """
+    MB = 1048576
+    chunks: list[bytes] = []
+    for sec in sections:
+        off = 0
+        while off < len(sec):
+            c = sec[off:off + MB]
+            off += len(c)
+            chunks.append(hashlib.sha256(
+                b"\xa5" + struct.pack("<I", len(c)) + c).digest())
+    return hashlib.sha256(
+        b"\x5a" + struct.pack("<I", len(chunks)) + b"".join(chunks)).digest()
+
+
+def _lp(buf: bytes, pos: int, what: str) -> tuple[bytes, int]:
+    """getLengthPrefixedSlice: u32 le length | content. Fails closed."""
+    if pos + 4 > len(buf):
+        raise SystemExit("verify: %s: no room for length prefix at %d" % (what, pos))
+    ln, = struct.unpack_from("<I", buf, pos)
+    pos += 4
+    if pos + ln > len(buf):
+        raise SystemExit("verify: %s: length %d overruns buffer" % (what, ln))
+    return buf[pos:pos + ln], pos + ln
 
 
 def sign_v2_unsigned(apk: Path, out: Path, key: Path, cert_der: bytes) -> bytes:
+    """Write a standard APK Signature Scheme v2 signing block. Layout follows
+    AOSP tools/apksig V2SchemeSigner.generateSignerBlock exactly:
+      pair value = [u32 seq_len][u32 signer_len | signer]
+      signer     = [u32 | signed_data][u32 | signatures][u32 | public_key]
+      signed_data= [u32 | digests][u32 | certs][u32 | attrs(empty)][u32 0]
+      digest entry = [u32 (8+32)][u32 algo][u32 32][digest]
+      sig entry    = [u32 (8+len)][u32 algo][u32 len][sig]
+      RSA input    = signed_data CONTENT (no outer length prefix)
+      content digest = sections [zip entries][central dir][EOCD w/ cd_off as
+                       if no signing block], see content_digest().
+    """
     raw = apk.read_bytes()
     eocd = raw.rfind(b"PK\x05\x06")
     if eocd < 0:
         raise SystemExit("no EOCD")
     cd_off, = struct.unpack_from("<I", raw, eocd + 16)
-    content = raw[:cd_off]
-    digest = chunked_sha256(content)
+    # sign-time: no block yet, so the EOCD already carries the "as if no
+    # signing block" cd offset == cd_off
+    digest = content_digest([raw[:cd_off], raw[cd_off:eocd], raw[eocd:]])
 
-    # digest entry: u32 len(4+32) | u32 algo | digest
-    dent = struct.pack("<II", 36, 0x0103) + digest
+    dent = struct.pack("<III", 40, 0x0103, 32) + digest
     digests = struct.pack("<I", len(dent)) + dent
     cent = struct.pack("<I", len(cert_der)) + cert_der
     certs = struct.pack("<I", len(cent)) + cent
-    attrs = struct.pack("<I", 0)
-    inner = digests + certs + attrs
-    signed = struct.pack("<I", len(inner)) + inner
+    attrs = struct.pack("<I", 0)      # empty attribute sequence
+    extra = struct.pack("<I", 0)      # apksig trailing empty element
+    signed = digests + certs + attrs + extra
 
     with tempfile.NamedTemporaryFile(delete=False) as tf:
         tf.write(signed)
@@ -511,20 +544,21 @@ def sign_v2_unsigned(apk: Path, out: Path, key: Path, cert_der: bytes) -> bytes:
     pub_der = subprocess.run(["openssl", "pkey", "-pubin", "-outform", "DER"],
                              input=pub, capture_output=True, check=True).stdout
 
-    # signature entry: u32 len(4+len) | u32 algo | sig
-    sent = struct.pack("<II", 4 + len(sig), 0x0103) + sig
-    sigs = struct.pack("<I", len(sent)) + sent
-    pk = struct.pack("<I", len(pub_der)) + pub_der
-    # signer = length-prefixed signed | length-prefixed sigs | length-prefixed pk
-    signer = signed + sigs + pk
+    sent = struct.pack("<III", 8 + len(sig), 0x0103, len(sig)) + sig
+    # signer = length-prefixed signed | length-prefixed signatures entries
+    # | length-prefixed public key (single prefix per field, apksig layout)
+    signer_content = (struct.pack("<I", len(signed)) + signed
+                      + struct.pack("<I", len(sent)) + sent
+                      + struct.pack("<I", len(pub_der)) + pub_der)
+    signer_record = struct.pack("<I", len(signer_content)) + signer_content
+    value = struct.pack("<I", len(signer_record)) + signer_record
 
-    # pair: u64 len(4+sig) | u32 id | value ; block: u64 size | pairs | u64 size | magic
-    pair = struct.pack("<Q", 4 + len(signer)) + struct.pack("<I", APK_SIG_V2_ID) + signer
+    pair = struct.pack("<Q", 4 + len(value)) + struct.pack("<I", APK_SIG_V2_ID) + value
     block_size = len(pair) + 8 + 16
     block = struct.pack("<Q", block_size) + pair + struct.pack("<Q", block_size) + APK_SIG_MAGIC
 
     new_cd_off = cd_off + len(block)
-    out_raw = content + block + raw[cd_off:]
+    out_raw = raw[:cd_off] + block + raw[cd_off:]
     eocd2 = out_raw.rfind(b"PK\x05\x06")
     out_raw = out_raw[:eocd2 + 16] + struct.pack("<I", new_cd_off) + out_raw[eocd2 + 20:]
     out.write_bytes(out_raw)
@@ -532,67 +566,111 @@ def sign_v2_unsigned(apk: Path, out: Path, key: Path, cert_der: bytes) -> bytes:
 
 
 def verify_v2(apk: Path, cert_der: bytes | None = None) -> bool:
+    """Android-faithful v2 verification, modeled on V2SchemeVerifier.parseSigners
+    + content digest + RSASSA-PKCS1-v1_5/SHA-256 check. Fails closed on any
+    structural surprise."""
     raw = apk.read_bytes()
     eocd = raw.rfind(b"PK\x05\x06")
+    if eocd < 0:
+        raise SystemExit("verify: no EOCD")
     cd_off, = struct.unpack_from("<I", raw, eocd + 16)
     block_size, = struct.unpack_from("<Q", raw, cd_off - 24)
     start = cd_off - 8 - block_size
-    if raw[start + 8 + block_size - 16:start + 8 + block_size] != APK_SIG_MAGIC:
+    if start < 0 or raw[start + 8 + block_size - 16:start + 8 + block_size] != APK_SIG_MAGIC:
         raise SystemExit("verify: magic missing")
     if struct.unpack_from("<Q", raw, start)[0] != block_size:
         raise SystemExit("verify: block size mismatch")
-    # walk pairs
     pos = start + 8
     pairs_end = cd_off - 24
-    signer = None
+    value = None
     while pos < pairs_end:
         plen, = struct.unpack_from("<Q", raw, pos)
         pid, = struct.unpack_from("<I", raw, pos + 8)
         if pid == APK_SIG_V2_ID:
-            signer = raw[pos + 12:pos + 8 + plen]
+            value = raw[pos + 12:pos + 8 + plen]
         pos += 8 + plen
-    if signer is None:
+    if value is None:
         raise SystemExit("verify: no v2 signer")
-    # signer: u32 signed_len | signed | u32 sigs_len | sigs | u32 pk_len | pk
-    slen, = struct.unpack_from("<I", signer, 0)
-    signed_blob = signer[0:4 + slen]        # exactly the bytes that were signed
-    signed = signer[4:4 + slen]             # interior for parsing
-    p = 4 + slen
-    sigs_len, = struct.unpack_from("<I", signer, p)
-    sigs = signer[p + 4:p + 4 + sigs_len]
-    p += 4 + sigs_len
-    pk_len, = struct.unpack_from("<I", signer, p)
-    pub_der = signer[p + 4:p + 4 + pk_len]
-    # signatures entries: (u32 entry_len covering algo+sig | u32 algo | sig)
-    elen, algo = struct.unpack_from("<II", sigs, 0)
-    sig = sigs[8:4 + elen]
-    if algo != 0x0103:
-        raise SystemExit("verify: unexpected algo 0x%x" % algo)
-    # signed data = [u32 digests_len | entries][u32 certs_len | certs][u32 attrs_len | attrs]
-    dtotal, = struct.unpack_from("<I", signed, 0)
-    dp = 4
-    end = dp + dtotal
-    digest = chunked_sha256(raw[:start])
-    ok = False
-    while dp < end:
-        elen, algo2 = struct.unpack_from("<II", signed, dp)
-        d2 = signed[dp + 8:dp + 4 + elen]
-        if algo2 == 0x0103 and d2 == digest:
-            ok = True
-        dp += 4 + elen
-    if not ok:
+
+    # value = [u32 seq_len | signers], signers = [u32 signer_len | signer]...
+    signers, p = _lp(value, 0, "signers")
+    q2 = 0
+    ok_signer = None
+    while q2 < len(signers):
+        signer, q2 = _lp(signers, q2, "signer")
+        if ok_signer is None:
+            ok_signer = signer
+    if ok_signer is None:
+        raise SystemExit("verify: no signers")
+
+    # signer = [u32 | signed][u32 | sigs][u32 | pubkey]
+    signed, q = _lp(ok_signer, 0, "signed data")
+    sigs, q = _lp(ok_signer, q, "signatures")
+    pub_der, q = _lp(ok_signer, q, "public key")
+    if q != len(ok_signer):
+        raise SystemExit("verify: trailing bytes in signer")
+
+    # signatures: entries [u32 (8+n)][u32 algo][u32 n][sig]
+    sp, sig, algo = 0, None, None
+    while sp < len(sigs):
+        ent, sp = _lp(sigs, sp, "signature entry")
+        a, = struct.unpack_from("<I", ent, 0)
+        n, = struct.unpack_from("<I", ent, 4)
+        if n != len(ent) - 8:
+            raise SystemExit("verify: signature entry length mismatch")
+        if a == 0x0103 and sig is None:
+            algo, sig = a, ent[8:]
+    if sig is None:
+        raise SystemExit("verify: no RSASSA-PKCS1-v1_5/SHA-256 signature")
+
+    # signed data = [u32 | digests][u32 | certs][u32 | attrs][optional 4th]
+    digests_f, r = _lp(signed, 0, "digests")
+    certs_f, r = _lp(signed, r, "certificates")
+    attrs_f, r = _lp(signed, r, "attributes")
+    # digest entries: [u32 (8+32)][u32 algo][u32 32][digest]
+    want = None
+    dp = 0
+    while dp < len(digests_f):
+        ent, dp = _lp(digests_f, dp, "digest entry")
+        a, = struct.unpack_from("<I", ent, 0)
+        n, = struct.unpack_from("<I", ent, 4)
+        if n != len(ent) - 8:
+            raise SystemExit("verify: digest entry length mismatch")
+        if a == 0x0103:
+            want = ent[8:]
+    # certificates: [u32 len | DER]...
+    cp, blk_cert = 0, None
+    while cp < len(certs_f):
+        c, cp = _lp(certs_f, cp, "certificate")
+        if blk_cert is None:
+            blk_cert = c
+
+    # content digest over [zip entries][central dir][EOCD with cd_off as if
+    # the signing block were absent]
+    eocd_patched = bytearray(raw[eocd:])
+    struct.pack_into("<I", eocd_patched, 16, start)
+    got = content_digest([raw[:start], raw[cd_off:eocd], bytes(eocd_patched)])
+    if want is None:
+        raise SystemExit("verify: no chunked-sha256 digest entry")
+    if want != got:
         raise SystemExit("verify: content digest mismatch")
-    if cert_der is None:
-        cp = 4 + dtotal
-        ctotal, = struct.unpack_from("<I", signed, cp)
-        clen, = struct.unpack_from("<I", signed, cp + 4)
-        cert_der = signed[cp + 8:cp + 8 + clen]
+
+    # cert consistency: block cert == CLI cert, block pubkey == cert SPKI
+    if cert_der is not None and blk_cert != cert_der:
+        raise SystemExit("verify: certificate mismatch (block vs provided)")
+    if blk_cert is None:
+        raise SystemExit("verify: no certificate")
+    pub = subprocess.run(["openssl", "x509", "-inform", "DER", "-pubkey", "-noout"],
+                         input=blk_cert, capture_output=True, check=True).stdout
+    spki = subprocess.run(["openssl", "pkey", "-pubin", "-outform", "DER"],
+                          input=pub, capture_output=True, check=True).stdout
+    if spki != pub_der:
+        raise SystemExit("verify: public key does not match certificate")
+
     with tempfile.NamedTemporaryFile(delete=False) as tf:
-        tf.write(signed_blob); tfp = tf.name
+        tf.write(signed); tfp = tf.name          # RSA covers signed data CONTENT
     with tempfile.NamedTemporaryFile(delete=False) as tf2:
         tf2.write(sig); sfp = tf2.name
-    pub = subprocess.run(["openssl", "x509", "-inform", "DER", "-pubkey", "-noout"],
-                         input=cert_der, capture_output=True, check=True).stdout
     with tempfile.NamedTemporaryFile(delete=False) as tf3:
         tf3.write(pub); cfp = tf3.name
     r = subprocess.run(["openssl", "dgst", "-sha256", "-verify", cfp,
@@ -601,7 +679,7 @@ def verify_v2(apk: Path, cert_der: bytes | None = None) -> bool:
         os.unlink(f)
     if r.returncode != 0:
         raise SystemExit("verify: RSA signature invalid (%s)" % r.stderr.decode()[:120])
-    log("verify: content digest + RSA signature OK (cert CN check via openssl x509 skipped)")
+    log("verify: content digest + RSA signature OK (apksig-faithful)")
     return True
 
 
