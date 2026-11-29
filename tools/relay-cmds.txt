@@ -1,6 +1,6 @@
-#VER 11 olliE - v17 net trail: who the game dials
+#VER 12 olliE - v17 net trail: who the game dials
 @echo off
-echo ==== olliE relay output v11 - verify DNS after manual fix ====
+echo ==== olliE relay output v12 - v18 net trail after crash fix ====
 adb shell "settings get global private_dns_mode"
 adb shell "settings get global private_dns_specifier"
 echo.

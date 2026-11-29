@@ -63,6 +63,7 @@ extern void  free(void *);
 extern void *malloc(unsigned long);
 extern int   mkdir(const char *, unsigned int);
 extern int   getaddrinfo(const char *, const char *, const void *, void **);
+extern int   mincore(void *, unsigned long, unsigned char *);
 
 /* log: bound via dlopen/dlsym handle (dlsym(0,...) semantics are shaky in
    this freestanding build), AND always appended to a file trail - a weak
@@ -517,31 +518,71 @@ static void scan_patch_modules(void) {
     int patched = 0;
     long i = 0;
     int mods = 0;
+    /* one maps line: "start-end perms offset dev inode path". only a
+       READABLE mapping at FILE OFFSET 0 with a .so path is a module base -
+       probing random line starts SIGSEGV'd on guard pages (v17 crash #10:
+       fault addr == the parsed maps start). mincore closes the unmap race. */
     while (i < n && mods < 64) {
-        /* parse "start-end perms ... path" */
-        unsigned long start = 0, end = 0;
-        while (i < n && buf[i] >= '0' && buf[i] <= 'f') {
-            char c = buf[i];
-            start <<= 4;
-            if (c >= '0' && c <= '9') start |= (unsigned long)(c - '0');
-            else start |= (unsigned long)(c - 'a' + 10);
-            i++;
+        unsigned long start = 0, end = 0, off = 0;
+        int ok = 1;
+        for (int pass = 0; pass < 2 && ok; pass++) {
+            unsigned long v = 0;
+            int any = 0;
+            while (i < n) {
+                char c = buf[i];
+                int d;
+                if (c >= '0' && c <= '9') d = c - '0';
+                else if (c >= 'a' && c <= 'f') d = c - 'a' + 10;
+                else break;
+                v = (v << 4) | (unsigned long)d;
+                any = 1;
+                i++;
+            }
+            if (!any) { ok = 0; break; }
+            if (pass == 0) {
+                start = v;
+                if (i >= n || buf[i] != '-') { ok = 0; break; }
+                i++;
+            } else end = v;
         }
-        if (buf[i] != '-') { while (i < n && buf[i] != '\n') i++; i++; continue; }
-        i++;
-        while (i < n && buf[i] >= '0' && buf[i] <= 'f') {
-            char c = buf[i];
-            end <<= 4;
-            if (c >= '0' && c <= '9') end |= (unsigned long)(c - '0');
-            else end |= (unsigned long)(c - 'a' + 10);
-            i++;
-        }
-        while (i < n && buf[i] != '\n') i++;
-        i++;
+        if (!ok) { while (i < n && buf[i] != '\n') i++; if (i < n) i++; continue; }
         (void)end;
-        /* only first mapping per module has file offset 0; crude: try every
-           candidate whose bytes look like ELF */
-        if (start > 0x1000) {
+        if (i >= n || buf[i] != ' ') { while (i < n && buf[i] != '\n') i++; if (i < n) i++; continue; }
+        i++;
+        char p0 = (i < n) ? buf[i] : 0;                 /* perms[0] = r? */
+        i += 4;                                          /* perms word */
+        if (i >= n || buf[i] != ' ') { while (i < n && buf[i] != '\n') i++; if (i < n) i++; continue; }
+        i++;
+        {
+            int any = 0;
+            while (i < n) {
+                char c = buf[i];
+                int d;
+                if (c >= '0' && c <= '9') d = c - '0';
+                else if (c >= 'a' && c <= 'f') d = c - 'a' + 10;
+                else break;
+                off = (off << 4) | (unsigned long)d;
+                any = 1;
+                i++;
+            }
+            if (!any) { while (i < n && buf[i] != '\n') i++; if (i < n) i++; continue; }
+        }
+        /* skip dev + inode, capture path span */
+        while (i < n && buf[i] == ' ') i++;
+        while (i < n && buf[i] != ' ' && buf[i] != '\n') i++;
+        while (i < n && buf[i] == ' ') i++;
+        while (i < n && buf[i] != ' ' && buf[i] != '\n') i++;
+        while (i < n && buf[i] == ' ') i++;
+        long ps = i;
+        while (i < n && buf[i] != '\n') i++;
+        long pe = i;
+        if (i < n) i++;
+        if (p0 != 'r' || off != 0 || pe - ps < 4) continue;
+        if (!(buf[pe - 1] == 'o' && buf[pe - 2] == 's' && buf[pe - 3] == '.')) continue;
+        if (start <= 0x1000) continue;
+        unsigned char vec[1];
+        if (mincore((void *)start, 4096, vec) != 0) continue;
+        {
             unsigned char *p = (unsigned char *)start;
             if (p[0] == 0x7f && p[1] == 'E' && p[2] == 'L' && p[3] == 'F') {
                 mods++;
@@ -820,7 +861,7 @@ static void render_launcher(ANativeWindow_Buffer *fb) {
 static void render_menu(ANativeWindow_Buffer *fb) {
     fill_rect(fb, 0, 0, fb->width, fb->height, 0xE0101214u);
     fill_rect(fb, 0, 0, fb->width, 36, C_ACCENT);
-    draw_str(fb, 8, 12, "olliE MENU - Gilla v17", 0xFF101010u);
+    draw_str(fb, 8, 12, "olliE MENU - Gilla v18", 0xFF101010u);
     /* tabs */
     const char *tabs[3] = { "FEATURES", "CONFIG", "ABOUT" };
     for (int t = 0; t < 3; t++) {
