@@ -165,6 +165,32 @@ def rebuild_zip(src: Path, out: Path, adds: dict[str, bytes],
 
 
 # ---------- 2. DT_NEEDED injection ----------
+def elf_zero_nobits(so: bytearray, loads: list) -> None:
+    """Zero any file bytes that map SHT_NOBITS (.bss) vaddrs. A file-backed
+    .bss starts with leftover section bytes instead of zeros - static
+    pointers in it then hold garbage and the first call through one crashes
+    (p_log once held 0x12b8000000, o_clock_gettime 0x26c00000000)."""
+    endian = "<" if so[5] == 1 else ">"
+    e_shoff, = struct.unpack_from(endian + "Q", so, 40)
+    e_shentsize, e_shnum = struct.unpack_from(endian + "HH", so, 58)
+    if not e_shoff or not e_shnum:
+        return
+    for i in range(e_shnum):
+        o = e_shoff + i * e_shentsize
+        sh_type, = struct.unpack_from(endian + "I", so, o + 4)
+        if sh_type != 8:            # SHT_NOBITS
+            continue
+        sh_addr, = struct.unpack_from(endian + "Q", so, o + 16)
+        sh_size, = struct.unpack_from(endian + "Q", so, o + 32)
+        for va, off, sz in loads:
+            if va <= sh_addr < va + sz:
+                foff = off + (sh_addr - va)
+                n = min(sh_size, off + sz - foff)
+                if n > 0:
+                    so[foff:foff + n] = b"\x00" * n
+                break
+
+
 def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
     if so[:4] != b"\x7fELF" or so[4] != 2:
         raise SystemExit("libmain.so: not ELF64")
@@ -181,6 +207,11 @@ def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
             loads.append((p_vaddr, p_offset, p_filesz))
         elif p_type == 2:
             dyn = (p_offset, p_filesz)
+
+    # scrub .bss fill first (leftover bytes there are poison, see helper)
+    so = bytearray(so)
+    elf_zero_nobits(so, loads)
+    so = bytes(so)
 
     def v2o(v: int) -> int:
         for va, off, sz in loads:

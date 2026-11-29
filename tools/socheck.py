@@ -185,6 +185,30 @@ def main() -> int:
         if nm not in exports:
             bad.append("JNI export %s missing" % nm)
 
+    # 6. SHT_NOBITS (.bss) must read as zeros through the file mapping:
+    #    leftover section bytes once pre-filled static pointers (p_log,
+    #    o_*) with GPU constants and the first call through one crashed
+    for i in range(e_shnum):
+        o = e_shoff + i * e_shentsize
+        sh_type, = struct.unpack_from("<I", raw, o + 4)
+        if sh_type != 8:
+            continue
+        sh_addr, = struct.unpack_from("<Q", raw, o + 16)
+        sh_size, = struct.unpack_from("<Q", raw, o + 32)
+        for j in range(e_phnum):
+            po = e_phoff + j * e_phentsize
+            t, = struct.unpack_from("<I", raw, po)
+            if t != 1:
+                continue
+            off, va, _, fsz, msz, _ = struct.unpack_from("<QQQQQQ", raw, po + 8)
+            if va <= sh_addr < va + fsz:
+                foff = off + (sh_addr - va)
+                n = min(sh_size, off + fsz - foff)
+                if n > 0 and raw[foff:foff + n] != b"\x00" * n:
+                    bad.append(".bss file bytes 0x%x..0x%x not zero "
+                               "(static init garbage)" % (foff, foff + n))
+                break
+
     print("socheck: %s" % sys.argv[1])
     print("  DT_NEEDED  : %s" % needed)
     print("  strong UND : %d (%s)" % (len(strong), " ".join(sorted(strong))))

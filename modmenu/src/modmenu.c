@@ -407,14 +407,14 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
 }
 
 static void install_time_hooks(void) {
-    /* real libc originals via dlsym - NEVER via GOT slot contents (a slot
-       can hold an unresolved stub or unrelated data; see got_patch_module) */
-    if (!o_clock_gettime) o_clock_gettime = (void *)dlsym(0, "clock_gettime");
-    if (!o_gettimeofday) o_gettimeofday = (void *)dlsym(0, "gettimeofday");
-    if (!o_time) o_time = (void *)dlsym(0, "time");
-    if (!o_connect) o_connect = (void *)dlsym(0, "connect");
-    if (!o_sendto) o_sendto = (void *)dlsym(0, "sendto");
-    if (!o_sendmsg) o_sendmsg = (void *)dlsym(0, "sendmsg");
+    /* real libc originals via dlsym, unconditional: a poisoned .bss once
+       pre-filled these with GPU constants (see got_patch_module) */
+    o_clock_gettime = (void *)dlsym(0, "clock_gettime");
+    o_gettimeofday = (void *)dlsym(0, "gettimeofday");
+    o_time = (void *)dlsym(0, "time");
+    o_connect = (void *)dlsym(0, "connect");
+    o_sendto = (void *)dlsym(0, "sendto");
+    o_sendmsg = (void *)dlsym(0, "sendmsg");
     /* walk /proc/self/maps for loaded .so modules and patch each GOT */
     int fd = open("/proc/self/maps", 0, 0);
     if (fd < 0) return;
@@ -482,7 +482,14 @@ static void *wire_fn(int wire) {
     const WireTarget *t;
     if (wire < 0 || wire >= (int)(sizeof(wire_targets) / sizeof(wire_targets[0]))) return 0;
     t = &wire_targets[wire];
-    if (wire_resolved[wire]) return (void *)wire_resolved[wire];
+    if (wire_resolved[wire]) {
+        unsigned long cv = wire_resolved[wire];
+        /* cached value must re-validate: poisoned .bss once pre-filled this
+           table with garbage and call_void branched straight into it */
+        if (g.il2cpp_base && cv >= g.il2cpp_base + 0x29d8670UL &&
+            cv < g.il2cpp_base + 0x64ab7f8UL) return (void *)cv;
+        wire_resolved[wire] = 0;
+    }
     if (!g.il2cpp_base) return 0;
     unsigned long *slot = (unsigned long *)(g.il2cpp_base + WIRE_ARRAY_VA
                                            + (unsigned long)t->idx * 8);
@@ -1008,6 +1015,9 @@ static int g_registered;
 __attribute__((visibility("default")))
 void Java_com_modmenu_Natives_preload(JNIEnv *env, jclass cls, jobject activity) {
     (void)cls;
+    /* bind logging first, unconditionally: a poisoned .bss once left p_log
+       pre-filled with a GPU constant and the first LOGI branched into it */
+    p_log = (void *)dlsym(0, "__android_log_print");
     /* called from ModActivity.onCreate (Java context -> FindClass sees our
        dex): register natives first, then attach the overlay drawer */
     if (!g_registered && activity) {
