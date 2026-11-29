@@ -380,6 +380,63 @@ def dex_guard_patch(dex: bytes) -> tuple[bytes, list[str]]:
     return bytes(buf), notes
 
 
+def dex_fix_checksums(dex: bytes) -> bytes:
+    """Recompute the dex SHA-1 signature (bytes 12..32 over 32..end) and
+    Adler-32 checksum (bytes 8..12 over 12..end). ART rejects either being
+    stale after ANY byte edit."""
+    import zlib
+    b = bytearray(dex)
+    b[12:32] = hashlib.sha1(bytes(b[32:])).digest()
+    struct.pack_into("<I", b, 8, zlib.adler32(bytes(b[12:])) & 0xFFFFFFFF)
+    return bytes(b)
+
+
+def dex_unfinalize_class(dex: bytes, desc: str) -> tuple[bytes, str | None]:
+    """Clear ACC_FINAL (0x10) on one class_def so mod classes can extend it.
+    GillaGameActivity is declared final; extending it triggers ART's
+    'Superclass ... is declared final' VerifyError. Byte = class_def
+    access_flags field, then checksums are recomputed. Fails closed: returns
+    (dex, None) and changes nothing when the class is not found."""
+    import zlib  # noqa: F401  (kept near the only user)
+    b = bytearray(dex)
+    (ss, so, ts, to) = struct.unpack_from("<IIII", b, 56)
+    cs, co = struct.unpack_from("<II", b, 96)
+
+    def ustr(uoff):
+        q = uoff
+        n = 0
+        sh = 0
+        while True:
+            c = b[q]
+            q += 1
+            n |= (c & 0x7F) << sh
+            if not (c & 0x80):
+                break
+            sh += 7
+        end = bytes(b).index(b"\x00", q)
+        return bytes(b[q:end])
+
+    target = None
+    for i in range(ts):
+        si, = struct.unpack_from("<I", b, to + 4 * i)
+        if ustr(struct.unpack_from("<I", b, so + 4 * si)[0]) == desc.encode():
+            target = i
+            break
+    if target is None:
+        return dex, None
+    for i in range(cs):
+        cidx, = struct.unpack_from("<I", b, co + 32 * i)
+        if cidx == target:
+            acc_off = co + 32 * i + 4
+            acc, = struct.unpack_from("<I", b, acc_off)
+            if acc & 0x10:
+                struct.pack_into("<I", b, acc_off, acc & ~0x10)
+                return dex_fix_checksums(bytes(b)), "%s: FINAL cleared (0x%x -> 0x%x)" % (
+                    desc, acc, acc & ~0x10)
+            return dex, None
+    return dex, None
+
+
 # ---------- 4. AXML activity swap ----------
 def axml_patch_activity(xml: bytes, old: str, new: str) -> bytes:
     if struct.unpack_from("<HH", xml, 0) != (0x0003, 8):
@@ -731,6 +788,13 @@ def main() -> int:
 
     libmain = elf_dt_needed_inject(libmain, "libmodmenu.so")
     classes, notes = dex_guard_patch(classes)
+    classes, note = dex_unfinalize_class(classes,
+                                        "Lcom/gilla/guard/GillaGameActivity;")
+    if note:
+        notes.append(note)
+        log("dex: " + note)
+    else:
+        log("dex: GillaGameActivity FINAL flag already clear (or class missing)")
     log("guard methods patched: %d" % len(notes))
     for n in notes:
         log("  " + n)

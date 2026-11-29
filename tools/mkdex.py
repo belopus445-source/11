@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import struct
 import sys
 import zlib
@@ -102,6 +103,9 @@ def c4(a: int, b: int) -> int:      # const/4 vA, #B
 
 def c16(a: int, v: int) -> tuple:   # const/16 vA, #v
     return (0x0E | (a << 8), v & 0xFFFF)
+
+def cstr(a: int, s: int) -> tuple:  # const-string vA, string@s
+    return (0x1A | (a << 8), s)
 
 def mv_res(a: int) -> int:          # move-result vA
     return 0x0A | (a << 8)
@@ -237,6 +241,14 @@ def build() -> bytes:
     R_NA_KEY = d.m(T_NA, "onKey", P_VII, ACC_PUBLIC | ACC_STATIC | ACC_NATIVE, None)
     R_NA_SFC = d.m(T_NA, "onSurface", P_VSI, ACC_PUBLIC | ACC_STATIC | ACC_NATIVE, None)
     R_NA_SFG = d.m(T_NA, "onSurfaceGone", P_V, ACC_PUBLIC | ACC_STATIC | ACC_NATIVE, None)
+    # System.loadLibrary("modmenu") in Natives.<clinit> - the .so must be dlopened
+    # BEFORE the first native call resolves, else UnsatisfiedLinkError (device log:
+    # "No implementation found for Natives.preload ... is the library loaded?")
+    d.s("modmenu")
+    T_JS = d.t("Ljava/lang/String;")
+    T_JL = d.t("Ljava/lang/System;")
+    P_VS = d.p("VL", T_V, (T_JS,))
+    R_SYS_LL = d.m(T_JL, "loadLibrary", P_VS, ACC_PUBLIC | ACC_STATIC, None)
 
     # defined methods with code (symbolic regs resolved later via method idx maps)
     # ModActivity.<init>()V : regs=1 ins=1 outs=1
@@ -315,6 +327,13 @@ def build() -> bytes:
     M_SFC = d.m(T_OV, "surfaceCreated", P_VSH, ACC_PUBLIC, code_sfc)
     M_SCH = d.m(T_OV, "surfaceChanged", P_VSH3, ACC_PUBLIC, code_sch)
     M_SFD = d.m(T_OV, "surfaceDestroyed", P_VSH, ACC_PUBLIC, code_sfd)
+    # Natives.<clinit>()V : regs=1 ins=0 outs=1 - loads libmodmenu.so
+    code_clinit = {"regs": 1, "ins": 0, "outs": 1, "ops": [
+        lambda midx, tidx, sidx: asm([cstr(0, sidx["modmenu"]),
+                              inv_static(midx[R_SYS_LL], [0]),
+                              ret_void()])]}
+    M_NA_CL = d.m(T_NA, "<clinit>", P_V,
+                  ACC_PUBLIC | ACC_STATIC | ACC_CONSTRUCTOR, code_clinit)
 
     # ---------- emit ----------
     strings = sorted(d.strings, key=lambda s: s.encode("ascii"))
@@ -331,7 +350,7 @@ def build() -> bytes:
 
     def msort(k):
         cls, name, proto = k
-        return (tidx[cls], sidx[name], psort(proto))
+        return (tidx[cls], sidx[name], pidx[proto])
 
     methods = sorted(d.methods, key=msort)
     midx = {m: i for i, m in enumerate(methods)}
@@ -384,10 +403,13 @@ def build() -> bytes:
         c = info["code"]
         words: list[int] = []
         for op in c["ops"]:
-            try:
-                words.extend(op(midx))
-            except TypeError:
+            n = len(inspect.signature(op).parameters)
+            if n >= 3:
+                words.extend(op(midx, tidx, sidx))
+            elif n == 2:
                 words.extend(op(midx, tidx))
+            else:
+                words.extend(op(midx))
         code_blobs[key] = (c["regs"], c["ins"], c["outs"], words)
 
     # ---- layout: header | string_ids | type_ids | proto_ids | method_ids |
