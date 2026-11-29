@@ -21,11 +21,19 @@ fi
 $PY -m ziglang cc -target aarch64-linux-musl -nostdlib -shared -fPIC -O2 \
     -Wl,-soname,libmodmenu.so -o libmodmenu.so src/modmenu.c
 
+# -nostdlib leaves every libc/libdl/liblog symbol undefined with an EMPTY
+# dependency table; Android's dlopen resolves undefined symbols only through
+# the library's own dependency chain -> "cannot locate symbol vsnprintf".
+# Inject the standard NEEDED entries so resolution goes through the deps.
+$PY ../tools/sofix.py libmodmenu.so libc.so libdl.so liblog.so
+
 $PY - <<'EOF'
 d = open('libmodmenu.so', 'rb').read()
 assert d[:4] == b'\x7fELF' and d[4] == 2, 'not ELF64'
 assert d[18:20] == b'\xb7\x00', 'not aarch64'
 assert b'Java_com_modmenu_Natives_preload' in d, 'JNI entry missing'
 assert b'modmenu.json' in d, 'config path missing'
+for lib in (b'libc.so', b'libdl.so', b'liblog.so'):
+    assert lib in d, 'DT_NEEDED %s missing' % lib.decode()
 print('libmodmenu.so ok: %d bytes' % len(d))
 EOF

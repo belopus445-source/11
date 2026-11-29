@@ -252,11 +252,25 @@ def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
                 struct.pack_into(endian + "QQ", so, o + 32, need, max(p_memsz, need))
                 break
         new_va = va0 + (new_off - off0)
-        for off, t, v in tags:
+        for i, (off, t, v) in enumerate(tags):
             if t == 5:  # DT_STRTAB
                 struct.pack_into(endian + "Q", so, off + 8, new_va)
+                tags[i] = (off, t, new_va)
             elif t == 10:  # DT_STRSZ
                 struct.pack_into(endian + "Q", so, off + 8, strsz + len(libname) + 1)
+                tags[i] = (off, t, strsz + len(libname) + 1)
+        # repoint the .dynstr section header at the clone so section-view tools
+        # resolve the same strings the runtime linker will read
+        e_shoff, = struct.unpack_from(endian + "Q", so, 40)
+        e_shentsize, e_shnum = struct.unpack_from(endian + "HH", so, 58)
+        for i in range(e_shnum):
+            o = e_shoff + i * e_shentsize
+            sh_type, = struct.unpack_from(endian + "I", so, o + 4)
+            sh_offset, = struct.unpack_from(endian + "Q", so, o + 24)
+            if sh_type == 3 and sh_offset == stroff:  # SHT_STRTAB == old dynstr
+                struct.pack_into(endian + "QQQ", so, o + 16,
+                                 new_va, new_off, strsz + len(libname) + 1)
+                break
         so = bytes(so)
         name_off = new_off + strsz
         log("DT_NEEDED %s via dynstr clone at 0x%x" % (libname, new_off))
@@ -296,6 +310,18 @@ def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
                     struct.pack_into(endian + "QQQQ", so, o + 8,
                                      new_off, va0 + (new_off - off0),
                                      len(blob), len(blob))
+            # repoint the SHT_DYNAMIC section header too: section-view tools
+            # (pyelftools, readelf) read .dynamic via the section header, and a
+            # stale view hides the injected DT_NEEDED entries from shipping gates
+            e_shoff, = struct.unpack_from(endian + "Q", so, 40)
+            e_shentsize, e_shnum = struct.unpack_from(endian + "HH", so, 58)
+            for i in range(e_shnum):
+                o = e_shoff + i * e_shentsize
+                sh_type, = struct.unpack_from(endian + "I", so, o + 4)
+                if sh_type == 6:  # SHT_DYNAMIC: sh_addr@16, sh_offset@24, sh_size@32
+                    struct.pack_into(endian + "QQQ", so, o + 16,
+                                     va0 + (new_off - off0), new_off, len(blob))
+                    break
             log("DT_NEEDED %s via .dynamic relocation at 0x%x" % (libname, new_off))
             return bytes(so)
     so = bytearray(so)
