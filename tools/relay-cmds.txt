@@ -1,4 +1,4 @@
-#VER 4 olliE - eternal loading hunt: our log trail + net + game state
+#VER 5 olliE - eternal loading hunt: our log trail + net + game state
 adb devices
 adb shell pidof com.playgilla.gilla
 adb logcat -d -v threadtime -s ollie:*

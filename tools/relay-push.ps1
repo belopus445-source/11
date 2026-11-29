@@ -37,6 +37,30 @@ $hdr = @{
     "Accept"        = "application/vnd.github+json"
 }
 
+function Ensure-Branch {
+    # the contents API commits ON TOP of an existing branch and will not
+    # create one (that was the 404) - create it from the default branch
+    try {
+        Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/git/refs/heads/$Branch" -Headers $hdr | Out-Null
+        return
+    } catch { }
+    $sha = $null
+    try {
+        $r = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo" -Headers $hdr
+        $b = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/git/refs/heads/$($r.default_branch)" -Headers $hdr
+        $sha = $b.object.sha
+    } catch { }
+    if (-not $sha) { Write-Host "[push] cannot resolve default branch sha"; return }
+    $body = @{ ref = "refs/heads/$Branch"; sha = $sha } | ConvertTo-Json
+    try {
+        Invoke-RestMethod -Method Post -Uri "https://api.github.com/repos/$Repo/git/refs" `
+            -Headers $hdr -ContentType "application/json" -Body $body | Out-Null
+        Write-Host "[push] created branch $Branch"
+    } catch {
+        Write-Host "[push] branch create failed: $($_.ErrorDetails.Message)"
+    }
+}
+
 function Push-Blob([string]$relpath, [string]$b64, [string]$msg) {
     $url = "https://api.github.com/repos/$Repo/contents/$relpath"
     $sha = $null
@@ -51,6 +75,8 @@ function Push-Blob([string]$relpath, [string]$b64, [string]$msg) {
         -ContentType "application/json; charset=utf-8" -Body $json | Out-Null
 }
 
+Ensure-Branch
+
 $stamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
 $out = Join-Path $here "relay-out.txt"
@@ -60,9 +86,10 @@ if (Test-Path $out) {
         Push-Blob "relay/relay-out.txt" $b64 "relay-out $stamp"
         Write-Host "[push] relay-out.txt -> $Repo@$Branch ($stamp)"
     } catch {
-        Write-Host "[push] FAILED: $($_.Exception.Message)"
-        Write-Host "[push] hint: 404/403 = no write access -> create your own PUBLIC repo,"
-        Write-Host "        run with -Repo yourname/yourrepo, tell olliE the name"
+        Write-Host "[push] FAILED: $($_.ErrorDetails.Message)"
+        Write-Host "[push] hint: 403/404 = token cannot write this repo ->"
+        Write-Host "        create your own PUBLIC repo, run with"
+        Write-Host "        -Repo yourname/yourrepo, tell olliE the name"
         exit 1
     }
 }
@@ -77,7 +104,7 @@ if ($shots) {
         Push-Blob "relay/screen.png" $b64 "relay screen $stamp ($($shots[0].Name))"
         Write-Host "[push] $($shots[0].Name) -> relay/screen.png"
     } catch {
-        Write-Host "[push] screen FAILED: $($_.Exception.Message)"
+        Write-Host "[push] screen FAILED: $($_.ErrorDetails.Message)"
     }
 }
 exit 0
