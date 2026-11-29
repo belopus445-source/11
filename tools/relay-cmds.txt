@@ -1,6 +1,6 @@
+#VER 10 olliE - verify DNS after manual fix
 @echo off
-echo ==== olliE relay output v9 | %date% %time% ====
-echo ==== verify-only: DNS was set manually, nothing is changed here ====
+echo ==== olliE relay output v10 - verify DNS after manual fix ====
 adb shell "settings get global private_dns_mode"
 adb shell "settings get global private_dns_specifier"
 echo.
@@ -18,7 +18,7 @@ adb logcat -d -v threadtime -t 100 -b crash
 adb shell pidof com.playgilla.gilla
 echo.
 echo ---- screen ----
-adb shell screencap -p /sdcard/relay-screen-9.png
-adb pull /sdcard/relay-screen-9.png relay-screen-9.png
+adb shell screencap -p /sdcard/relay-screen-10.png
+adb pull /sdcard/relay-screen-10.png relay-screen-10.png
 echo.
-echo ==== v9 done - report to olliE, then launch the game ====
+echo ==== v10 done - report to olliE, then launch the game ====

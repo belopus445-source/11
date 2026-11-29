@@ -47,7 +47,11 @@ if errorlevel 1 (
 )
 set "VER="
 for /f "tokens=2" %%v in ('findstr /b /c:"#VER" relay-cmds.txt 2^>nul') do set "VER=%%v"
-if "!VER!"=="" set "VER=unknown"
+if "!VER!"=="" (
+  echo [relay] command file has no #VER line - bad fetch, retrying in 20s...
+  timeout /t 20 /nobreak >nul
+  goto loop
+)
 if "!VER!"=="!LASTVER!" (
   if /i "!MODE!"=="once" (
     echo [relay] nothing new ^(v!VER! already ran^). exiting.
