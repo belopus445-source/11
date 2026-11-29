@@ -1,21 +1,10 @@
-#VER 2
-:: olliE relay command list - every non-comment line runs as a normal cmd
-:: line on the PC, against the headset via adb. constraints: no unquoted
-:: | & < > in lines; pipes only inside quoted strings (they reach the
-:: device shell intact). this file is polled automatically - olliE bumps
-:: #VER and the relay window runs the new batch without your input.
-
+#VER 3 olliE - v14 ALIVE, find our log trail + game loading state
 adb devices
-adb wait-for-device
-adb shell getprop ro.build.version.release
-adb shell getprop ro.vros.build.version
-adb shell getprop ro.product.model
-adb shell "pm path com.playgilla.gilla"
-adb shell "sha256sum $(pm path com.playgilla.gilla | sed 's/package://')"
-adb shell "stat -c '%s bytes' $(pm path com.playgilla.gilla | sed 's/package://')"
-adb shell dumpsys package com.playgilla.gilla
 adb shell pidof com.playgilla.gilla
-adb logcat -d -b crash -v threadtime
-adb logcat -d -b main -v threadtime -t 1500
-adb logcat -d -b system -v threadtime -t 300
-adb shell "dumpsys activity activities | grep -iE 'gilla|ResumedActivity'"
+adb logcat -d -v threadtime -s ollie:*
+adb logcat -d -v threadtime -t 300 -b crash
+adb shell "dumpsys activity activities | grep -iE 'playgilla|mResumedActivity'"
+adb shell "ls -la /sdcard/Android/obb/com.playgilla.gilla/"
+adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/"
+adb shell screencap -p /sdcard/relay-screen-3.png
+adb pull /sdcard/relay-screen-3.png relay-screen-3.png
