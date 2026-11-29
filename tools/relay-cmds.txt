@@ -1,4 +1,4 @@
-#VER 1
+#VER 2
 :: olliE relay command list - every non-comment line runs as a normal cmd
 :: line on the PC, against the headset via adb. constraints: no unquoted
 :: | & < > in lines; pipes only inside quoted strings (they reach the
