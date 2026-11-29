@@ -1,10 +1,13 @@
-#VER 3 olliE - v14 ALIVE, find our log trail + game loading state
+#VER 4 olliE - eternal loading hunt: our log trail + net + game state
 adb devices
 adb shell pidof com.playgilla.gilla
 adb logcat -d -v threadtime -s ollie:*
 adb logcat -d -v threadtime -t 300 -b crash
-adb shell "dumpsys activity activities | grep -iE 'playgilla|mResumedActivity'"
+adb shell "logcat -d -v threadtime | grep -iE 'gilla|obb|bundle|Unity|il2cpp'"
 adb shell "ls -la /sdcard/Android/obb/com.playgilla.gilla/"
 adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/"
-adb shell screencap -p /sdcard/relay-screen-3.png
-adb pull /sdcard/relay-screen-3.png relay-screen-3.png
+adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log"
+adb shell "ping -c 2 8.8.8.8"
+adb shell "ping -c 2 graph.oculus.com"
+adb shell screencap -p /sdcard/relay-screen-4.png
+adb pull /sdcard/relay-screen-4.png relay-screen-4.png

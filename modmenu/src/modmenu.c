@@ -62,18 +62,34 @@ extern int   close(int);
 extern void  free(void *);
 extern void *malloc(unsigned long);
 
-/* log: bound via dlsym at first use - a weak-undef link under -nostdlib
-   silently resolved to 0 and every line went to stderr (nowhere on Android) */
+/* log: bound via dlopen/dlsym handle (dlsym(0,...) semantics are shaky in
+   this freestanding build), AND always appended to a file trail - a weak
+   undef once silently ate every line to stderr (nowhere on Android) */
 static int (*p_log)(int, const char *, const char *, ...) = 0;
+static void *log_h;
+static int log_lines;
 static void xlog(int prio, const char *tag, const char *fmt, ...) {
     char buf[512];
     __builtin_va_list ap;
     __builtin_va_start(ap, fmt);
     vsnprintf(buf, sizeof(buf), fmt, ap);
     __builtin_va_end(ap);
-    if (!p_log) p_log = (void *)dlsym(0, "__android_log_print");
+    if (!p_log && !log_h) {
+        log_h = dlopen("liblog.so", 2 /* RTLD_NOW */);
+        if (log_h) p_log = (void *)dlsym(log_h, "__android_log_print");
+    }
     if (p_log) p_log(prio, tag, "%s", buf);
-    else write(2, buf, strlen(buf));
+    /* file trail survives any logcat weirdness; bounded */
+    if (log_lines < 400) {
+        log_lines++;
+        int fd = open("/sdcard/Android/data/com.playgilla.gilla/files/modmenu.log",
+                      0x441 /* O_WRONLY|O_CREAT|O_APPEND */, 0666);
+        if (fd >= 0) {
+            write(fd, buf, strlen(buf));
+            write(fd, "\n", 1);
+            close(fd);
+        }
+    }
 }
 #define LOGI(...) xlog(4, "ollie", __VA_ARGS__)
 #define LOGE(...) xlog(6, "ollie", __VA_ARGS__)
@@ -407,14 +423,22 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
 }
 
 static void install_time_hooks(void) {
-    /* real libc originals via dlsym, unconditional: a poisoned .bss once
-       pre-filled these with GPU constants (see got_patch_module) */
-    o_clock_gettime = (void *)dlsym(0, "clock_gettime");
-    o_gettimeofday = (void *)dlsym(0, "gettimeofday");
-    o_time = (void *)dlsym(0, "time");
-    o_connect = (void *)dlsym(0, "connect");
-    o_sendto = (void *)dlsym(0, "sendto");
-    o_sendmsg = (void *)dlsym(0, "sendmsg");
+    /* real libc originals via a libc dlopen handle, unconditional. FAIL
+       CLOSED: no orig -> NO GOT patching at all (a hooked call with a null
+       orig returns -1 and would silently kill the game's networking) */
+    void *libc_h = dlopen("libc.so", 2 /* RTLD_NOW */);
+    if (!libc_h) { LOGE("hooks: no libc handle - not patching"); return; }
+    o_clock_gettime = (void *)dlsym(libc_h, "clock_gettime");
+    o_gettimeofday = (void *)dlsym(libc_h, "gettimeofday");
+    o_time = (void *)dlsym(libc_h, "time");
+    o_connect = (void *)dlsym(libc_h, "connect");
+    o_sendto = (void *)dlsym(libc_h, "sendto");
+    o_sendmsg = (void *)dlsym(libc_h, "sendmsg");
+    if (!(o_clock_gettime && o_gettimeofday && o_time && o_connect
+          && o_sendto && o_sendmsg)) {
+        LOGE("hooks: orig resolve incomplete - not patching (fail closed)");
+        return;
+    }
     /* walk /proc/self/maps for loaded .so modules and patch each GOT */
     int fd = open("/proc/self/maps", 0, 0);
     if (fd < 0) return;
@@ -1015,9 +1039,6 @@ static int g_registered;
 __attribute__((visibility("default")))
 void Java_com_modmenu_Natives_preload(JNIEnv *env, jclass cls, jobject activity) {
     (void)cls;
-    /* bind logging first, unconditionally: a poisoned .bss once left p_log
-       pre-filled with a GPU constant and the first LOGI branched into it */
-    p_log = (void *)dlsym(0, "__android_log_print");
     /* called from ModActivity.onCreate (Java context -> FindClass sees our
        dex): register natives first, then attach the overlay drawer */
     if (!g_registered && activity) {
