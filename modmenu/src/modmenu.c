@@ -32,7 +32,7 @@ typedef unsigned long size_t_x;
 extern void *dlopen(const char *, int);
 extern void *dlsym(void *, const char *);
 extern int   dlclose(void *);
-extern int   __android_log_print(int, const char *, const char *, ...) __attribute__((weak));
+extern int   __android_log_print(int, const char *, const char *, ...);
 extern int   vsnprintf(char *, unsigned long, const char *, __builtin_va_list);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void *memset(void *, int, unsigned long);
@@ -62,14 +62,17 @@ extern int   close(int);
 extern void  free(void *);
 extern void *malloc(unsigned long);
 
-/* log: liblog if the process has it (weak), else stderr - never fail load */
+/* log: bound via dlsym at first use - a weak-undef link under -nostdlib
+   silently resolved to 0 and every line went to stderr (nowhere on Android) */
+static int (*p_log)(int, const char *, const char *, ...) = 0;
 static void xlog(int prio, const char *tag, const char *fmt, ...) {
     char buf[512];
     __builtin_va_list ap;
     __builtin_va_start(ap, fmt);
     vsnprintf(buf, sizeof(buf), fmt, ap);
     __builtin_va_end(ap);
-    if (__android_log_print) __android_log_print(prio, tag, "%s", buf);
+    if (!p_log) p_log = (void *)dlsym(0, "__android_log_print");
+    if (p_log) p_log(prio, tag, "%s", buf);
     else write(2, buf, strlen(buf));
 }
 #define LOGI(...) xlog(4, "ollie", __VA_ARGS__)
@@ -297,12 +300,15 @@ static void speed_set(float f) {
     LOGI("speed = %.2f", f);
 }
 
-/* patch one module's GOT slot for symbol `sym` to `hook`, saving orig */
-static int got_patch_module(unsigned long base, const char *sym, void *hook, void **orig) {
-    /* parse ELF header at base (mapped image); fail closed on anything
-       that does not lie inside the module's own mapped span */
+/* patch one module's GOT slots for symbol `sym` to `hook`. orig pointers come
+   from dlsym, NEVER from slot contents: a slot can hold an unresolved PLT stub
+   (calling it loops back into the hook) or plain unrelated data (we once
+   branched straight into 0x26c00000000 - a GPU constant in some module's
+   data). fail closed: the slot must live in this module's PLTGOT range and
+   hold either a PLT stub from the module itself or resolved lib code. */
+static int got_patch_module(unsigned long base, const char *sym, void *hook) {
     unsigned char *eh = (unsigned char *)base;
-    if (eh[0] != 0x7f || eh[1] != 'E') return -1;
+    if (eh[0] != 0x7f || eh[1] != 'E') return 0;
     unsigned long phoff; unsigned short phentsize, phnum;
     xmemcpy(&phoff, eh + 32, 8);
     xmemcpy(&phentsize, eh + 54, 2);
@@ -322,15 +328,15 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook, voi
         }
         if (ptype == 2) { dyn_vaddr = pv; dyn_sz = psz; }
     }
-    if (!dyn_sz) return -1;
+    if (!dyn_sz) return 0;
     /* never patch our own module */
     if (base <= (unsigned long)got_patch_module &&
-        (unsigned long)got_patch_module < mod_end) return -1;
+        (unsigned long)got_patch_module < mod_end) return 0;
     /* PT_DYNAMIC lives at its p_VADDR (p_offset is a FILE offset - using it
        misparsed the table and once made us call a garbage "orig" pointer) */
     unsigned char *dyn = (unsigned char *)(load_bias + dyn_vaddr);
-    if ((unsigned long)dyn < base || (unsigned long)dyn + dyn_sz > mod_end) return -1;
-    unsigned long jmprel = 0, pltrelsz = 0, strtab = 0, symtab = 0;
+    if ((unsigned long)dyn < base || (unsigned long)dyn + dyn_sz > mod_end) return 0;
+    unsigned long jmprel = 0, pltrelsz = 0, strtab = 0, symtab = 0, pltgot = 0;
     for (unsigned long o = 0; o + 16 <= dyn_sz; o += 16) {
         unsigned long tag, val;
         xmemcpy(&tag, dyn + o, 8); xmemcpy(&val, dyn + o + 8, 8);
@@ -338,14 +344,16 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook, voi
         else if (tag == 2) pltrelsz = val;
         else if (tag == 5) strtab = val;
         else if (tag == 6) symtab = val;
+        else if (tag == 3) pltgot = val;
         else if (tag == 0) break;
     }
-    if (!jmprel || !strtab || !symtab || !pltrelsz) return -1;
-    if (pltrelsz > 0x4000000UL) return -1;
+    if (!jmprel || !strtab || !symtab || !pltrelsz || !pltgot) return 0;
+    if (pltrelsz > 0x4000000UL) return 0;
     unsigned long rel = load_bias + jmprel;
     unsigned long str = load_bias + strtab;
-    if (rel < base || rel + pltrelsz > mod_end) return -1;
-    if (str < base || str >= mod_end) return -1;
+    if (rel < base || rel + pltrelsz > mod_end) return 0;
+    if (str < base || str >= mod_end) return 0;
+    int patched = 0;
     for (unsigned long o = 0; o + 24 <= pltrelsz; o += 24) {
         unsigned long roff, rinfo, radd;
         xmemcpy(&roff, (void *)(rel + o), 8); xmemcpy(&rinfo, (void *)(rel + o + 8), 8);
@@ -362,35 +370,51 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook, voi
         for (; k < 64 && sym[k]; k++)
             if (nm + k >= (const char *)mod_end || nm[k] != sym[k]) break;
         if (sym[k] == 0 && nm + k < (const char *)mod_end && nm[k] == 0) match = 1;
-        if (match) {
-            unsigned long slot_va = load_bias + roff;
-            if (slot_va < base || slot_va + 8 > mod_end) continue;
-            void **slot = (void **)slot_va;
-            if (orig) {
-                unsigned long v = (unsigned long)*slot;
-                /* fail closed: saved orig must look like a real code pointer -
-                   a garbage value here once ended in a blr to nowhere */
-                if (v < 0x10000UL || v > 0x7fffffffffffUL) return -1;
-                *orig = (void *)v;
-            }
-            /* mprotect ONLY the pages holding the 8-byte slot (never a fixed
-               0x3000 span: that froze neighboring .data to read-only and
-               SIGSEGV'd the game at startup). Restore RW, not R: an RW GOT
-               page is harmless, a frozen .data page is fatal. */
-            extern int mprotect(void *, unsigned long, int);
-            unsigned long p1 = ((unsigned long)slot) & ~0xfffUL;
-            unsigned long p2 = ((unsigned long)slot + 7) & ~0xfffUL;
-            unsigned long span = p2 - p1 + 0x1000;
-            if (mprotect((void *)p1, span, 3 /* RW */) != 0) return -1;
-            *slot = hook;
-            /* leave it RW: restoring R here would refreeze adjacent data */
-            return 0;
+        if (!match) continue;
+        /* JUMP_SLOT roffs live in .got.plt, which starts at DT_PLTGOT */
+        unsigned long slot_va = load_bias + roff;
+        if (slot_va < load_bias + pltgot || slot_va + 8 > load_bias + pltgot + 0x10000UL
+            || slot_va + 8 > mod_end) {
+            LOGE("hook %s: bogus match base=%p slot=%p - skipped",
+                 sym, (void *)base, (void *)slot_va);
+            continue;
         }
+        void **slot = (void **)slot_va;
+        unsigned long v = (unsigned long)*slot;
+        /* slot content must be a PLT stub from this module or resolved lib
+           code (arm64 userspace lib space) - anything else is data we must
+           not read as a function pointer */
+        if (!((v >= base && v < mod_end) ||
+              (v >= 0x700000000000UL && v <= 0x7fffffffffffUL))) {
+            LOGE("hook %s: slot=%p holds %p - skipped",
+                 sym, (void *)slot_va, (void *)v);
+            continue;
+        }
+        /* mprotect ONLY the pages holding the 8-byte slot (never a fixed
+           0x3000 span: that froze neighboring .data to read-only and
+           SIGSEGV'd the game at startup). Restore RW, not R: an RW GOT
+           page is harmless, a frozen .data page is fatal. */
+        unsigned long p1 = slot_va & ~0xfffUL;
+        unsigned long p2 = (slot_va + 7) & ~0xfffUL;
+        unsigned long span = p2 - p1 + 0x1000;
+        if (mprotect((void *)p1, span, 3 /* RW */) != 0) continue;
+        *slot = hook;
+        patched++;
+        LOGI("hook %s -> %p (slot %p in %p was %p)",
+             sym, hook, (void *)slot_va, (void *)base, (void *)v);
     }
-    return -1;
+    return patched;
 }
 
 static void install_time_hooks(void) {
+    /* real libc originals via dlsym - NEVER via GOT slot contents (a slot
+       can hold an unresolved stub or unrelated data; see got_patch_module) */
+    if (!o_clock_gettime) o_clock_gettime = (void *)dlsym(0, "clock_gettime");
+    if (!o_gettimeofday) o_gettimeofday = (void *)dlsym(0, "gettimeofday");
+    if (!o_time) o_time = (void *)dlsym(0, "time");
+    if (!o_connect) o_connect = (void *)dlsym(0, "connect");
+    if (!o_sendto) o_sendto = (void *)dlsym(0, "sendto");
+    if (!o_sendmsg) o_sendmsg = (void *)dlsym(0, "sendmsg");
     /* walk /proc/self/maps for loaded .so modules and patch each GOT */
     int fd = open("/proc/self/maps", 0, 0);
     if (fd < 0) return;
@@ -430,42 +454,17 @@ static void install_time_hooks(void) {
             unsigned char *p = (unsigned char *)start;
             if (p[0] == 0x7f && p[1] == 'E' && p[2] == 'L' && p[3] == 'F') {
                 mods++;
-                if (!o_clock_gettime) {
-                    void *o = 0;
-                    if (got_patch_module(start, "clock_gettime", (void *)h_clock_gettime, &o) == 0)
-                        o_clock_gettime = (void *)o;
-                }
-                if (!o_gettimeofday) {
-                    void *o = 0;
-                    if (got_patch_module(start, "gettimeofday", (void *)h_gettimeofday, &o) == 0)
-                        o_gettimeofday = (void *)o;
-                }
-                if (!o_time) {
-                    void *o = 0;
-                    if (got_patch_module(start, "time", (void *)h_time, &o) == 0)
-                        o_time = (void *)o;
-                }
-                if (!o_connect) {
-                    void *o = 0;
-                    if (got_patch_module(start, "connect", (void *)h_connect, &o) == 0)
-                        o_connect = (void *)o;
-                }
-                if (!o_sendto) {
-                    void *o = 0;
-                    if (got_patch_module(start, "sendto", (void *)h_sendto, &o) == 0)
-                        o_sendto = (void *)o;
-                }
-                if (!o_sendmsg) {
-                    void *o = 0;
-                    if (got_patch_module(start, "sendmsg", (void *)h_sendmsg, &o) == 0)
-                        o_sendmsg = (void *)o;
-                }
-                patched = (o_clock_gettime != 0);
+                patched += got_patch_module(start, "clock_gettime", (void *)h_clock_gettime) != 0;
+                patched += got_patch_module(start, "gettimeofday", (void *)h_gettimeofday) != 0;
+                patched += got_patch_module(start, "time", (void *)h_time) != 0;
+                patched += got_patch_module(start, "connect", (void *)h_connect) != 0;
+                patched += got_patch_module(start, "sendto", (void *)h_sendto) != 0;
+                patched += got_patch_module(start, "sendmsg", (void *)h_sendmsg) != 0;
             }
         }
     }
-    LOGI("hooks: clock_gettime=%s gettimeofday=%s time=%s connect=%s sendto=%s sendmsg=%s",
-         o_clock_gettime ? "OK" : "-", o_gettimeofday ? "OK" : "-",
+    LOGI("hooks: patched=%d mods=%d orig clock=%s gettimeofday=%s time=%s connect=%s sendto=%s sendmsg=%s",
+         patched, mods, o_clock_gettime ? "OK" : "-", o_gettimeofday ? "OK" : "-",
          o_time ? "OK" : "-", o_connect ? "OK" : "-",
          o_sendto ? "OK" : "-", o_sendmsg ? "OK" : "-");
     if (o_clock_gettime) {
@@ -473,7 +472,6 @@ static void install_time_hooks(void) {
         o_clock_gettime(1, &now);
         g_rns = g_vns = ts2ns(&now);
     }
-    (void)patched;
 }
 
 /* ---- feature calls (fail closed; ptr resolved lazily from the runtime
