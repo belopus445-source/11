@@ -61,6 +61,7 @@ extern int   setsockopt(int, int, int, const void *, int);
 extern int   close(int);
 extern void  free(void *);
 extern void *malloc(unsigned long);
+extern int   mkdir(const char *, unsigned int);
 
 /* log: bound via dlopen/dlsym handle (dlsym(0,...) semantics are shaky in
    this freestanding build), AND always appended to a file trail - a weak
@@ -68,6 +69,7 @@ extern void *malloc(unsigned long);
 static int (*p_log)(int, const char *, const char *, ...) = 0;
 static void *log_h;
 static int log_lines;
+static int log_dirs;
 static void xlog(int prio, const char *tag, const char *fmt, ...) {
     char buf[512];
     __builtin_va_list ap;
@@ -82,6 +84,13 @@ static void xlog(int prio, const char *tag, const char *fmt, ...) {
     /* file trail survives any logcat weirdness; bounded */
     if (log_lines < 400) {
         log_lines++;
+        if (!log_dirs) {
+            /* android creates the external files dir LATE - preload lines
+               were lost until it existed. make the path ourselves. */
+            mkdir("/sdcard/Android/data/com.playgilla.gilla", 0771);
+            mkdir("/sdcard/Android/data/com.playgilla.gilla/files", 0771);
+            log_dirs = 1;
+        }
         int fd = open("/sdcard/Android/data/com.playgilla.gilla/files/modmenu.log",
                       0x441 /* O_WRONLY|O_CREAT|O_APPEND */, 0666);
         if (fd >= 0) {
@@ -239,9 +248,24 @@ static int net_blocked(const void *sa) {
     return 0;                          /* AF_UNIX / netlink = local, allowed */
 }
 
+static int net_logn;
 static int h_connect(int fd, const void *sa, unsigned int len) {
     if (net_blocked(sa)) { *__errno() = 111; return -1; }   /* ECONNREFUSED */
-    return o_connect ? o_connect(fd, sa, len) : -1;
+    int r = o_connect ? o_connect(fd, sa, len) : -1;
+    /* bounded trail of real targets - shows what the game reaches for */
+    if (sa && net_logn < 24) {
+        unsigned short fam; xmemcpy(&fam, sa, 2);
+        if (fam == 2) {                          /* AF_INET */
+            unsigned char ip[4]; unsigned short po;
+            xmemcpy(ip, (const char *)sa + 4, 4);
+            xmemcpy(&po, (const char *)sa + 2, 2);
+            net_logn++;
+            LOGI("net: connect tcp %u.%u.%u.%u:%u -> %d/%d",
+                 ip[0], ip[1], ip[2], ip[3],
+                 (unsigned)((po >> 8) | ((po & 0xff) << 8)), r, r < 0 ? *__errno() : 0);
+        }
+    }
+    return r;
 }
 static long h_sendto(int fd, const void *buf, unsigned long n, int fl,
                      const void *sa, unsigned int len) {
@@ -749,7 +773,7 @@ static void render_launcher(ANativeWindow_Buffer *fb) {
 static void render_menu(ANativeWindow_Buffer *fb) {
     fill_rect(fb, 0, 0, fb->width, fb->height, 0xE0101214u);
     fill_rect(fb, 0, 0, fb->width, 36, C_ACCENT);
-    draw_str(fb, 8, 12, "olliE MENU - Gilla", 0xFF101010u);
+    draw_str(fb, 8, 12, "olliE MENU - Gilla v16", 0xFF101010u);
     /* tabs */
     const char *tabs[3] = { "FEATURES", "CONFIG", "ABOUT" };
     for (int t = 0; t < 3; t++) {

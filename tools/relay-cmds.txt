@@ -1,13 +1,32 @@
-#VER 5 olliE - eternal loading hunt: our log trail + net + game state
+@echo off
+echo ==== olliE relay output v6 | %date% %time% ====
+echo ==== dns hunt: headset can ping IPs but cannot resolve names ====
 adb devices
-adb shell pidof com.playgilla.gilla
-adb logcat -d -v threadtime -s ollie:*
-adb logcat -d -v threadtime -t 300 -b crash
-adb shell "logcat -d -v threadtime | grep -iE 'gilla|obb|bundle|Unity|il2cpp'"
-adb shell "ls -la /sdcard/Android/obb/com.playgilla.gilla/"
-adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/"
-adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log"
+echo.
+echo ---- ping ip (raw net) ----
 adb shell "ping -c 2 8.8.8.8"
+echo.
+echo ---- ping names (dns) ----
 adb shell "ping -c 2 graph.oculus.com"
-adb shell screencap -p /sdcard/relay-screen-4.png
-adb pull /sdcard/relay-screen-4.png relay-screen-4.png
+adb shell "ping -c 2 www.oculus.com"
+adb shell "ping -c 2 gilla.playgilla.com"
+echo.
+echo ---- dns config ----
+adb shell "getprop | grep -i dns"
+adb shell "settings get global private_dns_mode"
+adb shell "settings get global private_dns_specifier"
+adb shell "dumpsys connectivity | grep -iE 'dns' | head -20"
+echo.
+echo ---- modmenu trail (game process view) ----
+adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log"
+echo.
+echo ---- ollie tag + crash + pid ----
+adb logcat -d -v threadtime -s ollie:*
+adb logcat -d -v threadtime -t 100 -b crash
+adb shell pidof com.playgilla.gilla
+echo.
+echo ---- screen ----
+adb shell screencap -p /sdcard/relay-screen-6.png
+adb pull /sdcard/relay-screen-6.png relay-screen-6.png
+echo.
+echo ==== olliE relay v6 done ====
