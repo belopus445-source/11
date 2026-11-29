@@ -1,112 +1,45 @@
-==== olliE relay output v5 | 29.11.2026 20:49:38,75 ====
+==== olliE relay output v10 | 29.11.2026 21:30:21,53 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
 
 
+==== olliE relay output v10 - verify DNS after manual fix ====
+off
+null
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb devices 
-List of devices attached
-340YC20G7C0BYN	device
+---- name resolution ----
+PING oculus.c10r.facebook.com (179.60.195.50) 56(84) bytes of data.
 
+--- oculus.c10r.facebook.com ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1001ms
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -v threadtime -s ollie:* 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -v threadtime -t 300 -b crash 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "logcat -d -v threadtime | grep -iE 'gilla|obb|bundle|Unity|il2cpp'" 
-11-29 18:39:45.068  1547  4114 I ActivityManager: Force stopping com.playgilla.gilla appid=10191 user=0: from pid 7266
-11-29 18:39:45.073  1547  4114 I AppsFilter: interaction: PackageSetting{b0f380b com.NewFolderGames.IAmCat/10175} -> PackageSetting{c1066e8 com.playgilla.gilla/10191} BLOCKED
-11-29 18:39:45.073  1547  4114 I AppsFilter: interaction: PackageSetting{1c6b101 com.mydearest.devils_roulette/10159} -> PackageSetting{c1066e8 com.playgilla.gilla/10191} BLOCKED
-11-29 18:39:45.073  1547  4114 I AppsFilter: interaction: PackageSetting{34ddba6 mr.com.CyDream.BattleTalent/10158} -> PackageSetting{c1066e8 com.playgilla.gilla/10191} BLOCKED
-11-29 18:39:45.142  1547  1706 W ActivityTaskManager: getReusableTask: findActivity returned null component=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} launchMode=2
-11-29 18:39:45.142  1547  1706 W ActivityTaskManager: startActivityInner: singleInstance/Task with null targetTask component=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} launchMode=2 reusedTask=null flags=0x10800000 resultTo=null sourceRecord=null callingPkg=com.android.shell
-11-29 18:39:45.142  1547  1905 I VolumetricWindowManagerServiceImpl: requestWindowPlacement: singleInstance/Task entry component=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} targetTask=null opts.launchTaskId=-1 opts.launchRootTask=null
-11-29 18:39:45.142  1547  1706 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.playgilla.gilla/com.modmenu.ModActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-11-29 18:39:55.144  1547  1651 W VolumetricWindowManagerServiceImpl: Timeout while requesting window placement. Request=VolumetricWindowPlacementRequest { volumetricWindowToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@d3b4e16, persistableToken = 9a8e8850-f1af-4c00-8342-94d36d3f8236 }, volumetricWindowInfo = null, intent = Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10800000 cmp=com.playgilla.gilla/com.modmenu.ModActivity }, intentSender = IntentSender{f0f2397: PendingIntentRecord{4145984 com.android.shell startActivity}}, launchIntent = Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10800000 cmp=com.playgilla.gilla/com.modmenu.ModActivity }, targetActivity = ActivityInfo{8856d com.modmenu.ModActivity}, launchTargetActivity = ActivityInfo{8856d com.modmenu.ModActivity}, sourceActivity = null, sourceVolumetricWindowToken = null, activityOptions = ActivityOptions(194393506), mPackageName=null, mAnimationType=-1, mStartX=0, mStartY=0, mWidth=0, mHeight=0, mLaunchDisplayId=-1, launchActivityOptions = ActivityOptions(194393506), mPackageName=null, mAnimationType=-1, mStartX=0, mStartY=0, mWidth=0, mHeight=0, mLaunchDisplayId=-1, placementParams = VolumetricWindowPlacementParams { volumetricWindowType = 2, parentWindowToken = null, inParentPixels = false, requestedPose = null, requestedBounds = null, requestedSurfaceSize = null, layoutParams = null, pendingIntent = null, surfacePackage = null, visible = true, name = null, hints = 0, cornerShape = DEFAULT, relativeLayerOrder = 0 } }
-11-29 18:40:13.696  1547  2533 W ActivityTaskManager: getReusableTask: findActivity returned null component=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} launchMode=2
-11-29 18:40:13.696  1547  2533 W ActivityTaskManager: startActivityInner: singleInstance/Task with null targetTask component=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} launchMode=2 reusedTask=null flags=0x10810000 resultTo=null sourceRecord=null callingPkg=com.oculus.vrshell
-11-29 18:40:13.696  1547  1905 I VolumetricWindowManagerServiceImpl: requestWindowPlacement: singleInstance/Task entry component=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} targetTask=null opts.launchTaskId=-1 opts.launchRootTask=null
-11-29 18:40:13.696  1547  2533 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10010000 pkg=com.playgilla.gilla cmp=com.playgilla.gilla/com.modmenu.ModActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10102 (launchid=dd95c50d-5060-44ae-9788-123026b8b7f7) (BAL_ALLOW_ALLOWLISTED_COMPONENT) result code=0
-11-29 18:40:13.725  1547  1651 W ActivityTaskManager: getReusableTask: findActivity returned null component=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} launchMode=2
-11-29 18:40:13.725  1547  1651 W ActivityTaskManager: startActivityInner: singleInstance/Task with null targetTask component=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} launchMode=2 reusedTask=null flags=0x10810100 resultTo=null sourceRecord=null callingPkg=com.oculus.vrshell
-11-29 18:40:13.735  1547  1651 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10810100 pkg=com.playgilla.gilla cmp=com.playgilla.gilla/com.modmenu.ModActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10102 (realCallingUid=1000) (launchid=dd95c50d-5060-44ae-9788-123026b8b7f7) (BAL_ALLOW_ALLOWLISTED_COMPONENT) result code=0
-11-29 18:40:13.741  1547  1905 I InterstitialController: onImmersiveActivityAppeared: uid: 10191, pid: 0, state: 4, com.playgilla.gilla, on task: WCT{RemoteToken{3b70ea0 Task{fbd4ba3 #4497 type=standard}}}, launchId: dd95c50d-5060-44ae-9788-123026b8b7f7
-11-29 18:40:13.742  1547  1905 I UiModeController: Notify UI mode change: UiModeConfiguration { uiModeFlags = 8 (IMMERSIVE), immersiveAppBoundaryType = IMMERSIVE_APP_BOUNDARY_TYPE_ALWAYS_ON, immersiveAppPackageName = com.playgilla.gilla }, clients: 9
-11-29 18:40:13.742  1547  1905 I UiModeController: Switching from com.oculus.vrshell to com.playgilla.gilla
-11-29 18:40:13.746  1547  1547 V WorldManagerService: VW Content Listener: com.playgilla.gilla -1
-11-29 18:40:13.746  1547  1547 D SpatialAudioService: Skipping processing for app: com.playgilla.gilla (isNewApp: false, epsService: true)
-11-29 18:40:13.773  1547  1666 I ActivityManager: Start proc 7396:com.playgilla.gilla/u0a191 for next-top-activity {com.playgilla.gilla/com.modmenu.ModActivity}
-11-29 18:40:13.883  1547  3274 I HorizonOsWindowManagerUtils: setFocusedWindowSync: setting focus to ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:13.887  1547  1905 I UiModeController: Switching from com.playgilla.gilla to com.playgilla.gilla
-11-29 18:40:13.890  1547  2016 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:13.892  1547  1547 V WorldManagerService: VW Content Listener: com.playgilla.gilla -1
-11-29 18:40:13.892  1547  1547 D SpatialAudioService: Skipping processing for app: com.playgilla.gilla (isNewApp: false, epsService: true)
-11-29 18:40:14.076  1547  2001 D CoreBackPreview: Window{7f1337b u0 com.playgilla.gilla/com.modmenu.ModActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@edd6c86, mPriority=-1, mIsAnimationCallback=false}
-11-29 18:40:14.082  1547  1905 I UiModeController: Switching from com.playgilla.gilla to com.playgilla.gilla
-11-29 18:40:14.113  1547  3274 D CoreBackPreview: Window{e31f16b u0 com.playgilla.gilla/com.modmenu.ModActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c8734e0, mPriority=-1, mIsAnimationCallback=false}
-11-29 18:40:14.113  1547  4663 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:14.115  1547  1905 D VolumetricContentMonitor: Focused window changed to RunningWindowInfo{  pid: 7396, uid: 10191, userId: 0, windowContainerToken: 48203358, windowToken: android.view.IWindow$Stub$Proxy@ed10a3f, windowId: com.android.server.wm.WindowState$WindowId@bdabf0c, displayId: 0, windowType: 2, activity: RunningActivityInfo { rootTask: 4497, uid: 10191, pid: 7396, userId: 0, activity: com.modmenu.ModActivity, rootActivityPkg: com.playgilla.gilla, rootActivityUserId: 0, windowId: com.android.server.wm.WindowState$WindowId@1a13055, state: ACTIVITY_STATE_VISIBLE}}, from android.view.IWindow$Stub$Proxy@83bedae
-11-29 18:40:14.120  1547  1547 V WorldManagerService: VW Content Listener: com.playgilla.gilla -1
-11-29 18:40:14.120  1547  1547 D SpatialAudioService: Skipping processing for app: com.playgilla.gilla (isNewApp: false, epsService: true)
-11-29 18:40:14.147  1547  1650 V WindowManager: Sent Transition #380 createdAt=11-29 18:40:13.725 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=4498 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10810100 pkg=com.playgilla.gilla cmp=com.playgilla.gilla/com.modmenu.ModActivity } baseActivity=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} topActivity=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} origActivity=null realActivity=ComponentInfo{com.playgilla.gilla/com.modmenu.ModActivity} numActivities=1 numActivitiesPerUser={0=1} lastActiveTime=18873050 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=1 token=WCT{RemoteToken{4aea340 Task{c549164 #4498 type=standard A=10191:com.playgilla.gilla}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{6cf1da6 com.modmenu.ModActivity} launchCookies=[] telemetryLaunchIds=[android.os.BinderProxy@7993279] positionInParent=Point(0, 0) parentTaskId=4497 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden finishingActivityExitReason=0}, remoteTransition = null, displayChange = null }
-11-29 18:40:14.147  1547  1650 V WindowManager:     info={id=380 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c318bbe Task{84a2e29 #4500 type=standard A=10102:com.oculus.vrshell:1739881298}}} m=OPEN f=TRANSLUCENT|NO_ANIMATION|MOVE_TO_TOP p=WCT{RemoteToken{b8b4562 Task{2ecfc2d #4499 type=standard}}} leash=Surface(name=Task=4500)/@0xf7fe727 sb=Rect(0, 0 - 480, 750) eb=Rect(0, 0 - 480, 750) d=0},{WCT{RemoteToken{b8b4562 Task{2ecfc2d #4499 type=standard}}} m=TO_FRONT f=TRANSLUCENT|NO_ANIMATION|MOVE_TO_TOP leash=Surface(name=Task=4499)/@0x4da5e6 sb=Rect(0, 0 - 480, 750) eb=Rect(0, 0 - 480, 750) d=0},{WCT{RemoteToken{4aea340 Task{c549164 #4498 type=standard A=10191:com.playgilla.gilla}}} m=OPEN f=NO_ANIMATION p=WCT{RemoteToken{3b70ea0 Task{fbd4ba3 #4497 type=standard}}} leash=Surface(name=Task=4498)/@0x99a3c41 sb=Rect(0, 0 - 3664, 1920) eb=Rect(0, 0 - 3664, 1920) d=0},{WCT{RemoteToken{3b70ea0 Task{fbd4ba3 #4497 type=standard}}} m=TO_FRONT f=TRANSLUCENT|NO_ANIMATION leash=Surface(name=Task=4497)/@0x49a1728 sb=Rect(0, 0 - 3664, 1920) eb=Rect(0, 0 - 3664, 1920) d=0},{WCT{RemoteToken{4d222ea Task{18375cf #4494 type=standard A=10102:com.oculus.vrshell:-339196040}}} m=CLOSE f=NONE p=WCT{RemoteToken{85bbc30 Task{d18f573 #4493 type=standard}}} leash=Surface(name=Task=4494)/@0x4a976de sb=Rect(0, 0 - 1, 1) eb=Rect(0, 0 - 1, 1) d=0},{WCT{RemoteToken{85bbc30 Task{d18f573 #4493 type=standard}}} m=TO_BACK f=TRANSLUCENT leash=Surface(name=Task=4493)/@0xddf5619 sb=Rect(0, 0 - 1, 1) eb=Rect(0, 0 - 1, 1) d=0},{WCT{RemoteToken{e470801 Task{d8c4a89 #4364 type=home A=10102:com.oculus.vrshell:1047810524}}} m=TO_BACK f=NONE p=WCT{RemoteToken{709a2b6 Task{3ad2927 #1 type=home}}} leash=Surface(name=Task=4364)/@0x8f32bce sb=Rect(0, 0 - 3664, 1920) eb=Rect(0, 0 - 3664, 1920) d=0},{WCT{RemoteToken{709a2b6 Task{3ad2927 #1 type=home}}} m=TO_BACK f=TRANSLUCENT leash=Surface(name=Task=1)/@0xbc9be4e sb=Rect(0, 0 - 3664, 1920) eb=Rect(0, 0 - 3664, 1920) d=0}]}
-11-29 18:40:14.154  1547  1706 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:14.185  1547  1547 V WorldManagerService: VW Content Listener: com.playgilla.gilla -1
-11-29 18:40:14.185  1547  1547 D SpatialAudioService: Skipping processing for app: com.playgilla.gilla (isNewApp: false, epsService: true)
-11-29 18:40:14.347  1547  2533 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:18.263  1547  5153 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:18.453  1547  3274 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:18.486  1547  3274 D HorizonOsWindowManagerUtils: setFocusedWindowSync: window is already focused (ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498})
-11-29 18:40:18.496  1547  5090 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:18.500  1547  1905 D VolumetricContentMonitor: Focused window changed to RunningWindowInfo{  pid: 7396, uid: 10191, userId: 0, windowContainerToken: 48203358, windowToken: android.view.IWindow$Stub$Proxy@ed10a3f, windowId: com.android.server.wm.WindowState$WindowId@bdabf0c, displayId: 0, windowType: 2, activity: RunningActivityInfo { rootTask: 4497, uid: 10191, pid: 7396, userId: 0, activity: com.modmenu.ModActivity, rootActivityPkg: com.playgilla.gilla, rootActivityUserId: 0, windowId: com.android.server.wm.WindowState$WindowId@1a13055, state: ACTIVITY_STATE_VISIBLE}}, from android.view.IWindow$Stub$Proxy@744a8af
-11-29 18:40:18.500  1547  1547 V WorldManagerService: VW Content Listener: com.playgilla.gilla -1
-11-29 18:40:18.500  1547  1547 D SpatialAudioService: Skipping processing for app: com.playgilla.gilla (isNewApp: false, epsService: true)
-11-29 18:40:38.305  1547  1707 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:38.308  1547  1547 V WorldManagerService: VW Content Listener: com.playgilla.gilla -1
-11-29 18:40:38.308  1547  1547 D SpatialAudioService: Skipping processing for app: com.playgilla.gilla (isNewApp: false, epsService: true)
-11-29 18:40:39.630  1547  3241 D ActivityTaskManager: getDisplaysWithTopActivities: immersive ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498}
-11-29 18:40:40.509  1547  1905 I UiModeController: Switching from com.playgilla.gilla to com.oculus.vrshell
-11-29 18:40:40.515  1547  1650 V WindowManager:     info={id=396 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e470801 Task{d8c4a89 #4364 type=home A=10102:com.oculus.vrshell:1047810524}}} m=TO_FRONT f=MOVE_TO_TOP p=WCT{RemoteToken{709a2b6 Task{3ad2927 #1 type=home}}} leash=Surface(name=Task=4364)/@0x8f32bce sb=Rect(0, 0 - 3664, 1920) eb=Rect(0, 0 - 3664, 1920) d=0},{WCT{RemoteToken{709a2b6 Task{3ad2927 #1 type=home}}} m=TO_FRONT f=TRANSLUCENT|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xbc9be4e sb=Rect(0, 0 - 3664, 1920) eb=Rect(0, 0 - 3664, 1920) d=0},{WCT{RemoteToken{4aea340 Task{c549164 #4498 type=standard A=10191:com.playgilla.gilla}}} m=TO_BACK f=NONE p=WCT{RemoteToken{3b70ea0 Task{fbd4ba3 #4497 type=standard}}} leash=Surface(name=Task=4498)/@0x99a3c41 sb=Rect(0, 0 - 3664, 1920) eb=Rect(0, 0 - 3664, 1920) d=0},{WCT{RemoteToken{3b70ea0 Task{fbd4ba3 #4497 type=standard}}} m=TO_BACK f=TRANSLUCENT leash=Surface(name=Task=4497)/@0x49a1728 sb=Rect(0, 0 - 3664, 1920) eb=Rect(0, 0 - 3664, 1920) d=0}]}
-11-29 18:40:40.525  1547  2533 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{48fcef7 u0 com.playgilla.gilla/com.modmenu.ModActivity t4498 f}}
-11-29 18:40:40.590  1547  1707 D CoreBackPreview: Window{e31f16b u0 com.playgilla.gilla/com.modmenu.ModActivity}: Setting back callback null
-11-29 18:40:40.660  1547  4663 I ActivityManager: Process com.playgilla.gilla (pid 7396) has died: cch+5 CEM 
-11-29 18:40:40.662  1547  5194 I WindowManager: WIN DEATH: Window{7f1337b u0 com.playgilla.gilla/com.modmenu.ModActivity}
-11-29 18:40:40.666  1547  5195 I WindowManager: WIN DEATH: Window{e31f16b u0 com.playgilla.gilla/com.modmenu.ModActivity}
-11-29 19:26:00.181  1547 15185 D KeyValueBackupTask: Starting full backups for: [com.valvesoftware.steamlinkvr, com.playgilla.gilla, com.ApeTag.ApeTag, com.Enver.StealaMonke, com.vr.music.sports.boxing.action, com.BabTeam.Baboon]
-11-29 20:46:15.092  4536  5170 D MediaSyncLogger: Event log: PersistableBundle[{sync_condition=CRONJOB_V2, sync_job_id=, captured_camera_source=VR, utl_uptime_ms=25503315, step=media_sync_start_simple_queue, event=media_sync_input, sync_type=UNDEFINED, utl_realtime_ms=26434409, media_source_application=, media_name=, media_size=0, media_type=, media_key=}]
-11-29 20:46:15.100  4536  5170 D MediaSyncLogger: Event log scheduled files: PersistableBundle[{sync_condition=CRONJOB_V2, extras={"num_scheduled":0,"scheduled_files":"{}"}, utl_uptime_ms=25503324, event=media_sync_input_extras, sync_type=AUTO, utl_realtime_ms=26434417}]
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "ls -la /sdcard/Android/obb/com.playgilla.gilla/" 
-total 8
-drwxrws---  2 u0_a191  ext_obb_rw 4096 2026-11-29 18:40 .
-drwxrws--x 52 media_rw ext_obb_rw 4096 2026-11-29 18:40 ..
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/" 
-total 12
-drwxrws--- 2 u0_a191 ext_data_rw 4096 2026-11-29 18:40 .
-drwxrws--- 3 u0_a191 ext_data_rw 4096 2026-11-29 18:40 ..
--rw-rw---- 1 u0_a191 ext_data_rw   78 2026-11-29 18:40 modmenu.log
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log" 
-surface 520x760 win=0xb4000076ca2a0010
-surface 520x760 win=0xb4000076ca2a2810
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "ping -c 2 8.8.8.8" 
+/system/bin/sh: nslookup: inaccessible or not found
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-64 bytes from 8.8.8.8: icmp_seq=1 ttl=113 time=87.6 ms
-64 bytes from 8.8.8.8: icmp_seq=2 ttl=113 time=68.9 ms
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=113 time=82.7 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=113 time=80.7 ms
 
 --- 8.8.8.8 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1000ms
-rtt min/avg/max/mdev = 68.963/78.304/87.646/9.345 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 80.768/81.758/82.749/1.030 ms
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "ping -c 2 graph.oculus.com" 
-ping: unknown host graph.oculus.com
+---- modmenu trail (game process view) ----
+surface 520x760 win=0xb4000076ca2a1010
+surface 520x760 win=0xb4000076ca2a3810
+modmenu: android window api OK
+natives registered
+il2cpp base = 0x0
+hooks: patched=0 mods=4 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK
+modmenu: core up, waiting for ModActivity preload
+modmenu up
+udp control on 127.0.0.1:27015
+preload: overlay attach requested
+surface 520x760 win=0xb4000076ca2a7010
+surface 520x760 win=0xb4000076ca2a9810
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell screencap -p /sdcard/relay-screen-4.png 
+---- ollie tag + crash + pid ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb pull /sdcard/relay-screen-4.png relay-screen-4.png 
-/sdcard/relay-screen-4.png: 1 file pulled, 0 skipped.
+---- screen ----
+/sdcard/relay-screen-10.png: 1 file pulled, 0 skipped. 41.8 MB/s (6459271 bytes in 0.147s)
+
+==== v10 done - report to olliE, then launch the game ====
