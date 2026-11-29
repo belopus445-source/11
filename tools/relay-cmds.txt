@@ -1,15 +1,20 @@
 @echo off
-echo ==== olliE relay output v6 | %date% %time% ====
-echo ==== dns hunt: headset can ping IPs but cannot resolve names ====
+echo ==== olliE relay output v7 | %date% %time% ====
+echo ==== dns hunt 2: who answers NXDOMAIN ====
 adb devices
 echo.
 echo ---- ping ip (raw net) ----
 adb shell "ping -c 2 8.8.8.8"
 echo.
-echo ---- ping names (dns) ----
+echo ---- ping names (default dns) ----
 adb shell "ping -c 2 graph.oculus.com"
 adb shell "ping -c 2 www.oculus.com"
-adb shell "ping -c 2 gilla.playgilla.com"
+echo.
+echo ---- nslookup via good dns 8.8.8.8 ----
+adb shell "nslookup graph.oculus.com 8.8.8.8"
+echo.
+echo ---- nslookup via default dns ----
+adb shell "nslookup graph.oculus.com"
 echo.
 echo ---- dns config ----
 adb shell "getprop | grep -i dns"
@@ -26,7 +31,7 @@ adb logcat -d -v threadtime -t 100 -b crash
 adb shell pidof com.playgilla.gilla
 echo.
 echo ---- screen ----
-adb shell screencap -p /sdcard/relay-screen-6.png
-adb pull /sdcard/relay-screen-6.png relay-screen-6.png
+adb shell screencap -p /sdcard/relay-screen-7.png
+adb pull /sdcard/relay-screen-7.png relay-screen-7.png
 echo.
-echo ==== olliE relay v6 done ====
+echo ==== olliE relay v7 done ====
