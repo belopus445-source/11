@@ -196,6 +196,14 @@ def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
         tag, val = struct.unpack_from(endian + "QQ", so, off)
         tags.append((off, tag, val))
         if tag == 0:
+            # keep ONE spare DT_NULL in the list when the table has it: our
+            # relocations write two terminators, and the spare lets the next
+            # injection reuse the slot instead of relocating the table again
+            noff = off + 16
+            if noff < doff + dsz:
+                ntag, nval = struct.unpack_from(endian + "QQ", so, noff)
+                if ntag == 0:
+                    tags.append((noff, ntag, nval))
             break
     strtab_va = next((v for _, t, v in tags if t == 5), None)   # DT_STRTAB
     strsz = next((v for _, t, v in tags if t == 10), None)      # DT_STRSZ
@@ -220,10 +228,14 @@ def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
             so = bytearray(so)
             so[stroff + strsz:stroff + strsz + len(libname) + 1] = libname.encode() + b"\x00"
             so = bytes(so)
-            # bump DT_STRSZ
-            for off, t, v in tags:
+            # bump DT_STRSZ - and sync the tags list too: a later .dynamic
+            # relocation rebuilds the table FROM tags, and a stale STRSZ there
+            # left the new name at offset == DT_STRSZ, which aborts the bionic
+            # linker ("get_string CHECK 'index < strtab_size_' failed")
+            for i, (off, t, v) in enumerate(tags):
                 if t == 10:
                     so = so[:off + 8] + struct.pack(endian + "Q", strsz + len(libname) + 1) + so[off + 16:]
+                    tags[i] = (off, t, strsz + len(libname) + 1)
                     break
     if name_off is None:
         # no slack: clone dynstr at end of the widest PT_LOAD and re-point

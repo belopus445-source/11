@@ -91,6 +91,21 @@ def main() -> int:
         end = raw.index(b"\x00", stroff + rel)
         return raw[stroff + rel:end].decode("ascii", "replace")
 
+    # linker invariant: every dynamic string ref must lie INSIDE DT_STRSZ -
+    # bionic ElfReader::get_string CHECKs 'index < strtab_size_' and aborts
+    # the whole process at dlopen otherwise (already bit us once: a stale
+    # DT_STRSZ left a NEEDED name at offset == strsz)
+    STR_TAGS = {1: "NEEDED", 14: "SONAME", 15: "RPATH", 29: "RUNPATH"}
+    for t, v in tags:
+        if t in STR_TAGS:
+            if v >= strsz:
+                bad.append("%s string offset %d >= DT_STRSZ %d "
+                           "(bionic get_string abort at dlopen)"
+                           % (STR_TAGS[t], v, strsz))
+            elif b"\x00" not in raw[stroff + v:stroff + strsz]:
+                bad.append("%s string at offset %d runs past DT_STRSZ"
+                           % (STR_TAGS[t], v))
+
     needed = []
     for t, v in tags:
         if t == 1:
