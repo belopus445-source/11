@@ -102,7 +102,7 @@ def c4(a: int, b: int) -> int:      # const/4 vA, #B
     return 0x12 | (a << 8) | ((b & 0xF) << 12)
 
 def c16(a: int, v: int) -> tuple:   # const/16 vA, #v
-    return (0x0E | (a << 8), v & 0xFFFF)
+    return (0x13 | (a << 8), v & 0xFFFF)
 
 def cstr(a: int, s: int) -> tuple:  # const-string vA, string@s
     return (0x1A | (a << 8), s)
@@ -135,17 +135,17 @@ def inv_iface(m: int, regs: list) -> tuple:
     return _inv(0x72, m, regs)
 
 def _inv(op: int, m: int, regs: list) -> tuple:
-    """35c: up to 5 regs (C..G)."""
+    """35c: up to 5 regs (C..G). G rides in word0 bits 8-11 - never its own word."""
     n = len(regs)
     assert n <= 5
-    word0 = (n << 12) | op
+    g = regs[4] if n > 4 else 0
+    word0 = (n << 12) | (g << 8) | op
     c = regs[0] if n > 0 else 0
     d = regs[1] if n > 1 else 0
     e = regs[2] if n > 2 else 0
     f = regs[3] if n > 3 else 0
-    g = regs[4] if n > 4 else 0
     word2 = (f << 12) | (e << 8) | (d << 4) | c
-    return (word0, m, word2, g) if n == 5 else (word0, m, word2)
+    return (word0, m, word2)
 
 def ck_cast(a: int, t: int) -> tuple:
     return (0x1F | (a << 8), t)
@@ -295,8 +295,10 @@ def build() -> bytes:
                             inv_direct(midx[R_FL_INIT], [2, 3, 4]),
                             inv_virt(midx[R_VG_ADD], [0, 1, 2]),
                             ret_void()])]}
-    # Overlay.onTouch(View,MotionEvent)Z : regs=5 ins=2 (p0=v3,p1=v4) outs=1
-    code_tch = {"regs": 5, "ins": 2, "outs": 1, "ops": [
+    # Overlay.onTouch(View,MotionEvent)Z : instance + 2 params -> ins=3
+    # (this=v2, p0=v3(View), p1=v4(MotionEvent); ins=2 made ART reject the
+    #  method with "Bad signature ... expected 2 args, found more")
+    code_tch = {"regs": 5, "ins": 3, "outs": 3, "ops": [
         lambda midx: asm([inv_virt(midx[R_ME_X], [4]),
                         mv_res(0),
                         inv_virt(midx[R_ME_Y], [4]),
@@ -449,11 +451,14 @@ def build() -> bytes:
     for key in code_blobs:
         code_abs[key] = data_off + len(data)
         regs, ins, outs, words = code_blobs[key]
-        if len(words) % 2:
-            words = words + [0x0000]  # nop pad so every item is 4-aligned
         data.extend(struct.pack("<HHHHII", regs, ins, outs, 0, 0, len(words)))
         for w in words:
             data.extend(struct.pack("<H", w))
+        if len(words) % 2:
+            # inter-item pad so the NEXT item is 4-aligned - NOT part of
+            # insns_size (a nop counted inside the stream made ART reject
+            # "code does not end with a return")
+            data.extend(b"\x00\x00")
 
     # class_data (contiguous block: map_list readers walk it sequentially)
     align4()

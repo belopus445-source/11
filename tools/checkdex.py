@@ -115,6 +115,7 @@ def main(path: str) -> int:
     # class_data: per-list method idx chains must stay in range and ascend
     # (encoded_method method_idx_diff resets at each list start: the first
     # element of every list is a plain idx, per dex-format + AOSP iterators)
+    coded_methods = []
     def uleb(p):
         n = 0
         sh = 0
@@ -138,7 +139,7 @@ def main(path: str) -> int:
             prev = -1
             for _ in range(cnt):
                 diff, q = uleb(q)
-                _, q = uleb(q)
+                acc, q = uleb(q)
                 code, q = uleb(q)
                 idx = diff if prev < 0 else prev + diff
                 check(idx < ms, "class_data method idx %d out of range" % idx)
@@ -146,7 +147,100 @@ def main(path: str) -> int:
                 if code:
                     check(code % 4 == 0, "code_off alignment 0x%x" % code)
                     check(do <= code < file_size, "code_off range 0x%x" % code)
+                    coded_methods.append((idx, acc, code))
                 prev = idx
+
+    # ---- static code verifier ----
+    # the ART checks that already bit us twice (register index out of range,
+    # "Bad signature ... expected N args"): every instruction decoded against
+    # the exact opcode widths we emit, every register inside regs_size, every
+    # invoke's arg count matching its target prototype, ins vs prototype,
+    # outs covering the widest call, stream ending exactly on a return.
+    def proto_words(pi_):
+        _sh, _ret, params = struct.unpack_from("<III", d, po + 12 * pi_)
+        if not params:
+            return 0
+        cnt = struct.unpack_from("<I", d, params)[0]
+        pl = struct.unpack_from("<%dH" % cnt, d, params + 4)
+        w = 0
+        for tix in pl:
+            desc = vals[t[tix]]
+            w += 2 if desc in (b"J", b"D") else 1
+        return w
+
+    W1 = {0x00, 0x0A, 0x0C, 0x0E, 0x0F, 0x12}    # 1 unit
+    W2 = {0x13, 0x1A, 0x1F, 0x22}                # 2 units
+    INV = {0x6E, 0x6F, 0x70, 0x71, 0x72}         # 3 units, 35c
+    for midx_, acc_, code_ in coded_methods:
+        regs, ins, outs, _tries = struct.unpack_from("<HHHH", d, code_)
+        _dbg, insns_sz = struct.unpack_from("<II", d, code_ + 8)
+        words = struct.unpack_from("<%dH" % insns_sz, d, code_ + 16)
+        _c2, _n2, pr2 = mkeys[midx_]
+        need = proto_words(pr2) + (0 if acc_ & 0x8 else 1)
+        check(need == ins,
+              "method %d: ins=%d, proto+%s needs %d"
+              % (midx_, ins, "static" if acc_ & 0x8 else "this", need))
+        pc = 0
+        max_args = 0
+        prev_invoke = False
+        last_ret = False
+        while pc < insns_sz:
+            w0 = words[pc]
+            op = w0 & 0xFF
+            hi = (w0 >> 8) & 0xFF
+            used = []
+            last_ret = False
+            if op in W1:
+                width = 1
+                if op == 0x12:
+                    used = [(w0 >> 8) & 0xF]
+                elif op in (0x0A, 0x0C, 0x0F):
+                    used = [hi]
+                if op == 0x0E:
+                    last_ret = True
+                if op in (0x0F, 0x10, 0x11):
+                    last_ret = True
+                if op in (0x0A, 0x0B, 0x0C, 0x0D):
+                    check(prev_invoke, "method %d pc %d: move-result without invoke"
+                          % (midx_, pc))
+            elif op in W2:
+                width = 2
+                used = [hi]
+            elif op in INV:
+                width = 3
+                check(pc + 3 <= insns_sz, "method %d: truncated invoke" % midx_)
+                A = (w0 >> 12) & 0xF
+                G = (w0 >> 8) & 0xF
+                w2 = words[pc + 2] if pc + 3 <= insns_sz else 0
+                used = ([w2 & 0xF, (w2 >> 4) & 0xF, (w2 >> 8) & 0xF,
+                         (w2 >> 12) & 0xF, G])[:A]
+                check(A <= 5, "method %d pc %d: invoke arg count %d > 5"
+                      % (midx_, pc, A))
+                mref = words[pc + 1]
+                check(mref < ms, "method %d pc %d: method ref %d out of range"
+                      % (midx_, pc, mref))
+                if mref < ms:
+                    _c3, _n3, pr3 = mkeys[mref]
+                    exp = proto_words(pr3) + (0 if op == 0x71 else 1)
+                    check(exp == A,
+                          "method %d pc %d: invoke passes %d words, proto needs %d"
+                          % (midx_, pc, A, exp))
+                if A > max_args:
+                    max_args = A
+            else:
+                check(False, "method %d pc %d: unknown opcode 0x%x"
+                      % (midx_, pc, op))
+                break
+            for r in used:
+                check(r < regs, "method %d pc %d: register v%d >= regs_size %d"
+                      % (midx_, pc, r, regs))
+            prev_invoke = op in INV
+            pc += width
+        check(pc == insns_sz, "method %d: stream ends at %d, insns_size %d"
+              % (midx_, pc, insns_sz))
+        check(last_ret, "method %d: does not end with a return" % midx_)
+        check(outs >= max_args,
+              "method %d: outs=%d but widest call passes %d" % (midx_, outs, max_args))
 
     if bad:
         for b in bad:

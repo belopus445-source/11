@@ -299,28 +299,39 @@ static void speed_set(float f) {
 
 /* patch one module's GOT slot for symbol `sym` to `hook`, saving orig */
 static int got_patch_module(unsigned long base, const char *sym, void *hook, void **orig) {
-    /* parse ELF header at base (mapped image) */
+    /* parse ELF header at base (mapped image); fail closed on anything
+       that does not lie inside the module's own mapped span */
     unsigned char *eh = (unsigned char *)base;
     if (eh[0] != 0x7f || eh[1] != 'E') return -1;
     unsigned long phoff; unsigned short phentsize, phnum;
     xmemcpy(&phoff, eh + 32, 8);
     xmemcpy(&phentsize, eh + 54, 2);
     xmemcpy(&phnum, eh + 56, 2);
-    unsigned long dyn_off = 0, dyn_sz = 0, load_bias = 0, first = 0;
+    unsigned long dyn_vaddr = 0, dyn_sz = 0, load_bias = 0, first = 0;
+    unsigned long mod_end = base + 0x1000;
     for (int i = 0; i < phnum; i++) {
         unsigned char *ph = eh + phoff + (unsigned long)i * phentsize;
         unsigned int ptype; xmemcpy(&ptype, ph, 4);
-        unsigned long pv, po, pf, psz;
-        xmemcpy(&po, ph + 8, 8); xmemcpy(&pv, ph + 16, 8);
-        xmemcpy(&pf, ph + 32, 8); xmemcpy(&psz, ph + 40, 8);
-        if (ptype == 1 && !first) { first = pv; load_bias = base - pv; (void)po; (void)pf; }
-        if (ptype == 2) { dyn_off = load_bias ? po : po; dyn_sz = psz; }
+        unsigned long pv, psz;
+        xmemcpy(&pv, ph + 16, 8);
+        xmemcpy(&psz, ph + 40, 8);
+        if (ptype == 1) {
+            if (!first) { first = pv; load_bias = base - pv; }
+            unsigned long e = load_bias + pv + psz;
+            if (e > mod_end) mod_end = e;
+        }
+        if (ptype == 2) { dyn_vaddr = pv; dyn_sz = psz; }
     }
     if (!dyn_sz) return -1;
-    unsigned char *dyn = (unsigned char *)(load_bias + dyn_off);
-    if (dyn < eh || dyn > eh + 0x20000000) dyn = eh + dyn_off;
+    /* never patch our own module */
+    if (base <= (unsigned long)got_patch_module &&
+        (unsigned long)got_patch_module < mod_end) return -1;
+    /* PT_DYNAMIC lives at its p_VADDR (p_offset is a FILE offset - using it
+       misparsed the table and once made us call a garbage "orig" pointer) */
+    unsigned char *dyn = (unsigned char *)(load_bias + dyn_vaddr);
+    if ((unsigned long)dyn < base || (unsigned long)dyn + dyn_sz > mod_end) return -1;
     unsigned long jmprel = 0, pltrelsz = 0, strtab = 0, symtab = 0;
-    for (unsigned long o = 0; o < dyn_sz; o += 16) {
+    for (unsigned long o = 0; o + 16 <= dyn_sz; o += 16) {
         unsigned long tag, val;
         xmemcpy(&tag, dyn + o, 8); xmemcpy(&val, dyn + o + 8, 8);
         if (tag == 23) jmprel = val;
@@ -329,21 +340,39 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook, voi
         else if (tag == 6) symtab = val;
         else if (tag == 0) break;
     }
-    if (!jmprel || !strtab || !symtab) return -1;
-    unsigned char *rel = (unsigned char *)(load_bias + jmprel);
-    unsigned char *str = (unsigned char *)(load_bias + strtab);
+    if (!jmprel || !strtab || !symtab || !pltrelsz) return -1;
+    if (pltrelsz > 0x4000000UL) return -1;
+    unsigned long rel = load_bias + jmprel;
+    unsigned long str = load_bias + strtab;
+    if (rel < base || rel + pltrelsz > mod_end) return -1;
+    if (str < base || str >= mod_end) return -1;
     for (unsigned long o = 0; o + 24 <= pltrelsz; o += 24) {
         unsigned long roff, rinfo, radd;
-        xmemcpy(&roff, rel + o, 8); xmemcpy(&rinfo, rel + o + 8, 8);
-        xmemcpy(&radd, rel + o + 16, 8);
+        xmemcpy(&roff, (void *)(rel + o), 8); xmemcpy(&rinfo, (void *)(rel + o + 8), 8);
+        xmemcpy(&radd, (void *)(rel + o + 16), 8);
         unsigned long si = rinfo >> 32;
-        unsigned char *sy = (unsigned char *)(load_bias + symtab) + si * 24;
+        unsigned long sy = load_bias + symtab + si * 24;
+        if (sy < base || sy + 24 > mod_end) continue;
         unsigned long nameoff;
-        xmemcpy(&nameoff, sy, 4);
+        xmemcpy(&nameoff, (void *)sy, 4);
+        if (nameoff >= mod_end - str) continue;
         const char *nm = (const char *)(str + nameoff);
-        if (xstrcmp(nm, sym) == 0) {
-            void **slot = (void **)(load_bias + roff);
-            if (orig) *orig = *slot;
+        /* bounded compare: the name must terminate inside the module */
+        int k = 0, match = 0;
+        for (; k < 64 && sym[k]; k++)
+            if (nm + k >= (const char *)mod_end || nm[k] != sym[k]) break;
+        if (sym[k] == 0 && nm + k < (const char *)mod_end && nm[k] == 0) match = 1;
+        if (match) {
+            unsigned long slot_va = load_bias + roff;
+            if (slot_va < base || slot_va + 8 > mod_end) continue;
+            void **slot = (void **)slot_va;
+            if (orig) {
+                unsigned long v = (unsigned long)*slot;
+                /* fail closed: saved orig must look like a real code pointer -
+                   a garbage value here once ended in a blr to nowhere */
+                if (v < 0x10000UL || v > 0x7fffffffffffUL) return -1;
+                *orig = (void *)v;
+            }
             /* mprotect ONLY the pages holding the 8-byte slot (never a fixed
                0x3000 span: that froze neighboring .data to read-only and
                SIGSEGV'd the game at startup). Restore RW, not R: an RW GOT
