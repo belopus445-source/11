@@ -62,6 +62,7 @@ extern int   close(int);
 extern void  free(void *);
 extern void *malloc(unsigned long);
 extern int   mkdir(const char *, unsigned int);
+extern int   getaddrinfo(const char *, const char *, const void *, void **);
 
 /* log: bound via dlopen/dlsym handle (dlsym(0,...) semantics are shaky in
    this freestanding build), AND always appended to a file trail - a weak
@@ -192,14 +193,30 @@ static void add_item(int type, const char *label, int *ibool, float *fval,
 }
 
 /* ---- il2cpp discovery ---- */
-static unsigned long find_il2cpp_base(void) {
+/* /proc/self/maps easily exceeds 100KB in a Unity process - read it whole
+   into a HEAP buffer (bounded). the old 8-16KB stack buffers were not just
+   truncated: init_thread runs on a 4096-byte stack, so those buffers
+   overflowed into heap and the walk saw garbage (patched=0, il2cpp=0x0). */
+static long read_maps(char *buf, long cap) {
     int fd = open("/proc/self/maps", 0, 0);
-    if (fd < 0) return 0;
-    char buf[8192];
-    long n = read(fd, buf, sizeof(buf) - 1);
+    if (fd < 0) return -1;
+    long n = 0;
+    for (;;) {
+        long r = read(fd, buf + n, cap - 1 - n);
+        if (r <= 0) break;
+        n += r;
+        if (n >= cap - 1) break;
+    }
     close(fd);
-    if (n <= 0) return 0;
     buf[n] = 0;
+    return n;
+}
+
+static unsigned long find_il2cpp_base(void) {
+    char *buf = (char *)malloc(262144);
+    if (!buf) return 0;
+    long n = read_maps(buf, 262144);
+    if (n <= 0) { free(buf); return 0; }
     /* first line mentioning libil2cpp.so */
     for (long i = 0; i < n - 13; i++) {
         if (buf[i] == 'l' && !strncmp(buf + i, "libil2cpp.so", 12)) {
@@ -213,9 +230,11 @@ static unsigned long find_il2cpp_base(void) {
                 if (c >= '0' && c <= '9') base |= (unsigned long)(c - '0');
                 else if (c >= 'a' && c <= 'f') base |= (unsigned long)(c - 'a' + 10);
             }
+            free(buf);
             return base;
         }
     }
+    free(buf);
     return 0;
 }
 
@@ -228,6 +247,7 @@ extern int *__errno(void);
 static int (*o_connect)(int, const void *, unsigned int);
 static long (*o_sendto)(int, const void *, unsigned long, int, const void *, unsigned int);
 static long (*o_sendmsg)(int, const void *, int);
+static int (*o_getaddrinfo)(const char *, const char *, const void *, void **);
 
 static int net_blocked(const void *sa) {
     unsigned short fam;
@@ -249,37 +269,54 @@ static int net_blocked(const void *sa) {
 }
 
 static int net_logn;
+/* bounded trail of real targets - shows what the game reaches for */
+static void net_log(const char *kind, const void *sa, unsigned int len,
+                    long r, int saved_errno) {
+    if (!sa || net_logn >= 24) return;
+    unsigned short fam; xmemcpy(&fam, sa, 2);
+    if (fam != 2) return;                              /* AF_INET only */
+    unsigned char ip[4]; unsigned short po;
+    xmemcpy(ip, (const char *)sa + 4, 4);
+    xmemcpy(&po, (const char *)sa + 2, 2);
+    net_logn++;
+    LOGI("net: %s %u.%u.%u.%u:%u -> %ld/%d", kind,
+         ip[0], ip[1], ip[2], ip[3],
+         (unsigned)((po >> 8) | ((po & 0xff) << 8)), r, saved_errno);
+    (void)len;
+}
 static int h_connect(int fd, const void *sa, unsigned int len) {
     if (net_blocked(sa)) { *__errno() = 111; return -1; }   /* ECONNREFUSED */
     int r = o_connect ? o_connect(fd, sa, len) : -1;
-    /* bounded trail of real targets - shows what the game reaches for */
-    if (sa && net_logn < 24) {
-        unsigned short fam; xmemcpy(&fam, sa, 2);
-        if (fam == 2) {                          /* AF_INET */
-            unsigned char ip[4]; unsigned short po;
-            xmemcpy(ip, (const char *)sa + 4, 4);
-            xmemcpy(&po, (const char *)sa + 2, 2);
-            net_logn++;
-            LOGI("net: connect tcp %u.%u.%u.%u:%u -> %d/%d",
-                 ip[0], ip[1], ip[2], ip[3],
-                 (unsigned)((po >> 8) | ((po & 0xff) << 8)), r, r < 0 ? *__errno() : 0);
-        }
-    }
+    net_log("connect tcp", sa, len, r, r < 0 ? *__errno() : 0);
     return r;
 }
 static long h_sendto(int fd, const void *buf, unsigned long n, int fl,
                      const void *sa, unsigned int len) {
     if (net_blocked(sa)) { *__errno() = 1; return -1; }     /* EPERM */
-    return o_sendto ? o_sendto(fd, buf, n, fl, sa, len) : -1;
+    long r = o_sendto ? o_sendto(fd, buf, n, fl, sa, len) : -1;
+    net_log("sendto udp", sa, len, r, r < 0 ? *__errno() : 0);
+    return r;
 }
 static long h_sendmsg(int fd, const void *mh, int fl) {
+    const void *name = 0; unsigned int nlen = 0;
     if (mh) {
-        const void *name; unsigned int nlen;
         xmemcpy(&name, mh, 8);
         xmemcpy(&nlen, (const char *)mh + 8, 4);
         if (name && nlen >= 2 && net_blocked(name)) { *__errno() = 1; return -1; }
     }
-    return o_sendmsg ? o_sendmsg(fd, mh, fl) : -1;
+    long r = o_sendmsg ? o_sendmsg(fd, mh, fl) : -1;
+    net_log("sendmsg", name, nlen, r, r < 0 ? *__errno() : 0);
+    return r;
+}
+static int h_getaddrinfo(const char *node, const char *svc,
+                         const void *hints, void **res) {
+    int r = o_getaddrinfo ? o_getaddrinfo(node, svc, hints, res) : -2; /* EAI_NONAME */
+    if (net_logn < 24) {
+        net_logn++;
+        LOGI("net: getaddrinfo %s:%s -> %d",
+             node ? node : "?", svc ? svc : "?", r);
+    }
+    return r;
 }
 
 /* ---- time hook (speedhack): libc clock entrypoints via per-module GOT ---- */
@@ -421,6 +458,7 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
         }
         void **slot = (void **)slot_va;
         unsigned long v = (unsigned long)*slot;
+        if (v == (unsigned long)hook) continue;      /* already ours (rescan) */
         /* slot content must be a PLT stub from this module or resolved lib
            code (arm64 userspace lib space) - anything else is data we must
            not read as a function pointer */
@@ -446,6 +484,7 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
     return patched;
 }
 
+static void scan_patch_modules(void);
 static void install_time_hooks(void) {
     /* real libc originals via a libc dlopen handle, unconditional. FAIL
        CLOSED: no orig -> NO GOT patching at all (a hooked call with a null
@@ -458,19 +497,23 @@ static void install_time_hooks(void) {
     o_connect = (void *)dlsym(libc_h, "connect");
     o_sendto = (void *)dlsym(libc_h, "sendto");
     o_sendmsg = (void *)dlsym(libc_h, "sendmsg");
+    o_getaddrinfo = (void *)dlsym(libc_h, "getaddrinfo");
     if (!(o_clock_gettime && o_gettimeofday && o_time && o_connect
-          && o_sendto && o_sendmsg)) {
+          && o_sendto && o_sendmsg && o_getaddrinfo)) {
         LOGE("hooks: orig resolve incomplete - not patching (fail closed)");
         return;
     }
-    /* walk /proc/self/maps for loaded .so modules and patch each GOT */
-    int fd = open("/proc/self/maps", 0, 0);
-    if (fd < 0) return;
-    char buf[16384];
-    long n = read(fd, buf, sizeof(buf) - 1);
-    close(fd);
-    if (n <= 0) return;
-    buf[n] = 0;
+    scan_patch_modules();
+}
+
+/* idempotent: safe to call again later for modules loaded after boot
+   (libil2cpp.so is NOT loaded yet when the constructor runs) */
+static void scan_patch_modules(void) {
+    static int anchor_set;
+    char *buf = (char *)malloc(262144);
+    if (!buf) return;
+    long n = read_maps(buf, 262144);
+    if (n <= 0) { free(buf); return; }
     int patched = 0;
     long i = 0;
     int mods = 0;
@@ -508,18 +551,22 @@ static void install_time_hooks(void) {
                 patched += got_patch_module(start, "connect", (void *)h_connect) != 0;
                 patched += got_patch_module(start, "sendto", (void *)h_sendto) != 0;
                 patched += got_patch_module(start, "sendmsg", (void *)h_sendmsg) != 0;
+                patched += got_patch_module(start, "getaddrinfo", (void *)h_getaddrinfo) != 0;
             }
         }
     }
-    LOGI("hooks: patched=%d mods=%d orig clock=%s gettimeofday=%s time=%s connect=%s sendto=%s sendmsg=%s",
+    LOGI("hooks: patched=%d mods=%d orig clock=%s gettimeofday=%s time=%s connect=%s sendto=%s sendmsg=%s gai=%s",
          patched, mods, o_clock_gettime ? "OK" : "-", o_gettimeofday ? "OK" : "-",
          o_time ? "OK" : "-", o_connect ? "OK" : "-",
-         o_sendto ? "OK" : "-", o_sendmsg ? "OK" : "-");
-    if (o_clock_gettime) {
+         o_sendto ? "OK" : "-", o_sendmsg ? "OK" : "-",
+         o_getaddrinfo ? "OK" : "-");
+    if (o_clock_gettime && !anchor_set) {
         TS now;
         o_clock_gettime(1, &now);
         g_rns = g_vns = ts2ns(&now);
+        anchor_set = 1;
     }
+    free(buf);
 }
 
 /* ---- feature calls (fail closed; ptr resolved lazily from the runtime
@@ -773,7 +820,7 @@ static void render_launcher(ANativeWindow_Buffer *fb) {
 static void render_menu(ANativeWindow_Buffer *fb) {
     fill_rect(fb, 0, 0, fb->width, fb->height, 0xE0101214u);
     fill_rect(fb, 0, 0, fb->width, 36, C_ACCENT);
-    draw_str(fb, 8, 12, "olliE MENU - Gilla v16", 0xFF101010u);
+    draw_str(fb, 8, 12, "olliE MENU - Gilla v17", 0xFF101010u);
     /* tabs */
     const char *tabs[3] = { "FEATURES", "CONFIG", "ABOUT" };
     for (int t = 0; t < 3; t++) {
@@ -1001,8 +1048,23 @@ static void *udp_thread(void *arg) {
 /* ---- render thread ---- */
 static void *render_thread(void *arg) {
     (void)arg;
+    int tick = 0, rescans = 0;
     for (;;) {
         xsleep_ms(50);
+        /* late modules (libil2cpp!) and the il2cpp base itself arrive after
+           boot - rescan for up to ~10 min, bounded */
+        if (++tick >= 200 && rescans < 60) {
+            tick = 0;
+            rescans++;
+            scan_patch_modules();
+            if (!g.wire_ok) {
+                g.il2cpp_base = find_il2cpp_base();
+                if (g.il2cpp_base) {
+                    g.wire_ok = 1;
+                    LOGI("il2cpp base = 0x%lx (late)", g.il2cpp_base);
+                }
+            }
+        }
         lock();
         ANativeWindow *w = g.win;
         int vis = g.visible;
@@ -1148,7 +1210,7 @@ static void *init_thread(void *arg) {
     LOGI("modmenu: core up, waiting for ModActivity preload");
 
     /* threads */
-    void *t1 = malloc(4096), *t2 = malloc(4096);
+    void *t1 = malloc(65536), *t2 = malloc(65536);
     pthread_create(t1, 0, render_thread, 0);
     pthread_create(t2, 0, udp_thread, 0);
     LOGI("modmenu up");
@@ -1157,7 +1219,7 @@ static void *init_thread(void *arg) {
 
 static void boot_thread(void) {
     /* constructor entry: detach ourselves into a plain thread */
-    pthread_create(malloc(4096), 0, init_thread, 0);
+    pthread_create(malloc(65536), 0, init_thread, 0);
 }
 
 __attribute__((constructor)) static void modmenu_ctor(void) {

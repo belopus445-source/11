@@ -1,6 +1,6 @@
-#VER 10 olliE - verify DNS after manual fix
+#VER 11 olliE - v17 net trail: who the game dials
 @echo off
-echo ==== olliE relay output v10 - verify DNS after manual fix ====
+echo ==== olliE relay output v11 - verify DNS after manual fix ====
 adb shell "settings get global private_dns_mode"
 adb shell "settings get global private_dns_specifier"
 echo.
@@ -21,4 +21,4 @@ echo ---- screen ----
 adb shell screencap -p /sdcard/relay-screen-10.png
 adb pull /sdcard/relay-screen-10.png relay-screen-10.png
 echo.
-echo ==== v10 done - report to olliE, then launch the game ====
+echo ==== v11 done - report to olliE, then launch the game ====
