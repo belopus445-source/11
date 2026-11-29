@@ -82,10 +82,13 @@ rem then execute it as one script so pipes/quotes work like normal cmd
 del relay-run.tmp.cmd >nul 2>&1
 
 copy /y relay-out.txt "relay-out-v!VER!.txt" >nul 2>&1
+rem auto-push output to GitHub (relay-data branch) so olliE reads it directly
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0relay-push.ps1"
 echo(
 echo ============================================
 echo  DONE v!VER! - output saved to relay-out.txt
-echo  SEND relay-out.txt TO olliE NOW
+echo  if [push] printed OK - olliE reads it himself
+echo  otherwise SEND relay-out.txt TO olliE manually
 echo ============================================
 
 set "LASTVER=!VER!"
