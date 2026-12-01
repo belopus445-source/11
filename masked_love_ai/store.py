@@ -52,6 +52,20 @@ class Store:
                    text TEXT NOT NULL
                )"""
         )
+        # Key-value state: presence check-in, global pause, alerts.
+        self.conn.execute(
+            """CREATE TABLE IF NOT EXISTS meta (
+                   key TEXT PRIMARY KEY,
+                   value TEXT NOT NULL DEFAULT ''
+               )"""
+        )
+        # Goal lifecycle columns on chats (migration for older DBs).
+        cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(chats)").fetchall()}
+        for col, decl in (("goal_state", "TEXT NOT NULL DEFAULT 'none'"),
+                          ("goal_note", "TEXT NOT NULL DEFAULT ''"),
+                          ("goal_ts", "REAL NOT NULL DEFAULT 0")):
+            if col not in cols:
+                self.conn.execute(f"ALTER TABLE chats ADD COLUMN {col} {decl}")
         self.conn.commit()
 
     def close(self) -> None:
@@ -186,6 +200,50 @@ class Store:
                             "last_text": "", "awaiting": self.awaiting_reply(r["chat_id"])})
                 rows.append(row)
         return rows
+
+    # -- meta / presence / goal state ---------------------------------------
+    def get_meta(self, key: str, default: str = "") -> str:
+        cur = self.conn.execute("SELECT value FROM meta WHERE key = ?", (key,))
+        row = cur.fetchone()
+        return row["value"] if row else default
+
+    def set_meta(self, key: str, value: str) -> None:
+        self.conn.execute(
+            "INSERT INTO meta(key, value) VALUES (?, ?) "
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            (key, value),
+        )
+        self.conn.commit()
+
+    def set_checkin(self, ts: float | None = None) -> None:
+        self.set_meta("last_checkin", str(ts if ts is not None else time.time()))
+
+    def last_checkin(self) -> float | None:
+        raw = self.get_meta("last_checkin", "")
+        try:
+            return float(raw) if raw else None
+        except ValueError:
+            return None
+
+    def presence_active(self, interval_min: int) -> bool:
+        last = self.last_checkin()
+        if last is None:
+            return True
+        return (time.time() - last) <= interval_min * 60
+
+    def set_goal_state(self, chat_id: str, state: str, note: str = "", ts: float | None = None) -> None:
+        self.upsert_chat(chat_id)
+        self.conn.execute(
+            "UPDATE chats SET goal_state = ?, goal_note = ?, goal_ts = ?, updated_ts = ? "
+            "WHERE chat_id = ?",
+            (state, note, ts if ts is not None else time.time(), time.time(), chat_id),
+        )
+        self.conn.commit()
+
+    def pending_goal_chats(self) -> list[dict]:
+        cur = self.conn.execute(
+            "SELECT * FROM chats WHERE goal_state = 'achieved_pending' ORDER BY goal_ts ASC")
+        return [dict(r) for r in cur.fetchall()]
 
     # -- assistant reports --------------------------------------------------
     def add_report(self, text: str, chat_id: str = "", kind: str = "info") -> None:

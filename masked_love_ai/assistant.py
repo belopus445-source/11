@@ -14,6 +14,7 @@ import time
 from .config import Config
 from .local_ai import LocalAIClient, LocalAIError
 from .store import Store
+from .websearch import detect_search_intent, format_results, search
 
 log = logging.getLogger(__name__)
 
@@ -69,6 +70,13 @@ class Assistant:
     def ask(self, user_text: str) -> str:
         summary = summarize_chats(self.store)
         system = f"{ASSISTANT_SYSTEM}\n\nСводка по чатам сейчас:\n{summary}"
+        if self.cfg.bot.web_search and detect_search_intent(user_text):
+            results = search(user_text)
+            if results:
+                system += ("\n\nРезультаты поиска в интернете по запросу оператора "
+                           f"(ответь на их основе и укажи источник):\n{format_results(results)}")
+            else:
+                system += "\n\nПоиск в интернете по запросу оператора ничего не дал (возможно, нет сети)."
         convo = self.history[-6:]
         prompt_lines = [f"{'Оператор' if h['sender'] == 'user' else 'Ассистент'}: {h['text']}"
                         for h in convo]
@@ -81,3 +89,17 @@ class Assistant:
         self.history.append({"sender": "user", "text": user_text})
         self.history.append({"sender": "assistant", "text": answer})
         return answer
+
+
+def export_reports(store: Store, path, limit: int = 500) -> int:
+    """Write the report feed to a text file. Returns the number of lines."""
+    from pathlib import Path
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    reps = store.reports(limit=limit)
+    lines = []
+    for rep in reps:
+        stamp = time.strftime("%Y-%m-%d %H:%M", time.localtime(rep["ts"]))
+        lines.append(f"[{stamp}] ({rep['kind']}) {rep['text']}")
+    p.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    return len(lines)

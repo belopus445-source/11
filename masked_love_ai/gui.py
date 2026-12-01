@@ -13,19 +13,22 @@ from __future__ import annotations
 
 import queue
 import threading
+import time
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
-from .assistant import Assistant, summarize_chats
+from .assistant import Assistant, export_reports, summarize_chats
 from .browser_bot import MaskedLoveBrowser
 from .config import (DEFAULT_SELECTORS_PATH, Config, load_config,
                      resolve_app_path, save_config)
 from .demo import seed_demo_chats
+from .engine import apply_goal_action
 from .local_ai import PRESETS, LocalAIClient
 from .store import Store
 
 STATUS_RU = {"active": "активен", "blocked": "заблокировал(а)",
-             "refused": "отказ", "ignored": "удалён"}
+             "refused": "отказ", "ignored": "удалён",
+             "manual": "контроль у тебя"}
 
 
 def _state_ru(row: dict) -> str:
@@ -47,12 +50,25 @@ class App:
         root.geometry("980x640")
         self.cfg: Config = load_config()
         self.store = Store(resolve_app_path(self.cfg.bot.db_path))
+        if self.store.last_checkin() is None:
+            self.store.set_checkin()
         self.assistant = Assistant(self.cfg, self.store)
         self.queue: queue.Queue = queue.Queue()
         self.stop_event = threading.Event()
         self.bot_thread: threading.Thread | None = None
         self.pending: dict[int, dict] = {}
         self._pending_seq = 0
+
+        # Presence bar: check in every N minutes or all AIs stall.
+        top = ttk.Frame(root)
+        top.pack(fill="x", padx=6, pady=(6, 0))
+        self.presence_label = ttk.Label(top, text="")
+        self.presence_label.pack(side="left")
+        ttk.Button(top, text="Я тут ✅", command=self._checkin).pack(side="left", padx=6)
+        self.pause_btn = ttk.Button(top, text="⏸ Пауза всем ИИ", command=self._toggle_pause)
+        self.pause_btn.pack(side="left")
+        self.stats_label = ttk.Label(top, text="")
+        self.stats_label.pack(side="right")
 
         nb = ttk.Notebook(root)
         nb.pack(fill="both", expand=True, padx=6, pady=6)
@@ -125,6 +141,12 @@ class App:
                 self.tree.selection_set(sel)
             except Exception:
                 pass
+        served = sum(1 for r in rows if r["enabled"] and r["status"] == "active")
+        need = sum(1 for r in rows if r.get("last_sender") == "them" and r["status"] == "active")
+        goals = len(self.store.pending_goal_chats())
+        self.stats_label.configure(
+            text=f"Чатов: {len(rows)} · обслуживается: {served} · ждут ответа: {need} · целей достигнуто: {goals}")
+        self._refresh_goals()
 
     def _selected_chat(self) -> str | None:
         sel = self.tree.selection()
@@ -160,6 +182,20 @@ class App:
         self.assistant_entry.bind("<Return>", lambda _e: self._assistant_send())
         ttk.Button(bar, text="Спросить", command=self._assistant_send).pack(side="left", padx=3)
         ttk.Button(bar, text="Отчёт по всем чатам", command=self._assistant_report).pack(side="left")
+        ttk.Button(bar, text="Экспорт отчётов", command=self._export_reports).pack(side="left", padx=3)
+        ttk.Label(f, text="🎯 Достигнутые цели — ждут твоего решения "
+                          "(без ответа за 3 мин ИИ начнёт затягивать разговор и цель выполнять не будет):",
+                  wraplength=940).pack(anchor="w", padx=4, pady=(8, 0))
+        self.goal_list = tk.Listbox(f, height=3)
+        self.goal_list.pack(fill="x", padx=4)
+        bar2 = ttk.Frame(f)
+        bar2.pack(fill="x", padx=4, pady=2)
+        ttk.Button(bar2, text="🚫 Заблокировать человека",
+                   command=lambda: self._goal_action("block")).pack(side="left")
+        ttk.Button(bar2, text="👤 Взять контроль себе",
+                   command=lambda: self._goal_action("take_control")).pack(side="left", padx=3)
+        ttk.Button(bar2, text="▶ Продолжать разговор",
+                   command=lambda: self._goal_action("continue")).pack(side="left")
 
     def _assistant_append(self, who: str, text: str) -> None:
         self.assistant_text.configure(state="normal")
@@ -169,6 +205,71 @@ class App:
 
     def _assistant_report(self) -> None:
         self._assistant_append("Отчёт по всем чатам", summarize_chats(self.store))
+
+    def _export_reports(self) -> None:
+        default = str(self.store.db_path.parent / "reports_export.txt")
+        path = filedialog.asksaveasfilename(
+            title="Экспорт отчётов", defaultextension=".txt",
+            initialfile="reports_export.txt", filetypes=[("Text", "*.txt")])
+        if not path:
+            return
+        count = export_reports(self.store, path)
+        self._assistant_append("Отчёт", f"Экспортировано событий: {count} → {path}")
+
+    # ------------------------------------------------------------- presence
+    def _checkin(self) -> None:
+        was_overdue = not self.store.presence_active(self.cfg.bot.presence_interval_min)
+        self.store.set_checkin()
+        if was_overdue:
+            self.store.add_report("Ты нажал «Я тут» — все ИИ снова выполняют цель.", kind="presence")
+            self._assistant_append("Отчёт", "Ты вернулся — все ИИ снова выполняют цель.")
+        self._update_presence()
+
+    def _toggle_pause(self) -> None:
+        paused = self.store.get_meta("bot_paused", "0") == "1"
+        self.store.set_meta("bot_paused", "0" if paused else "1")
+        self.pause_btn.configure(text="▶ Снять паузу" if not paused else "⏸ Пауза всем ИИ")
+        self._log("Бот поставлен на паузу по всем чатам." if not paused else "Пауза снята.")
+
+    def _update_presence(self) -> None:
+        last = self.store.last_checkin()
+        interval = self.cfg.bot.presence_interval_min * 60
+        if last is None:
+            self.presence_label.configure(text="Присутствие: нет данных")
+            return
+        left = interval - (time.time() - last)
+        paused = self.store.get_meta("bot_paused", "0") == "1"
+        if paused:
+            mode = "⏸ ПАУЗА всем ИИ"
+        elif left <= 0:
+            mode = "🐌 Режим затягивания (цель на паузе) — нажми «Я тут»"
+        else:
+            mode = f"🎯 Выполняю цель · до отметки «я тут»: {int(left // 60)} мин"
+        self.presence_label.configure(text=mode)
+
+    # ------------------------------------------------------------- goal actions
+    def _refresh_goals(self) -> None:
+        try:
+            pending = self.store.pending_goal_chats()
+        except Exception:
+            return
+        self.goal_list.delete(0, "end")
+        for row in pending:
+            self.goal_list.insert("end", f"{row['chat_id']}: {row['goal_note']}")
+        if pending:
+            self.goal_list.selection_set(0)
+
+    def _goal_action(self, action: str) -> None:
+        sel = self.goal_list.curselection()
+        if not sel:
+            messagebox.showinfo("Цель", "Сначала выбери чат в списке достигнутых целей.")
+            return
+        chat_id = self.store.pending_goal_chats()[sel[0]]["chat_id"]
+        text = apply_goal_action(self.store, chat_id, action)
+        self._assistant_append("Отчёт", text)
+        self._log(text)
+        self._refresh_goals()
+        self.refresh_chats()
 
     def _assistant_send(self) -> None:
         text = self.assistant_entry.get().strip()
@@ -237,6 +338,14 @@ class App:
         self.f_max_chars = entry(str(cfg.goal.max_reply_chars), width=10)
         label("Ответов в час (лимит)")
         self.f_max_hour = entry(str(cfg.bot.max_replies_per_hour), width=10)
+        label("Отметка «я тут» каждые (мин)")
+        self.f_presence = entry(str(cfg.bot.presence_interval_min), width=10)
+        label("Минут на реакцию по цели")
+        self.f_goal_timeout = entry(str(cfg.bot.goal_timeout_min), width=10)
+        self.f_web = tk.BooleanVar(value=cfg.bot.web_search)
+        ttk.Checkbutton(f, text="Разрешить ИИ поиск в интернете",
+                        variable=self.f_web).grid(row=row, column=1, sticky="w", padx=4, pady=2)
+        row += 1
         self.f_auto = tk.BooleanVar(value=cfg.bot.auto_send)
         ttk.Checkbutton(f, text="Авто-отправка ответов (без подтверждения черновиков)",
                         variable=self.f_auto).grid(row=row, column=1, sticky="w", padx=4, pady=2)
@@ -273,8 +382,11 @@ class App:
         try:
             cfg.goal.max_reply_chars = max(20, int(self.f_max_chars.get()))
             cfg.bot.max_replies_per_hour = max(1, int(self.f_max_hour.get()))
+            cfg.bot.presence_interval_min = max(1, int(self.f_presence.get()))
+            cfg.bot.goal_timeout_min = max(1, int(self.f_goal_timeout.get()))
         except ValueError:
             pass
+        cfg.bot.web_search = bool(self.f_web.get())
         cfg.bot.auto_send = bool(self.f_auto.get())
         return cfg
 
@@ -415,6 +527,8 @@ class App:
                     _k, _cid, text = msg[1], msg[2], msg[3]
                     self._log(text)
                     self._assistant_append("Отчёт", text)
+                    if _k == "goal":
+                        messagebox.showinfo("🎯 Цель достигнута", text)
                     self.refresh_chats()
                 elif kind == "draft":
                     self._refresh_drafts()
@@ -433,6 +547,7 @@ class App:
                     self.refresh_chats()
         except queue.Empty:
             pass
+        self._update_presence()
         self.root.after(200, self._poll_queue)
 
     def _on_close(self) -> None:

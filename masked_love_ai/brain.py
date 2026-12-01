@@ -40,7 +40,83 @@ def detect_dead_chat(text: str) -> str | None:
     return None
 
 
-def build_system_prompt(goal: GoalConfig) -> str:
+PHOTO_REQUEST_PHRASES = (
+    "скинь фото", "пришли фото", "покажи фото", "кинь фото", "брось фото",
+    "скинь фотку", "пришли фотку", "скинь себя", "твоё фото", "твое фото",
+    "фото есть", "есть фото", "send photo", "send a photo", "your photo",
+    "pic?", "pics",
+)
+
+# What the site shows instead of a real photo/voice message.
+MEDIA_MARKERS = (
+    "[фото]", "[photo]", "[изображение]", "[image]", "[аудио]", "[audio]",
+    "[голосовое", "голосовое сообщение", "voice message", "[voice",
+    "📷", "🎙", "🎤", "изображение недоступно", "вложение недоступно",
+)
+
+PHOTO_REPLY = ("Ой, я бы скинула, но у меня тут фото не отправляются 😅 "
+               "У тебя есть премиум? С премиумом вроде можно фотками обмениваться")
+MEDIA_REPLY = ("Ой, у меня что-то не грузит совсем 😅 Интернет плохой. "
+               "Напиши текстом, ладно?")
+
+
+def detect_photo_request(text: str) -> bool:
+    low = (text or "").lower()
+    return any(p in low for p in PHOTO_REQUEST_PHRASES)
+
+
+def detect_media_message(text: str) -> bool:
+    low = (text or "").lower().strip()
+    return any(m in low for m in MEDIA_MARKERS)
+
+
+def detect_suspicious(text: str) -> tuple[str, str] | None:
+    """(severity, reason) for chats the supervisor should review."""
+    low = (text or "").lower()
+    if re.search(r"мне\s*(1[0-7]|[1-9])\b", low) or "несовершеннолет" in low:
+        return ("high", "собеседник может быть несовершеннолетним")
+    for phrase in ("переведи деньги", "скинь деньги", "нужны деньги",
+                   "предоплат", "крипт", "bitcoin", "инвестируй",
+                   "гарантированный доход", "заработок без вложений"):
+        if phrase in low:
+            return ("high", f"похоже на финансовую схему: «{phrase}»")
+    for phrase in ("убью", "узнаю твой адрес", "я тебя найду"):
+        if phrase in low:
+            return ("high", f"угрозы: «{phrase}»")
+    for phrase in ("http://", "https://", "t.me/", "скинь телефон",
+                   "номер телефона", "твой адрес", "приезжай ко мне",
+                   "давай встретимся сегодня", "встретимся сегодня"):
+        if phrase in low:
+            return ("medium", f"подозрительный запрос: «{phrase}»")
+    return None
+
+
+def goal_stage_instruction(exchanges: int) -> str:
+    """Smooth, gradual goal pursuit — never push the goal immediately."""
+    if exchanges <= 1:
+        return ("Этап разговора 1 (знакомство): просто общайся и узнавай человека. "
+                "К цели пока НЕ двигайся вообще.")
+    if exchanges <= 4:
+        return ("Этап разговора 2: лёгкое сближение. Допустимы мягкие намёки по теме цели, "
+                "без давления и без прямых предложений.")
+    return ("Этап разговора 3: можно мягко двигаться к цели, но одним маленьким шагом "
+            "за ответ, без настойчивости.")
+
+
+GOAL_MARKER_RE = re.compile(r"\[\[GOAL_ACHIEVED:\s*(.*?)\]\]", re.IGNORECASE | re.DOTALL)
+
+
+def extract_goal_marker(text: str) -> tuple[str, str | None]:
+    """Split a raw reply into (clean reply, goal-achievement note or None)."""
+    match = GOAL_MARKER_RE.search(text or "")
+    if not match:
+        return text, None
+    note = match.group(1).strip()
+    clean = GOAL_MARKER_RE.sub("", text).strip()
+    return clean, (note or "цель достигнута")
+
+
+def build_system_prompt(goal: GoalConfig, mode: str = "goal", exchanges: int = 0) -> str:
     lang_line = (
         "Отвечай на том же языке, на котором пишет собеседник."
         if goal.language == "auto"
@@ -59,6 +135,19 @@ def build_system_prompt(goal: GoalConfig) -> str:
         f"Тон: {goal.tone.strip()}",
         lang_line,
     ]
+    if mode == "stall":
+        parts.append(
+            "РЕЖИМ ЗАТЯГИВАНИЯ РАЗГОВОРА: цель сейчас на паузе. НЕ двигайся к цели, "
+            "ничего не предлагай и не закрывай договорённости. Просто поддерживай "
+            "лёгкий приятный разговор: отвечай, спрашивай мелочи, тяни время."
+        )
+    else:
+        parts.append(goal_stage_instruction(exchanges))
+        parts.append(
+            "Если (и только если) цель в этом ответе полностью достигнута, добавь в самый "
+            "конец служебную метку [[GOAL_ACHIEVED: коротко, что именно произошло]]. "
+            "Метка служебная, собеседнику она не показывается."
+        )
     if goal.interests.strip():
         parts.append(f"Интересы для разговора: {goal.interests.strip()}")
     parts += [
@@ -109,13 +198,26 @@ def is_stop_message(text: str) -> bool:
     return any(w in low for w in STOP_WORDS)
 
 
+def generate_reply_full(client: LocalAIClient, goal: GoalConfig,
+                        history: list[dict], incoming: str,
+                        mode: str = "goal", search_context: str = "") -> tuple[str, str | None]:
+    """Generate a reply. Returns (reply, goal-achievement note or None)."""
+    exchanges = sum(1 for h in history if h.get("sender") == "them")
+    system = build_system_prompt(goal, mode=mode, exchanges=exchanges)
+    user = build_user_prompt(history, incoming)
+    if search_context.strip():
+        user += ("\n\nСвежие результаты поиска в интернете (используй, если релевантно, "
+                 f"но отвечай своими словами):\n{search_context.strip()}")
+    raw = client.chat(system, user)
+    clean_raw, note = extract_goal_marker(raw)
+    return clean_reply(clean_raw, goal.max_reply_chars), note
+
+
 def generate_reply(client: LocalAIClient, goal: GoalConfig,
                    history: list[dict], incoming: str) -> str:
     """Generate a reply; raises LocalAIError if the local AI is unavailable."""
-    system = build_system_prompt(goal)
-    user = build_user_prompt(history, incoming)
-    raw = client.chat(system, user)
-    return clean_reply(raw, goal.max_reply_chars)
+    reply, _note = generate_reply_full(client, goal, history, incoming)
+    return reply
 
 
 FALLBACK_TEMPLATES = [

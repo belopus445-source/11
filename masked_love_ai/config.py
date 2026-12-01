@@ -113,6 +113,15 @@ class BotConfig:
     # True = send automatically. Enable only consciously.
     auto_send: bool = False
     headless: bool = False
+    # Presence: the operator confirms "I'm here" every N minutes.
+    # If overdue, all AIs switch to stall mode (chat, but no goal pursuit)
+    # until the operator checks in again.
+    presence_interval_min: int = 25
+    # After the main AI confirms a goal achievement, the operator has
+    # this many minutes to react; then that chat switches to stalling.
+    goal_timeout_min: int = 3
+    # Let the AIs search the web (DuckDuckGo) for factual questions.
+    web_search: bool = True
     user_data_dir: str = "data/browser_profile"
     db_path: str = "data/history.db"
     debug_dir: str = "data/debug"
@@ -157,6 +166,10 @@ class Config:
             errors.append("bot.poll_interval_sec: minimum 5 sec (anti-spam)")
         if self.bot.max_replies_per_hour < 1:
             errors.append("bot.max_replies_per_hour: must be >= 1")
+        if self.bot.presence_interval_min < 1:
+            errors.append("bot.presence_interval_min: must be >= 1")
+        if self.bot.goal_timeout_min < 1:
+            errors.append("bot.goal_timeout_min: must be >= 1")
         if self.goal.max_reply_chars < 20:
             errors.append("goal.max_reply_chars: minimum 20")
         return errors

@@ -6,11 +6,15 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from masked_love_ai.assistant import summarize_chats
+from masked_love_ai.assistant import export_reports, summarize_chats
 from masked_love_ai.brain import (build_system_prompt, clean_reply,
-                                  detect_dead_chat, is_stop_message)
+                                  detect_dead_chat, detect_media_message,
+                                  detect_photo_request, detect_suspicious,
+                                  generate_reply_full, is_stop_message)
 from masked_love_ai.config import APP_DIR, Config, GoalConfig, resolve_app_path
-from masked_love_ai.engine import BotEngine
+from masked_love_ai.engine import BotEngine, apply_goal_action
+from masked_love_ai.supervisor import Supervisor
+from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
 from masked_love_ai.local_ai import PRESETS, LocalAIClient, LocalAIError
 from masked_love_ai.store import Store
 
@@ -229,6 +233,166 @@ class TestEngine(unittest.TestCase):
             self.assertEqual(store.get_chat("c2")["status"], "refused")
             self.assertEqual(browser.deleted, ["c2"])
             self.assertTrue(store.reports(limit=10))
+            store.close()
+
+
+class TestNewFeatures(unittest.TestCase):
+    def test_photo_media_suspicious_detection(self):
+        self.assertTrue(detect_photo_request("Привет, скинь фото"))
+        self.assertTrue(detect_media_message("[фото]"))
+        self.assertTrue(detect_media_message("🎙 голосовое сообщение"))
+        self.assertFalse(detect_media_message("привет, как дела"))
+        sev, _reason = detect_suspicious("мне 16, а тебе?")
+        self.assertEqual(sev, "high")
+        sev2, _r2 = detect_suspicious("скинь телефон")
+        self.assertEqual(sev2, "medium")
+        self.assertIsNone(detect_suspicious("люблю гулять в парке"))
+
+    def test_stall_prompt_and_goal_marker(self):
+        cfg = GoalConfig()
+        self.assertIn("затягивания", build_system_prompt(cfg, mode="stall").lower())
+        self.assertIn("этап разговора 1", build_system_prompt(cfg, exchanges=0).lower())
+
+        class MarkerClient:
+            def chat(self, system, user):
+                return "Хорошо, давай! [[GOAL_ACHIEVED: согласилась общаться дальше]]"
+        reply, note = generate_reply_full(MarkerClient(), cfg, [], "давай")
+        self.assertNotIn("GOAL_ACHIEVED", reply)
+        self.assertEqual(note, "согласилась общаться дальше")
+
+    def test_supervisor_fallbacks(self):
+        class DeadClient:
+            def chat(self, system, user):
+                raise LocalAIError("offline")
+        sup = Supervisor(DeadClient(), "цель")
+        ok, _ = sup.validate_goal("c", [{"sender": "them", "text": "да, давай"}], "доклад")
+        self.assertTrue(ok)
+        ok2, _ = sup.validate_goal("c", [{"sender": "them", "text": "не знаю"}], "доклад")
+        self.assertFalse(ok2)
+        block, _ = sup.review_suspicion("c", "текст", "high", "причина")
+        self.assertTrue(block)
+        block2, _ = sup.review_suspicion("c", "текст", "medium", "причина")
+        self.assertFalse(block2)
+
+    def test_websearch_parse_and_intent(self):
+        html_doc = ('<div class="result results_links"><h2 class="result__title">'
+                    '<a class="result__a" href="https://example.com/a">Заголовок A</a></h2>'
+                    '<a class="result__snippet">Сниппет A</a></div>'
+                    '<div class="result results_links"><h2 class="result__title">'
+                    '<a class="result__a" href="https://example.com/b">Заголовок B</a></h2>'
+                    '<a class="result__snippet">Сниппет B</a></div>')
+        results = parse_duckduckgo(html_doc)
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results[0]["title"], "Заголовок A")
+        self.assertTrue(detect_search_intent("поищи погоду на завтра"))
+        self.assertFalse(detect_search_intent("как дела?"))
+
+    def test_presence_goal_state_and_actions(self):
+        import time as _time
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            self.assertTrue(store.presence_active(25))  # no checkin yet -> active
+            store.set_checkin(_time.time() - 26 * 60)
+            self.assertFalse(store.presence_active(25))
+            store.set_checkin()
+            self.assertTrue(store.presence_active(25))
+            store.upsert_chat("c9")
+            store.set_goal_state("c9", "achieved_pending", "договорились")
+            self.assertEqual(len(store.pending_goal_chats()), 1)
+            apply_goal_action(store, "c9", "take_control")
+            self.assertEqual(store.get_chat("c9")["status"], "manual")
+            apply_goal_action(store, "c9", "continue")
+            self.assertEqual(store.get_chat("c9")["status"], "active")
+            self.assertEqual(store.pending_goal_chats(), [])
+            count = export_reports(store, Path(td) / "rep.txt")
+            self.assertGreaterEqual(count, 2)
+            store.close()
+
+
+class SmartClient:
+    """Chat AI + supervisor in one fake."""
+
+    def __init__(self):
+        self.last_system = ""
+        self.systems = []
+
+    def chat(self, system, user):
+        self.last_system = system
+        self.systems.append(system)
+        if "супервизор" in system:
+            if "подозрительн" in system:
+                return "МОЖНО\nвыглядит безопасно"
+            return "ДА\nцель подтверждена перепиской"
+        return "Договорились! [[GOAL_ACHIEVED: собеседник согласился]]"
+
+
+class TestEngineGoals(unittest.TestCase):
+    def _engine(self, td, browser, client, cfg=None):
+        store = Store(Path(td) / "h.db")
+        cfg = cfg or Config()
+        cfg.bot.auto_send = True
+        return BotEngine(cfg, store, browser, client), store
+
+    def test_goal_validated_and_pending(self):
+        with tempfile.TemporaryDirectory() as td:
+            browser = FakeBrowser([{"chat_id": "c1", "title": "A"}],
+                                  {"c1": [{"sender": "them", "text": "Привет"}]})
+            engine, store = self._engine(td, browser, SmartClient())
+            engine.poll_once()
+            self.assertEqual(browser.sent[0][1], "Договорились!")  # marker stripped
+            self.assertEqual(store.get_chat("c1")["goal_state"], "achieved_pending")
+            self.assertTrue(any(r["kind"] == "goal" for r in store.reports()))
+            store.close()
+
+    def test_goal_timeout_switches_to_stall(self):
+        import time as _time
+        with tempfile.TemporaryDirectory() as td:
+            browser = FakeBrowser([], {})
+            engine, store = self._engine(td, browser, SmartClient())
+            store.upsert_chat("c1")
+            store.set_goal_state("c1", "achieved_pending", "старая цель",
+                                 ts=_time.time() - 10 * 60)
+            engine.poll_once()
+            self.assertEqual(store.get_chat("c1")["goal_state"], "stall")
+            store.close()
+
+    def test_presence_overdue_means_stall_mode(self):
+        import time as _time
+        with tempfile.TemporaryDirectory() as td:
+            client = SmartClient()
+            browser = FakeBrowser([{"chat_id": "c1", "title": "A"}],
+                                  {"c1": [{"sender": "them", "text": "Привет"}]})
+            engine, store = self._engine(td, browser, client)
+            store.set_checkin(_time.time() - 26 * 60)
+            engine.poll_once()
+            self.assertIn("затягивания", "\n".join(client.systems).lower())
+            self.assertEqual(len(browser.sent), 1)  # dialogue continues, goal paused
+            store.close()
+
+    def test_photo_and_media_replies(self):
+        with tempfile.TemporaryDirectory() as td:
+            browser = FakeBrowser(
+                [{"chat_id": "c1", "title": "A"}, {"chat_id": "c2", "title": "B"}],
+                {"c1": [{"sender": "them", "text": "скинь фото"}],
+                 "c2": [{"sender": "them", "text": "[фото]"}]})
+            engine, store = self._engine(td, browser, SmartClient())
+            engine.poll_once()
+            sent = dict(browser.sent)
+            self.assertIn("премиум", sent["c1"])
+            self.assertIn("не грузит", sent["c2"])
+            store.close()
+
+    def test_suspicious_high_blocks_offline(self):
+        class DeadClient:
+            def chat(self, system, user):
+                raise LocalAIError("offline")
+        with tempfile.TemporaryDirectory() as td:
+            browser = FakeBrowser([{"chat_id": "c1", "title": "A"}],
+                                  {"c1": [{"sender": "them", "text": "мне 16 лет"}]})
+            engine, store = self._engine(td, browser, DeadClient())
+            engine.poll_once()
+            self.assertEqual(browser.sent, [])
+            self.assertEqual(store.get_chat("c1")["status"], "blocked")
             store.close()
 
 
