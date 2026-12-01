@@ -31,6 +31,27 @@ class Store:
         self.conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_chat_ts ON messages(chat_id, ts)"
         )
+        # Chat registry: which chats the bot serves + lifecycle status.
+        # status: active | blocked | refused | ignored
+        self.conn.execute(
+            """CREATE TABLE IF NOT EXISTS chats (
+                   chat_id TEXT PRIMARY KEY,
+                   title TEXT NOT NULL DEFAULT '',
+                   enabled INTEGER NOT NULL DEFAULT 1,
+                   status TEXT NOT NULL DEFAULT 'active',
+                   updated_ts REAL NOT NULL DEFAULT 0
+               )"""
+        )
+        # Assistant report feed (the "reporting" chat in the GUI).
+        self.conn.execute(
+            """CREATE TABLE IF NOT EXISTS reports (
+                   id INTEGER PRIMARY KEY AUTOINCREMENT,
+                   ts REAL NOT NULL,
+                   chat_id TEXT NOT NULL DEFAULT '',
+                   kind TEXT NOT NULL DEFAULT 'info',
+                   text TEXT NOT NULL
+               )"""
+        )
         self.conn.commit()
 
     def close(self) -> None:
@@ -81,3 +102,104 @@ class Store:
         )
         row = cur.fetchone()
         return int(row["c"]) if row else 0
+
+    # -- chat registry ------------------------------------------------------
+    def upsert_chat(self, chat_id: str, title: str = "") -> None:
+        self.conn.execute(
+            "INSERT INTO chats(chat_id, title, updated_ts) VALUES (?, ?, ?) "
+            "ON CONFLICT(chat_id) DO UPDATE SET "
+            "title = CASE WHEN excluded.title != '' THEN excluded.title ELSE chats.title END, "
+            "updated_ts = excluded.updated_ts",
+            (chat_id, title[:80], time.time()),
+        )
+        self.conn.commit()
+
+    def get_chat(self, chat_id: str) -> dict | None:
+        cur = self.conn.execute("SELECT * FROM chats WHERE chat_id = ?", (chat_id,))
+        row = cur.fetchone()
+        return dict(row) if row else None
+
+    def set_enabled(self, chat_id: str, enabled: bool) -> None:
+        self.upsert_chat(chat_id)
+        self.conn.execute(
+            "UPDATE chats SET enabled = ?, updated_ts = ? WHERE chat_id = ?",
+            (int(enabled), time.time(), chat_id),
+        )
+        self.conn.commit()
+
+    def set_status(self, chat_id: str, status: str) -> None:
+        self.upsert_chat(chat_id)
+        enabled = 0 if status in ("blocked", "refused", "ignored") else 1
+        self.conn.execute(
+            "UPDATE chats SET status = ?, enabled = ?, updated_ts = ? WHERE chat_id = ?",
+            (status, enabled, time.time(), chat_id),
+        )
+        self.conn.commit()
+
+    def last_sender(self, chat_id: str) -> str | None:
+        cur = self.conn.execute(
+            "SELECT sender FROM messages WHERE chat_id = ? ORDER BY ts DESC, id DESC LIMIT 1",
+            (chat_id,),
+        )
+        row = cur.fetchone()
+        return row["sender"] if row else None
+
+    def awaiting_reply(self, chat_id: str) -> bool:
+        """True when we wrote last and the person has not answered yet."""
+        return self.last_sender(chat_id) == "me"
+
+    def can_reply(self, chat_id: str) -> bool:
+        """Serve only enabled, active chats where the last word is theirs.
+
+        This is the 'write only to those who wrote first or answered me'
+        rule: never initiate and never double-text while waiting.
+        """
+        chat = self.get_chat(chat_id)
+        if chat is not None:
+            if not chat["enabled"] or chat["status"] != "active":
+                return False
+        return self.last_sender(chat_id) == "them"
+
+    def list_chat_rows(self) -> list[dict]:
+        """All known chats with last message + state, for the GUI table."""
+        cur = self.conn.execute("SELECT * FROM chats ORDER BY updated_ts DESC")
+        rows: list[dict] = []
+        for r in cur.fetchall():
+            row = dict(r)
+            last = self.conn.execute(
+                "SELECT sender, text, ts FROM messages WHERE chat_id = ? "
+                "ORDER BY ts DESC, id DESC LIMIT 1",
+                (row["chat_id"],),
+            ).fetchone()
+            row["last_sender"] = last["sender"] if last else None
+            row["last_text"] = (last["text"][:60] if last else "")
+            row["awaiting"] = bool(last and last["sender"] == "me")
+            rows.append(row)
+        # Chats seen in messages but not yet registered.
+        known = {r["chat_id"] for r in rows}
+        cur2 = self.conn.execute("SELECT DISTINCT chat_id FROM messages")
+        for r in cur2.fetchall():
+            if r["chat_id"] not in known:
+                self.upsert_chat(r["chat_id"])
+                row = self.get_chat(r["chat_id"]) or {"chat_id": r["chat_id"]}
+                row.update({"last_sender": self.last_sender(r["chat_id"]),
+                            "last_text": "", "awaiting": self.awaiting_reply(r["chat_id"])})
+                rows.append(row)
+        return rows
+
+    # -- assistant reports --------------------------------------------------
+    def add_report(self, text: str, chat_id: str = "", kind: str = "info") -> None:
+        self.conn.execute(
+            "INSERT INTO reports(ts, chat_id, kind, text) VALUES (?, ?, ?, ?)",
+            (time.time(), chat_id, kind, text),
+        )
+        self.conn.commit()
+
+    def reports(self, limit: int = 100) -> list[dict]:
+        cur = self.conn.execute(
+            "SELECT ts, chat_id, kind, text FROM reports ORDER BY id DESC LIMIT ?",
+            (limit,),
+        )
+        rows = [dict(r) for r in cur.fetchall()]
+        rows.reverse()
+        return rows

@@ -205,6 +205,37 @@ class MaskedLoveBrowser:
             box.press("Enter")
         self._page.wait_for_timeout(random.randint(800, 1600))
 
+    def has_blocked_notice(self) -> bool:
+        """True if the open chat shows a 'you are blocked' style notice."""
+        if _first_locator(self._page, self.selectors.get("blocked_notice", [])) is not None:
+            return True
+        try:
+            text = (self._page.inner_text("body") or "").lower()
+        except Exception:
+            return False
+        from .brain import BLOCKED_PHRASES
+        return any(p in text for p in BLOCKED_PHRASES)
+
+    def delete_current_chat(self) -> bool:
+        """Try to delete the open chat via configured selectors.
+
+        Returns False when the site exposes no delete button we know of —
+        the caller then only removes the chat from the local service list.
+        """
+        btn = _first_locator(self._page, self.selectors.get("delete_chat_button", []))
+        if btn is None:
+            return False
+        try:
+            btn.click()
+            self._page.wait_for_timeout(random.randint(500, 900))
+            confirm = _first_locator(self._page, self.selectors.get("delete_confirm_button", []))
+            if confirm is not None:
+                confirm.click()
+                self._page.wait_for_timeout(random.randint(500, 900))
+            return True
+        except Exception:
+            return False
+
     def calibrate(self) -> None:
         """Open the site and dump HTML so selectors can be tuned."""
         self.open_site()

@@ -40,6 +40,7 @@ def cmd_setup(_args) -> int:
     cfg.ai.model = _ask("Модель", cfg.ai.model)
     print("\nЦель ИИ — что должен делать ассистент в переписке:")
     cfg.goal.goal = _ask("Цель", cfg.goal.goal)
+    cfg.goal.prompt = _ask("Промт (роль и поведение ИИ)", cfg.goal.prompt)
     cfg.goal.persona = _ask("Персона (кто ты в переписке)", cfg.goal.persona)
     cfg.goal.tone = _ask("Тон", cfg.goal.tone)
     cfg.goal.language = _ask("Язык ответов (auto или ru/en/...)", cfg.goal.language)
@@ -165,65 +166,38 @@ def cmd_run(args) -> int:
         print("[AI] Локальный ИИ недоступен. Бот будет использовать шаблонные ответы.")
         print("     Запусти сервер ИИ или проверь config.json (python main.py check-ai)")
 
+    from .engine import BotEngine
     store = Store(resolve_app_path(cfg.bot.db_path))
     browser = MaskedLoveBrowser(cfg.bot, DEFAULT_SELECTORS_PATH)
     print(f"[Цель ИИ] {cfg.goal.goal}")
     print(f"[Режим] {'АВТО-ОТПРАВКА' if cfg.bot.auto_send else 'черновики + подтверждение'}")
     print("[Стоп] Ctrl+C\n")
+    engine = BotEngine(cfg, store, browser, client, approve=_approve,
+                       on_event=lambda kind, cid, text: print(f"[{kind}] {text}"))
     try:
-        browser.start()
-        browser.open_site()
-        browser.wait_for_login()
-        while True:
-            if browser._check_captcha():
-                print("Капча/проверка — решаю вручную не могу, жду тебя в браузере...")
-                time.sleep(10)
-                continue
-            chats = browser.list_chats()
-            if not chats:
-                browser.dump_debug("chat list empty")
-                print("Список чатов не найден — проверь selectors.json (python main.py calibrate)")
-            for chat in chats:
-                chat_id = chat["chat_id"]
-                if store.replies_last_hour() >= cfg.bot.max_replies_per_hour:
-                    print(f"Достигнут лимит {cfg.bot.max_replies_per_hour} ответов/час, пауза 60с")
-                    time.sleep(60)
-                if time.time() - store.last_reply_ts(chat_id) < cfg.bot.min_reply_interval_sec:
-                    continue
-                browser.open_chat(chat)
-                for msg in browser.read_messages():
-                    if msg["sender"] != "them":
-                        store.record(chat_id, "me", msg["text"], replied=True)
-                        continue
-                    if store.seen(chat_id, "them", msg["text"]):
-                        continue
-                    store.record(chat_id, "them", msg["text"])
-                    if is_stop_message(msg["text"]):
-                        print(f"[{chat_id}] «стоп» — не отвечаю")
-                        continue
-                    history = store.history(chat_id)
-                    try:
-                        draft = generate_reply(client, cfg.goal, history, msg["text"])
-                    except LocalAIError as e:
-                        print(f"[AI] {e} — шаблонный ответ")
-                        draft = fallback_reply(msg["text"])
-                    final = draft if cfg.bot.auto_send else _approve(chat_id, msg["text"], draft)
-                    if final is None:
-                        continue
-                    browser.send_message(final)
-                    store.record(chat_id, "me", final, replied=True)
-                    store.mark_replied(chat_id, "them", msg["text"])
-                    print(f"[{chat_id}] Отправлено: {final}")
-            time.sleep(cfg.bot.poll_interval_sec)
+        engine.run()
     except KeyboardInterrupt:
         print("\nОстановлено пользователем.")
     except BrowserBotError as e:
         print(f"Ошибка браузера: {e}")
         return 1
     finally:
-        browser.close()
         store.close()
     return 0
+
+
+def cmd_gui(_args) -> int:
+    try:
+        from .gui import run_gui
+    except ImportError as e:
+        print(f"GUI недоступен: {e}")
+        print("Нужен tkinter (в Windows-Python он встроен). Консольные команды работают и без него.")
+        return 1
+    try:
+        return run_gui()
+    except Exception as e:
+        print(f"GUI не запустился: {e}")
+        return 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -236,6 +210,7 @@ def build_parser() -> argparse.ArgumentParser:
     d = sub.add_parser("demo", help="Demo with fake inbox (no account needed)")
     d.add_argument("--no-ai", action="store_true", help="Demo without local AI (templates only)")
     sub.add_parser("calibrate", help="Open browser and dump page HTML to tune selectors")
+    sub.add_parser("gui", help="Desktop GUI: chats, assistant, settings, bot control")
     r = sub.add_parser("run", help="Run the real bot on masked.love (manual login)")
     r.add_argument("--auto-send", action="store_true", help="Send replies without approval")
     return p
@@ -271,12 +246,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     handlers = {"setup": cmd_setup, "check-ai": cmd_check_ai, "demo": cmd_demo,
-                "calibrate": cmd_calibrate, "run": cmd_run,
+                "calibrate": cmd_calibrate, "run": cmd_run, "gui": cmd_gui,
                 "install-browser": cmd_install_browser}
     if args.cmd in handlers:
         return handlers[args.cmd](args)
-    # Double-clicked exe: no arguments and a real console -> friendly menu.
+    # Double-clicked exe: no arguments -> GUI (console menu as fallback).
     if getattr(sys, "frozen", False) and not argv and len(sys.argv) <= 1:
+        try:
+            return cmd_gui(args)
+        except Exception as e:
+            print(f"GUI не запустился ({e}), открываю меню.")
         try:
             return _menu()
         except (EOFError, KeyboardInterrupt):

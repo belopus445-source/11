@@ -41,5 +41,25 @@
     "button[aria-label*='отправ' i]",
     "[class*='send-button']",
     "button[class*='send']"
+  ],
+  "blocked_notice": [
+    "[data-testid='blocked-notice']",
+    "[class*='blocked']",
+    "[class*='block-notice']",
+    "[role='alert']"
+  ],
+  "delete_chat_button": [
+    "[data-testid='delete-chat']",
+    "button[aria-label*='delete' i]",
+    "button[aria-label*='удалить' i]",
+    "[class*='delete-chat']",
+    "button[class*='delete']"
+  ],
+  "delete_confirm_button": [
+    "[data-testid='confirm-delete']",
+    "button[class*='confirm']",
+    "button:has-text('Удалить')",
+    "button:has-text('Delete')",
+    "button:has-text('Да')"
   ]
 }

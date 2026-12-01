@@ -11,6 +11,34 @@ log = logging.getLogger(__name__)
 
 STOP_WORDS = ("стоп", "не пиши", "отвали", "stop", "don't write", "leave me alone")
 
+# Incoming text -> chat is dead: the person refused / asked to stop.
+REFUSAL_PHRASES = (
+    "не хочу общаться", "не пиши мне", "не пиши больше", "не надо мне писать",
+    "прекрати писать", "прекрати мне писать", "отстань", "не интересно",
+    "неинтересно", "давай не будем общаться", "я тебя заблокирую",
+    "заблокирую тебя", "стоп", "отвали", "not interested", "stop messaging",
+    "don't text me", "do not contact", "leave me alone",
+)
+
+# Page/notice text -> we were blocked or messages no longer go through.
+BLOCKED_PHRASES = (
+    "вы заблокированы", "вас заблокировали", "пользователь заблокировал",
+    "заблокировал вас", "заблокировала вас", "невозможно отправить сообщение",
+    "нельзя отправить сообщение", "сообщение не доставлено",
+    "сообщения не доставляются", "blocked you", "you are blocked",
+    "user blocked", "message could not be sent", "messages are blocked",
+)
+
+
+def detect_dead_chat(text: str) -> str | None:
+    """Return 'blocked' / 'refused' if the chat is over, else None."""
+    low = (text or "").lower()
+    if any(p in low for p in BLOCKED_PHRASES):
+        return "blocked"
+    if any(p in low for p in REFUSAL_PHRASES):
+        return "refused"
+    return None
+
 
 def build_system_prompt(goal: GoalConfig) -> str:
     lang_line = (
@@ -20,6 +48,12 @@ def build_system_prompt(goal: GoalConfig) -> str:
     )
     parts = [
         "Ты — ассистент, который пишет короткие ответы в анонимном чате знакомств от имени владельца аккаунта.",
+    ]
+    # The user prompt (role/instructions) goes first — it defines who
+    # the model plays and how it behaves; `goal` below is the task.
+    if goal.prompt.strip():
+        parts.append(f"Промт: {goal.prompt.strip()}")
+    parts += [
         f"Цель: {goal.goal.strip()}",
         f"Персона: {goal.persona.strip()}",
         f"Тон: {goal.tone.strip()}",

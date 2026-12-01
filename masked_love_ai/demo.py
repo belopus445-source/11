@@ -19,6 +19,20 @@ FAKE_INBOX = [
 ]
 
 
+def seed_demo_chats(store: Store) -> None:
+    """Fill the store with example chats so the GUI has something to show."""
+    store.upsert_chat("chat-anna", "Anna")
+    store.record("chat-anna", "them", "Привет! Видела твою анкету, расскажи о себе 🙂")
+    store.upsert_chat("chat-mike", "Mike")
+    store.record("chat-mike", "them", "Hi! What are you looking for here?")
+    store.record("chat-mike", "me", "Привет! Тоже смотрю, общаюсь 🙂", replied=True)
+    store.upsert_chat("chat-katya", "Katya")
+    store.record("chat-katya", "them", "Привет, ты из моего города?")
+    store.set_status("chat-old", "refused")
+    store.record("chat-old", "them", "Не хочу общаться, не пиши мне")
+    store.add_report("Демо-данные загружены: 4 чата, один отказ.", kind="info")
+
+
 def run_demo(cfg: Config, use_real_ai: bool = True) -> None:
     client = LocalAIClient(cfg.ai.preset, cfg.ai.base_url, cfg.ai.model,
                            cfg.ai.temperature, cfg.ai.max_tokens, cfg.ai.timeout_sec)

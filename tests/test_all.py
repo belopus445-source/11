@@ -6,8 +6,11 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from masked_love_ai.brain import build_system_prompt, clean_reply, is_stop_message
+from masked_love_ai.assistant import summarize_chats
+from masked_love_ai.brain import (build_system_prompt, clean_reply,
+                                  detect_dead_chat, is_stop_message)
 from masked_love_ai.config import APP_DIR, Config, GoalConfig, resolve_app_path
+from masked_love_ai.engine import BotEngine
 from masked_love_ai.local_ai import PRESETS, LocalAIClient, LocalAIError
 from masked_love_ai.store import Store
 
@@ -118,6 +121,114 @@ class TestStore(unittest.TestCase):
             self.assertEqual([h["sender"] for h in hist], ["them", "me"])
             self.assertGreater(store.last_reply_ts("c1"), 0)
             self.assertEqual(store.replies_last_hour(), 1)
+            store.close()
+
+
+class TestPromptAndDetection(unittest.TestCase):
+    def test_default_prompt_is_kristina(self):
+        cfg = GoalConfig()
+        for needle in ("Кристина", "19", "Раменках", "МГУ", "Ломоносова", "встретиться"):
+            self.assertIn(needle, cfg.prompt)
+        prompt = build_system_prompt(cfg)
+        self.assertIn("Промт:", prompt)
+        self.assertIn("Кристина", prompt)
+        self.assertIn("Цель:", prompt)  # goal stays a separate field
+
+    def test_detect_dead_chat(self):
+        self.assertEqual(detect_dead_chat("Не хочу общаться, не пиши мне"), "refused")
+        self.assertEqual(detect_dead_chat("Вы заблокированы"), "blocked")
+        self.assertIsNone(detect_dead_chat("Привет! Как дела?"))
+
+
+class TestChatSelection(unittest.TestCase):
+    def test_can_reply_rules(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            store.upsert_chat("c1")
+            store.record("c1", "them", "привет")          # they wrote first
+            self.assertTrue(store.can_reply("c1"))
+            store.record("c1", "me", "привет!", replied=True)  # we answered
+            self.assertFalse(store.can_reply("c1"))       # now we wait
+            self.assertTrue(store.awaiting_reply("c1"))
+            store.record("c1", "them", "а что делаешь?")  # they answered
+            self.assertTrue(store.can_reply("c1"))
+            store.set_enabled("c1", False)                # operator disabled
+            self.assertFalse(store.can_reply("c1"))
+            store.set_enabled("c1", True)
+            store.set_status("c1", "refused")             # dead chat
+            self.assertFalse(store.can_reply("c1"))
+            rows = store.list_chat_rows()
+            self.assertEqual(rows[0]["status"], "refused")
+            store.close()
+
+    def test_assistant_summary(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            store.upsert_chat("c1", "Anna")
+            store.record("c1", "them", "привет")
+            text = summarize_chats(store)
+            self.assertIn("Всего чатов: 1", text)
+            self.assertIn("c1", text)
+            store.close()
+
+
+class FakeBrowser:
+    def __init__(self, chats, messages):
+        self._chats = chats
+        self._messages = messages
+        self.current = None
+        self.sent = []
+        self.deleted = []
+
+    def _check_captcha(self):
+        return False
+
+    def list_chats(self):
+        return self._chats
+
+    def open_chat(self, chat):
+        self.current = chat["chat_id"]
+
+    def has_blocked_notice(self):
+        return False
+
+    def delete_current_chat(self):
+        self.deleted.append(self.current)
+        return True
+
+    def read_messages(self):
+        return list(self._messages.get(self.current, []))
+
+    def send_message(self, text):
+        self.sent.append((self.current, text))
+        self._messages.setdefault(self.current, []).append({"sender": "me", "text": text})
+
+
+class FakeClient:
+    def chat(self, system, user):
+        return "Ответ ИИ"
+
+
+class TestEngine(unittest.TestCase):
+    def test_reply_only_after_incoming_and_refusal_deletes(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            cfg = Config()
+            cfg.bot.auto_send = True
+            browser = FakeBrowser(
+                [{"chat_id": "c1", "title": "Anna"}, {"chat_id": "c2", "title": "Bad"}],
+                {"c1": [{"sender": "them", "text": "Привет!"}],
+                 "c2": [{"sender": "them", "text": "Не хочу общаться"}]},
+            )
+            engine = BotEngine(cfg, store, browser, FakeClient())
+            engine.poll_once()
+            self.assertEqual(browser.sent, [("c1", "Ответ ИИ")])
+            self.assertFalse(store.can_reply("c1"))  # waiting for her answer now
+            engine.poll_once()                        # no new incoming -> no double text
+            self.assertEqual(len(browser.sent), 1)
+            self.assertEqual(store.get_chat("c2")["status"], "refused")
+            self.assertEqual(browser.deleted, ["c2"])
+            self.assertTrue(store.reports(limit=10))
             store.close()
 
 
