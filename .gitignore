@@ -1,0 +1,6 @@
+config.json
+selectors.json
+data/
+__pycache__/
+*.pyc
+.venv/

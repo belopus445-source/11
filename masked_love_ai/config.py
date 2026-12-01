@@ -1,0 +1,133 @@
+"""Config loading/saving. Single source of truth: config.json in project root."""
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config.json"
+DEFAULT_SELECTORS_PATH = PROJECT_ROOT / "selectors.json"
+
+
+@dataclass
+class AIConfig:
+    # preset: ollama | lmstudio | llama_cpp | bionic | openai_compat
+    preset: str = "ollama"
+    # Base URL of the local server. For "bionic" put the address/port
+    # that Bionic exposes for its OpenAI-compatible API, e.g.
+    # http://127.0.0.1:8000  (the /v1 suffix is added automatically).
+    base_url: str = "http://127.0.0.1:11434"
+    model: str = "llama3.1:8b"
+    temperature: float = 0.7
+    max_tokens: int = 220
+    timeout_sec: float = 60.0
+
+
+@dataclass
+class GoalConfig:
+    """The AI goal — the user-editable purpose/persona for replies."""
+    goal: str = (
+        "Вежливо и дружелюбно отвечать собеседникам на сайте знакомств, "
+        "поддерживать лёгкий разговор, задавать один уточняющий вопрос "
+        "и вести к продолжению общения в чате."
+    )
+    persona: str = "Обычный человек, 25 лет, живёт в моём городе, без пафоса."
+    tone: str = "дружелюбный, короткий, без официоза"
+    language: str = "auto"  # auto = same language as the interlocutor
+    interests: str = ""
+    boundaries: str = (
+        "Не просить и не давать личные данные, фото, деньги и контакты вне сайта. "
+        "Не предлагать встречу несовершеннолетним. Если собеседник говорит «стоп»/«нет» — "
+        "вежливо завершить. Если спрашивают, бот ли ты, — отвечать честно."
+    )
+    max_reply_chars: int = 400
+    disclose_ai: bool = False
+
+
+@dataclass
+class BotConfig:
+    site_url: str = "https://masked.love/"
+    inbox_url: str = "https://masked.love/"  # bot navigates from here; adjust after login
+    poll_interval_sec: int = 15
+    min_reply_interval_sec: int = 30
+    max_replies_per_hour: int = 20
+    # False = draft + manual approval in terminal (default, recommended).
+    # True = send automatically. Enable only consciously.
+    auto_send: bool = False
+    headless: bool = False
+    user_data_dir: str = "data/browser_profile"
+    db_path: str = "data/history.db"
+    debug_dir: str = "data/debug"
+
+
+@dataclass
+class Config:
+    ai: AIConfig = field(default_factory=AIConfig)
+    goal: GoalConfig = field(default_factory=GoalConfig)
+    bot: BotConfig = field(default_factory=BotConfig)
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Config":
+        cfg = cls()
+        if not isinstance(data, dict):
+            return cfg
+        for section in ("ai", "goal", "bot"):
+            raw = data.get(section)
+            if isinstance(raw, dict):
+                target = getattr(cfg, section)
+                for key, value in raw.items():
+                    if hasattr(target, key):
+                        setattr(target, key, value)
+        return cfg
+
+    def validate(self) -> list[str]:
+        errors: list[str] = []
+        if self.ai.preset not in ("ollama", "lmstudio", "llama_cpp", "bionic", "openai_compat"):
+            errors.append(f"ai.preset: unknown preset {self.ai.preset!r}")
+        if not self.ai.base_url.startswith(("http://", "https://")):
+            errors.append("ai.base_url: must start with http:// or https://")
+        if not self.ai.model.strip():
+            errors.append("ai.model: must not be empty")
+        if not (0.0 <= self.ai.temperature <= 2.0):
+            errors.append("ai.temperature: must be in [0, 2]")
+        if not self.goal.goal.strip():
+            errors.append("goal.goal: must not be empty — set the AI goal")
+        if self.bot.poll_interval_sec < 5:
+            errors.append("bot.poll_interval_sec: minimum 5 sec (anti-spam)")
+        if self.bot.max_replies_per_hour < 1:
+            errors.append("bot.max_replies_per_hour: must be >= 1")
+        if self.goal.max_reply_chars < 20:
+            errors.append("goal.max_reply_chars: minimum 20")
+        return errors
+
+
+def load_config(path: Path | None = None) -> Config:
+    p = path or DEFAULT_CONFIG_PATH
+    if not p.exists():
+        return Config()
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return Config()
+    return Config.from_dict(data)
+
+
+def save_config(cfg: Config, path: Path | None = None) -> Path:
+    p = path or DEFAULT_CONFIG_PATH
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(cfg.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return p
+
+
+def load_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (json.JSONDecodeError, OSError):
+        return {}

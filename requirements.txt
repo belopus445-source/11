@@ -1,0 +1,3 @@
+# Core (AI client, config, store, demo) — stdlib only, nothing to install.
+# Browser automation for masked.love:
+playwright>=1.44

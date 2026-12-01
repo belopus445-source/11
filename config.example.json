@@ -1,0 +1,32 @@
+{
+  "ai": {
+    "preset": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "llama3.1:8b",
+    "temperature": 0.7,
+    "max_tokens": 220,
+    "timeout_sec": 60.0
+  },
+  "goal": {
+    "goal": "Вежливо и дружелюбно отвечать собеседникам на сайте знакомств, поддерживать лёгкий разговор, задавать один уточняющий вопрос и вести к продолжению общения в чате.",
+    "persona": "Обычный человек, 25 лет, живёт в моём городе, без пафоса.",
+    "tone": "дружелюбный, короткий, без официоза",
+    "language": "auto",
+    "interests": "",
+    "boundaries": "Не просить и не давать личные данные, фото, деньги и контакты вне сайта. Не предлагать встречу несовершеннолетним. Если собеседник говорит «стоп»/«нет» — вежливо завершить. Если спрашивают, бот ли ты, — отвечать честно.",
+    "max_reply_chars": 400,
+    "disclose_ai": false
+  },
+  "bot": {
+    "site_url": "https://masked.love/",
+    "inbox_url": "https://masked.love/",
+    "poll_interval_sec": 15,
+    "min_reply_interval_sec": 30,
+    "max_replies_per_hour": 20,
+    "auto_send": false,
+    "headless": false,
+    "user_data_dir": "data/browser_profile",
+    "db_path": "data/history.db",
+    "debug_dir": "data/debug"
+  }
+}

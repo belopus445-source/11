@@ -1,0 +1,215 @@
+"""Masked Love browser automation via Playwright.
+
+Design notes:
+- Persistent browser profile: you log in ONCE manually in the opened
+  window; the session is reused on later runs. The bot never asks for
+  or stores your password.
+- Selectors live in selectors.json (several fallbacks per element).
+  If the site layout differs, run `calibrate` and fix selectors.json —
+  no code changes needed.
+- No CAPTCHA / anti-spam bypass. If a captcha or verification wall
+  appears, the bot pauses and tells you to solve it manually.
+"""
+from __future__ import annotations
+
+import logging
+import random
+import re
+import time
+from pathlib import Path
+
+from .config import BotConfig, load_json
+
+log = logging.getLogger(__name__)
+
+CAPTCHA_HINTS = ("captcha", "капча", "я не робот", "i'm not a robot", "verify you are human")
+
+
+class BrowserBotError(RuntimeError):
+    pass
+
+
+def _first_locator(page, selectors: list[str]):
+    """Return the first locator that matches anything, or None."""
+    for sel in selectors:
+        try:
+            loc = page.locator(sel)
+            if loc.count() > 0:
+                return loc.first
+        except Exception:
+            continue
+    return None
+
+
+class MaskedLoveBrowser:
+    def __init__(self, bot: BotConfig, selectors_path: Path):
+        self.bot = bot
+        self.selectors = load_json(selectors_path)
+        self._pw = None
+        self._browser = None
+        self._context = None
+        self._page = None
+
+    # -- lifecycle ---------------------------------------------------------
+    def start(self) -> None:
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError as e:
+            raise BrowserBotError(
+                "Playwright is not installed. Run: pip install -r requirements.txt "
+                "&& playwright install chromium"
+            ) from e
+        self._pw = sync_playwright().start()
+        profile = Path(self.bot.user_data_dir)
+        profile.mkdir(parents=True, exist_ok=True)
+        self._context = self._pw.chromium.launch_persistent_context(
+            user_data_dir=str(profile),
+            headless=self.bot.headless,
+            viewport={"width": 1280, "height": 800},
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/124.0 Safari/537.36"
+            ),
+        )
+        self._page = self._context.pages[0] if self._context.pages else self._context.new_page()
+
+    def close(self) -> None:
+        for obj in (self._context, self._browser):
+            try:
+                if obj is not None:
+                    obj.close()
+            except Exception:
+                pass
+        try:
+            if self._pw is not None:
+                self._pw.stop()
+        except Exception:
+            pass
+
+    # -- helpers -----------------------------------------------------------
+    def _check_captcha(self) -> bool:
+        try:
+            text = (self._page.inner_text("body") or "").lower()
+        except Exception:
+            return False
+        return any(h in text for h in CAPTCHA_HINTS)
+
+    def open_site(self) -> None:
+        if self._page is None:
+            raise BrowserBotError("Browser not started")
+        self._page.goto(self.bot.site_url, wait_until="domcontentloaded", timeout=30000)
+        self._page.wait_for_timeout(1500)
+        if self._check_captcha():
+            raise BrowserBotError(
+                "Captcha/verification detected. Solve it manually in the browser window, "
+                "then restart the bot."
+            )
+
+    def wait_for_login(self, timeout_sec: int = 180) -> None:
+        """Wait until the user logs in manually (inbox/chat element appears)."""
+        print("Открой окно браузера и войди в свой аккаунт Masked Love вручную.")
+        print("Бот продолжит автоматически, как только увидит список чатов.")
+        deadline = time.time() + timeout_sec
+        inbox_sel = self.selectors.get("chat_list", [])
+        while time.time() < deadline:
+            if _first_locator(self._page, inbox_sel) is not None:
+                print("Вход обнаружен, запускаю мониторинг чатов.")
+                return
+            if self._check_captcha():
+                print("Вижу капчу — реши её вручную в окне браузера.")
+            self._page.wait_for_timeout(2000)
+        raise BrowserBotError("Login timeout — chat list did not appear. Check selectors.json.")
+
+    def dump_debug(self, reason: str) -> None:
+        debug = Path(self.bot.debug_dir)
+        debug.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        try:
+            html = self._page.content()
+            (debug / f"page-{stamp}.html").write_text(html, encoding="utf-8")
+            self._page.screenshot(path=str(debug / f"page-{stamp}.png"))
+            log.warning("Debug snapshot saved to %s (%s)", debug, reason)
+        except Exception as e:
+            log.warning("Could not save debug snapshot: %s", e)
+
+    # -- inbox -------------------------------------------------------------
+    def list_chats(self) -> list[dict]:
+        """Return [{chat_id, title, unread}] using configured selectors."""
+        chats: list[dict] = []
+        items = _first_locator(self._page, self.selectors.get("chat_items", []))
+        if items is None:
+            return chats
+        try:
+            count = items.count()
+        except Exception:
+            return chats
+        for i in range(min(count, 50)):  # bounded
+            try:
+                el = items.nth(i)
+                href = el.get_attribute("href") or ""
+                text = (el.inner_text() or "").strip()
+                chat_id = href or f"chat-{i}"
+                chats.append({"chat_id": chat_id, "title": text[:80], "unread": "•" in text})
+            except Exception:
+                continue
+        return chats
+
+    def open_chat(self, chat: dict) -> None:
+        href = chat.get("chat_id", "")
+        if href.startswith("http"):
+            self._page.goto(href, wait_until="domcontentloaded", timeout=30000)
+        elif href.startswith("/"):
+            self._page.goto(f"https://masked.love{href}", wait_until="domcontentloaded", timeout=30000)
+        else:
+            items = _first_locator(self._page, self.selectors.get("chat_items", []))
+            if items is not None:
+                items.first.click()
+        self._page.wait_for_timeout(random.randint(800, 1500))
+
+    def read_messages(self) -> list[dict]:
+        """Return [{sender: 'them'|'me', text}] from the open chat."""
+        messages: list[dict] = []
+        incoming = _first_locator(self._page, self.selectors.get("incoming_messages", []))
+        outgoing = _first_locator(self._page, self.selectors.get("outgoing_messages", []))
+        if incoming is not None:
+            try:
+                for i in range(min(incoming.count(), 50)):
+                    text = (incoming.nth(i).inner_text() or "").strip()
+                    if text:
+                        messages.append({"sender": "them", "text": text})
+            except Exception:
+                pass
+        if outgoing is not None:
+            try:
+                for i in range(min(outgoing.count(), 50)):
+                    text = (outgoing.nth(i).inner_text() or "").strip()
+                    if text:
+                        messages.append({"sender": "me", "text": text})
+            except Exception:
+                pass
+        return messages
+
+    def send_message(self, text: str) -> None:
+        box = _first_locator(self._page, self.selectors.get("message_input", []))
+        if box is None:
+            self.dump_debug("message input not found")
+            raise BrowserBotError("Message input not found — fix selectors.json (see data/debug/).")
+        box.click()
+        box.fill(text)
+        self._page.wait_for_timeout(random.randint(400, 900))
+        btn = _first_locator(self._page, self.selectors.get("send_button", []))
+        if btn is not None:
+            btn.click()
+        else:
+            box.press("Enter")
+        self._page.wait_for_timeout(random.randint(800, 1600))
+
+    def calibrate(self) -> None:
+        """Open the site and dump HTML so selectors can be tuned."""
+        self.open_site()
+        print("Браузер открыт. Войди в аккаунт и открой список чатов,")
+        print("затем нажми Enter в этом терминале — HTML будет сохранён в data/debug/.")
+        input()
+        self.dump_debug("calibrate")
+        print(f"Готово: смотри data/debug/ и обнови selectors.json")

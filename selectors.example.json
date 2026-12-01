@@ -1,0 +1,45 @@
+{
+  "chat_list": [
+    "[data-testid='chat-list']",
+    ".chat-list",
+    "[class*='chat'][class*='list']",
+    "a[href*='/chat']",
+    "a[href*='/dialog']",
+    "a[href*='/message']"
+  ],
+  "chat_items": [
+    "[data-testid='chat-item']",
+    ".chat-item",
+    "[class*='chat-item']",
+    "a[href*='/chat']",
+    "a[href*='/dialog']"
+  ],
+  "incoming_messages": [
+    "[data-testid='message-incoming']",
+    "[class*='message'][class*='incoming']",
+    "[class*='incoming'][class*='message']",
+    "[class*='bubble'][class*='left']",
+    "[class*='message']"
+  ],
+  "outgoing_messages": [
+    "[data-testid='message-outgoing']",
+    "[class*='message'][class*='outgoing']",
+    "[class*='outgoing'][class*='message']",
+    "[class*='bubble'][class*='right']"
+  ],
+  "message_input": [
+    "textarea",
+    "input[type='text']",
+    "[contenteditable='true']",
+    "[placeholder*='message' i]",
+    "[placeholder*='сообщен' i]",
+    "[placeholder*='напиши' i]"
+  ],
+  "send_button": [
+    "button[type='submit']",
+    "button[aria-label*='send' i]",
+    "button[aria-label*='отправ' i]",
+    "[class*='send-button']",
+    "button[class*='send']"
+  ]
+}
