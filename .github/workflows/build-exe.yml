@@ -56,6 +56,21 @@ jobs:
           if ($helpExit -ne 0) { Write-Error "Smoke test failed: --help exit code $helpExit"; exit 1 }
           exit 0
 
+      # Regression test for the "_MEI...\\.local-browsers" launch error:
+      # install Chromium with one exe process, then launch it with a
+      # separate exe process. They must agree on the browsers folder.
+      - name: Install Chromium via exe
+        shell: pwsh
+        run: |
+          & .\dist\MaskedLoveAI.exe install-browser
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Launch Chromium via exe
+        shell: pwsh
+        run: |
+          & .\dist\MaskedLoveAI.exe browser-check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Upload artifact
         if: always()
         uses: actions/upload-artifact@v4

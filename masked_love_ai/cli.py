@@ -9,8 +9,8 @@ import time
 
 from .brain import generate_reply, fallback_reply, is_stop_message
 from .config import (DEFAULT_CONFIG_PATH, DEFAULT_SELECTORS_PATH, Config,
-                     ensure_default_files, load_config, resolve_app_path,
-                     save_config)
+                     ensure_default_files, ensure_playwright_browsers_path,
+                     load_config, resolve_app_path, save_config)
 from .local_ai import PRESETS, LocalAIClient, LocalAIError, pick_best_model
 from .store import Store
 
@@ -76,15 +76,44 @@ def cmd_install_browser(_args) -> int:
         print("Playwright не установлен. Для исходников: pip install -r requirements.txt")
         return 1
     exe, cli_js = compute_driver_executable()
+    # Same stable folder the frozen exe will use at launch time. Without
+    # this, the installer and the launcher look in different places and
+    # the bot reports "Executable doesn't exist at C:\\TEMP\\_MEI...".
+    browsers_path = ensure_playwright_browsers_path()
+    env = get_driver_env()
+    env["PLAYWRIGHT_BROWSERS_PATH"] = str(browsers_path)
     print("Скачиваю Chromium для бота (один раз, ~170 МБ)...")
-    print("Браузер встанет в профиль пользователя, рядом с exe ничего не пишется.")
-    result = subprocess.run([exe, cli_js, "install", "chromium"], env=get_driver_env())
+    print(f"Папка браузеров: {browsers_path}")
+    result = subprocess.run([exe, cli_js, "install", "chromium"], env=env)
     if result.returncode == 0:
-        print("Chromium установлен. Теперь можно запускать: run")
+        print("Chromium установлен. Проверка: browser-check, запуск: run")
     else:
         print(f"Установка завершилась с кодом {result.returncode}.")
         print("Проверь интернет и свободное место, затем повтори: install-browser")
     return result.returncode
+
+
+def cmd_browser_check(_args) -> int:
+    """Launch the downloaded Chromium once (headless) to prove it works."""
+    from .browser_bot import BrowserBotError, MaskedLoveBrowser
+
+    cfg = load_config()
+    cfg.bot.headless = True
+    browsers_path = ensure_playwright_browsers_path()
+    browser = MaskedLoveBrowser(cfg.bot, DEFAULT_SELECTORS_PATH)
+    try:
+        browser.start()
+        print(f"Chromium запускается нормально. Папка браузеров: {browsers_path}")
+        return 0
+    except BrowserBotError as e:
+        print(f"Ошибка браузера: {e}")
+        return 1
+    except Exception as e:
+        print(f"Ошибка запуска Chromium: {e}")
+        print("Попробуй заново: install-browser, затем browser-check")
+        return 1
+    finally:
+        browser.close()
 
 
 def cmd_check_ai(_args) -> int:
@@ -225,6 +254,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("setup", help="Interactive setup wizard (AI preset, model, goal)")
     sub.add_parser("check-ai", help="Test connection to the local AI")
     sub.add_parser("install-browser", help="Download Chromium for the bot (once, ~170 MB)")
+    sub.add_parser("browser-check", help="Launch Chromium once to verify the install")
     d = sub.add_parser("demo", help="Demo with fake inbox (no account needed)")
     d.add_argument("--no-ai", action="store_true", help="Demo without local AI (templates only)")
     sub.add_parser("calibrate", help="Open browser and dump page HTML to tune selectors")
@@ -265,7 +295,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     handlers = {"setup": cmd_setup, "check-ai": cmd_check_ai, "demo": cmd_demo,
                 "calibrate": cmd_calibrate, "run": cmd_run, "gui": cmd_gui,
-                "install-browser": cmd_install_browser}
+                "install-browser": cmd_install_browser,
+                "browser-check": cmd_browser_check}
     if args.cmd in handlers:
         return handlers[args.cmd](args)
     # Double-clicked exe: no arguments -> GUI (console menu as fallback).

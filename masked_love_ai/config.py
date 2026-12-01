@@ -7,6 +7,7 @@ are resolved against that folder, so the exe can be launched from anywhere.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 from dataclasses import asdict, dataclass, field
@@ -48,6 +49,39 @@ def resolve_app_path(value: str) -> str:
     """Make a relative bot path absolute against APP_DIR."""
     p = Path(value)
     return str(p if p.is_absolute() else APP_DIR / p)
+
+
+def playwright_browsers_path() -> Path:
+    """Stable directory where Playwright keeps its Chromium builds.
+
+    A custom PLAYWRIGHT_BROWSERS_PATH is respected, except the special
+    value "0". Playwright's Python driver silently uses "0" inside a
+    frozen PyInstaller app, which means "inside the driver package" —
+    a temporary _MEIxxxx folder that changes on every exe launch, so a
+    browser installed by one launch is invisible to the next. Always
+    resolve "0"/unset to the normal per-user cache instead.
+    """
+    raw = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "").strip()
+    if raw and raw != "0":
+        return Path(raw).expanduser()
+    if sys.platform == "win32":
+        base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Caches"
+    else:
+        base = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache"))
+    return base / "ms-playwright"
+
+
+def ensure_playwright_browsers_path() -> Path:
+    """Pin PLAYWRIGHT_BROWSERS_PATH so install and launch agree."""
+    path = playwright_browsers_path()
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(path)
+    return path
 
 
 @dataclass

@@ -21,8 +21,17 @@ llama.cpp / **Bionic** / любой OpenAI-совместимый сервер),
 MaskedLoveAI.exe setup           :: настройка: локальный ИИ, модель, ЦЕЛЬ
 MaskedLoveAI.exe check-ai        :: проверка связи с локальным ИИ
 MaskedLoveAI.exe install-browser :: скачать Chromium (один раз, ~170 МБ)
+MaskedLoveAI.exe browser-check   :: проверить, что Chromium запускается
 MaskedLoveAI.exe run             :: запуск бота
 ```
+
+> Если старый exe писал `Executable doesn't exist at C:\TEMP\_MEI...\.local-browsers`,
+> нужен именно обновлённый exe: раньше установка и запуск искали Chromium в
+> разных папках. В исправленной версии обе операции используют постоянный
+> `%LOCALAPPDATA%\ms-playwright`, поэтому временная папка `_MEI...` больше
+> не участвует. После замены exe нажми «Скачать браузер» ещё раз (если
+> Chromium уже был скачан, повторная загрузка обычно не понадобится) и
+> выполни `browser-check`.
 
 Или просто **двойной клик по exe** — откроется GUI (см. ниже). При первом
 запуске рядом с exe сами создадутся `config.json` и `selectors.json`, а
@@ -222,6 +231,7 @@ python main.py calibrate   # откроет сайт, сохранит HTML в d
 | `setup` | Мастер настройки: ИИ, модель, цель |
 | `check-ai` | Тест подключения к локальному ИИ |
 | `install-browser` | Скачать Chromium для бота (один раз) |
+| `browser-check` | Один раз запустить Chromium и проверить установку |
 | `demo` | Демо с фейковым ящиком (без аккаунта) |
 | `demo --no-ai` | Демо только с шаблонами |
 | `calibrate` | Дамп HTML для настройки селекторов |

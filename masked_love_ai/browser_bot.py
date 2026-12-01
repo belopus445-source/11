@@ -18,7 +18,8 @@ import re
 import time
 from pathlib import Path
 
-from .config import BotConfig, load_json, resolve_app_path
+from .config import (BotConfig, ensure_playwright_browsers_path, load_json,
+                     resolve_app_path)
 
 log = logging.getLogger(__name__)
 
@@ -52,6 +53,10 @@ class MaskedLoveBrowser:
 
     # -- lifecycle ---------------------------------------------------------
     def start(self) -> None:
+        # Install and launch MUST share one stable browsers directory.
+        # In a frozen exe Playwright would otherwise look inside the
+        # temporary _MEIxxxx extraction folder (see config.py).
+        browsers_path = ensure_playwright_browsers_path()
         try:
             from playwright.sync_api import sync_playwright
         except ImportError as e:
@@ -62,16 +67,31 @@ class MaskedLoveBrowser:
         self._pw = sync_playwright().start()
         profile = Path(resolve_app_path(self.bot.user_data_dir))
         profile.mkdir(parents=True, exist_ok=True)
-        self._context = self._pw.chromium.launch_persistent_context(
-            user_data_dir=str(profile),
-            headless=self.bot.headless,
-            viewport={"width": 1280, "height": 800},
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/124.0 Safari/537.36"
-            ),
-        )
+        try:
+            self._context = self._pw.chromium.launch_persistent_context(
+                user_data_dir=str(profile),
+                headless=self.bot.headless,
+                viewport={"width": 1280, "height": 800},
+                user_agent=(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/124.0 Safari/537.36"
+                ),
+            )
+        except Exception as e:
+            message = str(e)
+            if "Executable doesn't exist" in message or "playwright install" in message:
+                try:
+                    self._pw.stop()
+                except Exception:
+                    pass
+                self._pw = None
+                raise BrowserBotError(
+                    f"Chromium для Playwright не найден (папка браузеров: {browsers_path}). "
+                    "Открой вкладку «Настройки» и нажми «Скачать браузер», либо выполни "
+                    "команду install-browser, затем снова нажми «Старт бота»."
+                ) from e
+            raise
         self._page = self._context.pages[0] if self._context.pages else self._context.new_page()
 
     def close(self) -> None:

@@ -1,8 +1,10 @@
 """Stdlib-only tests: python -m unittest discover -s tests -v"""
 import json
+import os
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -11,7 +13,11 @@ from masked_love_ai.brain import (build_system_prompt, clean_reply,
                                   detect_dead_chat, detect_media_message,
                                   detect_photo_request, detect_suspicious,
                                   generate_reply_full, is_stop_message)
-from masked_love_ai.config import APP_DIR, Config, GoalConfig, resolve_app_path
+from masked_love_ai import config as config_module
+from masked_love_ai.config import (APP_DIR, Config, GoalConfig,
+                                   ensure_playwright_browsers_path,
+                                   playwright_browsers_path,
+                                   resolve_app_path)
 from masked_love_ai.engine import BotEngine, apply_goal_action
 from masked_love_ai.supervisor import Supervisor
 from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
@@ -427,6 +433,28 @@ class TestConfig(unittest.TestCase):
         self.assertEqual(resolved, APP_DIR / "data" / "history.db")
         absolute = str(APP_DIR / "x.db")
         self.assertEqual(resolve_app_path(absolute), absolute)
+
+    def test_playwright_browsers_path_is_stable(self):
+        # Regression test for the frozen-exe error:
+        # "Executable doesn't exist at C:\\TEMP\\_MEI...\\.local-browsers\\..."
+        # A custom path is respected; the special value "0" (which points
+        # into PyInstaller's temporary _MEI folder) must be overridden
+        # with the stable per-user cache used by install-browser too.
+        with tempfile.TemporaryDirectory() as td:
+            custom = str(Path(td) / "custom-browsers")
+            with patch.dict(os.environ, {"PLAYWRIGHT_BROWSERS_PATH": custom}):
+                self.assertEqual(str(playwright_browsers_path()), custom)
+                ensured = ensure_playwright_browsers_path()
+                self.assertEqual(str(ensured), custom)
+                self.assertTrue(ensured.is_dir())
+                self.assertEqual(os.environ["PLAYWRIGHT_BROWSERS_PATH"], custom)
+            fake_local = str(Path(td) / "Local")
+            env = {"PLAYWRIGHT_BROWSERS_PATH": "0", "LOCALAPPDATA": fake_local}
+            with patch.dict(os.environ, env), patch.object(config_module.sys, "platform", "win32"):
+                resolved = playwright_browsers_path()
+                self.assertEqual(resolved.name, "ms-playwright")
+                self.assertNotIn("_MEI", str(resolved))
+                self.assertNotIn(".local-browsers", str(resolved))
 
 
 if __name__ == "__main__":
