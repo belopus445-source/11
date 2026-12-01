@@ -1,4 +1,5 @@
 """Stdlib-only tests: python -m unittest discover -s tests -v"""
+import contextlib
 import io
 import json
 import os
@@ -439,7 +440,8 @@ class TestLoginConfirm(unittest.TestCase):
         browser._page = _ZeroPage()
         confirm = threading.Event()
         confirm.set()  # user pressed «✅ Я залогинился»
-        browser.wait_for_login(timeout_sec=5, confirm_event=confirm)  # must return, not raise
+        with contextlib.redirect_stdout(io.StringIO()):
+            browser.wait_for_login(timeout_sec=5, confirm_event=confirm)  # must return, not raise
 
     def test_engine_passes_login_event_to_browser(self):
         class RunBrowser:
