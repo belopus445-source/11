@@ -54,6 +54,7 @@ jobs:
           $log | Tee-Object -FilePath smoke-test.txt
           $log | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           if ($helpExit -ne 0) { Write-Error "Smoke test failed: --help exit code $helpExit"; exit 1 }
+          exit 0
 
       - name: Upload artifact
         if: always()
