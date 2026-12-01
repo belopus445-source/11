@@ -320,8 +320,11 @@ class App:
         row += 1
         label("Base URL (для Bionic — из Settings → Local Model API)")
         self.f_base_url = entry(cfg.ai.base_url)
-        label("Модель (точный id из «Проверить ИИ»)")
-        self.f_model = entry(cfg.ai.model)
+        label("Модель (сама выберется по кнопке «Проверить ИИ»)")
+        self.f_model = ttk.Combobox(f, width=58)
+        self.f_model.set(cfg.ai.model)
+        self.f_model.grid(row=row, column=1, sticky="w", padx=4, pady=2)
+        row += 1
         label("Цель (что делать)")
         self.f_goal = text_box(cfg.goal.goal, height=3)
         label("ПРОМТ (роль и поведение ИИ)")
@@ -409,7 +412,8 @@ class App:
                                    cfg.ai.temperature, cfg.ai.max_tokens, cfg.ai.timeout_sec)
             ok, detail = client.health_check()
             models = client.list_models() if ok else []
-            self.queue.put(("check_ai", ok, detail, models))
+            picked = client.auto_model() if ok else None
+            self.queue.put(("check_ai", ok, detail, models, picked))
         threading.Thread(target=work, daemon=True).start()
         self.settings_status.configure(text="Проверяю подключение к локальному ИИ...")
 
@@ -534,10 +538,21 @@ class App:
                     self._refresh_drafts()
                     self._log("Новый черновик ждёт подтверждения во вкладке «Чаты».")
                 elif kind == "check_ai":
-                    _o, ok, detail, models = msg[0], msg[1], msg[2], msg[3]
+                    ok, detail, models, picked = msg[1], msg[2], msg[3], msg[4]
                     text = ("OK: " if ok else "НЕДОСТУПЕН: ") + detail
                     if models:
+                        self.f_model.configure(values=models)
                         text += f"\nМодели: {', '.join(models)}"
+                    if picked:
+                        # Auto-select: fill the field and persist, no typing needed.
+                        self.f_model.set(picked)
+                        self.cfg = self._collect_settings()
+                        self.cfg.ai.model = picked
+                        save_config(self.cfg)
+                        self.assistant = Assistant(self.cfg, self.store)
+                        text += f"\n✅ Модель выбрана автоматически: {picked} (сохранено)"
+                    elif ok and not models:
+                        text += "\n⚠ Сервер отвечает, но список моделей пуст — сначала загрузи модель в Bionic/LM Studio/Ollama."
                     self.settings_status.configure(text=text[:400])
                     self._log("Проверка ИИ: " + text)
                 elif kind == "bot_stopped":

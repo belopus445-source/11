@@ -15,7 +15,8 @@ from masked_love_ai.config import APP_DIR, Config, GoalConfig, resolve_app_path
 from masked_love_ai.engine import BotEngine, apply_goal_action
 from masked_love_ai.supervisor import Supervisor
 from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
-from masked_love_ai.local_ai import PRESETS, LocalAIClient, LocalAIError
+from masked_love_ai.local_ai import (PRESETS, LocalAIClient, LocalAIError,
+                                     pick_best_model)
 from masked_love_ai.store import Store
 
 
@@ -102,6 +103,16 @@ class TestLocalAI(unittest.TestCase):
         self.assertFalse(ok)
         with self.assertRaises(LocalAIError):
             client.chat("s", "u")
+
+    def test_pick_best_model(self):
+        self.assertIsNone(pick_best_model([]))
+        self.assertIsNone(pick_best_model(["nomic-embed-text", "bge-large"]))
+        self.assertEqual(pick_best_model(["nomic-embed-text", "qwen3:8b"]), "qwen3:8b")
+        self.assertEqual(pick_best_model(["some-random-model", "llama3.1:8b"]), "llama3.1:8b")
+        self.assertEqual(pick_best_model(["only-model"]), "only-model")
+        with FakeOpenAIServer() as fake:
+            client = LocalAIClient("bionic", f"http://127.0.0.1:{fake.port}", "whatever")
+            self.assertEqual(client.auto_model(), "fake-model")
 
     def test_bionic_preset_and_v1_suffix(self):
         # Real Bionic (LM Studio Bionic) Local Model API lives on 1235,

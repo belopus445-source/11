@@ -35,6 +35,28 @@ class LocalAIError(RuntimeError):
     pass
 
 
+# Models that cannot chat (embeddings etc.) and preferred chat families.
+_NON_CHAT_HINTS = ("embed", "bge-", "rerank", "whisper", "clip")
+_CHAT_FAMILIES = ("qwen", "llama", "gemma", "mistral", "deepseek", "phi",
+                  "internlm", "hermes", "command", "solar", "yi-")
+
+
+def pick_best_model(models: list[str]) -> str | None:
+    """Pick a chat model automatically: skip embeddings, prefer chat families."""
+    cleaned = [m for m in models if m and m.strip()]
+    if not cleaned:
+        return None
+    chat = [m for m in cleaned
+            if not any(h in m.lower() for h in _NON_CHAT_HINTS)]
+    if not chat:
+        return None
+    for family in _CHAT_FAMILIES:
+        for model in chat:
+            if family in model.lower():
+                return model
+    return chat[0]
+
+
 class LocalAIClient:
     def __init__(self, preset: str, base_url: str, model: str,
                  temperature: float = 0.7, max_tokens: int = 220,
@@ -98,6 +120,10 @@ class LocalAIClient:
             return True, f"Server OK, models: {', '.join(models) or 'none'}"
         except LocalAIError as e:
             return False, str(e)
+
+    def auto_model(self) -> str | None:
+        """Fetch available models and pick one automatically (None if none)."""
+        return pick_best_model(self.list_models())
 
     def list_models(self) -> list[str]:
         try:

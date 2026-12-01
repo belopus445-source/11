@@ -11,7 +11,7 @@ from .brain import generate_reply, fallback_reply, is_stop_message
 from .config import (DEFAULT_CONFIG_PATH, DEFAULT_SELECTORS_PATH, Config,
                      ensure_default_files, load_config, resolve_app_path,
                      save_config)
-from .local_ai import PRESETS, LocalAIClient, LocalAIError
+from .local_ai import PRESETS, LocalAIClient, LocalAIError, pick_best_model
 from .store import Store
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -37,6 +37,15 @@ def cmd_setup(_args) -> int:
     presets = ["ollama", "lmstudio", "llama_cpp", "bionic", "openai_compat"]
     cfg.ai.preset = presets[int(choice) - 1] if choice.isdigit() and 1 <= int(choice) <= 5 else cfg.ai.preset
     cfg.ai.base_url = _ask("Base URL", PRESETS.get(cfg.ai.preset, cfg.ai.base_url))
+    # Auto-detect the model so the user does not have to type its id.
+    probe = LocalAIClient(cfg.ai.preset, cfg.ai.base_url, cfg.ai.model,
+                          cfg.ai.temperature, cfg.ai.max_tokens, cfg.ai.timeout_sec)
+    probe_ok, _detail = probe.health_check()
+    if probe_ok:
+        auto = probe.auto_model()
+        if auto:
+            print(f"Нашёл модель на сервере и подставил сам: {auto}")
+            cfg.ai.model = auto
     cfg.ai.model = _ask("Модель", cfg.ai.model)
     print("\nЦель ИИ — что должен делать ассистент в переписке:")
     cfg.goal.goal = _ask("Цель", cfg.goal.goal)
@@ -94,6 +103,15 @@ def cmd_check_ai(_args) -> int:
     models = client.list_models()
     if models:
         print(f"Доступные модели: {', '.join(models)}")
+    picked = pick_best_model(models)
+    if picked and cfg.ai.model not in models:
+        print(f"Модель «{cfg.ai.model}» у сервера не найдена — автоматически выбираю: {picked}")
+        cfg.ai.model = picked
+        client.model = picked
+        save_config(cfg)
+        print("Сохранил выбор в config.json — вводить вручную ничего не нужно.")
+    elif not models:
+        print("Сервер отвечает, но список моделей пуст — сначала загрузи модель в Bionic/LM Studio/Ollama.")
     try:
         test = client.chat("Ты отвечаешь коротко.", "Напиши: тест связи")
         print(f"Тестовый ответ: {test!r}")
