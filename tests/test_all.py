@@ -23,7 +23,10 @@ from masked_love_ai.config import (APP_DIR, Config, GoalConfig,
 from masked_love_ai.engine import BotEngine, apply_goal_action
 from masked_love_ai.supervisor import Supervisor
 from masked_love_ai.cli import _ensure_utf8_stdio
-from masked_love_ai.browser_bot import (MaskedLoveBrowser, chat_rows_from_nodes,
+from masked_love_ai.browser_bot import (MaskedLoveBrowser, chat_display, chat_key,
+                                        chat_rows_from_nodes, has_message_input,
+                                        is_chat_list_screen, is_loading, is_ui_label,
+                                        message_labels_from_nodes, parse_chat_row,
                                         pick_chat_tab)
 from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
 from masked_love_ai.local_ai import (PRESETS, LocalAIClient, LocalAIError,
@@ -492,40 +495,87 @@ class TestLoginConfirm(unittest.TestCase):
 
 
 class TestFlutterSemantics(unittest.TestCase):
-    NODES = [
+    # Real row shape captured from a live masked.love dump: the bot once
+    # mistook the «Мои объявления» header for a chat and read list rows
+    # as messages. These fixtures pin the correct behaviour.
+    REAL_ROWS = [
+        "и ищу человека с кем можно погулять, поговорить о жизни «Приветик» 20:57 1",
+        "и ищу человека с кем можно погулять, поговорить о жизни «А какая разница?» 20:52 1",
+        "и ищу человека с кем можно погулять, поговорить о жизни «Собеседник удалил чат» 19:06 0",
+    ]
+    NAV = [
         {"label": "Чат", "role": "button", "x": 10, "y": 820, "w": 100, "h": 40},
         {"label": "Добавить", "role": "button", "x": 180, "y": 820, "w": 100, "h": 40},
         {"label": "Профиль", "role": "button", "x": 340, "y": 820, "w": 100, "h": 40},
-        {"label": "Мужчина, 30 • Привет!", "x": 0, "y": 110, "w": 460, "h": 84},
-        {"label": "Мужчина, 30 • Привет!", "x": 8, "y": 120, "w": 444, "h": 64},
-        {"label": "Anna • Как дела?", "x": 8, "y": 200, "w": 444, "h": 64},
-        {"label": "20", "x": 60, "y": 810, "w": 20, "h": 16},
     ]
 
+    def list_nodes(self):
+        nodes = list(self.NAV)
+        nodes.append({"label": "Мои объявления 20", "x": 0, "y": 96, "w": 460, "h": 44})
+        for i, label in enumerate(self.REAL_ROWS):
+            nodes.append({"label": label, "x": 0, "y": 150 + i * 92, "w": 460, "h": 84})
+        return nodes
+
     def test_pick_chat_tab(self):
-        tab = pick_chat_tab(self.NODES)
+        tab = pick_chat_tab(self.list_nodes())
         self.assertIsNotNone(tab)
         self.assertEqual(tab["label"], "Чат")
 
-    def test_chat_rows(self):
-        rows = chat_rows_from_nodes(self.NODES, 460, 880)
-        self.assertEqual([r["label"] for r in rows],
-                         ["Мужчина, 30 • Привет!", "Anna • Как дела?"])
+    def test_parse_real_rows(self):
+        parsed = [parse_chat_row(r) for r in self.REAL_ROWS]
+        self.assertEqual([p["preview"] for p in parsed],
+                         ["Приветик", "А какая разница?", "Собеседник удалил чат"])
+        self.assertEqual([p["unread"] for p in parsed], [1, 1, 0])
+        self.assertEqual(parsed[0]["time"], "20:57")
+        self.assertTrue(all(p["ad"].startswith("и ищу человека") for p in parsed))
+        keys = {chat_key(p) for p in parsed}
+        self.assertEqual(len(keys), 3)  # distinct chats, distinct ids
+        self.assertIn("«Приветик»", chat_display(parsed[0]))
+
+    def test_header_is_not_a_chat(self):
+        self.assertTrue(is_ui_label("Мои объявления 20"))
+        self.assertIsNone(parse_chat_row("Мои объявления 20"))
+        rows = chat_rows_from_nodes(self.list_nodes(), 460, 880)
+        self.assertEqual(len(rows), 3)
+        self.assertFalse(any("Мои объявления" in r["label"] for r in rows))
+
+    def test_list_screen_guards(self):
+        nodes = self.list_nodes()
+        self.assertTrue(is_chat_list_screen(nodes))
+        self.assertFalse(is_loading(nodes))
+        # The list must never be read as a conversation.
+        self.assertEqual(message_labels_from_nodes(nodes, 460, 880), [])
+        self.assertTrue(is_loading([{"label": "Загрузка...", "x": 0, "y": 400, "w": 100, "h": 20}]))
+
+    def test_open_chat_screen_messages(self):
+        nodes = [
+            {"label": "Мужчина, 30", "x": 60, "y": 40, "w": 200, "h": 30},
+            {"label": "Привет!", "x": 20, "y": 200, "w": 120, "h": 30},
+            {"label": "21:40", "x": 400, "y": 235, "w": 40, "h": 14},
+            {"label": "Как дела?", "x": 20, "y": 260, "w": 160, "h": 30},
+            {"label": "Напишите сообщение", "role": "textbox", "x": 20, "y": 810, "w": 400, "h": 44},
+        ]
+        self.assertFalse(is_chat_list_screen(nodes))
+        self.assertTrue(has_message_input(nodes))
+        self.assertEqual(message_labels_from_nodes(nodes, 460, 880),
+                         ["Привет!", "Как дела?"])
 
     def test_chat_rows_from_split_pieces(self):
-        # Flutter may split one row into name/preview/time fragments.
-        nodes = [
-            {"label": "Чат", "x": 10, "y": 820, "w": 100, "h": 40},
-            {"label": "Иван", "x": 70, "y": 118, "w": 80, "h": 18},
-            {"label": "Привет, как дела?", "x": 70, "y": 140, "w": 200, "h": 16},
+        # One row split into ad / «preview» / time / badge fragments.
+        nodes = list(self.NAV) + [
+            {"label": "Ищу человека для прогулок", "x": 70, "y": 118, "w": 300, "h": 18},
             {"label": "21:40", "x": 390, "y": 118, "w": 50, "h": 16},
-            {"label": "Маша", "x": 70, "y": 198, "w": 80, "h": 18},
-            {"label": "Что делаешь?", "x": 70, "y": 220, "w": 180, "h": 16},
+            {"label": "«Привет, как дела?»", "x": 70, "y": 142, "w": 200, "h": 16},
+            {"label": "1", "x": 425, "y": 142, "w": 16, "h": 16},
+            {"label": "Ищу человека для прогулок", "x": 70, "y": 198, "w": 300, "h": 18},
+            {"label": "20:15", "x": 390, "y": 198, "w": 50, "h": 16},
+            {"label": "«Что делаешь?»", "x": 70, "y": 222, "w": 180, "h": 16},
         ]
         rows = chat_rows_from_nodes(nodes, 460, 880)
         self.assertEqual(len(rows), 2)
-        self.assertIn("Иван", rows[0]["label"])
-        self.assertIn("Привет, как дела?", rows[0]["label"])
+        self.assertEqual(rows[0]["preview"], "Привет, как дела?")
+        self.assertEqual(rows[0]["unread"], 1)
+        self.assertEqual(rows[1]["time"], "20:15")
 
     def test_engine_ignores_own_echo(self):
         class ReplyClient:
@@ -546,6 +596,122 @@ class TestFlutterSemantics(unittest.TestCase):
             engine.poll_once()
             self.assertEqual(browser.sent, [("c1", "Новый ответ")])
             store.close()
+
+
+class TestChatRegistryFixes(unittest.TestCase):
+    def test_reassign_chat_keeps_history_and_dedupe(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            store.upsert_chat("sem:old", "Объявление — «Привет» 20:57")
+            store.record("sem:old", "them", "Привет")
+            store.record("sem:old", "me", "Здравствуй", replied=True)
+            self.assertTrue(store.reassign_chat("sem:old", "sem:new"))
+            self.assertIsNone(store.get_chat("sem:old"))
+            self.assertIsNotNone(store.get_chat("sem:new"))
+            # Hashes embed the chat id: dedupe must survive the move.
+            self.assertTrue(store.seen("sem:new", "them", "Привет"))
+            self.assertTrue(store.seen("sem:new", "me", "Здравствуй"))
+            texts = [m["text"] for m in store.history("sem:new")]
+            self.assertEqual(texts, ["Привет", "Здравствуй"])
+            store.close()
+
+    def test_delete_chat(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            store.upsert_chat("sem:header", "Мои объявления 20")
+            store.record("sem:header", "them", "строка списка, не сообщение")
+            store.delete_chat("sem:header")
+            self.assertIsNone(store.get_chat("sem:header"))
+            self.assertEqual(store.history("sem:header"), [])
+            store.close()
+
+    def test_engine_adopts_renamed_flutter_chat(self):
+        # Person wrote again -> row id changed. History/settings must
+        # move to the new id instead of starting a duplicate chat.
+        class ReplyClient:
+            def chat(self, system, user):
+                return "Ответ на новое"
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            store.upsert_chat("sem:old", "Объявление — «Старое» 20:00")
+            store.record("sem:old", "them", "Старое сообщение")
+            store.set_enabled("sem:old", True)
+            browser = FakeBrowser(
+                [{"chat_id": "sem:new", "title": "Объявление — «Новое» 21:00"}],
+                {"sem:new": [{"sender": "them", "text": "Старое сообщение"},
+                             {"sender": "them", "text": "Новое сообщение"}]})
+            cfg = Config()
+            cfg.bot.auto_send = True
+            cfg.bot.min_reply_interval_sec = 0
+            engine = BotEngine(cfg, store, browser, ReplyClient())
+            engine.poll_once()
+            self.assertIsNone(store.get_chat("sem:old"))
+            self.assertIsNotNone(store.get_chat("sem:new"))
+            self.assertEqual(browser.sent, [("sem:new", "Ответ на новое")])
+            store.close()
+
+    def test_engine_removes_phantom_header_chat(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            store.upsert_chat("sem:Мои объявления 20", "Мои объявления 20")
+            store.record("sem:Мои объявления 20", "them", "строка списка")
+            browser = FakeBrowser(
+                [{"chat_id": "sem:real", "title": "Объявление — «Привет» 20:57"}],
+                {"sem:real": []})
+            cfg = Config()
+            cfg.bot.auto_send = True
+            engine = BotEngine(cfg, store, browser, FakeClient())
+            engine.poll_once()
+            self.assertIsNone(store.get_chat("sem:Мои объявления 20"))
+            self.assertIsNotNone(store.get_chat("sem:real"))
+            store.close()
+
+    def test_engine_skips_chat_that_did_not_open(self):
+        class ClosedBrowser(FakeBrowser):
+            def open_chat(self, chat):
+                return False
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            browser = ClosedBrowser(
+                [{"chat_id": "sem:x", "title": "T"}],
+                {"sem:x": [{"sender": "them", "text": "Привет"}]})
+            cfg = Config()
+            cfg.bot.auto_send = True
+            engine = BotEngine(cfg, store, browser, FakeClient())
+            engine.poll_once()  # must not read messages nor send
+            self.assertEqual(browser.sent, [])
+            self.assertEqual(store.history("sem:x"), [])
+            store.close()
+
+    def test_browser_close_calls_everything(self):
+        import masked_love_ai.browser_bot as bb
+        browser = MaskedLoveBrowser.__new__(MaskedLoveBrowser)
+        calls = []
+
+        class Fake:
+            def __init__(self, name):
+                self.name = name
+
+            def close(self):
+                calls.append(self.name)
+
+            def stop(self):
+                calls.append("pw")
+
+        browser._page, browser._context = Fake("page"), Fake("context")
+        browser._browser, browser._pw = Fake("browser"), Fake("pw-driver")
+        browser.profile_dir = "/tmp/nonexistent-profile"
+        browser.should_stop = None
+        browser.close()
+        self.assertEqual(calls, ["page", "context", "browser", "pw"])
+        killed = []
+        orig = bb.kill_browsers_for_profile
+        bb.kill_browsers_for_profile = lambda p: killed.append(p) or 1
+        try:
+            browser.force_close()
+        finally:
+            bb.kill_browsers_for_profile = orig
+        self.assertEqual(killed, ["/tmp/nonexistent-profile"])
 
 
 class TestConfig(unittest.TestCase):

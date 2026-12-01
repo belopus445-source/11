@@ -133,6 +133,50 @@ class Store:
         row = cur.fetchone()
         return dict(row) if row else None
 
+    def has_outgoing(self, chat_id: str) -> bool:
+        cur = self.conn.execute(
+            "SELECT 1 FROM messages WHERE chat_id = ? AND sender = 'me' LIMIT 1",
+            (chat_id,))
+        return cur.fetchone() is not None
+
+    def reassign_chat(self, old_id: str, new_id: str) -> bool:
+        """Move a chat and its history to a new id.
+
+        Flutter row ids derive from the last message, so they change
+        when a new message lands; the old id 'disappears' from the
+        listing and a new one appears. Message hashes embed the chat
+        id, so they are recomputed (duplicates dropped).
+        """
+        if not old_id or not new_id or old_id == new_id:
+            return False
+        cur = self.conn.execute(
+            "SELECT id, sender, text FROM messages WHERE chat_id = ?", (old_id,))
+        for r in cur.fetchall():
+            new_hash = msg_hash(new_id, r["sender"], r["text"])
+            dup = self.conn.execute(
+                "SELECT 1 FROM messages WHERE msg_hash = ?", (new_hash,)).fetchone()
+            if dup:
+                self.conn.execute("DELETE FROM messages WHERE id = ?", (r["id"],))
+            else:
+                self.conn.execute(
+                    "UPDATE messages SET chat_id = ?, msg_hash = ? WHERE id = ?",
+                    (new_id, new_hash, r["id"]))
+        exists = self.conn.execute(
+            "SELECT 1 FROM chats WHERE chat_id = ?", (new_id,)).fetchone()
+        if exists:
+            self.conn.execute("DELETE FROM chats WHERE chat_id = ?", (old_id,))
+        else:
+            self.conn.execute(
+                "UPDATE chats SET chat_id = ? WHERE chat_id = ?", (new_id, old_id))
+        self.conn.commit()
+        return True
+
+    def delete_chat(self, chat_id: str) -> None:
+        """Remove a chat and its messages locally (site untouched)."""
+        self.conn.execute("DELETE FROM messages WHERE chat_id = ?", (chat_id,))
+        self.conn.execute("DELETE FROM chats WHERE chat_id = ?", (chat_id,))
+        self.conn.commit()
+
     def set_enabled(self, chat_id: str, enabled: bool) -> None:
         self.upsert_chat(chat_id)
         self.conn.execute(
@@ -187,6 +231,7 @@ class Store:
             ).fetchone()
             row["last_sender"] = last["sender"] if last else None
             row["last_text"] = (last["text"][:60] if last else "")
+            row["last_ts"] = float(last["ts"]) if last else 0.0
             row["awaiting"] = bool(last and last["sender"] == "me")
             rows.append(row)
         # Chats seen in messages but not yet registered.
@@ -197,7 +242,8 @@ class Store:
                 self.upsert_chat(r["chat_id"])
                 row = self.get_chat(r["chat_id"]) or {"chat_id": r["chat_id"]}
                 row.update({"last_sender": self.last_sender(r["chat_id"]),
-                            "last_text": "", "awaiting": self.awaiting_reply(r["chat_id"])})
+                            "last_text": "", "last_ts": 0.0,
+                            "awaiting": self.awaiting_reply(r["chat_id"])})
                 rows.append(row)
         return rows
 

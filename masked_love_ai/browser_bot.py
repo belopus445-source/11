@@ -12,10 +12,13 @@ Design notes:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import random
 import re
+import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -57,51 +60,221 @@ def pick_chat_tab(nodes: list[dict]) -> dict | None:
     return max(candidates, key=lambda n: n.get("y", 0))  # bottom nav = lowest
 
 
+# UI texts that are page chrome, never a chat with a person. A real chat
+# row on masked.love looks like (confirmed from a live semantics dump):
+#   "ищу человека с кем можно погулять «Приветик» 20:57 1"
+# i.e. ad text + «last message» + HH:MM + unread count, in ONE node.
+# The "Мои объявления 20" header must NOT become a chat.
+UI_LABEL_PREFIXES = ("мои объявления", "мои анкеты", "объявления",
+                     "добавить объявление", "создать объявление")
+UI_LABELS = {"чат", "чаты", "добавить", "профиль", "главная", "лента",
+             "онлайн", "рядом", "поиск", "настройки", "меню", "назад",
+             "загрузка", "подождите", "подождите...", "ещё", "еще"}
+
+ROW_RE = re.compile(
+    r"^(?P<ad>.*?)\s*«(?P<msg>[^»]*)»\s+(?P<time>\d{1,2}:\d{2})"
+    r"(?:\s+(?P<unread>\d{1,3}))?\s*$")
+TIME_RE = re.compile(r"^\d{1,2}:\d{2}$")
+COUNT_RE = re.compile(r"^\d{1,3}$")
+
+
+def _norm(label: str) -> str:
+    return " ".join(str(label or "").split())
+
+
+def is_ui_label(label: str) -> bool:
+    low = _norm(label).lower()
+    if not low or low in UI_LABELS:
+        return True
+    return any(low.startswith(p) for p in UI_LABEL_PREFIXES)
+
+
+def parse_chat_row(label: str) -> dict | None:
+    """Parse one chat-list row label into {ad, preview, time, unread}."""
+    text = _norm(label)
+    if len(text) < 3 or is_ui_label(text):
+        return None
+    m = ROW_RE.match(text)
+    if not m:
+        return None
+    ad = m.group("ad").strip(" •·-")
+    unread = int(m.group("unread") or 0)
+    return {"ad": ad, "preview": m.group("msg").strip(),
+            "time": m.group("time"), "unread": unread}
+
+
+def chat_key(parsed: dict) -> str:
+    """Stable-ish identity of a chat row (changes only with a new message)."""
+    raw = f"{parsed.get('ad', '')}|{parsed.get('preview', '')}".lower()
+    return "sem:" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:14]
+
+
+def chat_display(parsed: dict) -> str:
+    """Human-readable chat title for the GUI."""
+    ad = (parsed.get("ad") or "").strip()
+    preview = (parsed.get("preview") or "").strip()
+    when = (parsed.get("time") or "").strip()
+    head = ad[:44] + ("…" if len(ad) > 44 else "") if ad else "Диалог"
+    if preview:
+        return f"{head} — «{preview[:38]}» {when}".strip()
+    return head
+
+
+def _parse_row_pieces(pieces: list[dict]) -> dict | None:
+    """Rebuild a row from split fragments (ad / «preview» / time / count)."""
+    time_s, unread, texts = "", 0, []
+    for p in sorted(pieces, key=lambda p: (p["y"], p["x"])):
+        label = p["label"]
+        if TIME_RE.match(label) and not time_s:
+            time_s = label
+        elif COUNT_RE.match(label) and len(label) <= 2 and p["x"] > 0:
+            unread = int(label)
+        else:
+            texts.append(label)
+    joined = " ".join(texts)
+    m = re.search(r"«([^»]*)»", joined)
+    preview = m.group(1).strip() if m else ""
+    ad = re.sub(r"«[^»]*»", "", joined).strip(" •·-")
+    if not time_s or (not ad and not preview) or is_ui_label(ad or joined):
+        return None
+    return {"ad": ad, "preview": preview, "time": time_s, "unread": unread}
+
+
 def chat_rows_from_nodes(nodes: list[dict], width: int, height: int) -> list[dict]:
-    """Heuristically pick chat-list rows out of semantics nodes."""
-    nav_labels = {"чат", "добавить", "профиль"}
-    best: dict[str, dict] = {}
+    """Pick chat-list rows out of semantics nodes.
+
+    Primary path: single merged nodes that parse as masked.love rows.
+    Fallback: fragments of one row grouped by vertical overlap, then
+    parsed structurally. Headers/nav/loading texts never become rows.
+    """
+    rows: list[dict] = []
     pieces: list[dict] = []
+    seen_keys: set[str] = set()
     for n in nodes:
-        label = " ".join(str(n.get("label", "")).split())
-        if len(label) < 2 or label.lower() in nav_labels:
-            continue
+        label = _norm(n.get("label", ""))
         x, y = float(n.get("x", 0)), float(n.get("y", 0))
         w, h = float(n.get("w", 0)), float(n.get("h", 0))
         if y < height * 0.04 or y > height * 0.88:
             continue  # status bar / bottom navigation zones
-        pieces.append({"label": label, "x": x, "y": y, "w": w, "h": h})
-        if h < 20 or h > 200 or w < width * 0.3:
+        parsed = parse_chat_row(label)
+        if parsed is not None and w >= width * 0.3 and 16 <= h <= 240:
+            key = chat_key(parsed)
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+            rows.append({**parsed, "label": label,
+                         "cx": x + w / 2, "cy": y + h / 2, "y": y})
             continue
-        row = {"label": label, "cx": x + w / 2, "cy": y + h / 2, "area": w * h, "y": y}
-        if label not in best or row["area"] < best[label]["area"]:
-            best[label] = row  # parent/child duplicates: keep the smallest
-    rows = sorted(best.values(), key=lambda r: (r["y"], r["cx"]))
+        if len(label) >= 1 and not is_ui_label(label):
+            pieces.append({"label": label, "x": x, "y": y, "w": w, "h": h})
     if rows:
-        return rows
-    # Fallback: Flutter often splits one row into small pieces
-    # (avatar letter, name, preview, time). Merge pieces that share a
-    # vertical band into a single row.
-    bands: list[list[dict]] = []
-    for p in sorted(pieces, key=lambda p: (p["y"] + p["h"] / 2, p["x"])):
-        cy = p["y"] + p["h"] / 2
-        if bands and abs(cy - (bands[-1][0]["y"] + bands[-1][0]["h"] / 2)) <= 30:
-            bands[-1].append(p)
+        return sorted(rows, key=lambda r: (r["y"], r["cx"]))
+    # Fallback: group fragments of one visual row (ranges close in Y).
+    bands: list[dict] = []
+    for p in sorted(pieces, key=lambda p: (p["y"], p["x"])):
+        if bands and p["y"] - bands[-1]["y1"] <= 10:
+            band = bands[-1]
+            band["items"].append(p)
+            band["y0"] = min(band["y0"], p["y"])
+            band["y1"] = max(band["y1"], p["y"] + p["h"])
         else:
-            bands.append([p])
-    merged: list[dict] = []
+            bands.append({"y0": p["y"], "y1": p["y"] + p["h"], "items": [p]})
     for band in bands:
-        band.sort(key=lambda p: p["x"])
-        label = " • ".join(p["label"] for p in band)
-        x0 = min(p["x"] for p in band)
-        x1 = max(p["x"] + p["w"] for p in band)
-        y0 = min(p["y"] for p in band)
-        y1 = max(p["y"] + p["h"] for p in band)
-        if x1 - x0 < width * 0.35 or len(label) < 3:
+        items = band["items"]
+        x0 = min(p["x"] for p in items)
+        x1 = max(p["x"] + p["w"] for p in items)
+        if x1 - x0 < width * 0.35:
             continue
-        merged.append({"label": label, "cx": (x0 + x1) / 2, "cy": (y0 + y1) / 2,
-                       "area": (x1 - x0) * (y1 - y0), "y": y0})
-    return merged
+        parsed = _parse_row_pieces(items)
+        if parsed is None:
+            continue
+        key = chat_key(parsed)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        rows.append({**parsed,
+                     "label": f"{parsed['ad']} «{parsed['preview']}» {parsed['time']}".strip(),
+                     "cx": (x0 + x1) / 2, "cy": (band["y0"] + band["y1"]) / 2,
+                     "y": band["y0"]})
+    return sorted(rows, key=lambda r: (r["y"], r["cx"]))
+
+
+def has_message_input(nodes: list[dict]) -> bool:
+    """True when an open conversation shows its message input field."""
+    for n in nodes:
+        low = _norm(n.get("label", "")).lower()
+        if n.get("role") == "textbox" or "сообщен" in low or "напиши" in low:
+            return True
+    return False
+
+
+def message_labels_from_nodes(nodes: list[dict], width: int, height: int) -> list[str]:
+    """Message bubble texts of an OPEN chat (sender unknown -> 'them').
+
+    Chat-list previews (row pattern), headers, nav and UI texts are
+    excluded, so a chat list can never be misread as a conversation.
+    """
+    out: list[str] = []
+    for n in sorted(nodes, key=lambda n: (float(n.get("y", 0)), float(n.get("x", 0)))):
+        label = _norm(n.get("label", ""))
+        if len(label) < 2 or is_ui_label(label):
+            continue
+        y = float(n.get("y", 0))
+        if y < height * 0.13 or y > height * 0.86:
+            continue  # chat header / input zone
+        if TIME_RE.match(label) or parse_chat_row(label):
+            continue
+        if out and out[-1] == label:
+            continue  # parent/child duplicate
+        out.append(label)
+    return out
+
+
+def is_chat_list_screen(nodes: list[dict]) -> bool:
+    """True when the visible screen is still the tab/chat-list screen."""
+    labels = {_norm(n.get("label", "")).lower() for n in nodes}
+    nav_hits = sum(1 for t in ("чат", "добавить", "профиль") if t in labels)
+    if nav_hits >= 2:
+        return True
+    row_like = sum(1 for n in nodes if parse_chat_row(n.get("label", "")))
+    return row_like >= 2
+
+
+def is_loading(nodes: list[dict]) -> bool:
+    """True when Flutter shows a loading state instead of content."""
+    for n in nodes:
+        low = _norm(n.get("label", "")).lower()
+        if "загруз" in low or "подожд" in low or n.get("role") == "progressbar":
+            return True
+    return False
+
+
+def kill_browsers_for_profile(profile_dir: str) -> int:
+    """Force-kill leftover Chromium processes using our profile dir.
+
+    OS-level only (no Playwright calls), so it is safe to invoke from
+    any thread as a last resort when graceful close did not finish.
+    Returns how many processes were signalled (best effort).
+    """
+    if not profile_dir:
+        return 0
+    try:
+        if sys.platform.startswith("win"):
+            needle = profile_dir.replace("'", "''")
+            cmd = ("Get-CimInstance Win32_Process | Where-Object { "
+                   f"$_.CommandLine -and $_.CommandLine.Contains('{needle}') }} | "
+                   "ForEach-Object { Stop-Process -Id $_.ProcessId -Force "
+                   "-ErrorAction SilentlyContinue }")
+            subprocess.run(["powershell", "-NoProfile", "-NonInteractive",
+                            "-Command", cmd], timeout=20,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return 1
+        subprocess.run(["pkill", "-f", f"user-data-dir={profile_dir}"],
+                       timeout=10, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
+        return 1
+    except Exception:
+        return 0
 
 
 class MaskedLoveBrowser:
@@ -113,6 +286,31 @@ class MaskedLoveBrowser:
         self._context = None
         self._page = None
         self.last_list_diagnostics = ""
+        # Absolute profile dir: used to force-kill leftover Chromium.
+        self.profile_dir = str(Path(resolve_app_path(bot.user_data_dir)))
+        # Optional callable set by the engine: True -> abort waits fast.
+        self.should_stop = None
+
+    def _stopped(self) -> bool:
+        try:
+            return bool(self.should_stop and self.should_stop())
+        except Exception:
+            return False
+
+    def _wait(self, ms: int) -> bool:
+        """Interruptible wait. Returns False when a stop was requested."""
+        if self._page is None:
+            time.sleep(ms / 1000)
+            return not self._stopped()
+        deadline = time.time() + ms / 1000
+        while time.time() < deadline:
+            if self._stopped():
+                return False
+            try:
+                self._page.wait_for_timeout(min(200, max(1, int((deadline - time.time()) * 1000))))
+            except Exception:
+                time.sleep(0.2)
+        return not self._stopped()
 
     # -- lifecycle ---------------------------------------------------------
     def start(self) -> None:
@@ -158,19 +356,44 @@ class MaskedLoveBrowser:
                 ) from e
             raise
         self._page = self._context.pages[0] if self._context.pages else self._context.new_page()
-
-    def close(self) -> None:
-        for obj in (self._context, self._browser):
-            try:
-                if obj is not None:
-                    obj.close()
-            except Exception:
-                pass
-        try:
-            if self._pw is not None:
-                self._pw.stop()
+        try:  # bound every locator wait so Stop never hangs for 30 s
+            self._page.set_default_timeout(10000)
         except Exception:
             pass
+
+    def close(self) -> None:
+        """Graceful close: page -> context -> browser -> driver.
+
+        Every step is guarded AND logged: a silently swallowed failure
+        here is exactly how a Chromium window stays open after Stop.
+        """
+        page, self._page = self._page, None
+        if page is not None:
+            try:
+                page.close()
+            except Exception as e:
+                log.warning("page.close() failed: %s", e)
+        for name in ("_context", "_browser"):
+            obj = getattr(self, name)
+            setattr(self, name, None)
+            if obj is not None:
+                try:
+                    obj.close()
+                except Exception as e:
+                    log.warning("%s.close() failed: %s", name, e)
+        pw, self._pw = self._pw, None
+        if pw is not None:
+            try:
+                pw.stop()
+            except Exception as e:
+                log.warning("playwright stop failed: %s", e)
+
+    def force_close(self) -> None:
+        """Close, then kill any Chromium still holding our profile."""
+        self.close()
+        killed = kill_browsers_for_profile(self.profile_dir)
+        if killed:
+            log.warning("Force-killed leftover Chromium for profile %s", self.profile_dir)
 
     # -- helpers -----------------------------------------------------------
     def _check_captcha(self) -> bool:
@@ -192,22 +415,29 @@ class MaskedLoveBrowser:
             }).filter(n => n.label && n.w > 0 && n.h > 0)"""
         )
 
-    def enable_semantics(self) -> bool:
-        """Turn on Flutter accessibility so chats become readable nodes."""
+    def enable_semantics(self, attempts: int = 4) -> bool:
+        """Turn on Flutter accessibility so chats become readable nodes.
+
+        The app loads asynchronously: the placeholder appears before
+        the semantics tree is populated, so retry instead of giving up
+        after a single click.
+        """
         if self._page is None:
             return False
-        try:
-            if self.semantics_nodes():
-                return True
-        except Exception:
-            pass
-        try:
-            self._page.evaluate(
-                "() => { const el = document.querySelector('flt-semantics-placeholder');"
-                " if (el) { el.click(); return true; } return false; }")
-            self._page.wait_for_timeout(1200)
-        except Exception:
-            pass
+        for attempt in range(attempts):
+            try:
+                if self.semantics_nodes():
+                    return True
+            except Exception:
+                pass
+            try:
+                self._page.evaluate(
+                    "() => { const el = document.querySelector('flt-semantics-placeholder');"
+                    " if (el) { el.click(); return true; } return false; }")
+            except Exception:
+                pass
+            if not self._wait(900 if attempt == 0 else 1400):
+                return False
         try:
             return bool(self.semantics_nodes())
         except Exception:
@@ -219,23 +449,59 @@ class MaskedLoveBrowser:
         except Exception:
             return False
 
+    def _viewport(self) -> tuple[int, int]:
+        try:
+            width, height = self._page.evaluate("() => [window.innerWidth, window.innerHeight]")
+            return int(width), int(height)
+        except Exception:
+            return 460, 880
+
+    def _rows_now(self) -> list[dict]:
+        try:
+            width, height = self._viewport()
+            return chat_rows_from_nodes(self.semantics_nodes(), width, height)
+        except Exception:
+            return []
+
     def go_to_chats(self) -> bool:
-        """Open the «Чат» tab (semantics node, DOM selector, in that order)."""
+        """Open the «Чат» tab, then WAIT for the list to finish loading."""
         self.enable_semantics()
         try:
-            tab = pick_chat_tab(self.semantics_nodes())
+            nodes = self.semantics_nodes()
         except Exception:
-            tab = None
+            nodes = []
+        if is_chat_list_screen(nodes) and self._rows_now():
+            return True  # already there
+        tapped = False
+        tab = pick_chat_tab(nodes)
         if tab is not None:
             self._page.mouse.click(tab["x"] + tab["w"] / 2, tab["y"] + tab["h"] / 2)
-            self._page.wait_for_timeout(1500)
-            return True
-        nav = _first_locator(self._page, self.selectors.get("nav_chats", []))
-        if nav is not None:
-            nav.click()
-            self._page.wait_for_timeout(1500)
-            return True
-        return False
+            tapped = True
+        else:
+            nav = _first_locator(self._page, self.selectors.get("nav_chats", []))
+            if nav is not None:
+                nav.click()
+                tapped = True
+        if not tapped:
+            return is_chat_list_screen(nodes)
+        # Loading-aware wait: spinner/empty semantics at first is normal.
+        deadline = time.time() + 12
+        prev_count = -1
+        while time.time() < deadline:
+            if not self._wait(800):
+                return False
+            try:
+                nodes = self.semantics_nodes()
+            except Exception:
+                nodes = []
+            rows = self._rows_now()
+            if rows and len(rows) == prev_count:
+                return True  # stable, fully rendered
+            if rows:
+                prev_count = len(rows)
+            if is_chat_list_screen(nodes) and not is_loading(nodes) and prev_count >= 0:
+                return True
+        return bool(self._rows_now()) or is_chat_list_screen(nodes)
 
     def diagnostics(self) -> str:
         """Short state dump for the log when chats are not detected."""
@@ -253,6 +519,8 @@ class MaskedLoveBrowser:
             nodes = self.semantics_nodes()
             labels = [n["label"][:40] for n in nodes[:8]]
             parts.append(f"semantics_nodes={len(nodes)}")
+            parts.append(f"rows={len(self._rows_now())}")
+            parts.append(f"loading={is_loading(nodes)}")
             parts.append(f"labels={labels}")
         except Exception as e:
             parts.append(f"semantics_error={e}")
@@ -262,8 +530,14 @@ class MaskedLoveBrowser:
         if self._page is None:
             raise BrowserBotError("Browser not started")
         self._page.goto(self.bot.site_url, wait_until="domcontentloaded", timeout=30000)
-        self._page.wait_for_timeout(1500)
-        self.enable_semantics()
+        # Flutter boots async (CanvasKit download + first frame): wait
+        # until the semantics tree actually appears, up to ~20 s.
+        deadline = time.time() + 20
+        while time.time() < deadline:
+            if self.enable_semantics(attempts=1):
+                break
+            if not self._wait(1000):
+                break
         if self._check_captcha():
             raise BrowserBotError(
                 "Captcha/verification detected. Solve it manually in the browser window, "
@@ -296,7 +570,8 @@ class MaskedLoveBrowser:
                 return
             if self._check_captcha():
                 print("Вижу капчу — реши её вручную в окне браузера.")
-            self._page.wait_for_timeout(2000)
+            if not self._wait(2000):
+                raise BrowserBotError("Остановлено пользователем во время ожидания входа.")
         raise BrowserBotError("Login timeout — chat list did not appear. Check selectors.json.")
 
     def dump_debug(self, reason: str) -> None:
@@ -339,30 +614,65 @@ class MaskedLoveBrowser:
                 continue
         if chats:
             return chats
-        # Flutter fallback: open the «Чат» tab and read semantics rows.
+        # Flutter path: open the «Чат» tab and read semantics rows.
+        # The list loads asynchronously — a spinner or a half-rendered
+        # list on the first look is normal, so poll until rows are
+        # stable (or a real timeout passes) instead of trusting the
+        # first snapshot. Headers like «Мои объявления» are page chrome
+        # and are filtered out by chat_rows_from_nodes().
         if not self.go_to_chats():
             self.last_list_diagnostics = self.diagnostics()
             return chats
         self.enable_semantics()
-        try:
-            width, height = self._page.evaluate("() => [window.innerWidth, window.innerHeight]")
-            nodes = self.semantics_nodes()
-        except Exception:
-            self.last_list_diagnostics = self.diagnostics()
-            return chats
-        for i, row in enumerate(chat_rows_from_nodes(nodes, int(width), int(height))[:50]):
-            name = re.split(r"[\n,•|]", row["label"])[0].strip()[:40] or f"chat-{i}"
-            chats.append({"chat_id": f"sem:{name}", "title": row["label"][:80],
+        deadline = time.time() + 25
+        prev_count = -1
+        rows: list[dict] = []
+        while time.time() < deadline:
+            rows = self._rows_now()
+            if rows and len(rows) == prev_count:
+                break  # two equal snapshots in a row: loading finished
+            if rows:
+                prev_count = len(rows)
+            if not self._wait(900):
+                break  # stop requested
+            if self._stopped():
+                break
+        for row in rows[:50]:
+            chats.append({"chat_id": chat_key(row), "title": chat_display(row),
+                          "preview": row.get("preview", ""), "time": row.get("time", ""),
+                          "unread": int(row.get("unread", 0)),
                           "_cx": row["cx"], "_cy": row["cy"]})
         if not chats:
             self.last_list_diagnostics = self.diagnostics()
         return chats
 
-    def open_chat(self, chat: dict) -> None:
+    def open_chat(self, chat: dict) -> bool:
+        """Open a chat. Returns False only when it clearly did NOT open
+        (still on the chat list) — the engine then skips this chat
+        instead of reading the list as if it were a conversation."""
         if "_cx" in chat and "_cy" in chat:  # Flutter semantics row: tap it
             self._page.mouse.click(chat["_cx"], chat["_cy"])
-            self._page.wait_for_timeout(random.randint(900, 1500))
-            return
+            deadline = time.time() + 10
+            while time.time() < deadline:
+                if not self._wait(700):
+                    return False
+                try:
+                    nodes = self.semantics_nodes()
+                except Exception:
+                    nodes = []
+                if has_message_input(nodes):
+                    return True
+                if not is_chat_list_screen(nodes) and not is_loading(nodes):
+                    return True  # screen changed: conversation is open
+            try:
+                nodes = self.semantics_nodes()
+            except Exception:
+                nodes = []
+            ok = has_message_input(nodes) or not is_chat_list_screen(nodes)
+            if not ok:
+                log.warning("Chat %s did not open (still on the list)",
+                            chat.get("chat_id", "?"))
+            return ok
         href = chat.get("chat_id", "")
         if href.startswith("http"):
             self._page.goto(href, wait_until="domcontentloaded", timeout=30000)
@@ -372,7 +682,8 @@ class MaskedLoveBrowser:
             items = _first_locator(self._page, self.selectors.get("chat_items", []))
             if items is not None:
                 items.first.click()
-        self._page.wait_for_timeout(random.randint(800, 1500))
+        self._wait(random.randint(800, 1500))
+        return True
 
     def read_messages(self) -> list[dict]:
         """Return [{sender: 'them'|'me', text}] from the open chat."""
@@ -398,12 +709,23 @@ class MaskedLoveBrowser:
         if not messages:
             # Flutter fallback: message texts are semantics labels. Sender
             # cannot be told apart here; the engine skips texts it sent.
+            # The chat may still be loading: wait briefly for content.
+            # If we are still on the chat LIST, return nothing — reading
+            # list rows as messages created phantom chats before.
             try:
-                width, height = self._page.evaluate("() => [window.innerWidth, window.innerHeight]")
-                for row in chat_rows_from_nodes(self.semantics_nodes(), int(width), int(height)):
-                    if row["cy"] < int(height) * 0.15:
-                        continue  # chat header (name/status), not a message
-                    messages.append({"sender": "them", "text": row["label"]})
+                width, height = self._viewport()
+                deadline = time.time() + 6
+                labels: list[str] = []
+                while True:
+                    nodes = self.semantics_nodes()
+                    if is_chat_list_screen(nodes) and not has_message_input(nodes):
+                        return []
+                    labels = message_labels_from_nodes(nodes, width, height)
+                    if labels or time.time() >= deadline:
+                        break
+                    if not self._wait(700):
+                        break
+                messages = [{"sender": "them", "text": t} for t in labels]
             except Exception:
                 pass
         return messages
@@ -412,31 +734,39 @@ class MaskedLoveBrowser:
         box = _first_locator(self._page, self.selectors.get("message_input", []))
         if box is None:
             # Flutter fallback: tap the message field at the bottom; the
-            # engine then exposes a real <input> we can type into.
+            # engine then exposes a real <input> we can type into. The
+            # field appears asynchronously — poll for it, re-tap once.
             try:
-                width, height = self._page.evaluate("() => [window.innerWidth, window.innerHeight]")
-                self._page.mouse.click(int(width) / 2, int(height) * 0.94)
-                self._page.wait_for_timeout(700)
-                flutter_input = self._page.locator(
-                    "flt-text-editing-host input, flt-text-editing-host textarea").first
-                if flutter_input.count() > 0:
-                    flutter_input.fill(text)
-                    self._page.keyboard.press("Enter")
-                    self._page.wait_for_timeout(random.randint(800, 1600))
-                    return
+                width, height = self._viewport()
+                deadline = time.time() + 6
+                retapped = False
+                while time.time() < deadline:
+                    self._page.mouse.click(int(width) / 2, int(height) * 0.94)
+                    if not self._wait(700):
+                        break
+                    flutter_input = self._page.locator(
+                        "flt-text-editing-host input, flt-text-editing-host textarea").first
+                    if flutter_input.count() > 0:
+                        flutter_input.fill(text)
+                        self._page.keyboard.press("Enter")
+                        self._wait(random.randint(800, 1600))
+                        return
+                    if retapped:
+                        break
+                    retapped = True
             except Exception:
                 pass
             self.dump_debug("message input not found")
             raise BrowserBotError("Message input not found — fix selectors.json (see data/debug/).")
         box.click()
         box.fill(text)
-        self._page.wait_for_timeout(random.randint(400, 900))
+        self._wait(random.randint(400, 900))
         btn = _first_locator(self._page, self.selectors.get("send_button", []))
         if btn is not None:
             btn.click()
         else:
             box.press("Enter")
-        self._page.wait_for_timeout(random.randint(800, 1600))
+        self._wait(random.randint(800, 1600))
 
     def has_blocked_notice(self) -> bool:
         """True if the open chat shows a 'you are blocked' style notice."""

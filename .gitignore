@@ -9,3 +9,7 @@ build/
 dist/
 release/
 *.exe
+
+# Local bot database must never be committed (personal chats)
+history.db
+*.db-journal

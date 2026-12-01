@@ -57,6 +57,8 @@ class App:
         self.stop_event = threading.Event()
         self.login_event = threading.Event()
         self.bot_thread: threading.Thread | None = None
+        self.engine = None
+        self.browser = None
         self.pending: dict[int, dict] = {}
         self._pending_seq = 0
 
@@ -134,9 +136,16 @@ class App:
         for item in self.tree.get_children():
             self.tree.delete(item)
         for r in rows:
+            name = (r.get("title") or "").strip() or "Диалог"
+            if r.get("last_sender") == "them" and r.get("status") == "active" and r.get("enabled"):
+                name = "🔴 " + name  # unread: they wrote last, answer needed
+            last = (r.get("last_text") or "")[:70]
+            ts = r.get("last_ts") or 0
+            if ts:
+                clock = time.strftime("%H:%M", time.localtime(ts))
+                last = f"{clock} · {last}" if last else clock
             self.tree.insert("", "end", iid=r["chat_id"], values=(
-                "☑" if r["enabled"] else "☐", r["chat_id"], _state_ru(r),
-                (r.get("last_text") or "")[:80]))
+                "☑" if r["enabled"] else "☐", name, _state_ru(r), last))
         if sel:
             try:
                 self.tree.selection_set(sel)
@@ -256,7 +265,8 @@ class App:
             return
         self.goal_list.delete(0, "end")
         for row in pending:
-            self.goal_list.insert("end", f"{row['chat_id']}: {row['goal_note']}")
+            name = (row.get("title") or "").strip() or row["chat_id"]
+            self.goal_list.insert("end", f"{name}: {row['goal_note']}")
         if pending:
             self.goal_list.selection_set(0)
 
@@ -474,6 +484,8 @@ class App:
             engine = BotEngine(cfg, store2, browser, client, approve=self._gui_approve,
                                on_event=lambda k, c, t: self.queue.put(("event", k, c, t)),
                                stop_event=self.stop_event, login_event=self.login_event)
+            self.browser = browser
+            self.engine = engine
             try:
                 engine.run()
             except Exception as e:
@@ -502,11 +514,24 @@ class App:
             p["event"].set()
         self._log("Останавливаю бота... (браузер закроется после текущей операции)")
         self.root.after(3000, self._watch_bot_stopped)
+        self.root.after(8000, self._watchdog_close_browser)
 
     def _watch_bot_stopped(self) -> None:
         if self.bot_thread and self.bot_thread.is_alive() and self.stop_event.is_set():
             self.bot_status.configure(text="Всё ещё останавливается — жду завершения операции браузера...")
             self.root.after(3000, self._watch_bot_stopped)
+
+    def _force_close_browser(self) -> None:
+        """Last resort: kill leftover Chromium holding our profile dir."""
+        profile = getattr(self.browser, "profile_dir", "") if self.browser else ""
+        if profile:
+            from .browser_bot import kill_browsers_for_profile
+            if kill_browsers_for_profile(profile):
+                self._log("Принудительно закрыл оставшиеся окна браузера.")
+
+    def _watchdog_close_browser(self) -> None:
+        if self.bot_thread and self.bot_thread.is_alive() and self.stop_event.is_set():
+            self._force_close_browser()
 
     # ------------------------------------------------------- draft approval
     def _gui_approve(self, chat_id: str, incoming: str, draft: str) -> str | None:
@@ -598,6 +623,7 @@ class App:
     def _on_close(self) -> None:
         try:
             self._stop_bot()
+            self._force_close_browser()  # the browser must not outlive the app
             self.store.close()
         except Exception:
             pass

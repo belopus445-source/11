@@ -27,6 +27,7 @@ from typing import Callable
 
 from .brain import (MEDIA_REPLY, detect_dead_chat, detect_media_message,
                     detect_suspicious, fallback_reply, generate_reply_full)
+from .browser_bot import is_ui_label
 from .config import Config
 from .local_ai import LocalAIClient, LocalAIError
 from .store import Store
@@ -43,18 +44,19 @@ DEAD_STATUSES = ("blocked", "refused", "ignored", "manual")
 
 def apply_goal_action(store: Store, chat_id: str, action: str) -> str:
     """Operator's choice on a goal-achieved chat. Returns report text."""
+    title = (store.get_chat(chat_id) or {}).get("title") or chat_id
     if action == "block":
         store.set_status(chat_id, "blocked")
         store.set_goal_state(chat_id, "none")
-        text = f"Чат {chat_id}: ты выбрал «заблокировать человека» — чат удалён из обслуживания."
+        text = f"Чат «{title}»: ты выбрал «заблокировать человека» — чат удалён из обслуживания."
     elif action == "take_control":
         store.set_status(chat_id, "manual")
         store.set_goal_state(chat_id, "none")
-        text = f"Чат {chat_id}: контроль передан тебе, ИИ в этот чат не пишет."
+        text = f"Чат «{title}»: контроль передан тебе, ИИ в этот чат не пишет."
     elif action == "continue":
         store.set_status(chat_id, "active")
         store.set_goal_state(chat_id, "none")
-        text = f"Чат {chat_id}: продолжаю разговор и выполнение цели."
+        text = f"Чат «{title}»: продолжаю разговор и выполнение цели."
     else:
         return f"Неизвестное действие: {action}"
     store.add_report(text, chat_id=chat_id, kind="action")
@@ -76,6 +78,8 @@ class BotEngine:
         self.login_event = login_event or threading.Event()
         self.supervisor = supervisor or Supervisor(client, cfg.goal.goal)
         self._warned_empty = False
+        self._open_warned: set[str] = set()
+        self._poll_errors = 0
 
     # -- events -------------------------------------------------------------
     def emit(self, kind: str, chat_id: str, text: str) -> None:
@@ -100,7 +104,8 @@ class BotEngine:
         why = "меня заблокировали" if status == "blocked" else "собеседник отказался от общения"
         where = "на сайте" if deleted else "из списка обслуживания (кнопка удаления на сайте не найдена)"
         suffix = f" {extra}" if extra else ""
-        self.emit(status, chat_id, f"Чат {chat_id}: {why} — чат удалён {where}, больше не обслуживается.{suffix}")
+        title = (self.store.get_chat(chat_id) or {}).get("title") or chat_id
+        self.emit(status, chat_id, f"Чат «{title}»: {why} — чат удалён {where}, больше не обслуживается.{suffix}")
 
     # -- presence / timers ------------------------------------------------------
     def _housekeeping(self) -> bool:
@@ -136,6 +141,42 @@ class BotEngine:
             return "stall"
         return "goal"
 
+    def _sync_chat_registry(self, chats: list[dict]) -> None:
+        """Keep the local registry sane after a successful listing.
+
+        - Phantom 'chats' created from UI chrome (the «Мои объявления»
+          header was once detected as a chat) are removed locally when
+          we never wrote there — they are page furniture, not people.
+        - Flutter row ids change when a new message lands (the id is
+          derived from the last message). A vanished id + a brand-new
+          id in the same listing is the same conversation: move its
+          history and settings to the new id.
+        """
+        store = self.store
+        current = {c["chat_id"] for c in chats}
+        for row in store.list_chat_rows():
+            cid = row["chat_id"]
+            if (cid.startswith("sem:") and cid not in current
+                    and is_ui_label(row.get("title") or "")
+                    and not store.has_outgoing(cid)):
+                store.delete_chat(cid)
+                self.emit("info", cid,
+                          f"Убрал из списка ложный «чат» (это заголовок интерфейса, не человек): "
+                          f"{row.get('title')}")
+        unknown = [c for c in chats if c["chat_id"].startswith("sem:")
+                   and store.get_chat(c["chat_id"]) is None]
+        if not unknown:
+            return
+        vanished = [r for r in store.list_chat_rows()
+                    if r["chat_id"].startswith("sem:")
+                    and r["chat_id"] not in current
+                    and r.get("status") == "active"]
+        vanished.sort(key=lambda r: r.get("updated_ts", 0), reverse=True)
+        for chat, old in zip(unknown, vanished):
+            if store.reassign_chat(old["chat_id"], chat["chat_id"]):
+                log.info("Chat renamed %s -> %s (new last message)",
+                         old["chat_id"], chat["chat_id"])
+
     # -- one cycle ------------------------------------------------------------
     def poll_once(self) -> None:
         browser, store, cfg = self.browser, self.store, self.cfg
@@ -145,6 +186,8 @@ class BotEngine:
             self.emit("captcha", "", "Капча/проверка на сайте — реши её вручную в окне браузера.")
             return
         chats = browser.list_chats()
+        if self.stop_event.is_set():
+            return
         if not chats:
             if not self._warned_empty:
                 dump = getattr(browser, "dump_debug", None)
@@ -160,11 +203,13 @@ class BotEngine:
                 self._warned_empty = True
             return
         self._warned_empty = False
+        self._sync_chat_registry(chats)
 
         for chat in chats:
             if self.stop_event.is_set():
                 return
             chat_id = chat["chat_id"]
+            display = (chat.get("title") or "").strip() or chat_id
             store.upsert_chat(chat_id, chat.get("title", ""))
             row = store.get_chat(chat_id) or {}
             if row.get("status") in DEAD_STATUSES:
@@ -177,7 +222,12 @@ class BotEngine:
             if time.time() - store.last_reply_ts(chat_id) < cfg.bot.min_reply_interval_sec:
                 continue
 
-            browser.open_chat(chat)
+            if browser.open_chat(chat) is False:
+                if chat_id not in self._open_warned:
+                    self._open_warned.add(chat_id)
+                    self.emit("warn", chat_id,
+                              f"Не удалось открыть чат «{display}» — пропускаю его в этом цикле.")
+                continue
             if browser.has_blocked_notice():
                 self._dead_chat(chat_id, "blocked")
                 continue
@@ -202,7 +252,7 @@ class BotEngine:
             if not new_incoming:
                 continue
             if not store.can_reply(chat_id):
-                self.emit("wait", chat_id, f"Чат {chat_id}: ждём ответа собеседника, повторно не пишем.")
+                self.emit("wait", chat_id, f"Чат «{display}»: ждём ответа собеседника, повторно не пишем.")
                 continue
 
             incoming = new_incoming[-1]
@@ -244,25 +294,26 @@ class BotEngine:
             elif self.approve is not None:
                 final = self.approve(chat_id, incoming, draft)
             else:
-                self.emit("draft", chat_id, f"Чат {chat_id}: черновик не отправлен: {draft}")
+                self.emit("draft", chat_id, f"Чат «{display}»: черновик не отправлен: {draft}")
                 continue
             if final is None:
-                self.emit("skip", chat_id, f"Чат {chat_id}: ответ пропущен оператором.")
+                self.emit("skip", chat_id, f"Чат «{display}»: ответ пропущен оператором.")
                 continue
 
             browser.send_message(final)
             store.record(chat_id, "me", final, replied=True)
             store.mark_replied(chat_id, "them", incoming)
-            self.emit("sent", chat_id, f"Чат {chat_id}: «{incoming[:40]}» → «{final[:60]}»")
+            self.emit("sent", chat_id, f"Чат «{display}»: «{incoming[:40]}» → «{final[:60]}»")
             if goal_note:
                 self._handle_goal(chat_id, goal_note)
 
     def _handle_goal(self, chat_id: str, note: str) -> None:
+        title = (self.store.get_chat(chat_id) or {}).get("title") or chat_id
         self.store.set_goal_state(chat_id, "achieved_pending", note)
         valid, reason = self.supervisor.validate_goal(chat_id, self.store.history(chat_id), note)
         if valid:
             self.emit("goal", chat_id,
-                      f"🎯 ЦЕЛЬ ДОСТИГНУТА в чате {chat_id}: {note}. "
+                      f"🎯 ЦЕЛЬ ДОСТИГНУТА в чате «{title}»: {note}. "
                       f"Главный ИИ проверил: {reason}. "
                       f"У тебя {self.cfg.bot.goal_timeout_min} мин выбрать: "
                       "заблокировать человека / взять контроль себе / продолжать разговор. "
@@ -270,13 +321,17 @@ class BotEngine:
         else:
             self.store.set_goal_state(chat_id, "none")
             self.emit("info", chat_id,
-                      f"Чат {chat_id}: чат-ИИ доложил о достижении цели («{note}»), "
+                      f"Чат «{title}»: чат-ИИ доложил о достижении цели («{note}»), "
                       f"но главный ИИ не подтвердил: {reason}. Продолжаю как обычно.")
 
     # -- main loop --------------------------------------------------------------
     def run(self) -> None:
-        self.browser.start()
+        try:  # let browser waits abort instantly on Stop
+            self.browser.should_stop = self.stop_event.is_set
+        except Exception:
+            pass
         try:
+            self.browser.start()
             self.browser.open_site()
             self.emit("login_wait", "",
                       "Войди в аккаунт в открывшемся окне браузера. "
@@ -285,11 +340,21 @@ class BotEngine:
                                         stop_event=self.stop_event)
             self.emit("login_done", "", "Вход подтверждён, запускаю мониторинг чатов.")
             while not self.stop_event.is_set():
-                self.poll_once()
+                try:
+                    self.poll_once()
+                except Exception as e:
+                    # A transient page/AI error must not kill the bot.
+                    self._poll_errors += 1
+                    log.exception("poll_once failed (%s)", self._poll_errors)
+                    if self._poll_errors == 1 or self._poll_errors % 10 == 0:
+                        self.emit("warn", "", f"Ошибка цикла мониторинга: {e} — продолжаю работу.")
                 self.stop_event.wait(self.cfg.bot.poll_interval_sec)
         except Exception:
             if not self.stop_event.is_set():
                 raise
         finally:
-            self.browser.close()
+            try:
+                self.browser.close()
+            except Exception:
+                pass
             self.emit("info", "", "Бот остановлен.")
