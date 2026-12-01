@@ -62,14 +62,32 @@ jobs:
       - name: Install Chromium via exe
         shell: pwsh
         run: |
-          & .\dist\MaskedLoveAI.exe install-browser
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $code = 1
+          foreach ($attempt in 1..3) {
+            Write-Host "install-browser attempt $attempt"
+            & .\dist\MaskedLoveAI.exe install-browser 2>&1 | Tee-Object -FilePath browser-install.txt
+            $code = $LASTEXITCODE
+            if ($code -eq 0) { break }
+            Start-Sleep -Seconds (10 * $attempt)
+          }
+          if ($code -ne 0) {
+            $tail = (Get-Content browser-install.txt -Tail 40 -ErrorAction SilentlyContinue | Out-String)
+            $escaped = $tail -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Host "::error title=install-browser failed::$escaped"
+            exit $code
+          }
 
       - name: Launch Chromium via exe
         shell: pwsh
         run: |
-          & .\dist\MaskedLoveAI.exe browser-check
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\dist\MaskedLoveAI.exe browser-check 2>&1 | Tee-Object -FilePath browser-check.txt
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            $tail = (Get-Content browser-check.txt -Tail 40 -ErrorAction SilentlyContinue | Out-String)
+            $escaped = $tail -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Host "::error title=browser-check failed::$escaped"
+            exit $code
+          }
 
       - name: Upload artifact
         if: always()
@@ -82,6 +100,8 @@ jobs:
             selectors.example.json
             README.md
             smoke-test.txt
+            browser-install.txt
+            browser-check.txt
           if-no-files-found: error
           retention-days: 90
 
