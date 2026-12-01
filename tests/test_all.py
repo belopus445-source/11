@@ -8,7 +8,7 @@ from pathlib import Path
 
 from masked_love_ai.brain import build_system_prompt, clean_reply, is_stop_message
 from masked_love_ai.config import APP_DIR, Config, GoalConfig, resolve_app_path
-from masked_love_ai.local_ai import LocalAIClient, LocalAIError
+from masked_love_ai.local_ai import PRESETS, LocalAIClient, LocalAIError
 from masked_love_ai.store import Store
 
 
@@ -95,6 +95,15 @@ class TestLocalAI(unittest.TestCase):
         self.assertFalse(ok)
         with self.assertRaises(LocalAIError):
             client.chat("s", "u")
+
+    def test_bionic_preset_and_v1_suffix(self):
+        # Real Bionic (LM Studio Bionic) Local Model API lives on 1235,
+        # and pasting its Base URL with or without /v1 must both work.
+        self.assertEqual(PRESETS["bionic"], "http://127.0.0.1:1235")
+        with_v1 = LocalAIClient("bionic", "http://127.0.0.1:1235/v1", "m")
+        without_v1 = LocalAIClient("bionic", "http://127.0.0.1:1235", "m")
+        self.assertEqual(with_v1._openai_base(), "http://127.0.0.1:1235/v1")
+        self.assertEqual(without_v1._openai_base(), "http://127.0.0.1:1235/v1")
 
 
 class TestStore(unittest.TestCase):

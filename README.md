@@ -58,18 +58,51 @@ python main.py run
 | `ollama` | Ollama | `http://127.0.0.1:11434` |
 | `lmstudio` | LM Studio (Local Server) | `http://127.0.0.1:1234` |
 | `llama_cpp` | `llama-server` | `http://127.0.0.1:8080` |
-| `bionic` | Bionic (OpenAI-совместимый API) | `http://127.0.0.1:8000` ← **укажи свой порт** |
+| `bionic` | LM Studio Bionic (Local Model API) | `http://127.0.0.1:1235` ← сверь с экраном Bionic |
 | `openai_compat` | любой другой | `http://127.0.0.1:8000` |
 
-Для **Bionic**: найди в настройках Bionic адрес/порт его API (обычно
-OpenAI-совместимый `/v1/chat/completions`) и впиши в `config.json`:
+### Bionic (LM Studio Bionic): настройка по шагам
+
+**Шаг 1 — сам Bionic.** Скачай Bionic с lmstudio.ai/bionic и поставь как
+обычное приложение. В выборе моделей скачай **Local**-модель (работает на
+твоём ПК, без облака и подписки). Для коротких ответов в чате хватит обычной
+чат-модели среднего размера под твою память (семейства Qwen / Gemma — норм
+старт); Vision и Tool Use боту не нужны, они нужны самому агенту Bionic.
+
+**Шаг 2 — включи API в Bionic.** `Settings → Local Model API` → **Local API
+server** = **Running** (обычно стартует сам вместе с Bionic). На этом же
+экране показан **Base URL** — обычно `http://localhost:1235/v1` (в старых
+сборках может быть `1234`). Не угадывай порт — спиши адрес с этого экрана.
+Там же: `Settings → General → Root model` = скачанная модель и включи
+**Just-in-time model loading**, чтобы Bionic сам подгружал модель по
+запросам бота. Контекст 64000+, который советуют для агентных программ,
+боту не нужен — у него короткие диалоги. Bionic должен оставаться
+запущенным, пока работает бот.
+
+**Шаг 3 — бот.** Либо мастером (`MaskedLoveAI.exe setup` → пресет `4`), либо
+руками в `config.json` рядом с exe:
 
 ```json
-"ai": { "preset": "bionic", "base_url": "http://127.0.0.1:8000", "model": "имя-модели-в-bionic" }
+"ai": {
+  "preset": "bionic",
+  "base_url": "http://127.0.0.1:1235",
+  "model": "ТОЧНЫЙ-id-модели-из-шага-4"
+}
 ```
 
-Суффикс `/v1` добавляется автоматически. Проверка: `python main.py check-ai`
-покажет доступные модели и тестовый ответ.
+`/v1` в конце можно писать или не писать — бот добавит сам и не задублирует.
+
+**Шаг 4 — проверка.** `MaskedLoveAI.exe check-ai` покажет список моделей
+Bionic (`Server OK, models: ...`) и тестовый ответ. Точный `id` модели из
+этого списка впиши в `model`, если ещё не вписал. Открой в браузере
+`http://localhost:1235/v1/models` — должен вернуться JSON со списком.
+
+**Если не работает:** `Connection refused` — Bionic закрыт или API не
+Running, либо порт не тот (см. шаг 2). `HTTP 401` — выключи требование
+токена (Require Authentication) в настройках сервера LM Studio/Bionic и
+перезапусти Bionic. `model not found` — `model` не совпадает с `id` из
+шага 4 или не задан Root model / Just-in-time loading. Если параллельно
+запущен LM Studio на 1234 — не перепутай, к какому серверу стучишься.
 
 ## Цель ИИ
 

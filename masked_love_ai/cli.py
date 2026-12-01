@@ -31,7 +31,7 @@ def cmd_setup(_args) -> int:
     print("  1) ollama     — Ollama, http://127.0.0.1:11434")
     print("  2) lmstudio   — LM Studio, http://127.0.0.1:1234")
     print("  3) llama_cpp  — llama.cpp server, http://127.0.0.1:8080")
-    print("  4) bionic     — Bionic (OpenAI-совместимый API, укажи адрес/порт)")
+    print("  4) bionic     — LM Studio Bionic, http://127.0.0.1:1235 (порт смотри в Bionic: Settings → Local Model API)")
     print("  5) openai_compat — любой другой локальный OpenAI-совместимый сервер")
     choice = _ask("Пресет", "1")
     presets = ["ollama", "lmstudio", "llama_cpp", "bionic", "openai_compat"]

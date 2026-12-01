@@ -54,9 +54,10 @@ def resolve_app_path(value: str) -> str:
 class AIConfig:
     # preset: ollama | lmstudio | llama_cpp | bionic | openai_compat
     preset: str = "ollama"
-    # Base URL of the local server. For "bionic" put the address/port
-    # that Bionic exposes for its OpenAI-compatible API, e.g.
-    # http://127.0.0.1:8000  (the /v1 suffix is added automatically).
+    # Base URL of the local server. For "bionic" (LM Studio Bionic) copy
+    # the Base URL from Settings -> Local Model API, e.g.
+    # http://127.0.0.1:1235  (the /v1 suffix is added automatically,
+    # keeping an existing /v1 as-is is also fine).
     base_url: str = "http://127.0.0.1:11434"
     model: str = "llama3.1:8b"
     temperature: float = 0.7

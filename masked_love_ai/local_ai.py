@@ -4,8 +4,8 @@ Supported backends (all local, no cloud):
   - ollama        -> POST {base}/api/chat          (default http://127.0.0.1:11434)
   - lmstudio      -> POST {base}/v1/chat/completions (http://127.0.0.1:1234)
   - llama_cpp     -> POST {base}/v1/chat/completions (http://127.0.0.1:8080)
-  - bionic        -> POST {base}/v1/chat/completions (OpenAI-compatible API
-                     exposed by Bionic — set base_url to Bionic's address)
+  - bionic        -> POST {base}/v1/chat/completions (LM Studio Bionic,
+                     Settings -> Local Model API; default http://127.0.0.1:1235)
   - openai_compat -> same as bionic, generic name
 
 Stdlib only (urllib) — no extra dependencies for the AI layer.
@@ -23,8 +23,10 @@ PRESETS: dict[str, str] = {
     "ollama": "http://127.0.0.1:11434",
     "lmstudio": "http://127.0.0.1:1234",
     "llama_cpp": "http://127.0.0.1:8080",
-    # Bionic: replace the port with the one Bionic actually listens on.
-    "bionic": "http://127.0.0.1:8000",
+    # Bionic (LM Studio Bionic) Local Model API. Usually port 1235,
+    # older setups may show 1234 — copy the Base URL from Bionic's
+    # Settings -> Local Model API screen instead of guessing.
+    "bionic": "http://127.0.0.1:1235",
     "openai_compat": "http://127.0.0.1:8000",
 }
 
