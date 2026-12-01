@@ -30,14 +30,57 @@ BLOCKED_PHRASES = (
 )
 
 
+DELETED_PHRASES = (
+    "собеседник удалил чат", "собеседник удалила чат", "пользователь удалил чат",
+    "чат удалён собеседником", "chat was deleted", "user deleted the chat",
+)
+
+
 def detect_dead_chat(text: str) -> str | None:
-    """Return 'blocked' / 'refused' if the chat is over, else None."""
+    """Return 'blocked' / 'refused' / 'ignored' if the chat is over."""
     low = (text or "").lower()
     if any(p in low for p in BLOCKED_PHRASES):
         return "blocked"
+    if any(p in low for p in DELETED_PHRASES):
+        return "ignored"
     if any(p in low for p in REFUSAL_PHRASES):
         return "refused"
     return None
+
+
+# Site furniture, never the interlocutor's words: chat-deleted notices,
+# date dividers, online/typing/read marks. Shown in chats as grey
+# centred labels — they must not be treated as incoming messages.
+SYSTEM_PHRASES = (
+    "собеседник удалил чат", "собеседник удалила чат", "пользователь удалил чат",
+    "вы удалили чат", "чат удалён", "чат удален", "диалог удалён", "диалог удален",
+    "вы начали общение", "начало переписки", "начало диалога",
+    "собеседник в сети", "собеседник не в сети", "собеседник печатает",
+    "сообщение удалено", "вы удалили сообщение", "сообщения защищены",
+    "история сообщений очищена", "вы заблокировали собеседника",
+    "был(а) недавно", "была недавно", "был недавно",
+    "chat deleted", "is typing", "end of messages", "start of conversation",
+)
+SYSTEM_EXACT = {
+    "прочитано", "доставлено", "отправлено", "seen", "delivered", "sent",
+    "печатает...", "печатает…", "online", "в сети", "не в сети",
+    "сегодня", "вчера", "today", "yesterday",
+}
+_DATE_RE = re.compile(
+    r"^(\d{1,2}\s+[а-яa-z]+(\s+\d{4})?|\d{1,2}[./]\d{1,2}([./]\d{2,4})?)$")
+_TIME_ONLY_RE = re.compile(r"^\d{1,2}:\d{2}(:\d{2})?$")
+
+
+def detect_system_message(text: str) -> bool:
+    """True for in-chat service labels (dates, 'deleted chat', marks)."""
+    low = " ".join((text or "").lower().split()).strip(" ·•-")
+    if not low:
+        return True
+    if low in SYSTEM_EXACT:
+        return True
+    if _DATE_RE.match(low) or _TIME_ONLY_RE.match(low):
+        return True
+    return any(p in low for p in SYSTEM_PHRASES)
 
 
 PHOTO_REQUEST_PHRASES = (

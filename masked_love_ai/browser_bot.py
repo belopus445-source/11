@@ -22,6 +22,7 @@ import sys
 import time
 from pathlib import Path
 
+from .brain import detect_system_message
 from .config import (BotConfig, ensure_playwright_browsers_path, load_json,
                      resolve_app_path)
 
@@ -249,6 +250,8 @@ def message_labels_from_nodes(nodes: list[dict], width: int, height: int) -> lis
         label = _norm(n.get("label", ""))
         if len(label) < 2 or is_ui_label(label):
             continue
+        if detect_system_message(label):
+            continue  # date dividers, 'chat deleted', read/online marks
         y = float(n.get("y", 0))
         if y < height * 0.13 or y > height * 0.86:
             continue  # chat header / input zone
@@ -320,6 +323,12 @@ class MaskedLoveBrowser:
         self.profile_dir = str(Path(resolve_app_path(bot.user_data_dir)))
         # Optional callable set by the engine: True -> abort waits fast.
         self.should_stop = None
+        # API traffic capture: the reliable reading path (see apicapture).
+        self._api_chats: dict[str, dict] = {}
+        self._api_messages: dict[str, list[dict]] = {}
+        self._api_current: str | None = None
+        self._my_ids: set[str] = set()
+        self._api_shapes: list[dict] = []
 
     def _stopped(self) -> bool:
         try:
@@ -390,6 +399,7 @@ class MaskedLoveBrowser:
             self._page.set_default_timeout(10000)
         except Exception:
             pass
+        self._attach_capture()
 
     def close(self) -> None:
         """Graceful close: page -> context -> browser -> driver.
@@ -433,6 +443,115 @@ class MaskedLoveBrowser:
             return self._page.screenshot(type="png")
         except Exception:
             return None
+
+    # -- API traffic capture (the reliable reading path) ---------------------
+    # Instead of scanning the canvas UI, we read the JSON the app itself
+    # receives: REST responses + WebSocket frames. Server chat ids are
+    # stable and senders are exact. Ingestion must NEVER break the bot,
+    # so every handler swallows its own errors.
+    def _attach_capture(self) -> None:
+        try:
+            self._page.on("response", self._on_api_response)
+        except Exception:
+            pass
+        try:
+            self._page.on("websocket", self._on_api_websocket)
+        except Exception:
+            pass
+
+    def _on_api_response(self, resp) -> None:
+        try:
+            if resp.status != 200:
+                return
+            url = resp.url or ""
+            try:
+                ctype = (resp.headers or {}).get("content-type", "")
+            except Exception:
+                ctype = ""
+            if "json" not in ctype and "/api" not in url and ".json" not in url:
+                return
+            text = resp.text()
+            if not text or len(text) > 2_000_000:
+                return
+            self._ingest(json.loads(text), url)
+        except Exception:
+            pass
+
+    def _on_api_websocket(self, ws) -> None:
+        try:
+            ws.on("framereceived", self._on_api_frame)
+        except Exception:
+            pass
+
+    def _on_api_frame(self, payload) -> None:
+        try:
+            if isinstance(payload, bytes):
+                payload = payload.decode("utf-8", "ignore")
+            if not isinstance(payload, str):
+                return
+            s = payload.strip()
+            if s.startswith(("{", "[")):
+                self._ingest(json.loads(s), "ws", via_ws=True)
+        except Exception:
+            pass
+
+    def _ingest(self, payload, url: str = "", via_ws: bool = False) -> None:
+        try:
+            from .apicapture import extract_all, payload_skeleton
+            found = extract_all(payload, url=url, my_ids=self._my_ids)
+            self._my_ids |= {str(x) for x in found.get("my_ids", ())}
+            if len(self._api_shapes) < 15:
+                self._api_shapes.append(
+                    {"url": url[-80:], "shape": payload_skeleton(payload)})
+            # Loose messages (no chat id of their own) may only be bound
+            # to the open chat when the channel is chat-like — otherwise
+            # feed/profile payloads would pollute the conversation.
+            allow_bind = via_ws or "chat" in url or "message" in url or "dialog" in url
+            for chat in found["chats"]:
+                cur = self._api_chats.setdefault(chat["api_id"], dict(chat))
+                for k, v in chat.items():
+                    if v:
+                        cur[k] = v
+            for cid, msg in found["messages"]:
+                target = cid or found.get("url_chat_id") or (
+                    self._api_current if allow_bind else None)
+                if not target:
+                    continue
+                target = str(target)
+                lst = self._api_messages.setdefault(target, [])
+                if msg.get("id"):
+                    if any(m.get("id") == msg["id"] for m in lst):
+                        continue
+                elif any(m["sender"] == msg["sender"] and m["text"] == msg["text"]
+                         for m in lst[-50:]):
+                    continue
+                lst.append(msg)
+                lst.sort(key=lambda m: m.get("ts") or 0)
+                del lst[:-200]
+                chat = self._api_chats.setdefault(
+                    target, {"api_id": target, "title": "", "last_text": "",
+                             "unread": 0, "updated": 0.0})
+                chat["last_text"] = msg["text"][:200]
+                if msg.get("ts"):
+                    chat["updated"] = msg["ts"]
+        except Exception:
+            pass
+
+    def _refresh_api_view(self) -> None:
+        """Nudge the app to refetch its chat list (fills the API cache)."""
+        if self._page is None:
+            return
+        nodes = self._nodes_safe()
+        if has_message_input(nodes):
+            return  # inside a chat: the engine re-opens chats anyway
+        if self._tap_chat_tab(nodes):
+            self._wait(1100)
+            for _ in range(3):  # trigger lazy list pages, then back up
+                self._scroll_list(650)
+                if not self._wait(450):
+                    break
+            self._scroll_list(-3000)
+            self._wait(300)
 
     # -- helpers -----------------------------------------------------------
     def _check_captcha(self) -> bool:
@@ -671,6 +790,17 @@ class MaskedLoveBrowser:
                     json.dumps(nodes, ensure_ascii=False, indent=2), encoding="utf-8")
             except Exception:
                 pass
+            try:  # API capture summary: shapes only, no message contents
+                summary = {"api_chats": len(self._api_chats),
+                           "messages_per_chat": {k: len(v) for k, v
+                                                 in self._api_messages.items()},
+                           "my_ids": sorted(self._my_ids),
+                           "shapes": self._api_shapes}
+                (debug / f"page-{stamp}-api.json").write_text(
+                    json.dumps(summary, ensure_ascii=False, indent=2, default=str),
+                    encoding="utf-8")
+            except Exception:
+                pass
             log.warning("Debug snapshot saved to %s (%s)", debug, reason)
         except Exception as e:
             log.warning("Could not save debug snapshot: %s", e)
@@ -697,7 +827,24 @@ class MaskedLoveBrowser:
                 continue
         if chats:
             return chats
-        # Flutter path: open the «Чат» tab and read semantics rows.
+        # API path (primary): chats the app itself received from the
+        # server — stable ids, real names, no screen scanning at all.
+        if self._api_chats:
+            try:
+                self._refresh_api_view()
+            except Exception:
+                pass
+            out: list[dict] = []
+            for api_id, c in list(self._api_chats.items())[:50]:
+                title = c.get("title") or (c.get("last_text") or "")[:60] \
+                    or f"Диалог {api_id}"
+                out.append({"chat_id": f"api:{api_id}", "title": title[:80],
+                            "preview": c.get("last_text", ""),
+                            "unread": int(c.get("unread") or 0),
+                            "api_id": api_id})
+            if out:
+                return out
+        # Flutter fallback: open the «Чат» tab and read semantics rows.
         # The list loads asynchronously — a spinner or a half-rendered
         # list on the first look is normal, so poll until rows are
         # stable (or a real timeout passes) instead of trusting the
@@ -749,14 +896,36 @@ class MaskedLoveBrowser:
             self.last_list_diagnostics = self.diagnostics()
         return chats
 
+    def _match_row(self, chat: dict, rows: list[dict]) -> dict | None:
+        """Find the on-screen row for a chat (API: by preview text;
+        semantics: by derived key)."""
+        if "api_id" in chat:
+            preview = (chat.get("preview") or "").strip()
+            for r in rows:
+                rp = (r.get("preview") or "").strip()
+                if preview and rp and (rp == preview or rp[:30] == preview[:30]):
+                    return r
+            title = chat.get("title") or ""
+            for r in rows:
+                if r.get("preview") and r["preview"] in title:
+                    return r
+            return None
+        target = chat.get("chat_id", "")
+        for r in rows:
+            if chat_key(r) == target:
+                return r
+        return None
+
     def open_chat(self, chat: dict) -> bool:
         """Open a chat. Returns False only when it clearly did NOT open
         (still on the chat list) — the engine then skips this chat
         instead of reading the list as if it were a conversation."""
-        if "_cx" in chat and "_cy" in chat:  # Flutter semantics chat
+        if "api_id" in chat or "_cx" in chat:  # canvas UI chat
             # Coordinates from the listing go stale after opening another
             # chat or scrolling, so FIND the row on screen by its id,
             # scrolling the virtualized list when needed.
+            if "api_id" in chat:
+                self._api_current = str(chat["api_id"])
             target = chat.get("chat_id", "")
             if not self._on_list_screen():
                 self._back_to_chats()
@@ -764,7 +933,7 @@ class MaskedLoveBrowser:
             last_keys: set[str] = set()
             while True:
                 rows = self._rows_now()
-                row = next((r for r in rows if chat_key(r) == target), None)
+                row = self._match_row(chat, rows)
                 if row is not None:
                     self._page.mouse.click(row["cx"], row["cy"])
                     deadline = time.time() + 10
@@ -828,6 +997,18 @@ class MaskedLoveBrowser:
                         messages.append({"sender": "me", "text": text})
             except Exception:
                 pass
+        if not messages and self._api_current:
+            # API path (primary): exact messages with exact senders for
+            # the chat we just opened. They may still be loading — the
+            # app fetches history right after the tap — so wait briefly.
+            api_msgs = self._api_messages.get(str(self._api_current)) or []
+            deadline = time.time() + 4
+            while not api_msgs and time.time() < deadline:
+                if not self._wait(600):
+                    break
+                api_msgs = self._api_messages.get(str(self._api_current)) or []
+            messages = [{"sender": m["sender"], "text": m["text"]}
+                        for m in api_msgs[-50:]]
         if not messages:
             # Flutter fallback: message texts are semantics labels. Sender
             # cannot be told apart here; the engine skips texts it sent.

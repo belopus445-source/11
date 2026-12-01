@@ -11,10 +11,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from masked_love_ai.assistant import export_reports, summarize_chats
+from masked_love_ai.apicapture import extract_all, payload_skeleton
 from masked_love_ai.brain import (build_system_prompt, clean_reply,
                                   detect_dead_chat, detect_media_message,
                                   detect_photo_request, detect_suspicious,
-                                  generate_reply_full, is_stop_message)
+                                  detect_system_message, generate_reply_full,
+                                  is_stop_message)
 from masked_love_ai import config as config_module
 from masked_love_ai.config import (APP_DIR, Config, GoalConfig,
                                    ensure_playwright_browsers_path,
@@ -712,6 +714,41 @@ class TestChatRegistryFixes(unittest.TestCase):
             self.assertEqual(store.history("sem:x"), [])
             store.close()
 
+    def test_engine_system_labels_are_not_messages(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            browser = FakeBrowser(
+                [{"chat_id": "c1", "title": "A"}],
+                {"c1": [{"sender": "them", "text": "Сегодня"},
+                        {"sender": "them", "text": "Привет, я по объявлению"},
+                        {"sender": "them", "text": "Собеседник в сети"}]})
+            cfg = Config()
+            cfg.bot.auto_send = True
+            cfg.bot.min_reply_interval_sec = 0
+            engine = BotEngine(cfg, store, browser, FakeClient())
+            engine.poll_once()
+            texts = [m["text"] for m in store.history("c1")]
+            self.assertNotIn("Сегодня", texts)
+            self.assertNotIn("Собеседник в сети", texts)
+            self.assertIn("Привет, я по объявлению", texts)
+            self.assertEqual(browser.sent, [("c1", "Ответ ИИ")])
+            store.close()
+
+    def test_engine_system_deleted_chat(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            browser = FakeBrowser(
+                [{"chat_id": "c1", "title": "A"}],
+                {"c1": [{"sender": "system", "text": "Собеседник удалил чат"}]})
+            cfg = Config()
+            cfg.bot.auto_send = True
+            engine = BotEngine(cfg, store, browser, FakeClient())
+            engine.poll_once()
+            self.assertEqual((store.get_chat("c1") or {})["status"], "ignored")
+            self.assertEqual(browser.sent, [])
+            self.assertEqual(store.history("c1"), [])
+            store.close()
+
     def test_engine_sends_screenshot_after_reply(self):
         with tempfile.TemporaryDirectory() as td:
             store = Store(Path(td) / "h.db")
@@ -758,6 +795,104 @@ class TestChatRegistryFixes(unittest.TestCase):
         finally:
             bb.kill_browsers_for_profile = orig
         self.assertEqual(killed, ["/tmp/nonexistent-profile"])
+
+
+class TestApiCapture(unittest.TestCase):
+    CHAT_LIST = {"data": [
+        {"id": 101, "user": {"id": 55, "name": "Anna"},
+         "last_message": {"id": 900, "text": "Приветик",
+                          "created_at": 1796139000, "user_id": 55},
+         "unread_count": 2},
+        {"id": 102, "user": {"id": 56, "name": "Миша"},
+         "last_message": {"id": 901, "text": "Как дела?",
+                          "created_at": 1796139500, "user_id": 56},
+         "unread_count": 0}]}
+
+    def test_chat_list_payload(self):
+        r = extract_all(self.CHAT_LIST)
+        self.assertEqual([(c["api_id"], c["title"], c["unread"]) for c in r["chats"]],
+                         [("101", "Anna", 2), ("102", "Миша", 0)])
+        self.assertEqual(r["chats"][0]["last_text"], "Приветик")
+        bound = {cid: m for cid, m in r["messages"]}
+        self.assertEqual(bound["101"]["text"], "Приветик")
+        self.assertEqual(bound["101"]["sender"], "them")
+
+    def test_senders_my_id_and_system(self):
+        payload = {"me": {"id": 7, "name": "Крис"}, "messages": [
+            {"id": 1, "chat_id": 101, "text": "Привет", "is_mine": False,
+             "created_at": 1796140000},
+            {"id": 2, "chat_id": 101, "text": "И тебе привет", "is_mine": True,
+             "created_at": 1796140060},
+            {"id": 3, "chat_id": 101, "text": "Снова я", "sender_id": 7,
+             "created_at": 1796140100},
+            {"id": 4, "chat_id": 101, "text": "Собеседник удалил чат",
+             "type": "system", "created_at": 1796140200}]}
+        r = extract_all(payload)
+        self.assertEqual(r["my_ids"], {"7"})
+        self.assertEqual([(m["sender"], m["text"]) for _, m in r["messages"]],
+                         [("them", "Привет"), ("me", "И тебе привет"),
+                          ("me", "Снова я"), ("system", "Собеседник удалил чат")])
+
+    def test_url_chat_id_and_skeleton(self):
+        r = extract_all([{"id": 5, "text": "Привет", "created_at": 1}],
+                        url="https://masked.love/api/chats/101/messages")
+        self.assertEqual(r["url_chat_id"], "101")
+        shape = payload_skeleton({"a": {"b": [1, 2]}}, depth=4)
+        self.assertEqual(shape, {"a": {"b": ["num"]}})
+
+    def test_system_message_detection(self):
+        for t in ("Сегодня", "Вчера", "20:57", "12 мая", "Собеседник удалил чат",
+                  "Собеседник в сети", "прочитано"):
+            self.assertTrue(detect_system_message(t), t)
+        for t in ("Привет, как дела?", "Я была в сети магазинов вчера",
+                  "Сегодня встретимся?", "Давай в 20:57 созвонимся"):
+            self.assertFalse(detect_system_message(t), t)
+        self.assertEqual(detect_dead_chat("Собеседник удалил чат"), "ignored")
+
+    def _api_browser(self):
+        browser = MaskedLoveBrowser.__new__(MaskedLoveBrowser)
+        browser._api_chats, browser._api_messages = {}, {}
+        browser._api_current, browser._my_ids = None, set()
+        browser._api_shapes, browser.selectors = [], {}
+        browser.last_list_diagnostics = ""
+
+        class _Page:
+            def locator(self, sel):
+                raise RuntimeError("no dom")
+
+            def evaluate(self, script):
+                return []
+        browser._page = _Page()
+        return browser
+
+    def test_browser_ingest_list_and_read(self):
+        browser = self._api_browser()
+        browser._ingest(self.CHAT_LIST, "https://masked.love/api/chats")
+        chats = browser.list_chats()
+        self.assertEqual([c["chat_id"] for c in chats], ["api:101", "api:102"])
+        self.assertEqual(chats[0]["title"], "Anna")
+        self.assertEqual(chats[0]["unread"], 2)
+        browser._ingest({"messages": [
+            {"id": 1, "chat_id": 101, "text": "Как дела?", "is_mine": False,
+             "created_at": 1796140100},
+            {"id": 2, "chat_id": 101, "text": "Нормально", "is_mine": True,
+             "created_at": 1796140200}]},
+            "https://masked.love/api/chats/101/messages")
+        browser._api_current = "101"
+        msgs = browser.read_messages()
+        self.assertEqual([(m["sender"], m["text"]) for m in msgs],
+                         [("them", "Приветик"), ("them", "Как дела?"),
+                          ("me", "Нормально")])
+
+    def test_match_row_for_api_chat(self):
+        browser = self._api_browser()
+        rows = chat_rows_from_nodes(TestFlutterSemantics().list_nodes(), 460, 880)
+        row = browser._match_row(
+            {"api_id": "101", "preview": "А какая разница?", "title": "Миша"}, rows)
+        self.assertIsNotNone(row)
+        self.assertEqual(row["preview"], "А какая разница?")
+        self.assertIsNone(browser._match_row(
+            {"api_id": "999", "preview": "Нет такого", "title": "X"}, rows))
 
 
 class TestConfig(unittest.TestCase):

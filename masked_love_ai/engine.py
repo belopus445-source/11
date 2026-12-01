@@ -26,7 +26,8 @@ import time
 from typing import Callable
 
 from .brain import (MEDIA_REPLY, detect_dead_chat, detect_media_message,
-                    detect_suspicious, fallback_reply, generate_reply_full)
+                    detect_suspicious, detect_system_message, fallback_reply,
+                    generate_reply_full)
 from .browser_bot import is_ui_label
 from .config import Config
 from .local_ai import LocalAIClient, LocalAIError
@@ -118,7 +119,8 @@ class BotEngine:
             deleted = bool(self.browser.delete_current_chat())
         except Exception:
             deleted = False
-        why = "меня заблокировали" if status == "blocked" else "собеседник отказался от общения"
+        why = {"blocked": "меня заблокировали",
+               "ignored": "собеседник удалил чат"}.get(status, "собеседник отказался от общения")
         where = "на сайте" if deleted else "из списка обслуживания (кнопка удаления на сайте не найдена)"
         suffix = f" {extra}" if extra else ""
         title = (self.store.get_chat(chat_id) or {}).get("title") or chat_id
@@ -180,6 +182,25 @@ class BotEngine:
                 self.emit("info", cid,
                           f"Убрал из списка ложный «чат» (это заголовок интерфейса, не человек): "
                           f"{row.get('title')}")
+        # API ids supersede semantics ids for the same conversation:
+        # match by last-message text and move history/settings over, so
+        # operator toggles survive the switch to the reliable reader.
+        api_chats = [c for c in chats if c["chat_id"].startswith("api:")]
+        if api_chats:
+            for row in store.list_chat_rows():
+                cid = row["chat_id"]
+                if not cid.startswith("sem:") or cid in current:
+                    continue
+                last = (row.get("last_text") or "").strip()
+                if not last:
+                    continue
+                for c in api_chats:
+                    prev = (c.get("preview") or "").strip()
+                    if prev and (prev[:40] == last[:40] or prev.startswith(last[:25])):
+                        if store.reassign_chat(cid, c["chat_id"]):
+                            log.info("Chat %s superseded by API id %s",
+                                     cid, c["chat_id"])
+                        break
         unknown = [c for c in chats if c["chat_id"].startswith("sem:")
                    and store.get_chat(c["chat_id"]) is None]
         if not unknown:
@@ -252,6 +273,13 @@ class BotEngine:
             new_incoming: list[str] = []
             dead: str | None = None
             for msg in browser.read_messages():
+                if msg.get("sender") == "system":
+                    # Site service event (API): only a dead-chat signal
+                    # matters; it is never recorded as anyone's words.
+                    dead = detect_dead_chat(msg["text"])
+                    if dead:
+                        break
+                    continue
                 if msg["sender"] != "them":
                     store.record(chat_id, "me", msg["text"], replied=True)
                     continue
@@ -260,6 +288,8 @@ class BotEngine:
                 dead = detect_dead_chat(msg["text"])
                 if dead:
                     break
+                if detect_system_message(msg["text"]):
+                    continue  # date dividers, 'deleted chat', read marks
                 if not store.seen(chat_id, "them", msg["text"]):
                     store.record(chat_id, "them", msg["text"])
                     new_incoming.append(msg["text"])
