@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from masked_love_ai.brain import build_system_prompt, clean_reply, is_stop_message
-from masked_love_ai.config import Config, GoalConfig
+from masked_love_ai.config import APP_DIR, Config, GoalConfig, resolve_app_path
 from masked_love_ai.local_ai import LocalAIClient, LocalAIError
 from masked_love_ai.store import Store
 
@@ -122,6 +122,16 @@ class TestConfig(unittest.TestCase):
         cfg = Config()
         cfg.goal.goal = "   "
         self.assertTrue(any("goal" in e for e in cfg.validate()))
+
+    def test_resolve_app_path(self):
+        # Relative bot paths (data/...) must land next to the exe/app,
+        # absolute paths stay untouched. Critical for the frozen exe,
+        # which may be launched from any working directory.
+        resolved = Path(resolve_app_path("data/history.db"))
+        self.assertTrue(resolved.is_absolute())
+        self.assertEqual(resolved, APP_DIR / "data" / "history.db")
+        absolute = str(APP_DIR / "x.db")
+        self.assertEqual(resolve_app_path(absolute), absolute)
 
 
 if __name__ == "__main__":

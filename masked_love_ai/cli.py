@@ -1,14 +1,16 @@
-"""CLI: setup wizard, check-ai, demo, calibrate, run."""
+"""CLI: setup wizard, check-ai, demo, calibrate, run, install-browser."""
 from __future__ import annotations
 
 import argparse
 import logging
+import subprocess
 import sys
 import time
 
 from .brain import generate_reply, fallback_reply, is_stop_message
 from .config import (DEFAULT_CONFIG_PATH, DEFAULT_SELECTORS_PATH, Config,
-                     load_config, save_config)
+                     ensure_default_files, load_config, resolve_app_path,
+                     save_config)
 from .local_ai import PRESETS, LocalAIClient, LocalAIError
 from .store import Store
 
@@ -52,8 +54,27 @@ def cmd_setup(_args) -> int:
         for e in errors:
             print(f"  - {e}")
         return 1
-    print("Конфиг валиден. Дальше: python main.py check-ai")
+    print("Конфиг валиден. Дальше: check-ai")
     return 0
+
+
+def cmd_install_browser(_args) -> int:
+    """Download the Chromium build Playwright needs (~170 MB, once)."""
+    try:
+        from playwright._impl._driver import compute_driver_executable, get_driver_env
+    except ImportError:
+        print("Playwright не установлен. Для исходников: pip install -r requirements.txt")
+        return 1
+    exe, cli_js = compute_driver_executable()
+    print("Скачиваю Chromium для бота (один раз, ~170 МБ)...")
+    print("Браузер встанет в профиль пользователя, рядом с exe ничего не пишется.")
+    result = subprocess.run([exe, cli_js, "install", "chromium"], env=get_driver_env())
+    if result.returncode == 0:
+        print("Chromium установлен. Теперь можно запускать: run")
+    else:
+        print(f"Установка завершилась с кодом {result.returncode}.")
+        print("Проверь интернет и свободное место, затем повтори: install-browser")
+    return result.returncode
 
 
 def cmd_check_ai(_args) -> int:
@@ -144,7 +165,7 @@ def cmd_run(args) -> int:
         print("[AI] Локальный ИИ недоступен. Бот будет использовать шаблонные ответы.")
         print("     Запусти сервер ИИ или проверь config.json (python main.py check-ai)")
 
-    store = Store(cfg.bot.db_path)
+    store = Store(resolve_app_path(cfg.bot.db_path))
     browser = MaskedLoveBrowser(cfg.bot, DEFAULT_SELECTORS_PATH)
     print(f"[Цель ИИ] {cfg.goal.goal}")
     print(f"[Режим] {'АВТО-ОТПРАВКА' if cfg.bot.auto_send else 'черновики + подтверждение'}")
@@ -206,11 +227,12 @@ def cmd_run(args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="masked-love-ai", description="Masked Love + local AI assistant")
+    p = argparse.ArgumentParser(prog="MaskedLoveAI", description="Masked Love + local AI assistant")
     p.add_argument("--goal", default="", help="Override the AI goal for this run")
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("setup", help="Interactive setup wizard (AI preset, model, goal)")
     sub.add_parser("check-ai", help="Test connection to the local AI")
+    sub.add_parser("install-browser", help="Download Chromium for the bot (once, ~170 MB)")
     d = sub.add_parser("demo", help="Demo with fake inbox (no account needed)")
     d.add_argument("--no-ai", action="store_true", help="Demo without local AI (templates only)")
     sub.add_parser("calibrate", help="Open browser and dump page HTML to tune selectors")
@@ -219,15 +241,49 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _menu() -> int:
+    """Interactive menu for a double-clicked exe (no console arguments)."""
+    actions = {
+        "1": ("setup", "Настройка: локальный ИИ, модель и ЦЕЛЬ"),
+        "2": ("check-ai", "Проверить подключение к локальному ИИ"),
+        "3": ("install-browser", "Скачать браузер Chromium (один раз)"),
+        "4": ("demo", "Демо без аккаунта"),
+        "5": ("run", "Запуск бота на masked.love"),
+    }
+    print("=" * 56)
+    print(" Masked Love AI — локальный ИИ отвечает на masked.love")
+    print("=" * 56)
+    print(f" Конфиг: {DEFAULT_CONFIG_PATH}")
+    print(" Сначала: 1) настройка -> 2) проверка ИИ -> 3) браузер -> 5) запуск\n")
+    for key, (_cmd, label) in actions.items():
+        print(f"  {key}) {label}")
+    print("  0) Выход")
+    choice = input("\nВыбери пункт: ").strip()
+    if choice not in actions:
+        return 0
+    cmd = actions[choice][0]
+    print()
+    return main([cmd])
+
+
 def main(argv: list[str] | None = None) -> int:
+    ensure_default_files()
     parser = build_parser()
     args = parser.parse_args(argv)
     handlers = {"setup": cmd_setup, "check-ai": cmd_check_ai, "demo": cmd_demo,
-                "calibrate": cmd_calibrate, "run": cmd_run}
+                "calibrate": cmd_calibrate, "run": cmd_run,
+                "install-browser": cmd_install_browser}
     if args.cmd in handlers:
         return handlers[args.cmd](args)
+    # Double-clicked exe: no arguments and a real console -> friendly menu.
+    if getattr(sys, "frozen", False) and not argv and len(sys.argv) <= 1:
+        try:
+            return _menu()
+        except (EOFError, KeyboardInterrupt):
+            return 0
     parser.print_help()
-    print("\nБыстрый старт: python main.py setup  ->  python main.py demo  ->  python main.py run")
+    print("\nБыстрый старт: setup  ->  check-ai  ->  install-browser  ->  run")
+    print("Или просто запусти exe без аргументов — откроется меню.")
     return 0
 
 

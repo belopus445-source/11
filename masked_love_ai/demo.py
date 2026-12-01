@@ -5,7 +5,7 @@ import logging
 import time
 
 from .brain import generate_reply, fallback_reply
-from .config import Config
+from .config import Config, resolve_app_path
 from .local_ai import LocalAIClient, LocalAIError
 from .store import Store
 

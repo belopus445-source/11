@@ -18,7 +18,7 @@ import re
 import time
 from pathlib import Path
 
-from .config import BotConfig, load_json
+from .config import BotConfig, load_json, resolve_app_path
 
 log = logging.getLogger(__name__)
 

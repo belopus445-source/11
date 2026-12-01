@@ -1,13 +1,53 @@
-"""Config loading/saving. Single source of truth: config.json in project root."""
+"""Config loading/saving. Single source of truth: config.json next to the app.
+
+Works both as `python main.py` (project root) and as a frozen PyInstaller
+exe (folder containing MaskedLoveAI.exe). Relative bot paths (data/...)
+are resolved against that folder, so the exe can be launched from anywhere.
+"""
 from __future__ import annotations
 
 import json
+import shutil
+import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config.json"
-DEFAULT_SELECTORS_PATH = PROJECT_ROOT / "selectors.json"
+
+# Folder with the exe (frozen) or the project root (dev). Config, selectors
+# and data/ live here so the user can edit them next to MaskedLoveAI.exe.
+APP_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else PROJECT_ROOT
+
+# Bundled read-only resources inside a PyInstaller onefile exe (_MEIPASS).
+BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", PROJECT_ROOT))
+
+DEFAULT_CONFIG_PATH = APP_DIR / "config.json"
+DEFAULT_SELECTORS_PATH = APP_DIR / "selectors.json"
+
+
+def ensure_default_files() -> None:
+    """On first run, copy bundled example configs next to the exe."""
+    for target, example_names in (
+        (DEFAULT_CONFIG_PATH, ("config.example.json", "config.json")),
+        (DEFAULT_SELECTORS_PATH, ("selectors.example.json", "selectors.json")),
+    ):
+        if target.exists():
+            continue
+        for name in example_names:
+            for base in (BUNDLE_DIR, PROJECT_ROOT):
+                src = base / name
+                if src.is_file() and src.resolve() != target.resolve():
+                    try:
+                        shutil.copyfile(src, target)
+                    except OSError:
+                        pass
+                    break
+
+
+def resolve_app_path(value: str) -> str:
+    """Make a relative bot path absolute against APP_DIR."""
+    p = Path(value)
+    return str(p if p.is_absolute() else APP_DIR / p)
 
 
 @dataclass
