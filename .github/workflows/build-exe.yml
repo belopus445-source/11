@@ -39,11 +39,24 @@ jobs:
       - name: Smoke test exe
         shell: pwsh
         run: |
-          .\dist\MaskedLoveAI.exe --help
-          .\dist\MaskedLoveAI.exe check-ai; if ($LASTEXITCODE -ne 1) { Write-Host "check-ai exit=$LASTEXITCODE (1 expected without a local AI server)" }
-          "MaskedLoveAI.exe size: $((Get-Item .\dist\MaskedLoveAI.exe).Length / 1MB) MB"
+          $ErrorActionPreference = "Continue"
+          $PSNativeCommandUseErrorActionPreference = $false
+          $log = @()
+          $log += "=== MaskedLoveAI.exe --help ==="
+          $log += (& .\dist\MaskedLoveAI.exe --help 2>&1 | Out-String)
+          $helpExit = $LASTEXITCODE
+          $log += "help exit code: $helpExit"
+          $log += "=== MaskedLoveAI.exe check-ai (exit 1 expected: no local AI on runner) ==="
+          $log += (& .\dist\MaskedLoveAI.exe check-ai 2>&1 | Out-String)
+          $log += "check-ai exit code: $LASTEXITCODE"
+          $sizeMb = [math]::Round((Get-Item .\dist\MaskedLoveAI.exe).Length / 1MB, 1)
+          $log += "MaskedLoveAI.exe size: $sizeMb MB"
+          $log | Tee-Object -FilePath smoke-test.txt
+          $log | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          if ($helpExit -ne 0) { Write-Error "Smoke test failed: --help exit code $helpExit"; exit 1 }
 
       - name: Upload artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: MaskedLoveAI-windows
@@ -52,6 +65,7 @@ jobs:
             config.example.json
             selectors.example.json
             README.md
+            smoke-test.txt
           if-no-files-found: error
           retention-days: 90
 
