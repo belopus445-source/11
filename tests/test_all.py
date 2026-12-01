@@ -396,10 +396,13 @@ class TestEngineGoals(unittest.TestCase):
                 [{"chat_id": "c1", "title": "A"}, {"chat_id": "c2", "title": "B"}],
                 {"c1": [{"sender": "them", "text": "скинь фото"}],
                  "c2": [{"sender": "them", "text": "[фото]"}]})
-            engine, store = self._engine(td, browser, SmartClient())
+            engine, store = self._engine(td, browser, FakeClient())
             engine.poll_once()
             sent = dict(browser.sent)
-            self.assertIn("премиум", sent["c1"])
+            # No canned "premium" reply anymore: the model itself answers
+            # photo requests, following the operator's own prompt.
+            self.assertEqual(sent["c1"], "Ответ ИИ")
+            self.assertNotIn("премиум", sent["c1"])
             self.assertIn("не грузит", sent["c2"])
             store.close()
 

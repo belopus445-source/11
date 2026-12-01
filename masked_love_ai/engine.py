@@ -12,8 +12,9 @@ Rules implemented here (configurable via the GUI / store):
   goal pursuit off) until the operator picks an action.
 - Presence: the operator checks in every presence_interval_min minutes.
   Overdue -> ALL chats stall. Check-in resumes the goal.
-- Photo requests are deflected (no photos, "get premium"); incoming
-  photo/voice placeholders get an "it doesn't load, bad internet" reply.
+- Photo requests have no canned reply — the model answers them from
+  the operator's own prompt. Incoming photo/voice placeholders get an
+  "it doesn't load, bad internet" reply.
 - Suspicious chats (scams, minors, threats, data fishing) are reviewed
   by the supervisor: block or continue.
 """
@@ -24,8 +25,7 @@ import threading
 import time
 from typing import Callable
 
-from .brain import (MEDIA_REPLY, PHOTO_REPLY, detect_dead_chat,
-                    detect_media_message, detect_photo_request,
+from .brain import (MEDIA_REPLY, detect_dead_chat, detect_media_message,
                     detect_suspicious, fallback_reply, generate_reply_full)
 from .config import Config
 from .local_ai import LocalAIClient, LocalAIError
@@ -206,9 +206,10 @@ class BotEngine:
             goal_note: str | None = None
             if detect_media_message(incoming):
                 draft = MEDIA_REPLY
-            elif detect_photo_request(incoming):
-                draft = PHOTO_REPLY
             else:
+                # Photo requests ("скинь фото") intentionally have NO canned
+                # reply: they go to the model, which answers according to
+                # whatever the operator wrote in their own prompt.
                 suspicious = detect_suspicious(incoming)
                 if suspicious:
                     severity, reason = suspicious
