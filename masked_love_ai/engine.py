@@ -186,6 +186,8 @@ class BotEngine:
                 if msg["sender"] != "them":
                     store.record(chat_id, "me", msg["text"], replied=True)
                     continue
+                if store.seen(chat_id, "me", msg["text"]):
+                    continue  # our own message mirrored back (Flutter semantics)
                 dead = detect_dead_chat(msg["text"])
                 if dead:
                     break

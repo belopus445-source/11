@@ -1,4 +1,10 @@
 {
+  "nav_chats": [
+    "flt-semantics[role='button']:has-text('Чат')",
+    "flt-semantics:has-text('Чат')",
+    "[data-testid='nav-chats']",
+    "a[href*='/chat']"
+  ],
   "chat_list": [
     "[data-testid='chat-list']",
     ".chat-list",

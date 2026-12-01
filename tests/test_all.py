@@ -23,7 +23,8 @@ from masked_love_ai.config import (APP_DIR, Config, GoalConfig,
 from masked_love_ai.engine import BotEngine, apply_goal_action
 from masked_love_ai.supervisor import Supervisor
 from masked_love_ai.cli import _ensure_utf8_stdio
-from masked_love_ai.browser_bot import MaskedLoveBrowser
+from masked_love_ai.browser_bot import (MaskedLoveBrowser, chat_rows_from_nodes,
+                                        pick_chat_tab)
 from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
 from masked_love_ai.local_ai import (PRESETS, LocalAIClient, LocalAIError,
                                      pick_best_model)
@@ -476,6 +477,48 @@ class TestLoginConfirm(unittest.TestCase):
             engine.run()
             self.assertIs(browser.confirm, login_event)
             self.assertTrue(any(r["kind"] == "login_done" for r in store.reports()))
+            store.close()
+
+
+class TestFlutterSemantics(unittest.TestCase):
+    NODES = [
+        {"label": "Чат", "role": "button", "x": 10, "y": 820, "w": 100, "h": 40},
+        {"label": "Добавить", "role": "button", "x": 180, "y": 820, "w": 100, "h": 40},
+        {"label": "Профиль", "role": "button", "x": 340, "y": 820, "w": 100, "h": 40},
+        {"label": "Мужчина, 30 • Привет!", "x": 0, "y": 110, "w": 460, "h": 84},
+        {"label": "Мужчина, 30 • Привет!", "x": 8, "y": 120, "w": 444, "h": 64},
+        {"label": "Anna • Как дела?", "x": 8, "y": 200, "w": 444, "h": 64},
+        {"label": "20", "x": 60, "y": 810, "w": 20, "h": 16},
+    ]
+
+    def test_pick_chat_tab(self):
+        tab = pick_chat_tab(self.NODES)
+        self.assertIsNotNone(tab)
+        self.assertEqual(tab["label"], "Чат")
+
+    def test_chat_rows(self):
+        rows = chat_rows_from_nodes(self.NODES, 460, 880)
+        self.assertEqual([r["label"] for r in rows],
+                         ["Мужчина, 30 • Привет!", "Anna • Как дела?"])
+
+    def test_engine_ignores_own_echo(self):
+        class ReplyClient:
+            def chat(self, system, user):
+                return "Новый ответ"
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            store.record("c1", "me", "Старый мой ответ", replied=True)
+            store.conn.execute("UPDATE messages SET ts = ts - 3600")
+            store.conn.commit()
+            browser = FakeBrowser(
+                [{"chat_id": "c1", "title": "A"}],
+                {"c1": [{"sender": "them", "text": "Старый мой ответ"},
+                        {"sender": "them", "text": "А вот новое"}]})
+            cfg = Config()
+            cfg.bot.auto_send = True
+            engine = BotEngine(cfg, store, browser, ReplyClient())
+            engine.poll_once()
+            self.assertEqual(browser.sent, [("c1", "Новый ответ")])
             store.close()
 
 

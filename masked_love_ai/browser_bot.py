@@ -12,6 +12,7 @@ Design notes:
 """
 from __future__ import annotations
 
+import json
 import logging
 import random
 import re
@@ -42,6 +43,40 @@ def _first_locator(page, selectors: list[str]):
     return None
 
 
+# --- Flutter Web (CanvasKit) helpers --------------------------------------
+# masked.love is a Flutter app rendered on <canvas>: there are no DOM
+# elements for chats. With accessibility semantics enabled, Flutter
+# mirrors widgets as <flt-semantics> nodes — that is what we read.
+
+def pick_chat_tab(nodes: list[dict]) -> dict | None:
+    """Find the bottom-nav «Чат» node among semantics nodes."""
+    candidates = [n for n in nodes
+                  if " ".join(str(n.get("label", "")).split()).lower().startswith("чат")]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda n: n.get("y", 0))  # bottom nav = lowest
+
+
+def chat_rows_from_nodes(nodes: list[dict], width: int, height: int) -> list[dict]:
+    """Heuristically pick chat-list rows out of semantics nodes."""
+    nav_labels = {"чат", "добавить", "профиль"}
+    best: dict[str, dict] = {}
+    for n in nodes:
+        label = " ".join(str(n.get("label", "")).split())
+        if len(label) < 2 or label.lower() in nav_labels:
+            continue
+        x, y = float(n.get("x", 0)), float(n.get("y", 0))
+        w, h = float(n.get("w", 0)), float(n.get("h", 0))
+        if y < height * 0.04 or y > height * 0.88:
+            continue  # status bar / bottom navigation zones
+        if h < 20 or h > 200 or w < width * 0.3:
+            continue
+        row = {"label": label, "cx": x + w / 2, "cy": y + h / 2, "area": w * h, "y": y}
+        if label not in best or row["area"] < best[label]["area"]:
+            best[label] = row  # parent/child duplicates: keep the smallest
+    return sorted(best.values(), key=lambda r: (r["y"], r["cx"]))
+
+
 class MaskedLoveBrowser:
     def __init__(self, bot: BotConfig, selectors_path: Path):
         self.bot = bot
@@ -69,9 +104,11 @@ class MaskedLoveBrowser:
         profile.mkdir(parents=True, exist_ok=True)
         try:
             self._context = self._pw.chromium.launch_persistent_context(
-                user_data_dir=str(profile),
-                headless=self.bot.headless,
-                viewport={"width": 1280, "height": 800},
+            user_data_dir=str(profile),
+            headless=self.bot.headless,
+            # The site is a mobile Flutter app; a phone-sized viewport
+            # makes it fill the window instead of a narrow centered frame.
+            viewport={"width": 460, "height": 880},
                 user_agent=(
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -115,11 +152,69 @@ class MaskedLoveBrowser:
             return False
         return any(h in text for h in CAPTCHA_HINTS)
 
+    # -- Flutter semantics ---------------------------------------------------
+    def semantics_nodes(self) -> list[dict]:
+        """All visible Flutter semantics nodes: label/role/geometry."""
+        return self._page.evaluate(
+            """() => Array.from(document.querySelectorAll('flt-semantics')).map(el => {
+                const r = el.getBoundingClientRect();
+                return {label: (el.getAttribute('aria-label') || el.textContent || '').trim(),
+                        role: el.getAttribute('role') || '',
+                        x: r.x, y: r.y, w: r.width, h: r.height};
+            }).filter(n => n.label && n.w > 0 && n.h > 0)"""
+        )
+
+    def enable_semantics(self) -> bool:
+        """Turn on Flutter accessibility so chats become readable nodes."""
+        if self._page is None:
+            return False
+        try:
+            if self.semantics_nodes():
+                return True
+        except Exception:
+            pass
+        try:
+            self._page.evaluate(
+                "() => { const el = document.querySelector('flt-semantics-placeholder');"
+                " if (el) { el.click(); return true; } return false; }")
+            self._page.wait_for_timeout(1200)
+        except Exception:
+            pass
+        try:
+            return bool(self.semantics_nodes())
+        except Exception:
+            return False
+
+    def _has_chats_nav(self) -> bool:
+        try:
+            return pick_chat_tab(self.semantics_nodes()) is not None
+        except Exception:
+            return False
+
+    def go_to_chats(self) -> bool:
+        """Open the «Чат» tab (semantics node, DOM selector, in that order)."""
+        self.enable_semantics()
+        try:
+            tab = pick_chat_tab(self.semantics_nodes())
+        except Exception:
+            tab = None
+        if tab is not None:
+            self._page.mouse.click(tab["x"] + tab["w"] / 2, tab["y"] + tab["h"] / 2)
+            self._page.wait_for_timeout(1500)
+            return True
+        nav = _first_locator(self._page, self.selectors.get("nav_chats", []))
+        if nav is not None:
+            nav.click()
+            self._page.wait_for_timeout(1500)
+            return True
+        return False
+
     def open_site(self) -> None:
         if self._page is None:
             raise BrowserBotError("Browser not started")
         self._page.goto(self.bot.site_url, wait_until="domcontentloaded", timeout=30000)
         self._page.wait_for_timeout(1500)
+        self.enable_semantics()
         if self._check_captcha():
             raise BrowserBotError(
                 "Captcha/verification detected. Solve it manually in the browser window, "
@@ -145,6 +240,9 @@ class MaskedLoveBrowser:
             if _first_locator(self._page, inbox_sel) is not None:
                 print("Вход обнаружен, запускаю мониторинг чатов.")
                 return
+            if self._has_chats_nav():
+                print("Вход обнаружен (Flutter), запускаю мониторинг чатов.")
+                return
             if self._check_captcha():
                 print("Вижу капчу — реши её вручную в окне браузера.")
             self._page.wait_for_timeout(2000)
@@ -158,6 +256,12 @@ class MaskedLoveBrowser:
             html = self._page.content()
             (debug / f"page-{stamp}.html").write_text(html, encoding="utf-8")
             self._page.screenshot(path=str(debug / f"page-{stamp}.png"))
+            try:  # Flutter: the semantics tree is the useful dump, not HTML
+                nodes = self.semantics_nodes()
+                (debug / f"page-{stamp}-semantics.json").write_text(
+                    json.dumps(nodes, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception:
+                pass
             log.warning("Debug snapshot saved to %s (%s)", debug, reason)
         except Exception as e:
             log.warning("Could not save debug snapshot: %s", e)
@@ -182,9 +286,27 @@ class MaskedLoveBrowser:
                 chats.append({"chat_id": chat_id, "title": text[:80], "unread": "•" in text})
             except Exception:
                 continue
+        if chats:
+            return chats
+        # Flutter fallback: open the «Чат» tab and read semantics rows.
+        if not self.go_to_chats():
+            return chats
+        try:
+            width, height = self._page.evaluate("() => [window.innerWidth, window.innerHeight]")
+            nodes = self.semantics_nodes()
+        except Exception:
+            return chats
+        for i, row in enumerate(chat_rows_from_nodes(nodes, int(width), int(height))[:50]):
+            name = re.split(r"[\n,•|]", row["label"])[0].strip()[:40] or f"chat-{i}"
+            chats.append({"chat_id": f"sem:{name}", "title": row["label"][:80],
+                          "_cx": row["cx"], "_cy": row["cy"]})
         return chats
 
     def open_chat(self, chat: dict) -> None:
+        if "_cx" in chat and "_cy" in chat:  # Flutter semantics row: tap it
+            self._page.mouse.click(chat["_cx"], chat["_cy"])
+            self._page.wait_for_timeout(random.randint(900, 1500))
+            return
         href = chat.get("chat_id", "")
         if href.startswith("http"):
             self._page.goto(href, wait_until="domcontentloaded", timeout=30000)
@@ -217,11 +339,37 @@ class MaskedLoveBrowser:
                         messages.append({"sender": "me", "text": text})
             except Exception:
                 pass
+        if not messages:
+            # Flutter fallback: message texts are semantics labels. Sender
+            # cannot be told apart here; the engine skips texts it sent.
+            try:
+                width, height = self._page.evaluate("() => [window.innerWidth, window.innerHeight]")
+                for row in chat_rows_from_nodes(self.semantics_nodes(), int(width), int(height)):
+                    if row["cy"] < int(height) * 0.15:
+                        continue  # chat header (name/status), not a message
+                    messages.append({"sender": "them", "text": row["label"]})
+            except Exception:
+                pass
         return messages
 
     def send_message(self, text: str) -> None:
         box = _first_locator(self._page, self.selectors.get("message_input", []))
         if box is None:
+            # Flutter fallback: tap the message field at the bottom; the
+            # engine then exposes a real <input> we can type into.
+            try:
+                width, height = self._page.evaluate("() => [window.innerWidth, window.innerHeight]")
+                self._page.mouse.click(int(width) / 2, int(height) * 0.94)
+                self._page.wait_for_timeout(700)
+                flutter_input = self._page.locator(
+                    "flt-text-editing-host input, flt-text-editing-host textarea").first
+                if flutter_input.count() > 0:
+                    flutter_input.fill(text)
+                    self._page.keyboard.press("Enter")
+                    self._page.wait_for_timeout(random.randint(800, 1600))
+                    return
+            except Exception:
+                pass
             self.dump_debug("message input not found")
             raise BrowserBotError("Message input not found — fix selectors.json (see data/debug/).")
         box.click()
@@ -238,12 +386,18 @@ class MaskedLoveBrowser:
         """True if the open chat shows a 'you are blocked' style notice."""
         if _first_locator(self._page, self.selectors.get("blocked_notice", [])) is not None:
             return True
+        from .brain import BLOCKED_PHRASES
         try:
             text = (self._page.inner_text("body") or "").lower()
         except Exception:
+            text = ""
+        if any(p in text for p in BLOCKED_PHRASES):
+            return True
+        try:  # Flutter: notice text lives in semantics labels
+            labels = " ".join(n["label"] for n in self.semantics_nodes()).lower()
+            return any(p in labels for p in BLOCKED_PHRASES)
+        except Exception:
             return False
-        from .brain import BLOCKED_PHRASES
-        return any(p in text for p in BLOCKED_PHRASES)
 
     def delete_current_chat(self) -> bool:
         """Try to delete the open chat via configured selectors.
