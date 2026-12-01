@@ -29,7 +29,7 @@ def run_demo(cfg: Config, use_real_ai: bool = True) -> None:
             print("[AI] Локальный ИИ недоступен — использую шаблонные ответы для демо.")
             print("     Проверь, что сервер запущен (Ollama / LM Studio / Bionic),")
             print("     и что base_url + model в config.json верные. Команда: python main.py check-ai")
-    store = Store(cfg.bot.db_path)
+    store = Store(resolve_app_path(cfg.bot.db_path))
     print(f"[Цель ИИ] {cfg.goal.goal}\n")
     try:
         for chat_id, text in FAKE_INBOX:
