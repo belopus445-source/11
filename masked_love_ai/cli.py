@@ -18,6 +18,20 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 log = logging.getLogger(__name__)
 
 
+def _ensure_utf8_stdio(streams=None) -> None:
+    """Make console output UTF-8 even on non-Russian Windows locales.
+
+    A frozen exe inherits the system code page (cp1252 on en-US Windows);
+    printing Russian text into a pipe/file then crashes with
+    UnicodeEncodeError. Reconfigure once at startup.
+    """
+    for stream in streams or (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def _ask(prompt: str, default: str = "") -> str:
     suffix = f" [{default}]" if default else ""
     ans = input(f"{prompt}{suffix}: ").strip()
@@ -290,6 +304,7 @@ def _menu() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _ensure_utf8_stdio()
     ensure_default_files()
     parser = build_parser()
     args = parser.parse_args(argv)

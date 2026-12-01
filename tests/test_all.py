@@ -1,4 +1,5 @@
 """Stdlib-only tests: python -m unittest discover -s tests -v"""
+import io
 import json
 import os
 import tempfile
@@ -20,6 +21,7 @@ from masked_love_ai.config import (APP_DIR, Config, GoalConfig,
                                    resolve_app_path)
 from masked_love_ai.engine import BotEngine, apply_goal_action
 from masked_love_ai.supervisor import Supervisor
+from masked_love_ai.cli import _ensure_utf8_stdio
 from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
 from masked_love_ai.local_ai import (PRESETS, LocalAIClient, LocalAIError,
                                      pick_best_model)
@@ -414,6 +416,15 @@ class TestEngineGoals(unittest.TestCase):
 
 
 class TestConfig(unittest.TestCase):
+    def test_utf8_stdio_reconfigure(self):
+        # Frozen exe on en-US Windows gets cp1252 stdio; Russian prints
+        # must not crash when stdout is piped to a file/CI log.
+        wrapper = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        _ensure_utf8_stdio([wrapper])
+        self.assertEqual(wrapper.encoding.lower(), "utf-8")
+        wrapper.write("Скачиваю Chromium")
+        wrapper.flush()
+
     def test_defaults_valid(self):
         cfg = Config()
         # default goal is non-empty, so validation passes out of the box
