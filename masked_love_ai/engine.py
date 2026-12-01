@@ -84,6 +84,8 @@ class BotEngine:
         self._warned_empty = False
         self._open_warned: set[str] = set()
         self._poll_errors = 0
+        self._api_status_done = False
+        self._api_ready_done = False
 
     def _snap(self) -> None:
         """Send a live-site screenshot to the GUI (worker thread only)."""
@@ -215,6 +217,25 @@ class BotEngine:
                 log.info("Chat renamed %s -> %s (new last message)",
                          old["chat_id"], chat["chat_id"])
 
+    def _report_api_status(self) -> None:
+        """Tell the operator once how reading works ('by code' vs screen)."""
+        status = getattr(self.browser, "api_status", None)
+        if callable(status) and not self._api_status_done:
+            self._api_status_done = True
+            try:
+                self.emit("info", "", "Чтение данных — " + status())
+            except Exception:
+                pass
+        ready = getattr(self.browser, "api_ready", None)
+        if callable(ready) and not self._api_ready_done:
+            try:
+                if ready():
+                    self._api_ready_done = True
+                    self.emit("info", "", "✅ API сайта изучено полностью: читаю "
+                                          "и отвечаю ПО КОДУ, без сканирования экрана.")
+            except Exception:
+                pass
+
     # -- one cycle ------------------------------------------------------------
     def poll_once(self) -> None:
         browser, store, cfg = self.browser, self.store, self.cfg
@@ -226,6 +247,7 @@ class BotEngine:
         chats = browser.list_chats()
         if self.stop_event.is_set():
             return
+        self._report_api_status()
         if not chats:
             if not self._warned_empty:
                 dump = getattr(browser, "dump_debug", None)

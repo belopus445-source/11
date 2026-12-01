@@ -25,6 +25,7 @@ from pathlib import Path
 from .brain import detect_system_message
 from .config import (BotConfig, ensure_playwright_browsers_path, load_json,
                      resolve_app_path)
+from .netprobe import INIT_SCRIPT
 
 log = logging.getLogger(__name__)
 
@@ -361,6 +362,14 @@ class MaskedLoveBrowser:
         self.should_stop = None
         self.last_open_diagnostics = ""
         self._open_dump_done = False
+        self._current_chat: dict | None = None
+        # Learned site-API endpoints ('by code' mode, see netprobe):
+        # {"list": {...}, "messages": {...}, "send": {...}} templates.
+        self._learned: dict[str, dict | None] = {"list": None, "messages": None,
+                                                 "send": None}
+        self._tpl_fails = {"list": 0, "messages": 0, "send": 0}
+        self._net_seen = 0
+        self._net_log: list[dict] = []
         # API traffic capture: the reliable reading path (see apicapture).
         self._api_chats: dict[str, dict] = {}
         self._api_messages: dict[str, list[dict]] = {}
@@ -438,6 +447,18 @@ class MaskedLoveBrowser:
         except Exception:
             pass
         self._attach_capture()
+        # Work 'by code': instrument the page's own network layer
+        # (fetch/XHR/WebSocket) before the app boots, learn its API
+        # endpoints from real traffic, then replay them directly.
+        try:
+            self._context.add_init_script(script=INIT_SCRIPT)
+        except Exception:
+            pass
+        try:
+            self._page.evaluate(INIT_SCRIPT)
+        except Exception:
+            pass
+        self._load_learned()
 
     def close(self) -> None:
         """Graceful close: page -> context -> browser -> driver.
@@ -572,8 +593,9 @@ class MaskedLoveBrowser:
                 chat["last_text"] = msg["text"][:200]
                 if msg.get("ts"):
                     chat["updated"] = msg["ts"]
+            return found
         except Exception:
-            pass
+            return None
 
     def _refresh_api_view(self) -> None:
         """Nudge the app to refetch its chat list (fills the API cache)."""
@@ -591,6 +613,162 @@ class MaskedLoveBrowser:
                     break
             self._scroll_list(-3000)
             self._wait(300)
+
+    # -- 'by code' mode: learn the API, then call it directly --------------
+    def pump_network(self) -> None:
+        """Drain the in-page capture queue and learn from the traffic."""
+        if self._page is None:
+            return
+        try:
+            entries = self._page.evaluate(
+                "() => { const a = window.__mlNet || []; window.__mlNet = []; return a; }")
+        except Exception:
+            return
+        if not isinstance(entries, list):
+            return
+        for e in entries[:400]:
+            self._ingest_entry(e)
+
+    def _ingest_entry(self, e: dict) -> None:
+        try:
+            kind = e.get("kind")
+            url = e.get("url", "") or ""
+            if kind == "ws":
+                self._net_seen += 1
+                from .netprobe import decode_ws_payload
+                payload = decode_ws_payload(e.get("body") or "")
+                if payload is not None:
+                    self._ingest(payload, url or "ws", via_ws=True)
+                self._note_net("WS", url, e)
+                return
+            method = (e.get("method") or "GET").upper()
+            body = e.get("body") or ""
+            payload = None
+            if body:
+                try:
+                    payload = json.loads(body)
+                except Exception:
+                    payload = None
+            self._net_seen += 1
+            found = self._ingest(payload, url) if payload is not None else None
+            from .netprobe import learn_from_entry
+            if learn_from_entry(self._learned, method=method, url=url,
+                                headers=e.get("headers") or {},
+                                req_body_text=e.get("reqBody") or "",
+                                found=found):
+                self._save_learned()
+            self._note_net(method, url, e, payload)
+        except Exception:
+            pass
+
+    def _note_net(self, method: str, url: str, e: dict, payload=None) -> None:
+        try:
+            from urllib.parse import urlsplit
+            from .apicapture import payload_skeleton
+            self._net_log.append({
+                "m": method, "path": urlsplit(url).path,
+                "st": e.get("status"), "ct": (e.get("ctype") or "")[:40],
+                "shape": payload_skeleton(payload) if payload is not None else None})
+            del self._net_log[:-60]
+        except Exception:
+            pass
+
+    def _api_request(self, method: str, url: str, headers: dict | None = None,
+                     body: str | None = None):
+        """Call the site's API from inside the logged-in page (its own
+        session does the auth). Returns (status, parsed_json|None)."""
+        if self._page is None:
+            return 0, None
+        try:
+            res = self._page.evaluate(
+                """async ([method, url, headers, body]) => {
+                     try {
+                       const r = await fetch(url, {method: method,
+                         headers: headers || {}, body: body || undefined,
+                         credentials: 'include'});
+                       const t = await r.text();
+                       return {status: r.status, text: t.slice(0, 2000000)};
+                     } catch (e) { return {status: 0, text: String(e)}; }
+                   }""",
+                [method, url, headers or {}, body])
+        except Exception:
+            return 0, None
+        if not isinstance(res, dict):
+            return 0, None
+        payload = None
+        try:
+            payload = json.loads(res.get("text") or "")
+        except Exception:
+            payload = None
+        if payload is not None:
+            self._ingest(payload, url)
+        return int(res.get("status") or 0), payload
+
+    def _note_template_result(self, kind: str, ok: bool) -> None:
+        if ok:
+            self._tpl_fails[kind] = 0
+            return
+        self._tpl_fails[kind] = self._tpl_fails.get(kind, 0) + 1
+        if self._tpl_fails[kind] >= 3 and self._learned.get(kind):
+            log.warning("API template '%s' keeps failing — relearning", kind)
+            self._learned[kind] = None
+            self._save_learned()
+
+    def _fetch_history(self, api_id: str) -> None:
+        tpl = self._learned.get("messages")
+        if not tpl:
+            return
+        url = tpl["url"].replace("{id}", str(api_id))
+        _status, payload = self._api_request(tpl.get("method", "GET"), url,
+                                             tpl.get("headers"))
+        self._note_template_result("messages", payload is not None)
+
+    def _api_send(self, text: str) -> bool:
+        tpl = self._learned.get("send")
+        if not tpl or not self._api_current:
+            return False
+        from .netprobe import build_send_request
+        method, url, headers, body = build_send_request(
+            tpl, str(self._api_current), text)
+        status, _payload = self._api_request(method, url, headers, body)
+        ok = status in (200, 201, 204)
+        self._note_template_result("send", ok)
+        if ok:
+            self.pump_network()  # catch the echo for history/dedup
+        return ok
+
+    def _learned_path(self) -> Path:
+        return Path(resolve_app_path("data/api_endpoints.json"))
+
+    def _save_learned(self) -> None:
+        try:
+            p = self._learned_path()
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps(self._learned, ensure_ascii=False),
+                         encoding="utf-8")
+        except Exception:
+            pass
+
+    def _load_learned(self) -> None:
+        try:
+            data = json.loads(self._learned_path().read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                for k in ("list", "messages", "send"):
+                    if isinstance(data.get(k), dict) and data[k].get("url"):
+                        self._learned[k] = data[k]
+        except Exception:
+            pass
+
+    def api_ready(self) -> bool:
+        return all(self._learned.get(k) for k in ("list", "messages", "send"))
+
+    def api_status(self) -> str:
+        def has(k):
+            return "есть" if self._learned.get(k) else "нет"
+        mode = "ПО КОДУ (API сайта)" if self._api_chats else "по экрану (API пока молчит)"
+        return (f"режим: {mode}; перехвачено пакетов: {self._net_seen}; "
+                f"чатов из API: {len(self._api_chats)}; эндпоинты — список: {has('list')}, "
+                f"история: {has('messages')}, отправка: {has('send')}")
 
     # -- helpers -----------------------------------------------------------
     def _check_captcha(self) -> bool:
@@ -773,6 +951,9 @@ class MaskedLoveBrowser:
             parts.append(f"rows={len(self._rows_now())}")
             parts.append(f"loading={is_loading(nodes)}")
             parts.append(f"api_chats={len(self._api_chats)}")
+            parts.append(f"net={self._net_seen}; ep=list:{bool(self._learned.get('list'))}"
+                         f"/history:{bool(self._learned.get('messages'))}"
+                         f"/send:{bool(self._learned.get('send'))}")
             parts.append(f"labels={labels}")
         except Exception as e:
             parts.append(f"semantics_error={e}")
@@ -822,6 +1003,7 @@ class MaskedLoveBrowser:
                 return
             if self._check_captcha():
                 print("Вижу капчу — реши её вручную в окне браузера.")
+            self.pump_network()  # learn the API while the user logs in
             if not self._wait(2000):
                 raise BrowserBotError("Остановлено пользователем во время ожидания входа.")
         raise BrowserBotError("Login timeout — chat list did not appear. Check selectors.json.")
@@ -851,13 +1033,40 @@ class MaskedLoveBrowser:
                     encoding="utf-8")
             except Exception:
                 pass
+            try:  # 'by code' summary: learned endpoints + request shapes
+                from urllib.parse import urlsplit
+                learned_view = {}
+                for k, v in self._learned.items():
+                    if v:
+                        learned_view[k] = {"method": v.get("method"),
+                                           "path": urlsplit(v.get("url", "")).path}
+                (debug / f"page-{stamp}-net.json").write_text(
+                    json.dumps({"learned": learned_view,
+                                "requests": self._net_log,
+                                "net_seen": self._net_seen},
+                               ensure_ascii=False, indent=2, default=str),
+                    encoding="utf-8")
+            except Exception:
+                pass
             log.warning("Debug snapshot saved to %s (%s)", debug, reason)
         except Exception as e:
             log.warning("Could not save debug snapshot: %s", e)
 
     # -- inbox -------------------------------------------------------------
+    def _api_chat_dicts(self) -> list[dict]:
+        out: list[dict] = []
+        for api_id, c in list(self._api_chats.items())[:50]:
+            title = c.get("title") or (c.get("last_text") or "")[:60] \
+                or f"Диалог {api_id}"
+            out.append({"chat_id": f"api:{api_id}", "title": title[:80],
+                        "preview": c.get("last_text", ""),
+                        "unread": int(c.get("unread") or 0),
+                        "api_id": api_id})
+        return out
+
     def list_chats(self) -> list[dict]:
         """Return [{chat_id, title, unread}] using configured selectors."""
+        self.pump_network()
         chats: list[dict] = []
         items = _first_locator(self._page, self.selectors.get("chat_items", []))
         count = 0
@@ -877,23 +1086,21 @@ class MaskedLoveBrowser:
                 continue
         if chats:
             return chats
-        # API path (primary): chats the app itself received from the
-        # server — stable ids, real names, no screen scanning at all.
-        if self._api_chats:
+        # API path (primary, 'by code'): ask the site's API directly
+        # from inside the page; else use whatever traffic already gave
+        # us; the screen is only a bootstrap/fallback now.
+        tpl = self._learned.get("list")
+        if tpl:
+            _st, payload = self._api_request(tpl.get("method", "GET"),
+                                             tpl["url"], tpl.get("headers"))
+            self._note_template_result("list", payload is not None)
+        elif self._api_chats:
             try:
                 self._refresh_api_view()
             except Exception:
                 pass
-            out: list[dict] = []
-            for api_id, c in list(self._api_chats.items())[:50]:
-                title = c.get("title") or (c.get("last_text") or "")[:60] \
-                    or f"Диалог {api_id}"
-                out.append({"chat_id": f"api:{api_id}", "title": title[:80],
-                            "preview": c.get("last_text", ""),
-                            "unread": int(c.get("unread") or 0),
-                            "api_id": api_id})
-            if out:
-                return out
+        if self._api_chats:
+            return self._api_chat_dicts()
         # Flutter fallback: open the «Чат» tab and read semantics rows.
         # The list loads asynchronously — a spinner or a half-rendered
         # list on the first look is normal, so poll until rows are
@@ -966,16 +1173,22 @@ class MaskedLoveBrowser:
                 return r
         return None
 
-    def open_chat(self, chat: dict) -> bool:
+    def open_chat(self, chat: dict, force_ui: bool = False) -> bool:
         """Open a chat. Returns False only when it clearly did NOT open
         (still on the chat list) — the engine then skips this chat
         instead of reading the list as if it were a conversation."""
+        self._current_chat = chat
         if "api_id" in chat or "_cx" in chat:  # canvas UI chat
             # Coordinates from the listing go stale after opening another
             # chat or scrolling, so FIND the row on screen by its id,
             # scrolling the virtualized list when needed.
             if "api_id" in chat:
                 self._api_current = str(chat["api_id"])
+                if not force_ui and (self._learned.get("messages")
+                                     or self._learned.get("send")):
+                    # 'By code': reading/replying needs no screen at all.
+                    self._fetch_history(str(chat["api_id"]))
+                    return True
             target = chat.get("chat_id", "")
             _, height = self._viewport()
             if not self._on_list_screen():
@@ -1007,6 +1220,8 @@ class MaskedLoveBrowser:
                                   or screen_state(nodes, height) != "list")
                     if not opened:
                         log.warning("Chat %s did not open (still on the list)", target)
+                    if opened:
+                        self.pump_network()  # history lands in the API cache
                     return opened
                 keys = {chat_key(r) for r in rows}
                 if scrolls >= 8 or (scrolls > 0 and keys == last_keys):
@@ -1050,6 +1265,7 @@ class MaskedLoveBrowser:
 
     def read_messages(self) -> list[dict]:
         """Return [{sender: 'them'|'me', text}] from the open chat."""
+        self.pump_network()
         messages: list[dict] = []
         incoming = _first_locator(self._page, self.selectors.get("incoming_messages", []))
         outgoing = _first_locator(self._page, self.selectors.get("outgoing_messages", []))
@@ -1069,6 +1285,8 @@ class MaskedLoveBrowser:
                         messages.append({"sender": "me", "text": text})
             except Exception:
                 pass
+        if self._api_current and self._learned.get("messages"):
+            self._fetch_history(str(self._api_current))  # direct, 'by code'
         if not messages and self._api_current:
             # API path (primary): exact messages with exact senders for
             # the chat we just opened. They may still be loading — the
@@ -1106,6 +1324,16 @@ class MaskedLoveBrowser:
         return messages
 
     def send_message(self, text: str) -> None:
+        if self._api_current and self._learned.get("send"):
+            if self._api_send(text):
+                return  # sent 'by code', no screen interaction at all
+            # Direct send failed: fall back to typing in the UI, which
+            # needs the conversation actually open on screen.
+            if self._current_chat is not None and self._state() != "chat":
+                try:
+                    self.open_chat(self._current_chat, force_ui=True)
+                except Exception:
+                    pass
         box = _first_locator(self._page, self.selectors.get("message_input", []))
         if box is None:
             # Flutter fallback: tap the message field at the bottom; the

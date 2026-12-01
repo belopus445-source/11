@@ -23,6 +23,8 @@ from masked_love_ai.config import (APP_DIR, Config, GoalConfig,
                                    playwright_browsers_path,
                                    resolve_app_path)
 from masked_love_ai.engine import BotEngine, apply_goal_action
+from masked_love_ai.netprobe import (build_send_request, decode_ws_payload,
+                                     learn_from_entry, replay_headers)
 from masked_love_ai.supervisor import Supervisor
 from masked_love_ai.cli import _ensure_utf8_stdio
 from masked_love_ai.browser_bot import (MaskedLoveBrowser, chat_display, chat_key,
@@ -915,6 +917,10 @@ class TestApiCapture(unittest.TestCase):
         browser._api_chats, browser._api_messages = {}, {}
         browser._api_current, browser._my_ids = None, set()
         browser._api_shapes, browser.selectors = [], {}
+        browser._learned = {"list": None, "messages": None, "send": None}
+        browser._tpl_fails = {"list": 0, "messages": 0, "send": 0}
+        browser._net_seen, browser._net_log = 0, []
+        browser._current_chat = None
         browser.last_list_diagnostics = ""
 
         class _Page:
@@ -954,6 +960,151 @@ class TestApiCapture(unittest.TestCase):
         self.assertEqual(row["preview"], "А какая разница?")
         self.assertIsNone(browser._match_row(
             {"api_id": "999", "preview": "Нет такого", "title": "X"}, rows))
+
+
+class TestNetprobe(unittest.TestCase):
+    def test_decode_ws_payload(self):
+        self.assertEqual(decode_ws_payload('42["message",{"a":1}]'),
+                         ["message", {"a": 1}])
+        self.assertEqual(decode_ws_payload('{"x": 1}'), {"x": 1})
+        self.assertEqual(decode_ws_payload('0{"sid":"s"}'), {"sid": "s"})
+        self.assertIsNone(decode_ws_payload("2"))
+        self.assertIsNone(decode_ws_payload(""))
+
+    def test_replay_headers_filters(self):
+        h = replay_headers({"Authorization": "Bearer X", "Cookie": "a=b",
+                            "X-App": "1", "Host": "x"})
+        self.assertEqual(h, {"Authorization": "Bearer X", "X-App": "1"})
+
+    def test_learn_and_build_send(self):
+        learned = {"list": None, "messages": None, "send": None}
+        found = extract_all(TestApiCapture.CHAT_LIST)
+        self.assertTrue(learn_from_entry(
+            learned, method="GET", url="https://x.test/api/chats",
+            headers={"Authorization": "Bearer T"}, req_body_text="", found=found))
+        self.assertEqual(learned["list"]["url"], "https://x.test/api/chats")
+        self.assertEqual(learned["list"]["headers"], {"Authorization": "Bearer T"})
+        found_m = extract_all(
+            {"messages": [{"id": 1, "chat_id": 42, "text": "hi", "created_at": 1}]},
+            url="https://x.test/api/chats/42/messages")
+        self.assertTrue(learn_from_entry(
+            learned, method="GET", url="https://x.test/api/chats/42/messages",
+            headers={}, req_body_text="", found=found_m))
+        self.assertIn("{id}", learned["messages"]["url"])
+        self.assertTrue(learn_from_entry(
+            learned, method="POST", url="https://x.test/api/chats/42/messages",
+            headers={}, req_body_text='{"chat_id": 42, "text": "old"}', found=None))
+        method, url, headers, body = build_send_request(learned["send"], "43", "Привет")
+        self.assertEqual(method, "POST")
+        self.assertEqual(url, "https://x.test/api/chats/43/messages")
+        parsed = json.loads(body)
+        self.assertEqual(parsed["text"], "Привет")
+        self.assertEqual(parsed["chat_id"], 43)
+
+    def _direct_browser(self):
+        page = _FakeApiPage()
+        browser = MaskedLoveBrowser.__new__(MaskedLoveBrowser)
+        browser.selectors = {}
+        browser._page = page
+        browser.should_stop = None
+        browser._current_chat = None
+        browser._api_chats, browser._api_messages = {}, {}
+        browser._api_current, browser._my_ids = None, set()
+        browser._api_shapes = []
+        browser._learned = {
+            "list": {"method": "GET", "url": "https://x.test/api/chats",
+                     "headers": {}},
+            "messages": {"method": "GET",
+                         "url": "https://x.test/api/chats/{id}/messages",
+                         "headers": {}},
+            "send": {"method": "POST",
+                     "url": "https://x.test/api/chats/{id}/messages",
+                     "headers": {}, "body": {"chat_id": 0, "text": ""},
+                     "text_key": "text", "chat_key": "chat_id"}}
+        browser._tpl_fails = {"list": 0, "messages": 0, "send": 0}
+        browser._net_seen, browser._net_log = 0, []
+        browser.last_list_diagnostics = ""
+        browser.last_open_diagnostics = ""
+        browser._open_dump_done = False
+        return browser, page
+
+    def test_direct_mode_no_screen_at_all(self):
+        browser, page = self._direct_browser()
+        chats = browser.list_chats()
+        self.assertEqual([c["chat_id"] for c in chats], ["api:101", "api:102"])
+        self.assertEqual(chats[0]["title"], "Anna")
+        chat = {"chat_id": "api:101", "api_id": "101", "title": "Anna",
+                "preview": "Приветик"}
+        self.assertTrue(browser.open_chat(chat))
+        msgs = browser.read_messages()
+        self.assertEqual([(m["sender"], m["text"]) for m in msgs],
+                         [("them", "Приветик"), ("them", "Привет"),
+                          ("me", "И тебе привет")])
+        browser.send_message("Ответ ИИ")
+        posts = [f for f in page.fetches if f[0] == "POST"]
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(json.loads(posts[0][2])["text"], "Ответ ИИ")
+        self.assertEqual(json.loads(posts[0][2])["chat_id"], 101)
+        self.assertEqual(page.clicks, [])  # the screen was never touched
+
+
+class _FakeApiPage:
+    """Page stub whose evaluate() plays the site's API."""
+
+    def __init__(self):
+        self.fetches = []
+        self.clicks = []
+
+        class _Mouse:
+            def click(_s, x, y):
+                self.clicks.append((x, y))
+
+            def move(_s, x, y):
+                pass
+
+            def wheel(_s, x, y):
+                pass
+        self.mouse = _Mouse()
+
+    def evaluate(self, script, arg=None):
+        if "__mlNet" in script:
+            return []
+        if "innerWidth" in script:
+            return [460, 880]
+        if "await fetch" in script:
+            method, url, headers, body = arg
+            self.fetches.append((method, url, body))
+            if url.endswith("/chats"):
+                return {"status": 200, "text": json.dumps(TestApiCapture.CHAT_LIST)}
+            if "/messages" in url and method == "POST":
+                text = json.loads(body)["text"]
+                return {"status": 200, "text": json.dumps(
+                    {"id": 500, "chat_id": 101, "text": text, "is_mine": True,
+                     "created_at": 1796140300})}
+            if "/messages" in url:
+                return {"status": 200, "text": json.dumps({"messages": [
+                    {"id": 1, "chat_id": 101, "text": "Привет", "is_mine": False,
+                     "created_at": 1796140100},
+                    {"id": 2, "chat_id": 101, "text": "И тебе привет",
+                     "is_mine": True, "created_at": 1796140200}]})}
+            return {"status": 404, "text": ""}
+        return []
+
+    def locator(self, sel):
+        class _Loc:
+            def count(self):
+                return 0
+
+            @property
+            def first(self):
+                return self
+        return _Loc()
+
+    def wait_for_timeout(self, ms):
+        pass
+
+    def on(self, *a, **kw):
+        pass
 
 
 class TestConfig(unittest.TestCase):
