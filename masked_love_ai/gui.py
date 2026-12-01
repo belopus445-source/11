@@ -55,6 +55,7 @@ class App:
         self.assistant = Assistant(self.cfg, self.store)
         self.queue: queue.Queue = queue.Queue()
         self.stop_event = threading.Event()
+        self.login_event = threading.Event()
         self.bot_thread: threading.Thread | None = None
         self.pending: dict[int, dict] = {}
         self._pending_seq = 0
@@ -434,9 +435,12 @@ class App:
         self.btn_start.pack(side="left")
         self.btn_stop = ttk.Button(bar, text="Стоп", command=self._stop_bot, state="disabled")
         self.btn_stop.pack(side="left", padx=4)
+        self.btn_login = ttk.Button(bar, text="✅ Я залогинился", command=self._confirm_login, state="disabled")
+        self.btn_login.pack(side="left", padx=4)
         self.bot_status = ttk.Label(bar, text="Бот остановлен")
         self.bot_status.pack(side="left", padx=8)
         ttk.Label(f, text="При первом старте откроется браузер — войди в Masked Love вручную один раз. "
+                          "Если уже вошёл, а программа вход не засчитала — нажми «✅ Я залогинился». "
                           "Ответы ИИ требуют запущенный локальный ИИ (Ollama / Bionic).",
                   wraplength=940).pack(fill="x", padx=4)
         self.log_text = tk.Text(f, wrap="word", state="disabled", height=24)
@@ -454,8 +458,10 @@ class App:
         self._save_settings()
         cfg = self.cfg
         self.stop_event = threading.Event()
+        self.login_event = threading.Event()
         self.btn_start.configure(state="disabled")
         self.btn_stop.configure(state="normal")
+        self.btn_login.configure(state="normal")
         self.bot_status.configure(text="Бот запускается... открой браузер и войди в аккаунт")
         self._log("Запуск бота. Цель: " + cfg.goal.goal)
 
@@ -467,7 +473,7 @@ class App:
                                    cfg.ai.temperature, cfg.ai.max_tokens, cfg.ai.timeout_sec)
             engine = BotEngine(cfg, store2, browser, client, approve=self._gui_approve,
                                on_event=lambda k, c, t: self.queue.put(("event", k, c, t)),
-                               stop_event=self.stop_event)
+                               stop_event=self.stop_event, login_event=self.login_event)
             try:
                 engine.run()
             except Exception as e:
@@ -478,8 +484,16 @@ class App:
         self.bot_thread = threading.Thread(target=work, daemon=True)
         self.bot_thread.start()
 
+    def _confirm_login(self) -> None:
+        self.login_event.set()
+        self.btn_login.configure(state="disabled")
+        self.bot_status.configure(text="Вход подтверждён вручную, запускаю мониторинг...")
+        self._log("Вход подтверждён кнопкой «✅ Я залогинился».")
+        self._assistant_append("Отчёт", "Вход в Masked Love подтверждён вручную кнопкой «Я залогинился».")
+
     def _stop_bot(self) -> None:
         self.stop_event.set()
+        self.btn_login.configure(state="disabled")
         for p in self.pending.values():
             p["result"] = None
             p["event"].set()
@@ -533,6 +547,12 @@ class App:
                     self._assistant_append("Отчёт", text)
                     if _k == "goal":
                         messagebox.showinfo("🎯 Цель достигнута", text)
+                    if _k == "login_wait":
+                        self.btn_login.configure(state="normal")
+                        self.bot_status.configure(text="Ожидание входа в браузере... если уже вошёл — нажми «✅ Я залогинился»")
+                    if _k == "login_done":
+                        self.btn_login.configure(state="disabled")
+                        self.bot_status.configure(text="Бот работает, мониторинг чатов активен")
                     self.refresh_chats()
                 elif kind == "draft":
                     self._refresh_drafts()
@@ -558,6 +578,7 @@ class App:
                 elif kind == "bot_stopped":
                     self.btn_start.configure(state="normal")
                     self.btn_stop.configure(state="disabled")
+                    self.btn_login.configure(state="disabled")
                     self.bot_status.configure(text="Бот остановлен")
                     self.refresh_chats()
         except queue.Empty:

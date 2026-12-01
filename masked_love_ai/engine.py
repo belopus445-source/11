@@ -64,7 +64,8 @@ def apply_goal_action(store: Store, chat_id: str, action: str) -> str:
 class BotEngine:
     def __init__(self, cfg: Config, store: Store, browser, client: LocalAIClient,
                  approve: ApproveFn | None = None, on_event: EventFn | None = None,
-                 stop_event: threading.Event | None = None, supervisor: Supervisor | None = None):
+                 stop_event: threading.Event | None = None, supervisor: Supervisor | None = None,
+                 login_event: threading.Event | None = None):
         self.cfg = cfg
         self.store = store
         self.browser = browser
@@ -72,6 +73,7 @@ class BotEngine:
         self.approve = approve
         self.on_event = on_event
         self.stop_event = stop_event or threading.Event()
+        self.login_event = login_event or threading.Event()
         self.supervisor = supervisor or Supervisor(client, cfg.goal.goal)
         self._warned_empty = False
 
@@ -145,7 +147,14 @@ class BotEngine:
         chats = browser.list_chats()
         if not chats:
             if not self._warned_empty:
-                self.emit("warn", "", "Список чатов не найден — проверь selectors.json (Калибровка).")
+                dump = getattr(browser, "dump_debug", None)
+                if callable(dump):
+                    try:
+                        dump("chat list empty")
+                    except Exception:
+                        pass
+                self.emit("warn", "", "Список чатов не найден — проверь selectors.json (Калибровка). "
+                                      "Снимок страницы сохранён в data/debug.")
                 self._warned_empty = True
             return
         self._warned_empty = False
@@ -264,8 +273,11 @@ class BotEngine:
         self.browser.start()
         try:
             self.browser.open_site()
-            self.browser.wait_for_login()
-            self.emit("info", "", "Бот запущен, мониторинг чатов активен.")
+            self.emit("login_wait", "",
+                      "Войди в аккаунт в открывшемся окне браузера. "
+                      "Если программа сама не увидит вход — нажми кнопку «✅ Я залогинился» во вкладке «Бот и лог».")
+            self.browser.wait_for_login(confirm_event=self.login_event)
+            self.emit("login_done", "", "Вход подтверждён, запускаю мониторинг чатов.")
             while not self.stop_event.is_set():
                 self.poll_once()
                 self.stop_event.wait(self.cfg.bot.poll_interval_sec)

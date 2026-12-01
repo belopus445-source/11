@@ -22,6 +22,7 @@ from masked_love_ai.config import (APP_DIR, Config, GoalConfig,
 from masked_love_ai.engine import BotEngine, apply_goal_action
 from masked_love_ai.supervisor import Supervisor
 from masked_love_ai.cli import _ensure_utf8_stdio
+from masked_love_ai.browser_bot import MaskedLoveBrowser
 from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
 from masked_love_ai.local_ai import (PRESETS, LocalAIClient, LocalAIError,
                                      pick_best_model)
@@ -412,6 +413,64 @@ class TestEngineGoals(unittest.TestCase):
             engine.poll_once()
             self.assertEqual(browser.sent, [])
             self.assertEqual(store.get_chat("c1")["status"], "blocked")
+            store.close()
+
+
+class _ZeroLocator:
+    def count(self):
+        return 0
+
+
+class _ZeroPage:
+    def locator(self, _sel):
+        return _ZeroLocator()
+
+    def wait_for_timeout(self, _ms):
+        pass
+
+    def inner_text(self, _sel):
+        return ""
+
+
+class TestLoginConfirm(unittest.TestCase):
+    def test_manual_login_button_skips_selector_wait(self):
+        browser = MaskedLoveBrowser.__new__(MaskedLoveBrowser)
+        browser.selectors = {"chat_list": [".never-matches"]}
+        browser._page = _ZeroPage()
+        confirm = threading.Event()
+        confirm.set()  # user pressed «✅ Я залогинился»
+        browser.wait_for_login(timeout_sec=5, confirm_event=confirm)  # must return, not raise
+
+    def test_engine_passes_login_event_to_browser(self):
+        class RunBrowser:
+            def __init__(self):
+                self.confirm = None
+                self.stop_event = None
+
+            def start(self):
+                pass
+
+            def open_site(self):
+                pass
+
+            def wait_for_login(self, confirm_event=None):
+                self.confirm = confirm_event
+                self.stop_event.set()
+
+            def close(self):
+                pass
+
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            login_event = threading.Event()
+            login_event.set()
+            browser = RunBrowser()
+            engine = BotEngine(Config(), store, browser, FakeClient(),
+                               login_event=login_event)
+            browser.stop_event = engine.stop_event
+            engine.run()
+            self.assertIs(browser.confirm, login_event)
+            self.assertTrue(any(r["kind"] == "login_done" for r in store.reports()))
             store.close()
 
 

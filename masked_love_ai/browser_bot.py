@@ -126,13 +126,22 @@ class MaskedLoveBrowser:
                 "then restart the bot."
             )
 
-    def wait_for_login(self, timeout_sec: int = 180) -> None:
-        """Wait until the user logs in manually (inbox/chat element appears)."""
+    def wait_for_login(self, timeout_sec: int = 180, confirm_event=None) -> None:
+        """Wait until the user logs in manually (inbox/chat element appears).
+
+        If confirm_event (threading.Event) is given, the GUI button
+        «Я залогинился» can set it to continue even when the chat-list
+        selectors do not match the site's current markup.
+        """
         print("Открой окно браузера и войди в свой аккаунт Masked Love вручную.")
         print("Бот продолжит автоматически, как только увидит список чатов.")
+        print("Если вход уже выполнен, а бот не видит его сам — нажми «✅ Я залогинился» в программе.")
         deadline = time.time() + timeout_sec
         inbox_sel = self.selectors.get("chat_list", [])
         while time.time() < deadline:
+            if confirm_event is not None and confirm_event.is_set():
+                print("Вход подтверждён вручную кнопкой «Я залогинился».")
+                return
             if _first_locator(self._page, inbox_sel) is not None:
                 print("Вход обнаружен, запускаю мониторинг чатов.")
                 return
