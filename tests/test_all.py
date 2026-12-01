@@ -26,8 +26,8 @@ from masked_love_ai.cli import _ensure_utf8_stdio
 from masked_love_ai.browser_bot import (MaskedLoveBrowser, chat_display, chat_key,
                                         chat_rows_from_nodes, has_message_input,
                                         is_chat_list_screen, is_loading, is_ui_label,
-                                        message_labels_from_nodes, parse_chat_row,
-                                        pick_chat_tab)
+                                        merge_chat_rows, message_labels_from_nodes,
+                                        parse_chat_row, pick_chat_tab)
 from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
 from masked_love_ai.local_ai import (PRESETS, LocalAIClient, LocalAIError,
                                      pick_best_model)
@@ -231,6 +231,9 @@ class FakeBrowser:
     def send_message(self, text):
         self.sent.append((self.current, text))
         self._messages.setdefault(self.current, []).append({"sender": "me", "text": text})
+
+    def screenshot_bytes(self):
+        return b"PNGDATA"
 
 
 class FakeClient:
@@ -577,6 +580,32 @@ class TestFlutterSemantics(unittest.TestCase):
         self.assertEqual(rows[0]["unread"], 1)
         self.assertEqual(rows[1]["time"], "20:15")
 
+    def test_chat_rows_from_loose_pieces(self):
+        # Time embedded in the ad fragment; preview without «» quotes.
+        nodes = list(self.NAV) + [
+            {"label": "Ищу человека для прогулок 21:40", "x": 70, "y": 118, "w": 320, "h": 18},
+            {"label": "Привет, как дела?", "x": 70, "y": 142, "w": 200, "h": 16},
+            {"label": "1", "x": 425, "y": 142, "w": 16, "h": 16},
+        ]
+        rows = chat_rows_from_nodes(nodes, 460, 880)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["preview"], "Привет, как дела?")
+        self.assertEqual(rows[0]["time"], "21:40")
+        self.assertNotIn("21:40", rows[0]["ad"])
+
+    def test_merge_chat_rows_across_scrolls(self):
+        seen: dict = {}
+        order: list = []
+        top = chat_rows_from_nodes(self.list_nodes(), 460, 880)
+        self.assertEqual(merge_chat_rows(seen, order, top), 3)
+        # Scrolled snapshot: same rows (new coords) + one more below.
+        extra = dict(top[0])
+        extra["preview"] = "Ещё один"
+        extra["cy"] = 700.0
+        self.assertEqual(merge_chat_rows(seen, order, [top[1], extra]), 1)
+        self.assertEqual(len(order), 4)
+        self.assertEqual(seen[chat_key(top[1])]["cy"], top[1]["cy"])
+
     def test_engine_ignores_own_echo(self):
         class ReplyClient:
             def chat(self, system, user):
@@ -681,6 +710,23 @@ class TestChatRegistryFixes(unittest.TestCase):
             engine.poll_once()  # must not read messages nor send
             self.assertEqual(browser.sent, [])
             self.assertEqual(store.history("sem:x"), [])
+            store.close()
+
+    def test_engine_sends_screenshot_after_reply(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "h.db")
+            shots: list = []
+            browser = FakeBrowser(
+                [{"chat_id": "c1", "title": "A"}],
+                {"c1": [{"sender": "them", "text": "Привет"}]})
+            cfg = Config()
+            cfg.bot.auto_send = True
+            cfg.bot.min_reply_interval_sec = 0
+            engine = BotEngine(cfg, store, browser, FakeClient(),
+                               on_screenshot=shots.append)
+            engine.poll_once()
+            self.assertEqual(browser.sent, [("c1", "Ответ ИИ")])
+            self.assertEqual(shots, [b"PNGDATA"])
             store.close()
 
     def test_browser_close_calls_everything(self):

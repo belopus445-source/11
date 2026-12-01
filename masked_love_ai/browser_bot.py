@@ -121,23 +121,53 @@ def chat_display(parsed: dict) -> str:
 
 
 def _parse_row_pieces(pieces: list[dict]) -> dict | None:
-    """Rebuild a row from split fragments (ad / «preview» / time / count)."""
+    """Rebuild a row from split fragments (ad / preview / time / count).
+
+    Tolerant about shapes: the time may be a standalone fragment or
+    embedded in the ad text; the preview may lack «» quotes (then it is
+    the lowest text fragment under the ad).
+    """
     time_s, unread, texts = "", 0, []
     for p in sorted(pieces, key=lambda p: (p["y"], p["x"])):
         label = p["label"]
         if TIME_RE.match(label) and not time_s:
             time_s = label
-        elif COUNT_RE.match(label) and len(label) <= 2 and p["x"] > 0:
+        elif COUNT_RE.match(label) and len(label) <= 2:
             unread = int(label)
         else:
             texts.append(label)
+    if not texts:
+        return None
     joined = " ".join(texts)
     m = re.search(r"«([^»]*)»", joined)
-    preview = m.group(1).strip() if m else ""
-    ad = re.sub(r"«[^»]*»", "", joined).strip(" •·-")
+    if m:
+        preview = m.group(1).strip()
+        ad = re.sub(r"«[^»]*»", "", joined).strip(" •·-")
+    elif len(texts) >= 2:
+        ad = " ".join(texts[:-1]).strip(" •·-")
+        preview = texts[-1].strip()
+    else:
+        ad, preview = texts[0], ""
+    if not time_s:
+        tm = re.search(r"(\d{1,2}:\d{2})", ad)
+        if tm:
+            time_s = tm.group(1)
+            ad = (ad[:tm.start()] + ad[tm.end():]).strip(" •·-")
     if not time_s or (not ad and not preview) or is_ui_label(ad or joined):
         return None
     return {"ad": ad, "preview": preview, "time": time_s, "unread": unread}
+
+
+def merge_chat_rows(seen: dict, order: list, rows: list[dict]) -> int:
+    """Accumulate rows across snapshots/scrolls; returns new count."""
+    added = 0
+    for r in rows:
+        k = chat_key(r)
+        if k not in seen:
+            order.append(k)
+            added += 1
+        seen[k] = r  # freshest coordinates win
+    return added
 
 
 def chat_rows_from_nodes(nodes: list[dict], width: int, height: int) -> list[dict]:
@@ -395,6 +425,15 @@ class MaskedLoveBrowser:
         if killed:
             log.warning("Force-killed leftover Chromium for profile %s", self.profile_dir)
 
+    def screenshot_bytes(self) -> bytes | None:
+        """PNG of what the site looks like right now (GUI live view)."""
+        if self._page is None:
+            return None
+        try:
+            return self._page.screenshot(type="png")
+        except Exception:
+            return None
+
     # -- helpers -----------------------------------------------------------
     def _check_captcha(self) -> bool:
         try:
@@ -463,26 +502,73 @@ class MaskedLoveBrowser:
         except Exception:
             return []
 
-    def go_to_chats(self) -> bool:
-        """Open the «Чат» tab, then WAIT for the list to finish loading."""
-        self.enable_semantics()
+    def _nodes_safe(self) -> list[dict]:
         try:
-            nodes = self.semantics_nodes()
+            return self.semantics_nodes()
         except Exception:
-            nodes = []
-        if is_chat_list_screen(nodes) and self._rows_now():
-            return True  # already there
-        tapped = False
+            return []
+
+    def _on_list_screen(self) -> bool:
+        nodes = self._nodes_safe()
+        return is_chat_list_screen(nodes) and not has_message_input(nodes)
+
+    def _tap_chat_tab(self, nodes: list[dict]) -> bool:
         tab = pick_chat_tab(nodes)
         if tab is not None:
             self._page.mouse.click(tab["x"] + tab["w"] / 2, tab["y"] + tab["h"] / 2)
-            tapped = True
-        else:
-            nav = _first_locator(self._page, self.selectors.get("nav_chats", []))
-            if nav is not None:
-                nav.click()
-                tapped = True
-        if not tapped:
+            return True
+        nav = _first_locator(self._page, self.selectors.get("nav_chats", []))
+        if nav is not None:
+            nav.click()
+            return True
+        return False
+
+    def _scroll_list(self, dy: int) -> None:
+        """Wheel-scroll the (virtualized) chat list on the canvas."""
+        try:
+            width, height = self._viewport()
+            self._page.mouse.move(width / 2, height / 2)
+            self._page.mouse.wheel(0, dy)
+        except Exception:
+            pass
+
+    def _back_to_chats(self) -> bool:
+        """Leave an open conversation and return to the chat list."""
+        if self._on_list_screen():
+            return True
+        for n in self._nodes_safe():  # 1) labelled back button
+            low = _norm(n.get("label", "")).lower()
+            if low == "назад" or low.startswith("назад ") or low == "back":
+                self._page.mouse.click(n["x"] + n["w"] / 2, n["y"] + n["h"] / 2)
+                if self._wait(900) and self._on_list_screen():
+                    return True
+                break
+        try:  # 2) browser history (Flutter routes live there)
+            self._page.go_back(wait_until="domcontentloaded", timeout=8000)
+        except Exception:
+            pass
+        if self._wait(900) and self._on_list_screen():
+            return True
+        try:  # 3) back-arrow corner, where every mobile UI keeps it
+            self._page.mouse.click(28, 92)
+        except Exception:
+            pass
+        if self._wait(900) and self._on_list_screen():
+            return True
+        if self._tap_chat_tab(self._nodes_safe()):  # 4) bottom nav tab
+            self._wait(1200)
+        return self._on_list_screen()
+
+    def go_to_chats(self) -> bool:
+        """Open the «Чат» tab, then WAIT for the list to finish loading."""
+        self.enable_semantics()
+        nodes = self._nodes_safe()
+        if has_message_input(nodes):
+            self._back_to_chats()  # we are inside a conversation
+            nodes = self._nodes_safe()
+        if is_chat_list_screen(nodes) and self._rows_now():
+            return True  # already there
+        if not self._tap_chat_tab(nodes):
             return is_chat_list_screen(nodes)
         # Loading-aware wait: spinner/empty semantics at first is normal.
         deadline = time.time() + 12
@@ -490,10 +576,7 @@ class MaskedLoveBrowser:
         while time.time() < deadline:
             if not self._wait(800):
                 return False
-            try:
-                nodes = self.semantics_nodes()
-            except Exception:
-                nodes = []
+            nodes = self._nodes_safe()
             rows = self._rows_now()
             if rows and len(rows) == prev_count:
                 return True  # stable, fully rendered
@@ -624,20 +707,40 @@ class MaskedLoveBrowser:
             self.last_list_diagnostics = self.diagnostics()
             return chats
         self.enable_semantics()
+        seen: dict[str, dict] = {}
+        order: list[str] = []
+        # Loading-aware: poll until the row count is stable across two
+        # snapshots (a half-rendered first snapshot is normal).
         deadline = time.time() + 25
         prev_count = -1
-        rows: list[dict] = []
         while time.time() < deadline:
-            rows = self._rows_now()
-            if rows and len(rows) == prev_count:
-                break  # two equal snapshots in a row: loading finished
-            if rows:
-                prev_count = len(rows)
-            if not self._wait(900):
-                break  # stop requested
-            if self._stopped():
+            merge_chat_rows(seen, order, self._rows_now())
+            if seen and len(seen) == prev_count:
                 break
-        for row in rows[:50]:
+            prev_count = len(seen)
+            if not self._wait(900):
+                break
+        # The list is VIRTUALIZED: rows below the fold have no semantics
+        # nodes until scrolled into view. With 20 chats only the first
+        # screenful exists at first — collect the rest by scrolling,
+        # then return to the top so coordinates are fresh.
+        scrolls = 0
+        while scrolls < 8 and not self._stopped():
+            before = len(seen)
+            self._scroll_list(650)
+            scrolls += 1
+            if not self._wait(700):
+                break
+            merge_chat_rows(seen, order, self._rows_now())
+            if len(seen) == before:
+                break  # no new rows: bottom reached (or no scrolling)
+        for _ in range(scrolls + 1):
+            self._scroll_list(-3000)
+            if not self._wait(150):
+                break
+        merge_chat_rows(seen, order, self._rows_now())
+        for key in order[:50]:
+            row = seen[key]
             chats.append({"chat_id": chat_key(row), "title": chat_display(row),
                           "preview": row.get("preview", ""), "time": row.get("time", ""),
                           "unread": int(row.get("unread", 0)),
@@ -650,29 +753,48 @@ class MaskedLoveBrowser:
         """Open a chat. Returns False only when it clearly did NOT open
         (still on the chat list) — the engine then skips this chat
         instead of reading the list as if it were a conversation."""
-        if "_cx" in chat and "_cy" in chat:  # Flutter semantics row: tap it
-            self._page.mouse.click(chat["_cx"], chat["_cy"])
-            deadline = time.time() + 10
-            while time.time() < deadline:
+        if "_cx" in chat and "_cy" in chat:  # Flutter semantics chat
+            # Coordinates from the listing go stale after opening another
+            # chat or scrolling, so FIND the row on screen by its id,
+            # scrolling the virtualized list when needed.
+            target = chat.get("chat_id", "")
+            if not self._on_list_screen():
+                self._back_to_chats()
+            scrolls = 0
+            last_keys: set[str] = set()
+            while True:
+                rows = self._rows_now()
+                row = next((r for r in rows if chat_key(r) == target), None)
+                if row is not None:
+                    self._page.mouse.click(row["cx"], row["cy"])
+                    deadline = time.time() + 10
+                    opened = False
+                    while time.time() < deadline:
+                        if not self._wait(700):
+                            return False
+                        nodes = self._nodes_safe()
+                        if has_message_input(nodes):
+                            opened = True
+                            break
+                        if not is_chat_list_screen(nodes) and not is_loading(nodes):
+                            opened = True  # screen changed: conversation open
+                            break
+                    if not opened:
+                        nodes = self._nodes_safe()
+                        opened = (has_message_input(nodes)
+                                  or not is_chat_list_screen(nodes))
+                    if not opened:
+                        log.warning("Chat %s did not open (still on the list)", target)
+                    return opened
+                keys = {chat_key(r) for r in rows}
+                if scrolls >= 8 or (scrolls > 0 and keys == last_keys):
+                    log.warning("Chat row %s not found on screen", target)
+                    return False
+                last_keys = keys
+                self._scroll_list(650)
+                scrolls += 1
                 if not self._wait(700):
                     return False
-                try:
-                    nodes = self.semantics_nodes()
-                except Exception:
-                    nodes = []
-                if has_message_input(nodes):
-                    return True
-                if not is_chat_list_screen(nodes) and not is_loading(nodes):
-                    return True  # screen changed: conversation is open
-            try:
-                nodes = self.semantics_nodes()
-            except Exception:
-                nodes = []
-            ok = has_message_input(nodes) or not is_chat_list_screen(nodes)
-            if not ok:
-                log.warning("Chat %s did not open (still on the list)",
-                            chat.get("chat_id", "?"))
-            return ok
         href = chat.get("chat_id", "")
         if href.startswith("http"):
             self._page.goto(href, wait_until="domcontentloaded", timeout=30000)
@@ -796,11 +918,11 @@ class MaskedLoveBrowser:
             return False
         try:
             btn.click()
-            self._page.wait_for_timeout(random.randint(500, 900))
+            self._wait(random.randint(500, 900))
             confirm = _first_locator(self._page, self.selectors.get("delete_confirm_button", []))
             if confirm is not None:
                 confirm.click()
-                self._page.wait_for_timeout(random.randint(500, 900))
+                self._wait(random.randint(500, 900))
             return True
         except Exception:
             return False

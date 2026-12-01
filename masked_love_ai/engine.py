@@ -67,19 +67,36 @@ class BotEngine:
     def __init__(self, cfg: Config, store: Store, browser, client: LocalAIClient,
                  approve: ApproveFn | None = None, on_event: EventFn | None = None,
                  stop_event: threading.Event | None = None, supervisor: Supervisor | None = None,
-                 login_event: threading.Event | None = None):
+                 login_event: threading.Event | None = None,
+                 on_screenshot=None, screenshot_event: threading.Event | None = None):
         self.cfg = cfg
         self.store = store
         self.browser = browser
         self.client = client
         self.approve = approve
         self.on_event = on_event
+        self.on_screenshot = on_screenshot
+        self.screenshot_event = screenshot_event
         self.stop_event = stop_event or threading.Event()
         self.login_event = login_event or threading.Event()
         self.supervisor = supervisor or Supervisor(client, cfg.goal.goal)
         self._warned_empty = False
         self._open_warned: set[str] = set()
         self._poll_errors = 0
+
+    def _snap(self) -> None:
+        """Send a live-site screenshot to the GUI (worker thread only)."""
+        if self.on_screenshot is None:
+            return
+        fn = getattr(self.browser, "screenshot_bytes", None)
+        if not callable(fn):
+            return
+        try:
+            data = fn()
+            if data:
+                self.on_screenshot(data)
+        except Exception:
+            pass
 
     # -- events -------------------------------------------------------------
     def emit(self, kind: str, chat_id: str, text: str) -> None:
@@ -301,6 +318,7 @@ class BotEngine:
                 continue
 
             browser.send_message(final)
+            self._snap()  # GUI live view: our reply is on the site now
             store.record(chat_id, "me", final, replied=True)
             store.mark_replied(chat_id, "them", incoming)
             self.emit("sent", chat_id, f"Чат «{display}»: «{incoming[:40]}» → «{final[:60]}»")
@@ -339,6 +357,7 @@ class BotEngine:
             self.browser.wait_for_login(confirm_event=self.login_event,
                                         stop_event=self.stop_event)
             self.emit("login_done", "", "Вход подтверждён, запускаю мониторинг чатов.")
+            self._snap()
             while not self.stop_event.is_set():
                 try:
                     self.poll_once()
@@ -348,7 +367,13 @@ class BotEngine:
                     log.exception("poll_once failed (%s)", self._poll_errors)
                     if self._poll_errors == 1 or self._poll_errors % 10 == 0:
                         self.emit("warn", "", f"Ошибка цикла мониторинга: {e} — продолжаю работу.")
-                self.stop_event.wait(self.cfg.bot.poll_interval_sec)
+                self._snap()
+                deadline = time.time() + self.cfg.bot.poll_interval_sec
+                while time.time() < deadline and not self.stop_event.is_set():
+                    if self.screenshot_event is not None and self.screenshot_event.is_set():
+                        self.screenshot_event.clear()
+                        self._snap()
+                    self.stop_event.wait(1)
         except Exception:
             if not self.stop_event.is_set():
                 raise

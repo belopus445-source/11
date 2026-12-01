@@ -56,6 +56,7 @@ class App:
         self.queue: queue.Queue = queue.Queue()
         self.stop_event = threading.Event()
         self.login_event = threading.Event()
+        self.shot_event = threading.Event()
         self.bot_thread: threading.Thread | None = None
         self.engine = None
         self.browser = None
@@ -76,14 +77,17 @@ class App:
         nb = ttk.Notebook(root)
         nb.pack(fill="both", expand=True, padx=6, pady=6)
         self.tab_chats = ttk.Frame(nb)
+        self.tab_site = ttk.Frame(nb)
         self.tab_assistant = ttk.Frame(nb)
         self.tab_settings = ttk.Frame(nb)
         self.tab_bot = ttk.Frame(nb)
         nb.add(self.tab_chats, text="Чаты")
+        nb.add(self.tab_site, text="Сайт (экран)")
         nb.add(self.tab_assistant, text="ИИ-ассистент (отчёты)")
         nb.add(self.tab_settings, text="Настройки")
         nb.add(self.tab_bot, text="Бот и лог")
         self._build_chats_tab()
+        self._build_site_tab()
         self._build_assistant_tab()
         self._build_settings_tab()
         self._build_bot_tab()
@@ -179,6 +183,68 @@ class App:
         seed_demo_chats(self.store)
         self.refresh_chats()
         self._assistant_append("Отчёт", "Демо-данные загружены во вкладку «Чаты».")
+
+    # ------------------------------------------------------------- site view
+    def _build_site_tab(self) -> None:
+        f = self.tab_site
+        bar = ttk.Frame(f)
+        bar.pack(fill="x", padx=4, pady=4)
+        ttk.Button(bar, text="📸 Снимок сейчас", command=self._request_screenshot).pack(side="left")
+        self.shot_auto = tk.BooleanVar(value=True)
+        ttk.Checkbutton(bar, text="Авто-обновление (каждые ~10 сек и после ответов ИИ)",
+                        variable=self.shot_auto).pack(side="left", padx=6)
+        ttk.Button(bar, text="Открыть снимок полностью", command=self._open_last_shot).pack(side="left")
+        self.shot_status = ttk.Label(
+            f, text="Здесь будет РЕАЛЬНЫЙ интерфейс сайта из браузера бота: список чатов, "
+                    "открытая переписка и ответы ИИ на месте. Запусти бота во вкладке «Бот и лог».",
+            wraplength=940)
+        self.shot_status.pack(fill="x", padx=4)
+        self.shot_label = ttk.Label(f, text="— нет снимка —")
+        self.shot_label.pack(fill="both", expand=True, padx=4, pady=4)
+        self._shot_img = None
+        self._shot_bytes: bytes | None = None
+        self._last_shot_req = 0.0
+
+    def _request_screenshot(self) -> None:
+        if self.bot_thread and self.bot_thread.is_alive():
+            self.shot_event.set()
+            self.shot_status.configure(text="Запросил снимок у браузера бота...")
+        else:
+            self.shot_status.configure(text="Бот не запущен — снимок сделать некому.")
+
+    def _open_last_shot(self) -> None:
+        if not self._shot_bytes:
+            return
+        try:
+            path = resolve_app_path("data/debug/last_shot.png")
+            from pathlib import Path
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(path).write_bytes(self._shot_bytes)
+            import os
+            import subprocess
+            import sys
+            if sys.platform.startswith("win"):
+                os.startfile(path)  # type: ignore[attr-defined]
+            elif sys.platform == "darwin":
+                subprocess.run(["open", path])
+            else:
+                subprocess.run(["xdg-open", path])
+        except Exception as e:
+            self.shot_status.configure(text=f"Не удалось открыть снимок: {e}")
+
+    def _show_screenshot(self, data: bytes) -> None:
+        self._shot_bytes = data
+        try:
+            img = tk.PhotoImage(data=data)
+            img = img.subsample(2, 2)  # 460x880 -> 230x440, fits the window
+        except Exception:
+            self.shot_status.configure(text="Снимок получен, но не отображается (формат кадра).")
+            return
+        self._shot_img = img  # keep a reference or Tk garbage-collects it
+        self.shot_label.configure(image=img, text="")
+        self.shot_status.configure(
+            text=f"Обновлено в {time.strftime('%H:%M:%S')} — реальный экран сайта: "
+                 "чаты, переписка и ответы ИИ видны на месте.")
 
     # ------------------------------------------------------------ assistant
     def _build_assistant_tab(self) -> None:
@@ -469,6 +535,7 @@ class App:
         cfg = self.cfg
         self.stop_event = threading.Event()
         self.login_event = threading.Event()
+        self.shot_event = threading.Event()
         self.btn_start.configure(state="disabled")
         self.btn_stop.configure(state="normal")
         self.btn_login.configure(state="normal")
@@ -483,7 +550,9 @@ class App:
                                    cfg.ai.temperature, cfg.ai.max_tokens, cfg.ai.timeout_sec)
             engine = BotEngine(cfg, store2, browser, client, approve=self._gui_approve,
                                on_event=lambda k, c, t: self.queue.put(("event", k, c, t)),
-                               stop_event=self.stop_event, login_event=self.login_event)
+                               stop_event=self.stop_event, login_event=self.login_event,
+                               on_screenshot=lambda b: self.queue.put(("screenshot", b)),
+                               screenshot_event=self.shot_event)
             self.browser = browser
             self.engine = engine
             try:
@@ -609,6 +678,8 @@ class App:
                         text += "\n⚠ Сервер отвечает, но список моделей пуст — сначала загрузи модель в Bionic/LM Studio/Ollama."
                     self.settings_status.configure(text=text[:400])
                     self._log("Проверка ИИ: " + text)
+                elif kind == "screenshot":
+                    self._show_screenshot(msg[1])
                 elif kind == "bot_stopped":
                     self.btn_start.configure(state="normal")
                     self.btn_stop.configure(state="disabled")
@@ -617,6 +688,10 @@ class App:
                     self.refresh_chats()
         except queue.Empty:
             pass
+        if (self.shot_auto.get() and self.bot_thread and self.bot_thread.is_alive()
+                and time.time() - self._last_shot_req > 10):
+            self._last_shot_req = time.time()
+            self.shot_event.set()
         self._update_presence()
         self.root.after(200, self._poll_queue)
 
