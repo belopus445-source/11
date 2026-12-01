@@ -60,7 +60,7 @@ class MaskedLoveBrowser:
                 "&& playwright install chromium"
             ) from e
         self._pw = sync_playwright().start()
-        profile = Path(self.bot.user_data_dir)
+        profile = Path(resolve_app_path(self.bot.user_data_dir))
         profile.mkdir(parents=True, exist_ok=True)
         self._context = self._pw.chromium.launch_persistent_context(
             user_data_dir=str(profile),
@@ -122,7 +122,7 @@ class MaskedLoveBrowser:
         raise BrowserBotError("Login timeout — chat list did not appear. Check selectors.json.")
 
     def dump_debug(self, reason: str) -> None:
-        debug = Path(self.bot.debug_dir)
+        debug = Path(resolve_app_path(self.bot.debug_dir))
         debug.mkdir(parents=True, exist_ok=True)
         stamp = time.strftime("%Y%m%d-%H%M%S")
         try:
