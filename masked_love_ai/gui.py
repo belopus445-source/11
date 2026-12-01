@@ -493,11 +493,20 @@ class App:
 
     def _stop_bot(self) -> None:
         self.stop_event.set()
+        self.login_event.set()  # wake up the login wait so it can exit at once
         self.btn_login.configure(state="disabled")
+        self.btn_stop.configure(state="disabled")
+        self.bot_status.configure(text="Останавливаю бота...")
         for p in self.pending.values():
             p["result"] = None
             p["event"].set()
-        self._log("Останавливаю бота...")
+        self._log("Останавливаю бота... (браузер закроется после текущей операции)")
+        self.root.after(3000, self._watch_bot_stopped)
+
+    def _watch_bot_stopped(self) -> None:
+        if self.bot_thread and self.bot_thread.is_alive() and self.stop_event.is_set():
+            self.bot_status.configure(text="Всё ещё останавливается — жду завершения операции браузера...")
+            self.root.after(3000, self._watch_bot_stopped)
 
     # ------------------------------------------------------- draft approval
     def _gui_approve(self, chat_id: str, incoming: str, draft: str) -> str | None:

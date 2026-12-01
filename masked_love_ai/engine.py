@@ -153,8 +153,10 @@ class BotEngine:
                         dump("chat list empty")
                     except Exception:
                         pass
-                self.emit("warn", "", "Список чатов не найден — проверь selectors.json (Калибровка). "
-                                      "Снимок страницы сохранён в data/debug.")
+                diag = getattr(browser, "last_list_diagnostics", "")
+                suffix = f" Диагностика: {diag}" if diag else ""
+                self.emit("warn", "", "Список чатов не найден. "
+                                      "Снимок страницы и семантика сохранены в data/debug." + suffix)
                 self._warned_empty = True
             return
         self._warned_empty = False
@@ -279,11 +281,15 @@ class BotEngine:
             self.emit("login_wait", "",
                       "Войди в аккаунт в открывшемся окне браузера. "
                       "Если программа сама не увидит вход — нажми кнопку «✅ Я залогинился» во вкладке «Бот и лог».")
-            self.browser.wait_for_login(confirm_event=self.login_event)
+            self.browser.wait_for_login(confirm_event=self.login_event,
+                                        stop_event=self.stop_event)
             self.emit("login_done", "", "Вход подтверждён, запускаю мониторинг чатов.")
             while not self.stop_event.is_set():
                 self.poll_once()
                 self.stop_event.wait(self.cfg.bot.poll_interval_sec)
+        except Exception:
+            if not self.stop_event.is_set():
+                raise
         finally:
             self.browser.close()
             self.emit("info", "", "Бот остановлен.")

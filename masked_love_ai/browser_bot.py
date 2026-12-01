@@ -61,6 +61,7 @@ def chat_rows_from_nodes(nodes: list[dict], width: int, height: int) -> list[dic
     """Heuristically pick chat-list rows out of semantics nodes."""
     nav_labels = {"чат", "добавить", "профиль"}
     best: dict[str, dict] = {}
+    pieces: list[dict] = []
     for n in nodes:
         label = " ".join(str(n.get("label", "")).split())
         if len(label) < 2 or label.lower() in nav_labels:
@@ -69,12 +70,38 @@ def chat_rows_from_nodes(nodes: list[dict], width: int, height: int) -> list[dic
         w, h = float(n.get("w", 0)), float(n.get("h", 0))
         if y < height * 0.04 or y > height * 0.88:
             continue  # status bar / bottom navigation zones
+        pieces.append({"label": label, "x": x, "y": y, "w": w, "h": h})
         if h < 20 or h > 200 or w < width * 0.3:
             continue
         row = {"label": label, "cx": x + w / 2, "cy": y + h / 2, "area": w * h, "y": y}
         if label not in best or row["area"] < best[label]["area"]:
             best[label] = row  # parent/child duplicates: keep the smallest
-    return sorted(best.values(), key=lambda r: (r["y"], r["cx"]))
+    rows = sorted(best.values(), key=lambda r: (r["y"], r["cx"]))
+    if rows:
+        return rows
+    # Fallback: Flutter often splits one row into small pieces
+    # (avatar letter, name, preview, time). Merge pieces that share a
+    # vertical band into a single row.
+    bands: list[list[dict]] = []
+    for p in sorted(pieces, key=lambda p: (p["y"] + p["h"] / 2, p["x"])):
+        cy = p["y"] + p["h"] / 2
+        if bands and abs(cy - (bands[-1][0]["y"] + bands[-1][0]["h"] / 2)) <= 30:
+            bands[-1].append(p)
+        else:
+            bands.append([p])
+    merged: list[dict] = []
+    for band in bands:
+        band.sort(key=lambda p: p["x"])
+        label = " • ".join(p["label"] for p in band)
+        x0 = min(p["x"] for p in band)
+        x1 = max(p["x"] + p["w"] for p in band)
+        y0 = min(p["y"] for p in band)
+        y1 = max(p["y"] + p["h"] for p in band)
+        if x1 - x0 < width * 0.35 or len(label) < 3:
+            continue
+        merged.append({"label": label, "cx": (x0 + x1) / 2, "cy": (y0 + y1) / 2,
+                       "area": (x1 - x0) * (y1 - y0), "y": y0})
+    return merged
 
 
 class MaskedLoveBrowser:
@@ -85,6 +112,7 @@ class MaskedLoveBrowser:
         self._browser = None
         self._context = None
         self._page = None
+        self.last_list_diagnostics = ""
 
     # -- lifecycle ---------------------------------------------------------
     def start(self) -> None:
@@ -209,6 +237,27 @@ class MaskedLoveBrowser:
             return True
         return False
 
+    def diagnostics(self) -> str:
+        """Short state dump for the log when chats are not detected."""
+        parts = []
+        try:
+            parts.append(f"url={self._page.url}")
+        except Exception:
+            pass
+        try:
+            placeholder = self._page.locator("flt-semantics-placeholder").count()
+            parts.append(f"semantics_placeholder={placeholder}")
+        except Exception:
+            pass
+        try:
+            nodes = self.semantics_nodes()
+            labels = [n["label"][:40] for n in nodes[:8]]
+            parts.append(f"semantics_nodes={len(nodes)}")
+            parts.append(f"labels={labels}")
+        except Exception as e:
+            parts.append(f"semantics_error={e}")
+        return "; ".join(parts)
+
     def open_site(self) -> None:
         if self._page is None:
             raise BrowserBotError("Browser not started")
@@ -221,7 +270,7 @@ class MaskedLoveBrowser:
                 "then restart the bot."
             )
 
-    def wait_for_login(self, timeout_sec: int = 180, confirm_event=None) -> None:
+    def wait_for_login(self, timeout_sec: int = 180, confirm_event=None, stop_event=None) -> None:
         """Wait until the user logs in manually (inbox/chat element appears).
 
         If confirm_event (threading.Event) is given, the GUI button
@@ -234,6 +283,8 @@ class MaskedLoveBrowser:
         deadline = time.time() + timeout_sec
         inbox_sel = self.selectors.get("chat_list", [])
         while time.time() < deadline:
+            if stop_event is not None and stop_event.is_set():
+                raise BrowserBotError("Остановлено пользователем во время ожидания входа.")
             if confirm_event is not None and confirm_event.is_set():
                 print("Вход подтверждён вручную кнопкой «Я залогинился».")
                 return
@@ -271,12 +322,12 @@ class MaskedLoveBrowser:
         """Return [{chat_id, title, unread}] using configured selectors."""
         chats: list[dict] = []
         items = _first_locator(self._page, self.selectors.get("chat_items", []))
-        if items is None:
-            return chats
-        try:
-            count = items.count()
-        except Exception:
-            return chats
+        count = 0
+        if items is not None:
+            try:
+                count = items.count()
+            except Exception:
+                count = 0
         for i in range(min(count, 50)):  # bounded
             try:
                 el = items.nth(i)
@@ -290,16 +341,21 @@ class MaskedLoveBrowser:
             return chats
         # Flutter fallback: open the «Чат» tab and read semantics rows.
         if not self.go_to_chats():
+            self.last_list_diagnostics = self.diagnostics()
             return chats
+        self.enable_semantics()
         try:
             width, height = self._page.evaluate("() => [window.innerWidth, window.innerHeight]")
             nodes = self.semantics_nodes()
         except Exception:
+            self.last_list_diagnostics = self.diagnostics()
             return chats
         for i, row in enumerate(chat_rows_from_nodes(nodes, int(width), int(height))[:50]):
             name = re.split(r"[\n,•|]", row["label"])[0].strip()[:40] or f"chat-{i}"
             chats.append({"chat_id": f"sem:{name}", "title": row["label"][:80],
                           "_cx": row["cx"], "_cy": row["cy"]})
+        if not chats:
+            self.last_list_diagnostics = self.diagnostics()
         return chats
 
     def open_chat(self, chat: dict) -> None:

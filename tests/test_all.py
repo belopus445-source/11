@@ -447,6 +447,17 @@ class TestLoginConfirm(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             browser.wait_for_login(timeout_sec=5, confirm_event=confirm)  # must return, not raise
 
+    def test_stop_event_interrupts_login_wait(self):
+        from masked_love_ai.browser_bot import BrowserBotError
+        browser = MaskedLoveBrowser.__new__(MaskedLoveBrowser)
+        browser.selectors = {"chat_list": [".never-matches"]}
+        browser._page = _ZeroPage()
+        stop = threading.Event()
+        stop.set()
+        with contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(BrowserBotError):
+                browser.wait_for_login(timeout_sec=60, stop_event=stop)
+
     def test_engine_passes_login_event_to_browser(self):
         class RunBrowser:
             def __init__(self):
@@ -459,7 +470,7 @@ class TestLoginConfirm(unittest.TestCase):
             def open_site(self):
                 pass
 
-            def wait_for_login(self, confirm_event=None):
+            def wait_for_login(self, confirm_event=None, stop_event=None):
                 self.confirm = confirm_event
                 self.stop_event.set()
 
@@ -500,6 +511,21 @@ class TestFlutterSemantics(unittest.TestCase):
         rows = chat_rows_from_nodes(self.NODES, 460, 880)
         self.assertEqual([r["label"] for r in rows],
                          ["Мужчина, 30 • Привет!", "Anna • Как дела?"])
+
+    def test_chat_rows_from_split_pieces(self):
+        # Flutter may split one row into name/preview/time fragments.
+        nodes = [
+            {"label": "Чат", "x": 10, "y": 820, "w": 100, "h": 40},
+            {"label": "Иван", "x": 70, "y": 118, "w": 80, "h": 18},
+            {"label": "Привет, как дела?", "x": 70, "y": 140, "w": 200, "h": 16},
+            {"label": "21:40", "x": 390, "y": 118, "w": 50, "h": 16},
+            {"label": "Маша", "x": 70, "y": 198, "w": 80, "h": 18},
+            {"label": "Что делаешь?", "x": 70, "y": 220, "w": 180, "h": 16},
+        ]
+        rows = chat_rows_from_nodes(nodes, 460, 880)
+        self.assertEqual(len(rows), 2)
+        self.assertIn("Иван", rows[0]["label"])
+        self.assertIn("Привет, как дела?", rows[0]["label"])
 
     def test_engine_ignores_own_echo(self):
         class ReplyClient:
