@@ -230,13 +230,54 @@ def chat_rows_from_nodes(nodes: list[dict], width: int, height: int) -> list[dic
     return sorted(rows, key=lambda r: (r["y"], r["cx"]))
 
 
-def has_message_input(nodes: list[dict]) -> bool:
-    """True when an open conversation shows its message input field."""
+INPUT_HINTS = ("введите сообщение", "напишите сообщение", "написать сообщение",
+               "текст сообщения", "ваше сообщение", "сообщение…", "сообщение...",
+               "напиши сообщение", "type a message", "write a message")
+INPUT_EXACT = {"сообщение", "сообщение...", "сообщение…", "message"}
+
+
+def has_message_input(nodes: list[dict], height: int = 0) -> bool:
+    """True when an open conversation shows its message composer.
+
+    Precise on purpose: the chat LIST can contain a search textbox
+    (top of the screen) — mistaking it for the composer once made the
+    bot 'go back' out of the list and lose every chat. The composer
+    lives at the BOTTOM, so with a known height only bottom nodes
+    count; composer-specific hints also count.
+    """
     for n in nodes:
         low = _norm(n.get("label", "")).lower()
-        if n.get("role") == "textbox" or "сообщен" in low or "напиши" in low:
-            return True
+        is_field = n.get("role") == "textbox" or low in INPUT_EXACT \
+            or any(h in low for h in INPUT_HINTS)
+        if not is_field:
+            continue
+        if height:
+            cy = float(n.get("y", 0)) + float(n.get("h", 0)) / 2
+            if cy < height * 0.62:
+                continue  # search field / header input, not the composer
+        return True
     return False
+
+
+def screen_state(nodes: list[dict], height: int = 0) -> str:
+    """Classify the visible screen: 'list' | 'chat' | 'other'.
+
+    Chat-list ROWS are the strongest signal (their «msg» HH:MM pattern
+    never appears inside a conversation), then the bottom composer,
+    then the bottom navigation. This ordering matters: a search box
+    on the list must not turn it into a 'chat'.
+    """
+    row_like = sum(1 for n in nodes if parse_chat_row(n.get("label", "")))
+    if row_like >= 1:
+        return "list"
+    if has_message_input(nodes, height):
+        return "chat"
+    lows = [_norm(n.get("label", "")).lower() for n in nodes]
+    nav_hits = sum(1 for w in ("чат", "добавить", "профиль")
+                   if any(l.startswith(w) for l in lows))
+    if nav_hits >= 2:
+        return "list"
+    return "other"
 
 
 def message_labels_from_nodes(nodes: list[dict], width: int, height: int) -> list[str]:
@@ -263,14 +304,9 @@ def message_labels_from_nodes(nodes: list[dict], width: int, height: int) -> lis
     return out
 
 
-def is_chat_list_screen(nodes: list[dict]) -> bool:
-    """True when the visible screen is still the tab/chat-list screen."""
-    labels = {_norm(n.get("label", "")).lower() for n in nodes}
-    nav_hits = sum(1 for t in ("чат", "добавить", "профиль") if t in labels)
-    if nav_hits >= 2:
-        return True
-    row_like = sum(1 for n in nodes if parse_chat_row(n.get("label", "")))
-    return row_like >= 2
+def is_chat_list_screen(nodes: list[dict], height: int = 0) -> bool:
+    """True when the visible screen is the tab/chat-list screen."""
+    return screen_state(nodes, height) == "list"
 
 
 def is_loading(nodes: list[dict]) -> bool:
@@ -323,6 +359,8 @@ class MaskedLoveBrowser:
         self.profile_dir = str(Path(resolve_app_path(bot.user_data_dir)))
         # Optional callable set by the engine: True -> abort waits fast.
         self.should_stop = None
+        self.last_open_diagnostics = ""
+        self._open_dump_done = False
         # API traffic capture: the reliable reading path (see apicapture).
         self._api_chats: dict[str, dict] = {}
         self._api_messages: dict[str, list[dict]] = {}
@@ -542,7 +580,8 @@ class MaskedLoveBrowser:
         if self._page is None:
             return
         nodes = self._nodes_safe()
-        if has_message_input(nodes):
+        _, height = self._viewport()
+        if screen_state(nodes, height) == "chat":
             return  # inside a chat: the engine re-opens chats anyway
         if self._tap_chat_tab(nodes):
             self._wait(1100)
@@ -627,9 +666,12 @@ class MaskedLoveBrowser:
         except Exception:
             return []
 
+    def _state(self) -> str:
+        _, height = self._viewport()
+        return screen_state(self._nodes_safe(), height)
+
     def _on_list_screen(self) -> bool:
-        nodes = self._nodes_safe()
-        return is_chat_list_screen(nodes) and not has_message_input(nodes)
+        return self._state() == "list"
 
     def _tap_chat_tab(self, nodes: list[dict]) -> bool:
         tab = pick_chat_tab(nodes)
@@ -652,7 +694,14 @@ class MaskedLoveBrowser:
             pass
 
     def _back_to_chats(self) -> bool:
-        """Leave an open conversation and return to the chat list."""
+        """Leave an open conversation and return to the chat list.
+
+        Only SAFE exits, in order: a labelled back button, the «Чат»
+        bottom tab, and — only when we know we are inside a chat —
+        browser history back. No blind corner taps and no history
+        jumps from unknown screens: a wrong 'back' is what used to
+        throw the bot onto the feed, where no chat row can be found.
+        """
         if self._on_list_screen():
             return True
         for n in self._nodes_safe():  # 1) labelled back button
@@ -662,33 +711,30 @@ class MaskedLoveBrowser:
                 if self._wait(900) and self._on_list_screen():
                     return True
                 break
-        try:  # 2) browser history (Flutter routes live there)
-            self._page.go_back(wait_until="domcontentloaded", timeout=8000)
-        except Exception:
-            pass
-        if self._wait(900) and self._on_list_screen():
-            return True
-        try:  # 3) back-arrow corner, where every mobile UI keeps it
-            self._page.mouse.click(28, 92)
-        except Exception:
-            pass
-        if self._wait(900) and self._on_list_screen():
-            return True
-        if self._tap_chat_tab(self._nodes_safe()):  # 4) bottom nav tab
-            self._wait(1200)
+        if self._tap_chat_tab(self._nodes_safe()):  # 2) bottom «Чат» tab
+            if self._wait(1200) and self._on_list_screen():
+                return True
+        if self._state() == "chat":  # 3) history back, from a known chat
+            try:
+                self._page.go_back(wait_until="domcontentloaded", timeout=8000)
+            except Exception:
+                pass
+            if self._wait(900) and self._on_list_screen():
+                return True
         return self._on_list_screen()
 
     def go_to_chats(self) -> bool:
         """Open the «Чат» tab, then WAIT for the list to finish loading."""
         self.enable_semantics()
+        _, height = self._viewport()
         nodes = self._nodes_safe()
-        if has_message_input(nodes):
+        if screen_state(nodes, height) == "chat":
             self._back_to_chats()  # we are inside a conversation
             nodes = self._nodes_safe()
-        if is_chat_list_screen(nodes) and self._rows_now():
+        if screen_state(nodes, height) == "list" and self._rows_now():
             return True  # already there
         if not self._tap_chat_tab(nodes):
-            return is_chat_list_screen(nodes)
+            return screen_state(nodes, height) == "list"
         # Loading-aware wait: spinner/empty semantics at first is normal.
         deadline = time.time() + 12
         prev_count = -1
@@ -701,9 +747,10 @@ class MaskedLoveBrowser:
                 return True  # stable, fully rendered
             if rows:
                 prev_count = len(rows)
-            if is_chat_list_screen(nodes) and not is_loading(nodes) and prev_count >= 0:
+            if screen_state(nodes, height) == "list" and not is_loading(nodes) \
+                    and prev_count >= 0:
                 return True
-        return bool(self._rows_now()) or is_chat_list_screen(nodes)
+        return bool(self._rows_now()) or self._state() == "list"
 
     def diagnostics(self) -> str:
         """Short state dump for the log when chats are not detected."""
@@ -719,10 +766,13 @@ class MaskedLoveBrowser:
             pass
         try:
             nodes = self.semantics_nodes()
-            labels = [n["label"][:40] for n in nodes[:8]]
+            labels = [n["label"][:40] for n in nodes[:10]]
+            _, height = self._viewport()
+            parts.append(f"state={screen_state(nodes, height)}")
             parts.append(f"semantics_nodes={len(nodes)}")
             parts.append(f"rows={len(self._rows_now())}")
             parts.append(f"loading={is_loading(nodes)}")
+            parts.append(f"api_chats={len(self._api_chats)}")
             parts.append(f"labels={labels}")
         except Exception as e:
             parts.append(f"semantics_error={e}")
@@ -927,9 +977,11 @@ class MaskedLoveBrowser:
             if "api_id" in chat:
                 self._api_current = str(chat["api_id"])
             target = chat.get("chat_id", "")
+            _, height = self._viewport()
             if not self._on_list_screen():
                 self._back_to_chats()
             scrolls = 0
+            recovered = False
             last_keys: set[str] = set()
             while True:
                 rows = self._rows_now()
@@ -942,22 +994,42 @@ class MaskedLoveBrowser:
                         if not self._wait(700):
                             return False
                         nodes = self._nodes_safe()
-                        if has_message_input(nodes):
+                        if has_message_input(nodes, height):
                             opened = True
                             break
-                        if not is_chat_list_screen(nodes) and not is_loading(nodes):
+                        if screen_state(nodes, height) != "list" \
+                                and not is_loading(nodes):
                             opened = True  # screen changed: conversation open
                             break
                     if not opened:
                         nodes = self._nodes_safe()
-                        opened = (has_message_input(nodes)
-                                  or not is_chat_list_screen(nodes))
+                        opened = (has_message_input(nodes, height)
+                                  or screen_state(nodes, height) != "list")
                     if not opened:
                         log.warning("Chat %s did not open (still on the list)", target)
                     return opened
                 keys = {chat_key(r) for r in rows}
                 if scrolls >= 8 or (scrolls > 0 and keys == last_keys):
+                    if not recovered:
+                        # We may not be on the list at all (a wrong 'back'
+                        # earlier, a feed/profile screen...). Re-navigate
+                        # to the chats tab once and search again.
+                        recovered = True
+                        log.warning("Chat row %s not visible (state=%s) — "
+                                    "re-opening the chat list", target, self._state())
+                        self.go_to_chats()
+                        for _ in range(3):  # back to the very top
+                            self._scroll_list(-3000)
+                            if not self._wait(200):
+                                break
+                        scrolls = 0
+                        last_keys = set()
+                        continue
                     log.warning("Chat row %s not found on screen", target)
+                    self.last_open_diagnostics = self.diagnostics()
+                    if not self._open_dump_done:
+                        self._open_dump_done = True
+                        self.dump_debug("chat row not found")
                     return False
                 last_keys = keys
                 self._scroll_list(650)
@@ -1021,7 +1093,7 @@ class MaskedLoveBrowser:
                 labels: list[str] = []
                 while True:
                     nodes = self.semantics_nodes()
-                    if is_chat_list_screen(nodes) and not has_message_input(nodes):
+                    if screen_state(nodes, height) == "list":
                         return []
                     labels = message_labels_from_nodes(nodes, width, height)
                     if labels or time.time() >= deadline:

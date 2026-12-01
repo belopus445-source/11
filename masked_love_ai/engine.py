@@ -263,8 +263,10 @@ class BotEngine:
             if browser.open_chat(chat) is False:
                 if chat_id not in self._open_warned:
                     self._open_warned.add(chat_id)
+                    diag = getattr(browser, "last_open_diagnostics", "")
+                    suffix = f" Диагностика: {diag}" if diag else ""
                     self.emit("warn", chat_id,
-                              f"Не удалось открыть чат «{display}» — пропускаю его в этом цикле.")
+                              f"Не удалось открыть чат «{display}» — пропускаю его в этом цикле.{suffix}")
                 continue
             if browser.has_blocked_notice():
                 self._dead_chat(chat_id, "blocked")

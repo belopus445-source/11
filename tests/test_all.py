@@ -29,7 +29,7 @@ from masked_love_ai.browser_bot import (MaskedLoveBrowser, chat_display, chat_ke
                                         chat_rows_from_nodes, has_message_input,
                                         is_chat_list_screen, is_loading, is_ui_label,
                                         merge_chat_rows, message_labels_from_nodes,
-                                        parse_chat_row, pick_chat_tab)
+                                        parse_chat_row, pick_chat_tab, screen_state)
 from masked_love_ai.websearch import detect_search_intent, parse_duckduckgo
 from masked_love_ai.local_ai import (PRESETS, LocalAIClient, LocalAIError,
                                      pick_best_model)
@@ -607,6 +607,67 @@ class TestFlutterSemantics(unittest.TestCase):
         self.assertEqual(merge_chat_rows(seen, order, [top[1], extra]), 1)
         self.assertEqual(len(order), 4)
         self.assertEqual(seen[chat_key(top[1])]["cy"], top[1]["cy"])
+
+    def test_search_box_on_list_is_not_a_composer(self):
+        # Regression: the chat list's search field made the bot think it
+        # was inside a chat; it then 'went back' off the list and could
+        # not find a single chat row to open.
+        nodes = self.list_nodes() + [
+            {"label": "Поиск по сообщениям", "role": "textbox",
+             "x": 16, "y": 64, "w": 428, "h": 40}]
+        self.assertEqual(screen_state(nodes, 880), "list")
+        self.assertFalse(has_message_input(nodes, 880))
+        chat_nodes = [
+            {"label": "Привет!", "x": 20, "y": 200, "w": 120, "h": 30},
+            {"label": "Напишите сообщение", "role": "textbox",
+             "x": 20, "y": 800, "w": 400, "h": 44}]
+        self.assertEqual(screen_state(chat_nodes, 880), "chat")
+        self.assertTrue(has_message_input(chat_nodes, 880))
+
+    def test_back_prefers_chat_tab_over_history(self):
+        browser = MaskedLoveBrowser.__new__(MaskedLoveBrowser)
+        browser.selectors = {}
+        browser.should_stop = None
+        chat_nodes = [
+            {"label": "Напишите сообщение", "role": "textbox",
+             "x": 20, "y": 790, "w": 400, "h": 44},
+            {"label": "Чат", "role": "button", "x": 10, "y": 820, "w": 100, "h": 40},
+            {"label": "Добавить", "role": "button", "x": 180, "y": 820, "w": 100, "h": 40},
+            {"label": "Профиль", "role": "button", "x": 340, "y": 820, "w": 100, "h": 40}]
+        list_nodes = self.list_nodes()
+        seq = [chat_nodes, chat_nodes, list_nodes, list_nodes, list_nodes]
+        calls = {"go_back": 0, "clicks": []}
+
+        class _Mouse:
+            def click(self, x, y):
+                calls["clicks"].append((x, y))
+
+            def move(self, x, y):
+                pass
+
+            def wheel(self, x, y):
+                pass
+
+        class _Page:
+            mouse = _Mouse()
+
+            def evaluate(self, script):
+                if "innerWidth" in script:
+                    return [460, 880]
+                return seq.pop(0) if seq else list_nodes
+
+            def locator(self, sel):
+                raise RuntimeError("no dom")
+
+            def wait_for_timeout(self, ms):
+                pass
+
+            def go_back(self, **kw):
+                calls["go_back"] += 1
+        browser._page = _Page()
+        self.assertTrue(browser._back_to_chats())
+        self.assertEqual(calls["go_back"], 0)
+        self.assertTrue(calls["clicks"])
 
     def test_engine_ignores_own_echo(self):
         class ReplyClient:
