@@ -921,6 +921,7 @@ class TestApiCapture(unittest.TestCase):
         browser._tpl_fails = {"list": 0, "messages": 0, "send": 0}
         browser._net_seen, browser._net_log = 0, []
         browser._current_chat = None
+        browser._api_headers = {}
         browser.last_list_diagnostics = ""
 
         class _Page:
@@ -1023,10 +1024,22 @@ class TestNetprobe(unittest.TestCase):
                      "text_key": "text", "chat_key": "chat_id"}}
         browser._tpl_fails = {"list": 0, "messages": 0, "send": 0}
         browser._net_seen, browser._net_log = 0, []
+        browser._api_headers = {"Authorization": "Bearer T"}
         browser.last_list_diagnostics = ""
         browser.last_open_diagnostics = ""
         browser._open_dump_done = False
         return browser, page
+
+    def test_seeded_known_endpoints(self):
+        browser, _page = self._direct_browser()
+        browser._learned = {"list": None, "messages": None, "send": None}
+        browser._learned_path = lambda: __import__("pathlib").Path(
+            "/nonexistent-dir-xyz/api_endpoints.json")
+        browser._load_learned()
+        self.assertIn("api.masked.love/messenger/chats",
+                      browser._learned["list"]["url"])
+        self.assertIn("{id}", browser._learned["messages"]["url"])
+        self.assertIsNone(browser._learned["send"])  # send never seeded
 
     def test_direct_mode_no_screen_at_all(self):
         browser, page = self._direct_browser()

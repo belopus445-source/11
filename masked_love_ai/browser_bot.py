@@ -367,6 +367,10 @@ class MaskedLoveBrowser:
         # {"list": {...}, "messages": {...}, "send": {...}} templates.
         self._learned: dict[str, dict | None] = {"list": None, "messages": None,
                                                  "send": None}
+        # Auth/app headers seen on the app's own API calls — replayed
+        # on our direct requests (the page session alone may not auth
+        # the api.* subdomain).
+        self._api_headers: dict = {}
         self._tpl_fails = {"list": 0, "messages": 0, "send": 0}
         self._net_seen = 0
         self._net_log: list[dict] = []
@@ -642,6 +646,13 @@ class MaskedLoveBrowser:
                 self._note_net("WS", url, e)
                 return
             method = (e.get("method") or "GET").upper()
+            try:  # remember auth headers from ANY app API call
+                from .netprobe import replay_headers
+                for k, v in replay_headers(e.get("headers") or {}).items():
+                    if v:
+                        self._api_headers[k] = v
+            except Exception:
+                pass
             body = e.get("body") or ""
             payload = None
             if body:
@@ -679,6 +690,9 @@ class MaskedLoveBrowser:
         session does the auth). Returns (status, parsed_json|None)."""
         if self._page is None:
             return 0, None
+        merged = dict(getattr(self, "_api_headers", {}) or {})
+        merged.update(headers or {})
+        headers = merged
         try:
             res = self._page.evaluate(
                 """async ([method, url, headers, body]) => {
@@ -695,6 +709,7 @@ class MaskedLoveBrowser:
             return 0, None
         if not isinstance(res, dict):
             return 0, None
+        # merged below: app auth headers are the fallback for every call
         payload = None
         try:
             payload = json.loads(res.get("text") or "")
@@ -758,13 +773,32 @@ class MaskedLoveBrowser:
                         self._learned[k] = data[k]
         except Exception:
             pass
+        # Known endpoints, extracted from the site's own app bundle
+        # (CI probe of main.dart.js): seed the read-only GETs so 'by
+        # code' mode starts immediately; real traffic replaces them
+        # with header-carrying learned templates. Send is NOT seeded:
+        # its body shape is learned from the app's own send call.
+        seeds = {
+            "list": {"method": "GET",
+                     "url": "https://api.masked.love/messenger/chats",
+                     "headers": {}, "seeded": True, "_count": 0},
+            "messages": {"method": "GET",
+                         "url": "https://api.masked.love/messenger/chat/{id}/history",
+                         "headers": {}, "seeded": True},
+        }
+        for k, tpl in seeds.items():
+            if not self._learned.get(k):
+                self._learned[k] = tpl
 
     def api_ready(self) -> bool:
         return all(self._learned.get(k) for k in ("list", "messages", "send"))
 
     def api_status(self) -> str:
         def has(k):
-            return "есть" if self._learned.get(k) else "нет"
+            tpl = self._learned.get(k)
+            if not tpl:
+                return "нет"
+            return "есть(из кода сайта)" if tpl.get("seeded") else "есть"
         mode = "ПО КОДУ (API сайта)" if self._api_chats else "по экрану (API пока молчит)"
         return (f"режим: {mode}; перехвачено пакетов: {self._net_seen}; "
                 f"чатов из API: {len(self._api_chats)}; эндпоинты — список: {has('list')}, "
@@ -1186,9 +1220,15 @@ class MaskedLoveBrowser:
                 self._api_current = str(chat["api_id"])
                 if not force_ui and (self._learned.get("messages")
                                      or self._learned.get("send")):
-                    # 'By code': reading/replying needs no screen at all.
+                    # 'By code': reading/replying needs no screen at all —
+                    # but only commit to it when the API actually gave us
+                    # this chat's data; otherwise fall through to the UI.
                     self._fetch_history(str(chat["api_id"]))
-                    return True
+                    aid = str(chat["api_id"])
+                    if self._api_messages.get(aid) or \
+                            (self._api_chats.get(aid) or {}).get("last_text"):
+                        return True
+                    log.info("API gave no usable history for %s — UI open", aid)
             target = chat.get("chat_id", "")
             _, height = self._viewport()
             if not self._on_list_screen():
