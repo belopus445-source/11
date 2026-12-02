@@ -1,0 +1,776 @@
+{
+  "site": "https://masked.love/",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://masked.love/",
+      "resource": "document",
+      "header_names": [
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "upgrade-insecure-requests",
+        "user-agent"
+      ],
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/libs/swiper/swiper-bundle.min.css?v=?",
+      "resource": "stylesheet",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ],
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/css/styles.css?v=?",
+      "resource": "stylesheet",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ],
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/css/cookie-styles.css?v=?",
+      "resource": "stylesheet",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ],
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/card-search-m-f.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/card-search-f-m.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/card-search-m-m.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/card-search-f-f.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/card-search-m-c.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/card-search-f-c.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/card-search-c-c.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/pink-cards/skrep.svg",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/pink-cards/anon.svg",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/pink-cards/safe.svg",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/pink-cards/free.svg",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/qr.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/libs/swiper/swiper-bundle.min.js?v=?",
+      "resource": "script",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/js/index.js?v=?",
+      "resource": "script",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/purple-bg-dark.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/fonts/NotoSerifRegular.woff2",
+      "resource": "font",
+      "header_names": [
+        "origin",
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/pink-bg-dark.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/yellow-top-dark.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/yellow-bottom-dark.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/pink-top-dark.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/pink-bottom-dark.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/purple-top-dark-mobile.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/images/web/purple-bottom-dark-mobile.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/fonts/Montserrat-ExtraBold.ttf",
+      "resource": "font",
+      "header_names": [
+        "origin",
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/fonts/NotoSerif-SemiBold.ttf",
+      "resource": "font",
+      "header_names": [
+        "origin",
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/static/fonts/NotoSerifBold.woff2",
+      "resource": "font",
+      "header_names": [
+        "origin",
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.ru/metrika/tag.js?id=?",
+      "resource": "script",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/sync_cookie_image_check?scid=?&cid=?",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/metrika/advert.gif",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.ru/sync_cookie_image_start?cid=?&redirect_domain=?&scid=?&token=?",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/sync_cookie_image_decide?cid=?&scid=?&token=?",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/watch/108265997?wmode=?&page-url=?&charset=?&uah=?&browser-info=?&t=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/watch/108265997/1?wmode=?&page-url=?&charset=?&uah=?&browser-info=?&t=?&redirnss=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "user-agent"
+      ],
+      "status": 200,
+      "response": {
+        "settings": {
+          "auto_goals": "num",
+          "button_goals": "num",
+          "c_recp": "str",
+          "form_goals": "num",
+          "pcs": "str",
+          "webvisor": {
+            "ad_recp": "…",
+            "arch_type": "…",
+            "date": "…",
+            "forms": "…",
+            "recp": "…"
+          },
+          "sbp": {
+            "a": "…",
+            "b": "…"
+          },
+          "eu": "num",
+          "region": "str",
+          "nss": "num",
+          "hittoken": "str",
+          "cf": "num",
+          "mcf": "num",
+          "aytm": "bool",
+          "wstoken": "str",
+          "ewd": "num",
+          "hidv2": "str",
+          "ymclid": "str"
+        },
+        "userData": {}
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/sync_cookie_image_check_secondary?scid=?&cid=?",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.ru/sync_cookie_image_start_secondary?cid=?&redirect_domain=?&scid=?&token=?",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/sync_cookie_image_decide_secondary?cid=?&scid=?&token=?",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.ru/sync_cookie_image_finish_secondary?cid=?&redirect_domain=?&scid=?&token=?",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/metrika/match.html",
+      "resource": "document",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "upgrade-insecure-requests",
+        "user-agent"
+      ],
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/clmap/108265997?page-url=?&pointer-click=?&hidv2=?&browser-info=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/home/addAnnouncement?entry-point=?",
+      "resource": "document",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "upgrade-insecure-requests",
+        "user-agent"
+      ],
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://mc.yandex.com/clmap/108265997?page-url=?&pointer-click=?&hidv2=?&browser-info=?",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/assets/packages/flutter_inappwebview_web/assets/web/web_support.js",
+      "resource": "script",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/flutter.js",
+      "resource": "script",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/icons/splash_img.png",
+      "resource": "image",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "resource": "script",
+      "header_names": [
+        "origin",
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ],
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/main.dart.js?v=?",
+      "resource": "script",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/assets/FontManifest.json?v=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ],
+      "status": 200,
+      "response": [
+        {
+          "family": "str",
+          "fonts": [
+            "…"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/assets/fonts/MaterialIcons-Regular.otf?v=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/assets/fonts/pt_serif_pro_narrow.ttf?v=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/assets/fonts/pt_serif_pro_narrow_bold.ttf?v=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf?v=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://masked.love/assets/packages/material/lib/fonts/material.ttf?v=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2?v=?",
+      "resource": "fetch",
+      "header_names": [
+        "referer",
+        "sec-ch-ua",
+        "sec-ch-ua-mobile",
+        "sec-ch-ua-platform",
+        "user-agent"
+      ]
+    }
+  ],
+  "websockets": [],
+  "scripts": [
+    "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js"
+  ],
+  "errors": [
+    "Invalid argument(s): Incorrect locale information provided\n\nDart stack trace:\nRangeError: Incorrect locale information provided"
+  ],
+  "storage_keys": [
+    "_ym_synced",
+    "_ym_uid",
+    "_ym108265997_lsid",
+    "_ym_retryReqs",
+    "_ym108265997:0_reqNum",
+    "_ym_jn"
+  ],
+  "cookie_names": [
+    "bh",
+    "_ym_uid",
+    "_ym_d",
+    "sync_cookie_csrf",
+    "_ym_isad",
+    "sync_cookie_csrf",
+    "yabs-sid",
+    "i",
+    "yandexuid",
+    "yuidss",
+    "ymex",
+    "bh",
+    "sync_cookie_csrf_secondary",
+    "sync_cookie_csrf_secondary",
+    "sync_cookie_ok_secondary",
+    "yandexuid",
+    "yuidss",
+    "i"
+  ],
+  "final_url": "https://masked.love/home/addAnnouncement?entry-point=with-toolbar",
+  "title": "Masked Love"
+}
