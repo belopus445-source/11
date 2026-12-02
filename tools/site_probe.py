@@ -165,6 +165,8 @@ def _study_js(ctx, scripts: list[str], report: dict) -> dict:
     """Download the app's JS and extract API endpoints from the code."""
     findings: dict = {"urls": [], "paths": [], "snippets": []}
     targets = [s for s in scripts if "main" in s or s.endswith(".js")]
+    if not any("main.dart" in t for t in targets):
+        targets.append("https://masked.love/main.dart.js")
     for url in targets[:4]:
         try:
             resp = ctx.request.get(url, timeout=60000)
