@@ -1,7 +1,7 @@
 # Site probe: https://masked.love/
-final_url: https://masked.love/home/addAnnouncement?entry-point=with-toolbar  title: Masked Love
-storage_keys: ['_ym_synced', '_ym_uid', '_ym108265997_lsid', '_ym_retryReqs', '_ym108265997:0_reqNum', '_ym_jn']
-cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_yasc', '_ym_isad', 'sync_cookie_csrf', 'yabs-sid', 'i', 'yandexuid', 'yuidss', 'ymex', 'bh', 'sync_cookie_csrf_secondary', 'sync_cookie_csrf_secondary', 'sync_cookie_ok_secondary', 'yandexuid', 'yuidss', 'i']
+final_url: https://masked.love/splash/onboarding  title: Masked Love
+storage_keys: ['_ym_synced', '_ym_retryReqs', '_ym108265997:0_reqNum', 'flutter.location_name', '_ym_jn', 'flutter.device_id', 'flutter.add_modern', 'flutter.ugc_accepted', '_ym_uid', '_ym108265997_lsid', 'flutter.launch_count', 'flutter.api_domain_v6', 'flutter.show_promo_code', 'flutter.location']
+cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_ym_isad', 'sync_cookie_csrf', 'yabs-sid', 'i', 'yandexuid', 'yuidss', 'ymex', 'bh', 'sync_cookie_csrf_secondary', 'sync_cookie_csrf_secondary', 'sync_cookie_ok_secondary', 'yandexuid', 'yuidss', 'i']
 
 ## Requests
 - GET https://masked.love/ -> 200 (document)
@@ -46,8 +46,7 @@ cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_yasc', '_ym_isad', 'sy
 - GET https://mc.yandex.com/sync_cookie_image_decide_secondary?cid=?&scid=?&token=? -> ? (image)
 - GET https://mc.yandex.ru/sync_cookie_image_finish_secondary?cid=?&redirect_domain=?&scid=?&token=? -> ? (image)
 - GET https://mc.yandex.com/metrika/match.html -> 200 (document)
-- GET https://mc.yandex.com/clmap/108265997?page-url=?&pointer-click=?&hidv2=?&browser-info=? -> ? (fetch)
-- GET https://masked.love/home/addAnnouncement?entry-point=? -> 200 (document)
+- GET https://masked.love/home/ -> 200 (document)
 - GET https://masked.love/assets/packages/flutter_inappwebview_web/assets/web/web_support.js -> ? (script)
 - GET https://masked.love/flutter.js -> ? (script)
 - GET https://masked.love/icons/splash_img.png -> ? (image)
@@ -61,6 +60,95 @@ cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_yasc', '_ym_isad', 'sy
 - GET https://masked.love/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf?v=? -> ? (fetch)
 - GET https://masked.love/assets/packages/material/lib/fonts/material.ttf?v=? -> ? (fetch)
 - GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2?v=? -> ? (fetch)
+- GET https://accounts.google.com/gsi/client -> ? (script)
+- GET https://masked.love/assets/.env?v=? -> ? (fetch)
+- GET https://masked.love/assets/AssetManifest.bin.json?v=? -> 200 (fetch)
+- GET https://masked.love/version.json?cachebuster=? -> 200 (fetch)
+- GET https://masked.love/assets/assets/images/splash_img.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/splash_text.png?v=? -> ? (fetch)
+- GET https://api.masked.love/settings -> 200 (xhr)
+- GET https://masked.love/assets/assets/images/top_left_corner_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/top_side_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/top_right_corner_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/left_side_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/right_side_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/bottom_left_corner_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/bottom_side_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/bottom_right_corner_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/button_left.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/button_right.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/black_box.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/light_box.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/hand_light_bright.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/hand_light_dark.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/cake.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/gender_man.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/gender_woman.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/hand.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/column.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/look_for_couple.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/look_for_man.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/look_for_women.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/rabbit.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/handcuffs.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/candy.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/mouth_bottom.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/mouth_top.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/mail.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/handle.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/collar.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/lock_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/lock_2.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/lock_3.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/vip_showcase.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/keyhole_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/keyhole_2.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/keyhole_3.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/arrows.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/eye.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/trash_cap.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/trash_can.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/rock_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/rock_2.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/rock_3.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/pedestal.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/sharpener_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/sharpener_2.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/pencil.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/pointer.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/finger_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/finger_2.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/hand_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/hand_2.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/light_circle.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/rabbit_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/rabbit_ear_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/rabbit_ear_2.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/offshoot.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/sign.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/finger.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/sign_hand.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/vip_hours.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/vip_views.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/vip_mails.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/bubles.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/wings_1.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/wings_2.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/wings_3.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/one_dark.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/one_light.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/chat_bg.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/chat_bg_light.png?v=? -> ? (fetch)
+- GET https://api.masked.love/ad-search-preferences -> 200 (xhr)
+- GET https://api.masked.love/ad/settings -> 200 (xhr)
+- GET https://masked.love/assets/assets/images/clock_face.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/clock_hour_hand.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/clock_minute_hand.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/clock_dot.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/arrow.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/dot.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/ic_info.png?v=? -> ? (fetch)
+- GET https://masked.love/assets/assets/images/back_button.png?v=? -> ? (fetch)
 
 ## WebSockets
 
@@ -73,6 +161,7 @@ cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_yasc', '_ym_isad', 'sy
 - https://docs.flutter.dev/development/platform-integration/web/initialization
 - https://flutter.dev/to/web-multiview-runwidget
 - https://fonts.gstatic.com/s/
+- https://github.com/flutter/flutter/issues/156910`)},t=()=
 - https://github.com/flutter/flutter/issues/30701
 - https://id.vk.com/authorize
 - https://masked.love
@@ -82,6 +171,9 @@ cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_yasc', '_ym_isad', 'sy
 - https://oauth.yandex.ru/authorize
 - https://pub.dev/
 - https://pub.dev/documentation/go_router/latest/topics/Type-safe%20routes-topic.html
+- https://web.dev/articles/coop-coep
+- https://wicg.github.io/cross-origin-storage/
+- https://www.gstatic.com/flutter-canvaskit
 - https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/
 
 ## JS paths
@@ -234,7 +326,3 @@ cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_yasc', '_ym_isad', 'sy
 - /user/settings
 
 ## Errors
-- Invalid argument(s): Incorrect locale information provided
-
-Dart stack trace:
-RangeError: Incorrect locale information provided

@@ -8,6 +8,7 @@
     "https://docs.flutter.dev/development/platform-integration/web/initialization",
     "https://flutter.dev/to/web-multiview-runwidget",
     "https://fonts.gstatic.com/s/",
+    "https://github.com/flutter/flutter/issues/156910`)},t=()=",
     "https://github.com/flutter/flutter/issues/30701",
     "https://id.vk.com/authorize",
     "https://masked.love",
@@ -17,6 +18,9 @@
     "https://oauth.yandex.ru/authorize",
     "https://pub.dev/",
     "https://pub.dev/documentation/go_router/latest/topics/Type-safe%20routes-topic.html",
+    "https://web.dev/articles/coop-coep",
+    "https://wicg.github.io/cross-origin-storage/",
+    "https://www.gstatic.com/flutter-canvaskit",
     "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/"
   ],
   "paths": [
@@ -169,6 +173,7 @@
     "/user/settings"
   ],
   "snippets": [
+    "     addEventListener(\"message\", eventListener); }; addEventListener(\"message\", eventListener); `],{type:\"application/javascript\"})):m(t,p),mainScr",
     " A.zk(q===B.k3,\"assets/images/menu_chat_icon.png\",\"assets/images/menu_chat_icon_selected.png\",b.a,A.v(\"Chat\",i,\"menu_chat\",A.c([],o),i),i),B.B,!",
     " B.aqF=new A.nj(\"popRoute\",null) B.aqG=new A.e5(\"com.llfbandit.record/messages\",B.au,null) B.tn=new A.e5(\"plugins.flutter.io/shared_preferences\",B.",
     " o=A.wB() n=o.geF() m=o.ga2B() s=3 return A.e($.u().t(0,t.q1).Kc(n+\"://api.\"+m),$async$eX) case 3:q=!0 s=1 break case 1:return A.i(q,r)}}) retur",
@@ -196,6 +201,7 @@
     "8947368421054*$.l.j() q=$.bK.h(0,500) q.toString r=A.T(\"assets/images/messages_ad.png\",q,B.ai,!1,r,i,i) q=A.M(i,A.b()!==B.b&&A.b()!==B.c?8:0.010526",
     "=$&&A.d() o=a==null?\"\":a n=t.E s=3 return A.e(m.Qs(0,A.cu(\"/messenger/message/{messageId}\",\"{messageId}\",o),new A.ej(),n,n),$async$QA) case 3:q=c s",
     "=$&&A.d() o=t.B9 s=3 return A.e(n.fo(b,A.cu(\"/messenger/chat/{chatId}/message\",\"{chatId}\",c),new A.vJ(null),o,o),$async$U_) case 3:q=e s=1 break ca",
+    "===\"/\";)e--;return n.substring(0,e)}function _(n,e){return n.canvasKitBaseUrl?n.canvasKitBaseUrl:e.engineRevision&&!e.useLocalCanvasKit?W(\"https://",
     "=null?null:s.nonce}, gaph(){var s=this.b s=s==null?null:s.fontFallbackBaseUrl return s==null?\"https://fonts.gstatic.com/s/\":s}} A.aj6.prototype={ g",
     "=p.a n===$&&A.d() o=t.AK s=3 return A.e(n.eR(0,A.cu(\"/messenger/chat/{chatId}\",\"{chatId}\",a),new A.KD(null,null,null,null,null,null,null,null,nu",
     "=p.a n===$&&A.d() o=t.B9 s=3 return A.e(n.TT(b,A.cu(\"/messenger/chat/{chatId}/video\",\"{chatId}\",a),new A.vJ(null),o,o),$async$tw) case 3:q=d s=1",
@@ -224,6 +230,7 @@
     "ication/vnd.groove-help\",\"image/gif\",\"application/vnd.groove-identity-message\",\"model/gltf-binary\",\"model/gltf+json\",\"application/gml+xml\",\"applica",
     "l) B.AA=new A.j5(\"Too many percent/permill\",null,null) B.cY=new A.j5(\"Message corrupted\",null,null) B.rx=new A.E0(0,0) B.m5=new A.Xt(0) B.AB=new A.",
     "le of this, please see the documentation for Scaffold.of():\\n  https://api.flutter.dev/flutter/material/Scaffold/of.html'),A.WT(\"A more efficien",
+    "n.substring(0,e)}function _(n,e){return n.canvasKitBaseUrl?n.canvasKitBaseUrl:e.engineRevision&&!e.useLocalCanvasKit?W(\"https://www.gstatic.com/flu",
     "n=p.a n===$&&A.d() o=t.E s=3 return A.e(n.Qs(0,A.cu(\"/messenger/chat/{chatId}\",\"{chatId}\",a),new A.ej(),o,o),$async$Qv) case 3:q=c s=1 break cas",
     "n=p.a n===$&&A.d() o=t.E s=3 return A.e(n.TT(b,A.cu(\"/messenger/chat/{chatId}/photo\",\"{chatId}\",a),new A.ej(),o,o),$async$Vo) case 3:q=d s=1 bre",
     "n=p.a n===$&&A.d() o=t.E s=3 return A.e(n.TT(b,A.cu(\"/messenger/chat/{chatId}/voice\",\"{chatId}\",a),new A.ej(),o,o),$async$Vn) case 3:q=d s=1 bre",
@@ -248,7 +255,89 @@
     "{case 0:n=p.a n===$&&A.d() o=t.E s=3 return A.e(n.yQ(A.cu(\"/messenger/chat/{chatId}/read\",\"{chatId}\",a),new A.ej(),o,o),$async$Us) case 3:q=c s="
   ],
   "sizes": {
+    "https://masked.love/flutter.js": 12206,
+    "https://masked.love/assets/packages/flutter_inappwebview_web/assets/web/web_support.js": 89344,
     "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js": 86226,
-    "https://masked.love/main.dart.js": 6050345
-  }
+    "https://masked.love/main.dart.js?v=?": 6050345
+  },
+  "messenger": {
+    "/messenger/chat/{chatId}": {
+      "verbs": [],
+      "keys": [],
+      "count": 2,
+      "window": "q,r)}})\nreturn A.j($async$Ji,r)},\nU_(a,b,c){return this.bl3(0,b,c)},\nbl3(a,b,c){var s=0,r=A.k(t.vo),q,p=this,o,n\nvar $async$U_=A.f(function(d,e){if(d===1)return A.h(e,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.B9\ns=3\nreturn A.e(n.fo(b,A.cu(\"/messenger/chat/{chatId}/message\",\"{chatId}\",c),new A.vJ(null),o,o),$async$U_)\ncase 3:q=e\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$U_,r)},\nQv(a){return this.bc6(a)},\nbc6(a){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Qv=A.f(function(b,c){if"
+    },
+    "/messenger/chat/{chatId}/block": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$tF,r)},\nUs(a){return this.blV(a)},\nblV(a){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Us=A.f(function(b,c){if(b===1)return A.h(c,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.E\ns=3\nreturn A.e(n.yQ(A.cu(\"/messenger/chat/{chatId}/read\",\"{chatId}\",a),new A.ej(),o,o),$async$Us)\ncase 3:q=c\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$Us,r)},\nPq(a){return this.b7H(a)},\nb7H(a){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Pq=A.f(function(b,c){"
+    },
+    "/messenger/chat/{chatId}/history": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "q=b\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$oI,r)},\nJ4(a){return this.avZ(a)},\navZ(a){var s=0,r=A.k(t.Y4),q,p=this,o,n\nvar $async$J4=A.f(function(b,c){if(b===1)return A.h(c,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.pX\ns=3\nreturn A.e(n.jt(0,\"/messenger/chats\",a,new A.KF(null,null),o,o),$async$J4)\ncase 3:q=c\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$J4,r)},\nJg(a,b){return this.awb(a,b)},\nawb(a,b){var s=0,r=A.k(t.Wl),q,p=this,o,n\nvar $async$Jg=A.f(function(c,d){if("
+    },
+    "/messenger/chat/{chatId}/message": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "urn A.j($async$Jg,r)},\nJi(a,b){return this.awd(a,b)},\nawd(a,b){var s=0,r=A.k(t.Wl),q,p=this,o,n\nvar $async$Ji=A.f(function(c,d){if(c===1)return A.h(d,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.IQ\ns=3\nreturn A.e(n.jt(0,A.cu(\"/messenger/chat/{chatId}/new\",\"{chatId}\",b),a,new A.EZ(null,null),o,o),$async$Ji)\ncase 3:q=d\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$Ji,r)},\nU_(a,b,c){return this.bl3(0,b,c)},\nbl3(a,b,c){var s=0,r=A.k(t.vo),q,p=this,o,n\nvar $async$U_=A.f(function(d,e){if("
+    },
+    "/messenger/chat/{chatId}/new": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "eturn A.j($async$J4,r)},\nJg(a,b){return this.awb(a,b)},\nawb(a,b){var s=0,r=A.k(t.Wl),q,p=this,o,n\nvar $async$Jg=A.f(function(c,d){if(c===1)return A.h(d,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.IQ\ns=3\nreturn A.e(n.jt(0,A.cu(\"/messenger/chat/{chatId}/history\",\"{chatId}\",b),a,new A.EZ(null,null),o,o),$async$Jg)\ncase 3:q=d\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$Jg,r)},\nJi(a,b){return this.awd(a,b)},\nawd(a,b){var s=0,r=A.k(t.Wl),q,p=this,o,n\nvar $async$Ji=A.f(function(c,d){if("
+    },
+    "/messenger/chat/{chatId}/photo": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": ",new A.ej(),o,o),$async$tc)\ncase 3:q=c\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$tc,r)},\noK(){var s=0,r=A.k(t.qU),q,p=this,o,n\nvar $async$oK=A.f(function(a,b){if(a===1)return A.h(b,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.wB\ns=3\nreturn A.e(n.eR(0,\"/promo-code/history\",new A.O5(null),o,o),$async$oK)\ncase 3:q=b\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$oK,r)},\nVo(a,b){return this.bom(a,b)},\nbom(a,b){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Vo=A.f(function(c,d){if"
+    },
+    "/messenger/chat/{chatId}/read": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "folders\",new A.LA(null),o,o),$async$mI)\ncase 3:q=b\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$mI,r)},\ntF(a){var s=0,r=A.k(t.LA),q,p=this,o,n\nvar $async$tF=A.f(function(b,c){if(b===1)return A.h(c,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.PK\ns=3\nreturn A.e(n.eR(0,\"/user/settings\",new A.QA(null),o,o),$async$tF)\ncase 3:q=c\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$tF,r)},\nUs(a){return this.blV(a)},\nblV(a){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Us=A.f(function(b,c){"
+    },
+    "/messenger/chat/{chatId}/video": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "n A.i(q,r)}})\nreturn A.j($async$Vo,r)},\nVn(a,b){return this.bok(a,b)},\nbok(a,b){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Vn=A.f(function(c,d){if(c===1)return A.h(d,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.E\ns=3\nreturn A.e(n.TT(b,A.cu(\"/messenger/chat/{chatId}/voice\",\"{chatId}\",a),new A.ej(),o,o),$async$Vn)\ncase 3:q=d\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$Vn,r)},\ntw(a,b){return this.boo(a,b)},\nboo(a,b){var s=0,r=A.k(t.vo),q,p=this,o,n\nvar $async$tw=A.f(function(c,d){if("
+    },
+    "/messenger/chat/{chatId}/voice": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "urn A.i(q,r)}})\nreturn A.j($async$oK,r)},\nVo(a,b){return this.bom(a,b)},\nbom(a,b){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Vo=A.f(function(c,d){if(c===1)return A.h(d,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.E\ns=3\nreturn A.e(n.TT(b,A.cu(\"/messenger/chat/{chatId}/photo\",\"{chatId}\",a),new A.ej(),o,o),$async$Vo)\ncase 3:q=d\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$Vo,r)},\nVn(a,b){return this.bok(a,b)},\nbok(a,b){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Vn=A.f(function(c,d){if"
+    },
+    "/messenger/chats": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "ull,null,null,null),o,o),$async$q9)\ncase 3:q=b\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$q9,r)},\noI(){var s=0,r=A.k(t.fo),q,p=this,o,n\nvar $async$oI=A.f(function(a,b){if(a===1)return A.h(b,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.uu\ns=3\nreturn A.e(n.eR(0,\"/ad/reply/quota\",new A.FZ(null,null),o,o),$async$oI)\ncase 3:q=b\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$oI,r)},\nJ4(a){return this.avZ(a)},\navZ(a){var s=0,r=A.k(t.Y4),q,p=this,o,n\nvar $async$J4=A.f(function(b,c"
+    },
+    "/messenger/folders": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": "l),o,o),$async$U_)\ncase 3:q=e\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$U_,r)},\nQv(a){return this.bc6(a)},\nbc6(a){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Qv=A.f(function(b,c){if(b===1)return A.h(c,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.E\ns=3\nreturn A.e(n.Qs(0,A.cu(\"/messenger/chat/{chatId}\",\"{chatId}\",a),new A.ej(),o,o),$async$Qv)\ncase 3:q=c\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$Qv,r)},\nmI(){var s=0,r=A.k(t.tf),q,p=this,o,n\nvar $async$mI=A.f(function(a,b"
+    },
+    "/messenger/message/{messageId}": {
+      "verbs": [],
+      "keys": [],
+      "count": 1,
+      "window": " A.i(q,r)}})\nreturn A.j($async$Us,r)},\nPq(a){return this.b7H(a)},\nb7H(a){var s=0,r=A.k(t.C),q,p=this,o,n\nvar $async$Pq=A.f(function(b,c){if(b===1)return A.h(c,r)\nfor(;;)switch(s){case 0:n=p.a\nn===$&&A.d()\no=t.E\ns=3\nreturn A.e(n.yQ(A.cu(\"/messenger/chat/{chatId}/block\",\"{chatId}\",a),new A.ej(),o,o),$async$Pq)\ncase 3:q=c\ns=1\nbreak\ncase 1:return A.i(q,r)}})\nreturn A.j($async$Pq,r)},\nQA(a){return this.bcb(a)},\nbcb(a){var s=0,r=A.k(t.C),q,p=this,o,n,m\nvar $async$QA=A.f(function(b,c){if(b===1)return A"
+    }
+  },
+  "base_snippets": [
+    "$1$baseUrl(a){return this.v(this,A.F(\"call\",\"$1$baseUrl\",0,[a],[\"baseUrl\"],0))},",
+    "r=a.h(0,\"baseUrl\")!=null?A.pv(a.h(0,\"baseUrl\")):n",
+    "return A.J([\"baseUrl\",p,\"data\",q.c,\"encoding\",s,\"historyUrl\",r,\"mimeType\",q.f],t.N,t.z)},",
+    "return\"InAppWebViewInitialData{baseUrl: \"+A.o(s.b)+\", data: \"+s.c+\", encoding: \"+s.d+\", historyUrl: \"+A.o(s.e)+\", mimeType: \"+s.f+\"}\"}}"
+  ]
 }
