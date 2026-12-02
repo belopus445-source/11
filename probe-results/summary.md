@@ -1,7 +1,7 @@
 # Site probe: https://masked.love/
 final_url: https://masked.love/home/addAnnouncement?entry-point=with-toolbar  title: Masked Love
 storage_keys: ['_ym_synced', '_ym_uid', '_ym108265997_lsid', '_ym_retryReqs', '_ym108265997:0_reqNum', '_ym_jn']
-cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_ym_isad', 'sync_cookie_csrf', 'yabs-sid', 'i', 'yandexuid', 'yuidss', 'ymex', 'bh', 'sync_cookie_csrf_secondary', 'sync_cookie_csrf_secondary', 'sync_cookie_ok_secondary', 'yandexuid', 'yuidss', 'i']
+cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_yasc', '_ym_isad', 'sync_cookie_csrf', 'yabs-sid', 'i', 'yandexuid', 'yuidss', 'ymex', 'bh', 'sync_cookie_csrf_secondary', 'sync_cookie_csrf_secondary', 'sync_cookie_ok_secondary', 'yandexuid', 'yuidss', 'i']
 
 ## Requests
 - GET https://masked.love/ -> 200 (document)
@@ -48,7 +48,6 @@ cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_ym_isad', 'sync_cookie
 - GET https://mc.yandex.com/metrika/match.html -> 200 (document)
 - GET https://mc.yandex.com/clmap/108265997?page-url=?&pointer-click=?&hidv2=?&browser-info=? -> ? (fetch)
 - GET https://masked.love/home/addAnnouncement?entry-point=? -> 200 (document)
-- GET https://mc.yandex.com/clmap/108265997?page-url=?&pointer-click=?&hidv2=?&browser-info=? -> ? (image)
 - GET https://masked.love/assets/packages/flutter_inappwebview_web/assets/web/web_support.js -> ? (script)
 - GET https://masked.love/flutter.js -> ? (script)
 - GET https://masked.love/icons/splash_img.png -> ? (image)
@@ -66,9 +65,173 @@ cookies: ['bh', '_ym_uid', '_ym_d', 'sync_cookie_csrf', '_ym_isad', 'sync_cookie
 ## WebSockets
 
 ## JS urls
+- https://accounts.google.com/gsi/client
+- https://api.flutter.dev/flutter/material/Scaffold/of.html
+- https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
+- https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
+- https://docs.flutter.dev/cookbook/design/fonts
+- https://docs.flutter.dev/development/platform-integration/web/initialization
+- https://flutter.dev/to/web-multiview-runwidget
+- https://fonts.gstatic.com/s/
+- https://github.com/flutter/flutter/issues/30701
+- https://id.vk.com/authorize
+- https://masked.love
+- https://masked.love/
+- https://masked.love/web_callback.html
+- https://o2.mail.ru/login
+- https://oauth.yandex.ru/authorize
+- https://pub.dev/
+- https://pub.dev/documentation/go_router/latest/topics/Type-safe%20routes-topic.html
+- https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/
 
 ## JS paths
+- /1000
+- /3000
+- /ad
+- /ad-search-preferences
+- /ad/reply/limits
+- /ad/reply/quota
+- /ad/settings
+- /ad/vip-payment
+- /ads/search
+- /agreement
+- /announce/onboarding/step
+- /announce/reply
+- /audio_
+- /banner
+- /billing/payment-completed
+- /billing/payment-types
+- /billing/payments/android
+- /billing/payments/ios
+- /complaint
+- /complaint/reasons
+- /complaint/statistics/click
+- /edit
+- /home
+- /home/addAnnouncement
+- /home/add_promo
+- /home/answer
+- /home/answer/complaint
+- /home/appBlocked
+- /home/auth
+- /home/bankCard
+- /home/camera
+- /home/changeFilter
+- /home/conditions_web
+- /home/developer
+- /home/image_message_preview
+- /home/image_preview
+- /home/in_app_browser
+- /home/informationNotice
+- /home/limit_notice
+- /home/limit_showcase
+- /home/liveness
+- /home/liveness_promo
+- /home/liveness_status
+- /home/media_preview
+- /home/messages
+- /home/messages_settings
+- /home/myFeed
+- /home/myFeed/edit
+- /home/payment-error
+- /home/payment-failed
+- /home/payment-processing
+- /home/payment-success
+- /home/phone_verification
+- /home/phone_verification_status
+- /home/profile_media
+- /home/promocode_settings
+- /home/reply
+- /home/screenshotError
+- /home/secret_showcase
+- /home/settings_account
+- /home/settings_main
+- /home/settings_notifications
+- /home/settings_security
+- /home/settings_showcase
+- /home/settings_ui
+- /home/sign_in
+- /home/statusNotice
+- /home/support
+- /home/timeoutNotice
+- /home/userBlockNotice
+- /home/userConditions
+- /home/vipNotice
+- /home/vipShowcase
 - /home/web_user
+- /limit_showcase
+- /list/delete
+- /liveness-policy
+- /liveness/session
+- /liveness/session/stat
+- /liveness_promo
+- /location/autocomplete/all
+- /mail
+- /mail/subscription
+- /messages
+- /messages/
+- /messenger/chats
+- /messenger/folders
+- /o/ad/limits
+- /o/ad/quota
+- /o/ads
+- /order/subscription/cancel
+- /order/subscriptions
+- /payment
+- /phone-verification/start
+- /phone-verification/statistics
+- /policy
+- /products/make-ad-vip
+- /products/make-ad-vip/landing-map
+- /products/premium-pack
+- /products/premium-pack/landing-map
+- /products/secret-access
+- /products/secret-access/landing-map
+- /promo-code/apply
+- /promo-code/history
+- /promo-code/ios/apply
+- /push-notification/statistics
+- /push-subscription
+- /push/token
+- /secret_showcase
+- /settings
+- /settings/notifications
+- /settings_account
+- /settings_showcase
+- /splash
+- /splash/appBlocked_onboarding
+- /splash/auth_onboarding
+- /splash/bankCard_onboarding
+- /splash/onboarding
+- /splash/onboarding/promo
+- /splash/onboarding/showcase_premium_onboarding
+- /splash/onboarding/showcase_secret_onboarding
+- /splash/onboarding/userConditionsOnboarding
+- /splash/payment-error_onboarding
+- /splash/payment-failed_onboarding
+- /splash/payment-processing_onboarding
+- /splash/payment-success_onboarding
+- /splash/sign_in_onboarding
+- /stories
+- /stories/statistics
+- /support
+- /support/unauthorized/message
+- /user
+- /user/auth
+- /user/auth/logout
+- /user/auth/refresh
+- /user/auth/stat
+- /user/auth/verify
+- /user/gender
+- /user/merge
+- /user/oauth/apple
+- /user/oauth/mail-ru
+- /user/oauth/settings
+- /user/oauth/vk
+- /user/oauth/yandex
+- /user/photo
+- /user/photos
+- /user/settings
 
 ## Errors
 - Invalid argument(s): Incorrect locale information provided

@@ -558,18 +558,6 @@
     },
     {
       "method": "GET",
-      "url": "https://mc.yandex.com/clmap/108265997?page-url=?&pointer-click=?&hidv2=?&browser-info=?",
-      "resource": "image",
-      "header_names": [
-        "referer",
-        "sec-ch-ua",
-        "sec-ch-ua-mobile",
-        "sec-ch-ua-platform",
-        "user-agent"
-      ]
-    },
-    {
-      "method": "GET",
       "url": "https://masked.love/assets/packages/flutter_inappwebview_web/assets/web/web_support.js",
       "resource": "script",
       "header_names": [
@@ -756,6 +744,7 @@
     "_ym_uid",
     "_ym_d",
     "sync_cookie_csrf",
+    "_yasc",
     "_ym_isad",
     "sync_cookie_csrf",
     "yabs-sid",
