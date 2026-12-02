@@ -72,6 +72,7 @@ def main() -> int:
         browser = pw.chromium.launch(headless=True)
         ctx = browser.new_context(
             viewport={"width": 460, "height": 880},
+            locale="ru-RU", timezone_id="Europe/Moscow",
             user_agent=("Mozilla/5.0 (Linux; Android 13; Pixel 7) "
                         "AppleWebKit/537.36 (KHTML, like Gecko) "
                         "Chrome/124.0 Mobile Safari/537.36"))
@@ -93,11 +94,15 @@ def main() -> int:
             report["requests"].append(entry)
 
         def on_response(resp):
+            surl = safe_url(resp.url)
+            if ".js" in urlsplit(resp.url).path:
+                if surl not in report["scripts"]:
+                    report["scripts"].append(surl)
             ctype = (resp.headers or {}).get("content-type", "")
             if "json" not in ctype and "text" not in ctype:
                 return
             for entry in report["requests"]:
-                if entry["url"] == safe_url(resp.url) and "status" not in entry:
+                if entry["url"] == surl and "status" not in entry:
                     entry["status"] = resp.status
                     if "json" in ctype:
                         try:
@@ -105,9 +110,6 @@ def main() -> int:
                         except Exception:
                             pass
                     break
-            if resp.url.endswith(".js") or ".js?" in resp.url:
-                if safe_url(resp.url) not in report["scripts"]:
-                    report["scripts"].append(safe_url(resp.url))
 
         def on_ws(ws):
             item = {"url": safe_url(ws.url), "frames": []}
@@ -131,7 +133,14 @@ def main() -> int:
             page.goto(SITE, wait_until="domcontentloaded", timeout=60000)
         except Exception as exc:
             report["errors"].append(f"goto: {exc}")
-        page.wait_for_timeout(15000)
+        page.wait_for_timeout(6000)
+        # The app itself lives under /home/ (root is a landing page).
+        try:
+            page.goto("https://masked.love/home/",
+                      wait_until="domcontentloaded", timeout=60000)
+        except Exception as exc:
+            report["errors"].append(f"goto app: {exc}")
+        page.wait_for_timeout(30000)  # Flutter boot + first API calls
         # Poke the UI a bit: the bottom nav (feed / chats) triggers the
         # app to call its list endpoints even before login.
         for fx in (0.12, 0.5, 0.88):
@@ -183,6 +192,11 @@ def _study_js(ctx, scripts: list[str], report: dict) -> dict:
         findings["paths"] = sorted(set(findings["paths"]) | {
             p for p in paths if not p.endswith((".png", ".jpg", ".svg",
                                                 ".css", ".woff", ".ttf"))})
+        if "main.dart" in url:
+            findings["messenger"] = _messenger_windows(code)
+            findings["base_snippets"] = sorted(set(
+                s.replace("\n", " ") for s in
+                re.findall(r".{0,60}baseUrl.{0,120}", code)))[:20]
         for kw in ("chat", "message", "dialog", "conversation", "socket",
                    "baseUrl", "apiUrl", "/api"):
             for m in re.finditer(re.escape(kw), code, re.IGNORECASE):
@@ -194,6 +208,23 @@ def _study_js(ctx, scripts: list[str], report: dict) -> dict:
                     break
     findings["snippets"] = sorted(set(findings["snippets"]))[:400]
     return findings
+
+
+def _messenger_windows(code: str) -> dict:
+    """For every /messenger/... path in the bundle: nearby HTTP verbs,
+    JSON field names and one code window — the API contract."""
+    out: dict = {}
+    for m in re.finditer(r"/messenger/[A-Za-z0-9/_{}]+", code):
+        path = m.group(0)
+        win = code[max(0, m.start() - 600):m.end() + 600]
+        e = out.setdefault(path, {"verbs": set(), "keys": set(),
+                                  "count": 0, "window": win[:500]})
+        e["verbs"] |= set(re.findall(r"[\"'](GET|POST|PUT|DELETE|PATCH)[\"']", win))
+        e["keys"] |= set(re.findall(r"[\"']([a-zA-Z_]{2,30})[\"']\s*:", win))
+        e["count"] += 1
+    return {k: {"verbs": sorted(v["verbs"]), "keys": sorted(v["keys"]),
+                "count": v["count"], "window": v["window"]}
+            for k, v in sorted(out.items())}
 
 
 def _write(report: dict, findings: dict) -> None:
