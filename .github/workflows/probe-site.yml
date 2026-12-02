@@ -1,0 +1,61 @@
+name: Probe site API
+
+# Autonomous API study: a CI runner opens masked.love anonymously,
+# records the app's own network traffic (paths + JSON shapes only)
+# and extracts API endpoints from its JS bundle. Results are committed
+# back to probe-results/ on this branch.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/450227ea-11]
+    paths:
+      - tools/site_probe.py
+      - .github/workflows/probe-site.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probe-site
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/450227ea-11
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright + Chromium
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Run probe
+        run: python tools/site_probe.py https://masked.love/
+
+      - name: Upload probe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-probe
+          path: probe-results/
+          if-no-files-found: warn
+
+      - name: Commit probe results back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add probe-results/
+          if git diff --cached --quiet; then
+            echo "No probe changes."
+          else
+            git commit -m "Site probe results (auto) [skip ci]"
+            git push origin HEAD:arena/450227ea-11
+          fi
