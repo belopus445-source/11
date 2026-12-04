@@ -1,0 +1,24 @@
+#VER 12 olliE - v17 net trail: who the game dials
+@echo off
+echo ==== olliE relay output v12 - v18 net trail after crash fix ====
+adb shell "settings get global private_dns_mode"
+adb shell "settings get global private_dns_specifier"
+echo.
+echo ---- name resolution ----
+adb shell "ping -c 2 graph.oculus.com"
+adb shell "nslookup graph.oculus.com"
+adb shell "ping -c 2 8.8.8.8"
+echo.
+echo ---- modmenu trail (game process view) ----
+adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log"
+echo.
+echo ---- ollie tag + crash + pid ----
+adb logcat -d -v threadtime -s ollie:*
+adb logcat -d -v threadtime -t 100 -b crash
+adb shell pidof com.playgilla.gilla
+echo.
+echo ---- screen ----
+adb shell screencap -p /sdcard/relay-screen-10.png
+adb pull /sdcard/relay-screen-10.png relay-screen-10.png
+echo.
+echo ==== v11 done - report to olliE, then launch the game ====

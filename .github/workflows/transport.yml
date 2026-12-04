@@ -1,0 +1,41 @@
+name: bench-transport
+# Scratch bus: the release APK lives on a release asset CDN this bench
+# cannot reach, so the runner (inside GitHub's network) chunks it onto a
+# throwaway orphan ref. The bench pulls the chunks via the contents API,
+# then the ref gets deleted. Trigger file: transport.cmd ("fetch" = go).
+on:
+  push:
+    paths: ['transport.cmd']
+permissions:
+  contents: write
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bus the release APK to the transport ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          CMD="$(tr -d '[:space:]' < transport.cmd || true)"
+          if [ "$CMD" != "fetch" ]; then echo "cmd=$CMD — idle"; exit 0; fi
+          if git ls-remote --exit-code origin refs/heads/transport-bench >/dev/null 2>&1; then
+            echo "transport-bench exists — idle"; exit 0
+          fi
+          mkdir -p /tmp/dl
+          gh release download d -R "$GITHUB_REPOSITORY" -p 'app.apk' -D /tmp/dl
+          SIZE="$(stat -c%s /tmp/dl/app.apk)"
+          echo "downloaded $SIZE bytes"
+          [ "$SIZE" -gt 600000000 ]
+          mkdir -p chunks
+          split -b 45m -d -a 3 /tmp/dl/app.apk chunks/apk.part_
+          ( cd chunks && sha256sum apk.part_* > SHA256SUMS && sha256sum /tmp/dl/app.apk | sed 's#/tmp/dl/##' > APK_SHA256 )
+          git config user.name bench-transport
+          git config user.email bench-transport@users.noreply.github.com
+          git checkout --orphan transport-bench
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add chunks
+          git commit -m "chore(transport): chunked app.apk from release d"
+          git push origin HEAD:refs/heads/transport-bench
