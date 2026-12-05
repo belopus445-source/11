@@ -1,12 +1,15 @@
-#VER 22
-adb shell pm path com.playgilla.gilla
+#VER 23
+adb shell pm get-installer com.playgilla.gilla
+adb shell pm set-installer com.playgilla.gilla com.oculus.horizon
+adb shell pm get-installer com.playgilla.gilla
 adb shell am force-stop com.playgilla.gilla
 adb shell sleep 2
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 30
+adb shell sleep 8
+adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/
+adb shell sleep 25
 adb shell pidof com.playgilla.gilla
 for /f %%p in ('adb shell pidof com.playgilla.gilla') do set GPID=%%p
-adb shell find /sdcard/Android/data/com.playgilla.gilla -name modmenu*
-adb logcat -d -b all --pid=%GPID% -t 1500
-echo ==== v22 done - full boot session in olliE hands ====
+adb logcat -d -b all --pid=%GPID% -s Unity:V ollie:V nativeloader:V linker:V dalvikvm:V AndroidRuntime:V libc:V DEBUG:V
+echo ==== v23 done - installer spoofed? did the gate open? X opens menu? ====
