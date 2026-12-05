@@ -1,18 +1,16 @@
-#VER 13
-adb shell pidof com.playgilla.gilla
-adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
+#VER 14
 adb shell settings get global private_dns_mode
-adb shell settings get global private_dns_specifier
-adb shell ping -c 2 graph.oculus.com
-adb shell ping -c 2 8.8.8.8
-adb logcat -d -t 120
-adb shell settings put global private_dns_specifier dns.google
-adb shell settings put global private_dns_mode hostname
-adb shell sleep 8
-adb shell ping -c 2 graph.oculus.com
-if errorlevel 1 adb shell settings put global private_dns_mode opportunistic
-adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
+adb shell ping -c 1 graph.oculus.com
 adb shell pidof com.playgilla.gilla
-adb shell screencap -p /sdcard/relay-screen-13.png
-adb pull /sdcard/relay-screen-13.png
-echo ==== v13 done - watch the headset screen and tell olliE what you see ====
+for /f %%p in ('adb shell pidof com.playgilla.gilla') do adb logcat -d --pid=%%p -t 400
+adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
+adb shell screencap -p /sdcard/relay-screen-14a.png
+adb pull /sdcard/relay-screen-14a.png
+echo ==== v14: RESTART THE GAME NOW - close it fully and open it again ====
+adb shell sleep 60
+adb shell pidof com.playgilla.gilla
+for /f %%p in ('adb shell pidof com.playgilla.gilla') do adb logcat -d --pid=%%p -t 400
+adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
+adb shell screencap -p /sdcard/relay-screen-14b.png
+adb pull /sdcard/relay-screen-14b.png
+echo ==== v14 done - tell olliE what the screen shows now ====

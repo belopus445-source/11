@@ -96,7 +96,7 @@ if (Test-Path $out) {
 
 # newest screenshot, if present and small enough
 $shots = Get-ChildItem -Path $here -Filter "*.png" -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -match "screen" -and $_.Length -lt 4MB } |
+    Where-Object { $_.Name -match "screen" -and $_.Length -lt 6MB } |
     Sort-Object LastWriteTime -Descending
 if ($shots) {
     $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($shots[0].FullName))
