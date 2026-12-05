@@ -1,4 +1,4 @@
-==== olliE relay output v24 | 05.12.2026 20:55:00,95 ====
+==== olliE relay output v25 | 05.12.2026 21:08:24,61 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
@@ -6,9 +6,50 @@ List of devices attached
 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cmd package resolve-activity -c android.intent.category.LAUNCHER com.playgilla.gilla 
-No activity found
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+ActivityInfo:
+  name=com.modmenu.ModActivity
+  packageName=com.playgilla.gilla
+  enabled=true exported=true directBootAware=false
+  taskAffinity=com.playgilla.gilla targetActivity=null persistableMode=PERSIST_ROOT_ONLY
+  launchMode=LAUNCH_SINGLE_TASK flags=0x10020 privateFlags=0x2 theme=0x7f0e00a1
+  screenOrientation=0 configChanges=0x40003fff softInputMode=0x0
+   oculusActivityType=1
+  lockTaskLaunchMode=LOCK_TASK_LAUNCH_MODE_DEFAULT
+  windowLayout=-1|-1.0, -1|-1.0, 17
+  resizeMode=RESIZE_MODE_RESIZEABLE
+  knownActivityEmbeddingCerts={}
+  ApplicationInfo:
+    packageName=com.playgilla.gilla
+    labelRes=0x7f0d0021 nonLocalizedLabel=null icon=0x7f0c0000 banner=0x0
+    processName=com.playgilla.gilla
+    taskAffinity=com.playgilla.gilla
+    uid=10199 flags=0x30a83e44 privateFlags=0x8c001000 theme=0x0
+    requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+    sourceDir=/data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk
+    resourceDirs=[/product/overlay/Rlds1_2ThemeRRO.apk]
+    overlayPaths=[/data/resource-cache/android-default_dialer_overlay-CYtW.frro, /product/overlay/Rlds1_2ThemeRRO.apk]
+    seinfo=default:targetSdkVersion=34
+    seinfoUser=:complete
+    copyable=true
+    dataDir=/data/user/0/com.playgilla.gilla
+    deviceProtectedDataDir=/data/user_de/0/com.playgilla.gilla
+    credentialProtectedDataDir=/data/user/0/com.playgilla.gilla
+    sharedLibraryFiles=[/system_ext/app/HzPSDKHzOSClientLibApk/HzPSDKHzOSClientLibApk.apk]
+    enabled=true minSdkVersion=29 targetSdkVersion=34 versionCode=476774 targetSandboxVersion=1
+    supportsRtl=false
+    fullBackupContent=true
+    crossProfile=false
+    category=0
+    HiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    allowsPlaybackCapture=true
+    nativeHeapZeroInitialized=0
+    enableOnBackInvokedCallback=true
+    createTimestamp=13569940
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pm path com.playgilla.gilla 
+package:/data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell am force-stop com.playgilla.gilla 
 
@@ -30,7 +71,8 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
  arg: "1"
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
-** No activities found to run, monkey aborted.
+Events injected: 1
+## Network stats: elapsed time=12ms (0ms mobile, 0ms wifi, 12ms not connected)
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 10 
 
@@ -46,5 +88,5 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools>for /F %p in ('a
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b all --pid= -s Unity:V ollie:V nativeloader:V linker:V dalvikvm:V AndroidRuntime:V libc:V DEBUG:V 
 logcat: pid  out of range.
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v24 done - launcher is ModActivity? mod armed? gate gone? ==== 
-==== v24 done - launcher is ModActivity? mod armed? gate gone? ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v25 done - install OK? launcher is ModActivity? mod armed? gate gone? ==== 
+==== v25 done - install OK? launcher is ModActivity? mod armed? gate gone? ====
