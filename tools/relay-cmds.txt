@@ -1,12 +1,11 @@
-#VER 17
+#VER 18
 adb shell pm path com.playgilla.gilla
 adb shell am force-stop com.playgilla.gilla
 adb shell sleep 2
+adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 40
+adb shell sleep 18
 adb shell pidof com.playgilla.gilla
-for /f %%p in ('adb shell pidof com.playgilla.gilla') do set GPID=%%p
-adb logcat -d -b all --pid=%GPID% -t 300
-adb shell screencap -p /sdcard/relay-screen-17.png
-adb pull /sdcard/relay-screen-17.png
-echo ==== v17 done - did the game pass the splash? tell olliE ====
+adb logcat -d -b crash -t 120
+adb logcat -d -t 400
+echo ==== v18 done - olliE reads the crash and ships the next fix ====
