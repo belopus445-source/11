@@ -211,8 +211,48 @@ def elf_dynamic_consistent(so: bytes) -> bool:
         o = e_shoff + i * e_shentsize
         if struct.unpack_from(endian + "I", so, o + 4)[0] == 6:
             sh = struct.unpack_from(endian + "QQQ", so, o + 16)
-            return sh == (dyn[1], dyn[0], dyn[3]) and dyn[3] == dyn[4]
-    return False
+            if sh != (dyn[1], dyn[0], dyn[3]) or dyn[3] != dyn[4]:
+                return False
+            break
+    else:
+        return False
+    # string table must cover every string-valued dynamic ref (DT_NEEDED /
+    # SONAME / RPATH / RUNPATH): bionic aborts otherwise
+    # ("get_string CHECK 'index < strtab_size_' failed").
+    tags = []
+    for off in range(dyn[0], dyn[0] + dyn[3], 16):
+        t, v = struct.unpack_from(endian + "QQ", so, off)
+        tags.append((t, v))
+        if t == 0:
+            break
+    strtab_va = next((v for t, v in tags if t == 5), None)
+    strsz = next((v for t, v in tags if t == 10), None)
+    if strtab_va is None or strsz is None:
+        return False
+    stroff = None
+    for i in range(e_phnum):
+        o = e_phoff + i * e_phentsize
+        p_type, = struct.unpack_from(endian + "I", so, o)
+        p_offset, p_vaddr, _, p_filesz, _, _ = struct.unpack_from(
+            endian + "QQQQQQ", so, o + 8)
+        if p_type == 1 and p_vaddr <= strtab_va < p_vaddr + p_filesz:
+            stroff = strtab_va - p_vaddr + p_offset
+            break
+    if stroff is None or stroff + strsz > len(so):
+        return False
+    for i in range(e_shnum):
+        o = e_shoff + i * e_shentsize
+        if struct.unpack_from(endian + "I", so, o + 4)[0] == 3:
+            sh_off, = struct.unpack_from(endian + "Q", so, o + 24)
+            sh_size, = struct.unpack_from(endian + "Q", so, o + 32)
+            if sh_off == stroff and sh_size != strsz:
+                return False
+    for t, v in tags:
+        if t not in (1, 14, 15, 29):
+            continue
+        if v >= strsz or 0 not in so[stroff + v:stroff + strsz]:
+            return False
+    return True
 
 
 def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:

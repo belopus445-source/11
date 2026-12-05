@@ -1,4 +1,4 @@
-#VER 26
+#VER 27
 adb shell am force-stop com.playgilla.gilla
 adb shell sleep 2
 adb shell logcat -c
@@ -7,6 +7,6 @@ adb shell sleep 12
 adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/
 adb shell sleep 20
 adb shell pidof com.playgilla.gilla
-adb logcat -d -b crash -t 200
+adb logcat -d -b crash -t 120
 adb logcat -d -b all -t 600 -s Unity:V ollie:V nativeloader:V linker:V dalvikvm:V AndroidRuntime:V libc:V DEBUG:V
-echo ==== v26 done - crash body captured, olliE reads it ====
+echo ==== v27 done - did the game pass the splash? X opens the menu? ====

@@ -260,6 +260,156 @@ static void c3_roll_file(chunker3 *c, FILE *f, unsigned long long n) {
    refuses the lib ("section has invalid offset, expected to match PT_DYNAMIC").
    repair = mirror PT_DYNAMIC into the SHT_DYNAMIC header (and tidy p_memsz).
    in-place, size-preserving: only valid for STORED zip payloads. */
+
+/* validate every string-valued dynamic ref (NEEDED/SONAME/RPATH/RUNPATH)
+   against a candidate string table at [stroff, stroff+strsz). returns the
+   file offset of the offending tag entry, or 0 when all refs resolve. */
+static unsigned long long strtab_refs_bad(const unsigned char *b,
+                                          unsigned long long len,
+                                          unsigned long long stroff,
+                                          unsigned long long strsz,
+                                          unsigned long long dynoff,
+                                          unsigned long long dynsz) {
+    if (stroff + strsz > len) return dynoff + 1;
+    for (unsigned long long off = dynoff; off + 16 <= dynoff + dynsz; off += 16) {
+        unsigned long long t = ru64(b + off), v = ru64(b + off + 8);
+        if (t == 0) break;
+        if (t != 1 && t != 14 && t != 15 && t != 29) continue;
+        if (v >= strsz) return off;
+        unsigned long long k;
+        for (k = v; k < strsz && b[stroff + k] != 0; k++) {}
+        if (k >= strsz) return off;
+    }
+    return 0;
+}
+
+/* repair stale DT_STRTAB/DT_STRSZ/.dynstr after the old dynstr-clone inject:
+   the v18-era builder cloned .dynstr (old strings + appended libmodmenu.so)
+   near the end of the widest PT_LOAD but shipped the stale DT_STRTAB/DT_STRSZ,
+   so bionic aborts ("get_string CHECK 'index < strtab_size_' failed").
+   tier 1: find the clone (byte copy of the old table + appended name) and
+   re-point DT_STRTAB/DT_STRSZ/SHT_DYNSTR at it. tier 2: point the broken ref
+   at a standalone name blob and grow both size fields over it.
+   returns 1 fixed, 0 nothing to do, -1 unfixable (caller dies). */
+static int elf_fix_strtab(unsigned char *b, unsigned long long len) {
+    unsigned long long e_phoff = ru64(b + 32);
+    unsigned long long e_shoff = ru64(b + 40);
+    unsigned int e_phentsize = ru32(b + 54) & 0xffff;
+    unsigned int e_phnum = (ru32(b + 54) >> 16) & 0xffff;
+    unsigned int e_shentsize = ru32(b + 58) & 0xffff;
+    unsigned int e_shnum = (ru32(b + 58) >> 16) & 0xffff;
+    unsigned long long dynoff = 0, dynsz = 0;
+    int have_dyn = 0;
+    for (unsigned int i = 0; i < e_phnum; i++) {
+        const unsigned char *o = b + e_phoff + (unsigned long long)i * e_phentsize;
+        if (ru32(o) != 2) continue;
+        dynoff = ru64(o + 8); dynsz = ru64(o + 32);
+        have_dyn = 1;
+        break;
+    }
+    if (!have_dyn || !dynsz || dynoff + dynsz > len) return 0;
+    unsigned long long strtab_va = 0, strsz = 0, st_entry = 0, sz_entry = 0;
+    for (unsigned long long off = dynoff; off + 16 <= dynoff + dynsz; off += 16) {
+        unsigned long long t = ru64(b + off), v = ru64(b + off + 8);
+        if (t == 0) break;
+        if (t == 5) { strtab_va = v; st_entry = off + 8; }
+        else if (t == 10) { strsz = v; sz_entry = off + 8; }
+    }
+    if (!strtab_va || !strsz || !st_entry || !sz_entry) return 0;
+    /* vaddr -> file offset via PT_LOAD */
+    unsigned long long stroff = (unsigned long long)-1, lo_off = 0, lo_va = 0, lo_fsz = 0;
+    for (unsigned int i = 0; i < e_phnum; i++) {
+        const unsigned char *o = b + e_phoff + (unsigned long long)i * e_phentsize;
+        if (ru32(o) != 1) continue;
+        unsigned long long va = ru64(o + 16), off = ru64(o + 8), fsz = ru64(o + 32);
+        if (va <= strtab_va && strtab_va < va + fsz) {
+            stroff = strtab_va - va + off;
+            lo_off = off; lo_va = va; lo_fsz = fsz;
+        }
+    }
+    if (stroff == (unsigned long long)-1 || stroff + strsz > len) return 0;
+    if (!strtab_refs_bad(b, len, stroff, strsz, dynoff, dynsz)) return 0;
+    /* tier 1: dynstr clone = exact copy of the old table + appended name */
+    unsigned long long new_stroff = 0, new_strsz = 0, new_va = 0;
+    for (unsigned long long c = 0; c + strsz + 4 <= len; c++) {
+        if (c == stroff || b[c] != b[stroff]) continue;
+        if (memcmp(b + c, b + stroff, (size_t)strsz) != 0) continue;
+        unsigned long long nl;
+        for (nl = 0; nl < 128 && c + strsz + nl + 1 <= len; nl++) {
+            unsigned char ch = b[c + strsz + nl];
+            if (ch == 0) break;
+            if (ch < 0x21 || ch > 0x7e) { nl = 128; break; }
+        }
+        if (nl < 3 || nl >= 128) continue;
+        /* clone must live fully inside one PT_LOAD */
+        for (unsigned int i = 0; i < e_phnum; i++) {
+            const unsigned char *o = b + e_phoff + (unsigned long long)i * e_phentsize;
+            if (ru32(o) != 1) continue;
+            unsigned long long va = ru64(o + 16), off = ru64(o + 8), fsz = ru64(o + 32);
+            if (off <= c && c + strsz + nl + 1 <= off + fsz) {
+                new_stroff = c; new_strsz = strsz + nl + 1;
+                new_va = va + (c - off);
+                break;
+            }
+        }
+        if (new_stroff) break;
+    }
+    if (new_stroff) {
+        if (strtab_refs_bad(b, len, new_stroff, new_strsz, dynoff, dynsz)) return -1;
+        wu64(b + st_entry, new_va);
+        wu64(b + sz_entry, new_strsz);
+        for (unsigned int i = 0; i < e_shnum; i++) {
+            unsigned char *o = b + e_shoff + (unsigned long long)i * e_shentsize;
+            if (ru32(o + 4) != 3) continue;              /* SHT_STRTAB */
+            if (ru64(o + 24) != stroff) continue;        /* the old .dynstr */
+            wu64(o + 16, new_va);
+            wu64(o + 24, new_stroff);
+            wu64(o + 32, new_strsz);
+            break;
+        }
+        return 1;
+    }
+    /* tier 2: standalone name blob (old single-name inject) - point the
+       broken ref at it and grow DT_STRSZ + SHT_DYNSTR over the span */
+    const unsigned char *nm = (const unsigned char *)"libmodmenu.so";
+    unsigned int nml = 13;
+    for (unsigned long long f = 0; f + nml + 1 <= len; f++) {
+        if (b[f] != 'l' || memcmp(b + f, nm, nml) != 0 || b[f + nml] != 0) continue;
+        if (f >= stroff && f < stroff + strsz) continue;  /* already inside */
+        unsigned long long need = f + nml + 1 - stroff;
+        /* the whole span must sit in one PT_LOAD with the old strtab */
+        int backed = 0;
+        for (unsigned int i = 0; i < e_phnum; i++) {
+            const unsigned char *o = b + e_phoff + (unsigned long long)i * e_phentsize;
+            if (ru32(o) != 1) continue;
+            unsigned long long off = ru64(o + 8), fsz = ru64(o + 32);
+            if (off <= stroff && f + nml + 1 <= off + fsz) { backed = 1; break; }
+        }
+        if (!backed) continue;
+        unsigned long long bad = strtab_refs_bad(b, len, stroff, strsz, dynoff, dynsz);
+        while (bad) {
+            unsigned long long t = ru64(b + bad), v = ru64(b + bad + 8);
+            (void)v;
+            if (t == 1 || t == 14 || t == 15 || t == 29)
+                wu64(b + bad + 8, f - stroff);
+            else
+                return -1;
+            bad = strtab_refs_bad(b, len, stroff, strsz, dynoff, dynsz);
+        }
+        wu64(b + sz_entry, need);
+        for (unsigned int i = 0; i < e_shnum; i++) {
+            unsigned char *o = b + e_shoff + (unsigned long long)i * e_shentsize;
+            if (ru32(o + 4) == 3 && ru64(o + 24) == stroff) {
+                wu64(o + 32, need);
+                break;
+            }
+        }
+        if (strtab_refs_bad(b, len, stroff, need, dynoff, dynsz)) return -1;
+        return 1;
+    }
+    return -1;
+}
+
 static int elf_repair_dynamic(unsigned char *b, unsigned int len) {
     if (len < 64 || memcmp(b, "\x7f""ELF", 4) != 0) return 0;
     if (b[4] != 2 || b[5] != 1) return 0;              /* LE ELF64 only */
@@ -302,6 +452,11 @@ static int elf_repair_dynamic(unsigned char *b, unsigned int len) {
         wu64(o + 32, p_fsz);
         changed = 1;
         break;
+    }
+    {
+        int fs = elf_fix_strtab(b, len);
+        if (fs < 0) die("libmain.so: DT_STRTAB/DT_STRSZ unfixable - refusing to ship");
+        if (fs) changed = 1;
     }
     return changed;
 }
