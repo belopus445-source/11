@@ -1,4 +1,4 @@
-==== olliE relay output v20 | 05.12.2026 20:19:57,02 ====
+==== olliE relay output v21 | 05.12.2026 20:25:14,06 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
@@ -31,374 +31,528 @@ data="android.intent.category.LAUNCHER"
 Events injected: 1
 ## Network stats: elapsed time=11ms (0ms mobile, 0ms wifi, 11ms not connected)
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 45 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 35 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
-15297
+16044
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log 
-cat: /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log: No such file or directory
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/ 
+total 12
+drwxrws--- 3 u0_a198 ext_data_rw 4096 2026-12-05 19:51 .
+drwxrws--- 4 u0_a198 ext_data_rw 4096 2026-12-05 20:25 ..
+drwxr-s--- 4 u0_a198 ext_data_rw 4096 2026-12-05 19:51 il2cpp
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b all -t 350 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>for /F %p in ('adb shell pidof com.playgilla.gilla') do set GPID=%p 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>set GPID=16044 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b all --pid=16044 -t 500 
 --------- beginning of main
-12-05 20:20:36.463  4868  7482 I DGW     : I[establishStream:295] DGW: Establishing stream: streamId=1
-12-05 20:20:36.463  4868  7482 I DGW     : I[establishStream:96] DGW: StreamGroup establishing stream: traceId=1
-12-05 20:20:36.463  4868  7482 W DGW     : W[setEnabled:243] StreamGroupPinger[rpsignaling]: setEnabled: 0
-12-05 20:20:36.463  4868  7482 I DGW     : I[onConnecting:182] DGW: StreamGroup connecting: traceId=395920545641447671291064910097_7541_1
-12-05 20:20:36.465  2624 13358 I LayerRender: Explicit geometry layer count: 0, in slice 0
-12-05 20:20:36.484  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 240.073715, dcr 58.564316, pct 0.000759, idx 0.000439, conf 0.027799, snr -15.343581, svm 0.002827, sus 0
---------- beginning of tracking
-12-05 20:20:36.643  1060 13317 W SensorService: Unknown packet type (32) received
-12-05 20:20:37.000 15297 15471 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4078MB,PLS=0,Temp=33.0C/0.0C,TW=0.53ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.11ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.14(W0.17),CFL=10.61/13.85,ICFLp95=12.54,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
-12-05 20:20:37.058   989  1656 I Tracking: CONSTELLATION_Left: [Throttled count=18] P+C Left: Applying Consistent Zero Velocity Update during slow motion.
-12-05 20:20:37.161 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:37.161 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:37.161 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:37.196  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.738996
-12-05 20:20:37.197  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.565506
-12-05 20:20:37.197  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 6.964888
-12-05 20:20:37.228  1056 13318 I VD628x  : Flicker results: freq 239.817459, max 240.203094, dcr 58.564316, pct 0.000907, idx 0.000517, conf 0.027799, snr -15.343581, svm 0.001884, sus 0
-12-05 20:20:37.538   989  1656 I Tracking: CONSTELLATION_Right: [Throttled count=24] P+C Right: Applying Consistent Zero Velocity Update during slow motion.
-12-05 20:20:37.613  1414  1625 I MRSS    : MIXEDREALITY: MrService: renderIteration: (every 10 seconds), screen is: ON, PT is: OFF, Depth is: OFF
-12-05 20:20:37.858   989  1656 I Tracking: CONSTELLATION:VISION_STATUS: 0xdba30753bf33b7f2 (R): [#Samples=63] 6757.310s | BlobDetection:[#BlobsDetected=(33.35, 6.67)]Matching:[MatchSuccess=0.984, MatchCost=(0.00162, 0.00000), #MatchedBlobs=(17.11, 8.45), #MatchedLeds=(7.71, 1.09), RematchM=0.032, SkipRefine=0.000] MatchMethod:[Prox=0.937, ConstBrute=0.032, AttiBrute=0.000, UnconstBrute=0.016] MatchResets[AnomBlobSize=0.000, SharedMatch=0.000, DenseReacq=0.000] | Fusion:[FusionError=0.000, ImuFromCamMs=(-6755829.800, 2116266.667), RematchF=0.000] FusionUpdates:[Successful=0.000, Reliable=0.000, TightFusion=0.000, FullPose=0.000, StaticPrior=0.000, StaticForHandTrans=0.000, PoseUpdateMD=(0.0000, 0.0000)] FusionResets[6DoFReset=0.000, ResetSuccess=0.000] FusionStatus[HasPosition=0.000, HasVelocity=0.000]  [Current time=6757.310s, last log time=6752.270s]
-12-05 20:20:37.865  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 75/75/0)] [cam1: (2: 75/75/0)] [cam2: (2: 75/75/0)] [cam3: (2: 75/75/0)]
-12-05 20:20:37.881  2624 13358 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
-12-05 20:20:37.947   989 13432 I Tracking: CONSTELLATION:IMU_STATUS: 0xdba30753bf33b7f2 (R): [#Samples=2523] 6757.404s | [FusionTracked=0.988, OutputTracked=0.988, OutputValid=0.993] [AccelSat=0.000, GyroSat=0.000] [AccelMinMeanMax: X=-0.984|0.592|2.077, Y=1.102|2.518|3.609, Z=-10.675|-9.305|-7.677] [GyroMinMeanMax: X=-0.228|0.004|0.524, Y=-0.477|0.038|0.349, Z=-0.366|-0.049|0.298] [AccelStuck: X=0|0.000, Y=0|0.000, Z=0|0.000] [GyroStuck: X=3|-0.185, Y=6|0.117, Z=6|-0.149]  [Current time=6757.404s, last log time=6752.402s]
-12-05 20:20:37.963  1056 13318 I VD628x  : Flicker results: freq 240.009399, max 240.009399, dcr 58.564316, pct 0.001004, idx 0.000517, conf 0.027799, snr -15.343581, svm 0.002082, sus 0
-12-05 20:20:38.000 15297 15471 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4078MB,PLS=0,Temp=33.0C/0.0C,TW=0.53ms,App=0.59ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.70ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.16(W0.21),CFL=10.54/13.83,ICFLp95=12.52,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
-12-05 20:20:38.067  1414  1651 I MRSS    : BOLT:HexagonTelemetry: Global DSP utilization: 3.41% (170 / 5002 ms), Scalar Util: 34.78%, HVX Util: 38.46%, HMX Util: 6.02%, DMA Active: 0.00%, Freq: 1171.1999999999998 MHz, GetPmu: 0.41 ms
-12-05 20:20:38.067  1414  1651 I MRSS    : boltlib: DSP Rpc stats over 5002 ms: null
-12-05 20:20:38.163 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:38.163 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:38.163 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:38.168 23440 23512 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
-12-05 20:20:38.250   989 13327 I Tracking: BOLT:HexagonTelemetry: Global DSP utilization: 3.23% (161 / 5001 ms), Scalar Util: 34.50%, HVX Util: 38.67%, HMX Util: 5.49%, DMA Active: 0.00%, Freq: 1171.2 MHz, GetPmu: 0.31 ms
-12-05 20:20:38.250   989 13327 I Tracking: boltlib: DSP Rpc stats over 5002 ms: {"HexagonCornerHarrisEdgeIndexedSlicesAsync":1,"HexagonPyramid3x3Async":42,"controller_inference":29,"deep_descriptor_128_58":1}
-12-05 20:20:38.296  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.725060
-12-05 20:20:38.296  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.577389
-12-05 20:20:38.296  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 6.979742
-12-05 20:20:38.374  5081  6135 D TrafficStats: tagSocket(114) with statsTag=0xffffffff, statsUid=-1
-12-05 20:20:38.448  2490  2904 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 2 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
-12-05 20:20:38.602  1123  1838 D HAS_HasAudioEngine: operator(): [1] EPS disconnected from master mixer (delayed)
-12-05 20:20:38.704  1056 13318 I VD628x  : Flicker results: freq 240.009399, max 239.963364, dcr 56.266327, pct 0.001219, idx 0.000517, conf 0.045159, snr -13.114782, svm 0.001832, sus 0
-12-05 20:20:39.000 15297 15471 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4078MB,PLS=0,Temp=33.0C/0.0C,TW=0.54ms,App=0.57ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.61ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.14(W0.15),CFL=10.52/13.87,ICFLp95=12.52,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
-12-05 20:20:39.087   989  1652 I Tracking: Vega: [INSIGHTS] Mode=DescriptorVega,6DoF,Agg=45s,Inl=10,27,37,Mem=102.1,FrameDur=7.6,28.3,PoseLat=1.6,2.4,CamImuLat=11.9,33.3,Jit=0.0,0.1,Drops(Cam=0,IMU=0),MeanIr=812.0,Exp(7.2ms,g=9,I=61)(7.2ms,g=9,I=61)(10.2ms,g=13,I=61)(9.6ms,g=13,I=60)(0.0ms,g=0)(0.0ms,g=0)
-12-05 20:20:39.164 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:39.165 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:39.165 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:39.330  3675  3926 I AppManagerInternal: Unregistered Caller(23440:com.oculus.uid:10112).
-12-05 20:20:39.330  3675  3926 I AppManagerInternal: Unregistered Asset listener Caller(23440:com.oculus.uid:10112).
-12-05 20:20:39.331 23440 15563 I HorizonDsatHelper: fetchTokenValueAsync - callingPackage: com.oculus.horizon, actionName: com.oculus.auth.ACTION_FETCH_HORIZON_DEVICE_SCOPED_CREDENTIALS
-12-05 20:20:39.331 23440 15563 I HorizonDsatHelper: fetchTokenAsync - forceRefresh: false, actionName: com.oculus.auth.ACTION_FETCH_HORIZON_DEVICE_SCOPED_CREDENTIALS
-12-05 20:20:39.331 23440 15563 I HorizonDsatHelper: Returning stored token
-12-05 20:20:39.331  3675  3926 I AppManagerInternal: Unregistered App install queue listener Caller(23440:com.oculus.uid:10112).
-12-05 20:20:39.332 23440 15563 I AuthLogger: Action succeeded: OBTAIN_TOKEN, callingPackage: com.oculus.horizon, accountType: com.oculus, tokenType: dsat, extras: {logging_source=HorizonDsatHelper, options={"forceRefresh":false,"method":"fetchTokenValueAsync","isCachedToken":true}, token_scope=ROOT, outcome=token, status=success}, duration: 0ms
-12-05 20:20:39.332 23440 15563 I HorizonDsatHelper: fetchTokenAsync:: OnResult - callingPackage: com.oculus.horizon, actionName: com.oculus.auth.ACTION_FETCH_HORIZON_DEVICE_SCOPED_CREDENTIALS, forceRefresh: false, isResultPresent: true
-12-05 20:20:39.396  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.745023
-12-05 20:20:39.396  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.580579
-12-05 20:20:39.396  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 6.975118
-12-05 20:20:39.445  1056 13318 I VD628x  : Flicker results: freq 240.009399, max 99.880409, dcr 56.022903, pct 0.001528, idx 0.000517, conf 0.047748, snr -12.897495, svm 0.001667, sus 0
-12-05 20:20:39.469  2624 13358 I LayerRender: Explicit geometry layer count: 0, in slice 1
-12-05 20:20:39.538   989  1656 I Tracking: CONSTELLATION_Right: [Throttled count=20] P+C Right: Applying Consistent Zero Velocity Update during slow motion.
-12-05 20:20:39.751  3175 15168 D TrafficStats: tagSocket(294) with statsTag=0xffffffff, statsUid=-1
-12-05 20:20:39.865  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 75/75/0)] [cam1: (2: 75/75/0)] [cam2: (2: 75/75/0)] [cam3: (2: 75/75/0)]
-12-05 20:20:39.895  2624 13358 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
-12-05 20:20:40.000 15297 15471 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4078MB,PLS=0,Temp=33.0C/0.0C,TW=0.54ms,App=0.55ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.68ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.17(W0.22),CFL=10.57/13.88,ICFLp95=12.57,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
-12-05 20:20:40.006  2624 13358 I [CT]    : PTApiClients: 1/1:com.oculus.vrshell,PT=1,EnvDepth=0,VrMode=1,LCnt=0/1(rec=0,proj=0,bg=0),NS=0,Sty=0
-12-05 20:20:40.166 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:40.167 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:40.167 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:40.177  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.962494, dcr 56.438591, pct 0.001194, idx 0.000670, conf 0.045842, snr -13.098757, svm 0.003856, sus 0
-12-05 20:20:40.418   989  1656 I Tracking: CONSTELLATION_Left: [Throttled count=5] P+C Left: Applying Consistent Zero Velocity Update during slow motion.
-12-05 20:20:40.450  3675  3781 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
-12-05 20:20:40.496  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.744321
-12-05 20:20:40.496  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.578564
-12-05 20:20:40.496  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 6.973947
-12-05 20:20:40.863  4070  4216 I [CT]    : SP:AF:AnchorFramework: calculateRigidScenePose: Located 20 / 20 anchors in e2032dc2-4ec1-80a3-a9b9-2165346271fd for calculating rigid scene pose for com.oculus.guardian
-12-05 20:20:40.863  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New Rigid Scene calculated using 20 anchors attached to 2 IAs. 0.12192214700007753 seconds since last update
-12-05 20:20:40.863  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Translation difference (mean/min/max): 0.012514495430514217 0.0007837992161512375 0.0191748458892107
-12-05 20:20:40.863  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Rotation difference (mean/min/max): 0.005712696630507707 0.005370636470615864 0.005854189395904541
-12-05 20:20:40.863  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose: -2.0896761417388916 -0.757078230381012 0.925610363483429 : 0.24361273646354675 -0.24361276626586914 0.6638168096542358 0.6638169288635254
-12-05 20:20:40.863  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose moved: 1.4217926036508288e-06 translation 3.082553519107023e-07 rotation
-12-05 20:20:40.913  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.649315, dcr 54.735924, pct 0.001784, idx 0.000650, conf 0.058911, snr -11.602747, svm 0.003841, sus 0
-12-05 20:20:41.000 15297 15471 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4078MB,PLS=0,Temp=33.0C/0.0C,TW=0.54ms,App=0.57ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.76ms,LCnt=1(DR72,LM0),GPU%=0.09,CPU%=0.15(W0.19),CFL=10.64/13.93,ICFLp95=12.61,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
-12-05 20:20:41.168 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:41.169 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:41.169 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:41.179   989 13432 I Tracking: CONSTELLATION:IMU_STATUS: 0xc6ce977b6a372370 (L): [#Samples=2520] 6760.637s | [FusionTracked=1.000, OutputTracked=1.000, OutputValid=1.000] [AccelSat=0.000, GyroSat=0.000] [AccelMinMeanMax: X=-8.654|-3.146|1.718, Y=-5.843|-2.635|2.433, Z=-15.036|-8.661|-3.541] [GyroMinMeanMax: X=-2.101|-0.032|1.536, Y=-2.501|0.024|2.035, Z=-1.568|-0.044|1.932] [AccelStuck: X=0|0.000, Y=0|0.000, Z=0|0.000] [GyroStuck: X=4|-0.571, Y=2|-0.175, Z=4|0.183]  [Current time=6760.637s, last log time=6755.636s]
-12-05 20:20:41.218   989  1656 I Tracking: CONSTELLATION:VISION_STATUS: 0xc6ce977b6a372370 (L): [#Samples=63] 6760.670s | BlobDetection:[#BlobsDetected=(36.46, 3.87)]Matching:[MatchSuccess=1.000, MatchCost=(0.00127, 0.00000), #MatchedBlobs=(15.60, 0.65), #MatchedLeds=(7.90, 0.09), RematchM=0.000, SkipRefine=0.000] MatchMethod:[Prox=1.000, ConstBrute=0.000, AttiBrute=0.000, UnconstBrute=0.000] MatchResets[AnomBlobSize=0.000, SharedMatch=0.000, DenseReacq=0.000] | Fusion:[FusionError=0.000, ImuFromCamMs=(-6759189.800, 2116266.667), RematchF=0.000] FusionUpdates:[Successful=0.000, Reliable=0.000, TightFusion=0.000, FullPose=0.000, StaticPrior=0.000, StaticForHandTrans=0.000, PoseUpdateMD=(0.0000, 0.0000)] FusionResets[6DoFReset=0.000, ResetSuccess=0.000] FusionStatus[HasPosition=0.000, HasVelocity=0.000]  [Current time=6760.670s, last log time=6755.630s]
-12-05 20:20:41.362   989  1652 I Tracking: VioSubmapHelpers: Initializing Submap id = 2, version = 12323769 relative to Submap id = 1, version = 1952939443.
-12-05 20:20:41.595  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.731131
-12-05 20:20:41.595  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.533455
-12-05 20:20:41.595  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 6.943185
-12-05 20:20:41.612   989  1652 W Tracking: VEGA:HM:MAP_TRACKING: Validation failed on Submap id = 2, version = 12323769
-12-05 20:20:41.618   989  1656 I Tracking: CONSTELLATION_Right: [Throttled count=25] P+C Right: Applying Consistent Zero Velocity Update during slow motion.
-12-05 20:20:41.647  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.468353, dcr 53.205566, pct 0.001579, idx 0.000685, conf 0.073896, snr -10.874153, svm 0.004136, sus 0
-12-05 20:20:41.866  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 75/75/0)] [cam1: (2: 75/75/0)] [cam2: (2: 75/75/0)] [cam3: (2: 75/75/0)]
-12-05 20:20:41.909  2624 13358 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
-12-05 20:20:41.967  1060 13317 W SensorService: Unknown packet type (32) received
-12-05 20:20:42.000 15297 15471 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4078MB,PLS=0,Temp=33.0C/0.0C,TW=0.53ms,App=0.57ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.76ms,LCnt=1(DR72,LM0),GPU%=0.09,CPU%=0.15(W0.18),CFL=10.59/13.87,ICFLp95=12.53,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
-12-05 20:20:42.013   989  1652 W Tracking: VEGA:HM:MAP_TRACKING: Validation failed on Submap id = 2, version = 12323769
-12-05 20:20:42.032  1060  1176 I DUMPSYS_LOG: {"additional_data":{"camera_fps":[{"fps":37.528242554195629,"frames":380,"id":0},{"fps":37.528242554195629,"frames":380,"id":1},{"fps":37.528242554195629,"frames":380,"id":2},{"fps":37.528242554195629,"frames":380,"id":3}]},"event":"CameraFPS","service":"SensorService","tid":"527483272048","ts":1796484042032620,"ts_proc":10706042318}
-12-05 20:20:42.108  3175  3584 D SystemButtonHandler: handleKeyEvent: 104 true
-12-05 20:20:42.108  3175  3584 D SystemButtonHandler: onGripButtonDown: mButtonState: NONE
-12-05 20:20:42.170 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:42.171 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:42.171 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:42.173   989  1652 I Tracking: Vega: [INSIGHTS] Mode=DescriptorVega,6DoF,Agg=48s,Inl=10,27,37,Mem=102.6,FrameDur=7.7,28.3,PoseLat=1.6,2.4,CamImuLat=11.9,33.3,Jit=0.0,0.1,Drops(Cam=0,IMU=0),MeanIr=799.5,Exp(7.7ms,g=11,I=60)(7.7ms,g=11,I=60)(11.1ms,g=15,I=60)(9.5ms,g=13,I=60)(0.0ms,g=0)(0.0ms,g=0)
-12-05 20:20:42.178  3175  3584 D SystemButtonHandler: handleKeyEvent: 104 false
-12-05 20:20:42.381  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.644867, dcr 55.069344, pct 0.000710, idx 0.000429, conf 0.052933, snr -12.448830, svm 0.003356, sus 0
-12-05 20:20:42.469  2624 13358 I LayerRender: Explicit geometry layer count: 0, in slice 1
-12-05 20:20:42.492   989  1652 I Tracking: VEGA:HM:MAP_TRACKING: Submap Submap id = 2, version = 12323769 valid, start tracking.
-12-05 20:20:42.578   989  1656 I Tracking: CONSTELLATION_Left: [Throttled count=2] P+C Left: Applying Consistent Zero Velocity Update during slow motion.
-12-05 20:20:42.695  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.724093
-12-05 20:20:42.695  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.541053
-12-05 20:20:42.695  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 6.953725
-12-05 20:20:42.898   989  1656 I Tracking: CONSTELLATION:VISION_STATUS: 0xdba30753bf33b7f2 (R): [#Samples=63] 6762.350s | BlobDetection:[#BlobsDetected=(35.54, 7.90)]Matching:[MatchSuccess=1.000, MatchCost=(0.00244, 0.00000), #MatchedBlobs=(20.02, 7.54), #MatchedLeds=(8.00, 0.00), RematchM=0.000, SkipRefine=0.000] MatchMethod:[Prox=1.000, ConstBrute=0.000, AttiBrute=0.000, UnconstBrute=0.000] MatchResets[AnomBlobSize=0.000, SharedMatch=0.000, DenseReacq=0.000] | Fusion:[FusionError=0.000, ImuFromCamMs=(-6760869.800, 2116266.667), RematchF=0.000] FusionUpdates:[Successful=0.000, Reliable=0.000, TightFusion=0.000, FullPose=0.000, StaticPrior=0.000, StaticForHandTrans=0.000, PoseUpdateMD=(0.0000, 0.0000)] FusionResets[6DoFReset=0.000, ResetSuccess=0.000] FusionStatus[HasPosition=0.000, HasVelocity=0.000]  [Current time=6762.350s, last log time=6757.310s]
-12-05 20:20:42.949   989 13432 I Tracking: CONSTELLATION:IMU_STATUS: 0xdba30753bf33b7f2 (R): [#Samples=2523] 6762.406s | [FusionTracked=1.000, OutputTracked=1.000, OutputValid=1.000] [AccelSat=0.000, GyroSat=0.000] [AccelMinMeanMax: X=1.006|1.757|3.788, Y=3.065|3.712|4.767, Z=-9.288|-8.807|-8.163] [GyroMinMeanMax: X=-0.239|0.040|0.337, Y=-0.409|-0.006|0.317, Z=-0.268|0.011|0.396] [AccelStuck: X=0|0.000, Y=0|0.000, Z=0|0.000] [GyroStuck: X=6|-0.121, Y=6|-0.153, Z=5|-0.141]  [Current time=6762.406s, last log time=6757.404s]
-12-05 20:20:43.000 15297 15471 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4078MB,PLS=0,Temp=33.0C/0.0C,TW=0.54ms,App=0.60ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.71ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.15(W0.18),CFL=10.58/14.07,ICFLp95=12.61,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
-12-05 20:20:43.069  1414  1651 I MRSS    : BOLT:HexagonTelemetry: Global DSP utilization: 4.45% (222 / 5002 ms), Scalar Util: 49.90%, HVX Util: 45.22%, HMX Util: 4.27%, DMA Active: 0.00%, Freq: 1171.2 MHz, GetPmu: 0.45 ms
-12-05 20:20:43.070  1414  1651 I MRSS    : boltlib: DSP Rpc stats over 5002 ms: null
-12-05 20:20:43.124  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.657028, dcr 55.069344, pct 0.001139, idx 0.000650, conf 0.052933, snr -12.448830, svm 0.003301, sus 0
-12-05 20:20:43.172 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:43.173 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:43.173 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:43.207   989 13405 W Tracking: VrHeadPoseOrchestrator: Delayed IMU measurements detected! Capture Time: 10707.210511000 [sec], Arrival Time: 10707.217606233 [sec], Time Delta: 0.007095233 [sec]
-12-05 20:20:43.237  1060  1176 E libsensortelemetry: imu_headset_0 samples delayed: 7095233ns capture to arrival (ERS limit: 3500000ns)
-12-05 20:20:43.252   989 13327 I Tracking: BOLT:HexagonTelemetry: Global DSP utilization: 4.47% (223 / 5002 ms), Scalar Util: 49.66%, HVX Util: 45.23%, HMX Util: 4.25%, DMA Active: 0.00%, Freq: 1171.2 MHz, GetPmu: 0.32 ms
-12-05 20:20:43.252   989 13327 I Tracking: boltlib: DSP Rpc stats over 5002 ms: {"HexagonCornerHarrisEdgeIndexedSlicesAsync":14,"HexagonPyramid3x3Async":49,"controller_inference":25,"deep_descriptor_128_58":8,"deep_descriptor_64_57":6}
-12-05 20:20:43.282   989  1652 I Tracking: RateLimiter: Entering Active Window
-12-05 20:20:43.283  1060  1597 D CameraStream: [ocal] Client [IOT(989)] attempting start
-12-05 20:20:43.283  1060  1597 I CameraClientManager: [IOT(989)][ocal] client started (estimated 1 started clients total)
-12-05 20:20:43.283  1060  1597 I CameraClientManager: [[IOT(989)][ocal]] definitely starting stream
-12-05 20:20:43.283  1060  1597 I SensorService: [color] Starting cameras for purpose ocal
-12-05 20:20:43.283  1060  1597 I SensorService: doEnableHalCameras[Color] Create SyncbossHandleWrapper
-12-05 20:20:43.284  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:EnableCamera: Camera 4 EnableCamera
-12-05 20:20:43.284  1060  1597 E XrCameraHal: Xr3AManager.cpp:getDacModel: camId 4 afCal Slope is 0, invalid calibration
-12-05 20:20:43.285   938   938 I SDM     : ResourceImpl::SetMaxBandwidthMode: new bandwidth mode=1
-12-05 20:20:43.285   938   938 I SDM     : ResourceAlloc::SetMaxBandwidthMode: new bandwidth mode=1
-12-05 20:20:43.287  1008  1049 I SyncBossFW: 6762745 [info   ] {GCM }: general_cam_mgr_deinit for cameras 0x30
-12-05 20:20:43.287  1008  1049 W SyncBossFW: 6762745 [warning] {GCM }: Camera imx471[0x10] not primed yet
-12-05 20:20:43.287  1060  1597 I VrSensors-HidlWrapper: Create IMU Sensor using fmq
-12-05 20:20:43.288  1060  1597 I VrSensors-HidlWrapper: Create IMU Sensor using fmq
-12-05 20:20:43.288  1060  1597 E [IspController]: Failed to get sensor foveation mode
-12-05 20:20:43.288  1008  1049 W SyncBossFW: 6762745 [warning] {GCM }: Camera imx471[0x20] not primed yet
-12-05 20:20:43.300  2624 13358 I Vsync   : Vsync 51239:  2 x 13.89 ms (72.00 Hz, at 10707.310)
-12-05 20:20:43.300  2624 13358 I CompositorUtil: Adjusting 51239.03 > 51238 to 51239
-12-05 20:20:43.308  1060  1597 I CorePi: AWB cam0: AWBInterface.cpp: 400 createCorePiAWBInterface: Enter
-12-05 20:20:43.309  1060  1597 I CorePi: AWB cam0: AWBCore.cpp: 438 initialize: Tuning version: 1.0.0
-12-05 20:20:43.309  1060  1597 I CorePi: AWB cam0: AWBCore.cpp: 35 createAWBCoreInterface: create AWB success, version: 1.4.9
-12-05 20:20:43.309  1060  1597 I CorePi: AWB cam0: AWBInterface.cpp: 419 createCorePiAWBInterface: Create Meta AWB interface succeed!
---------- beginning of kernel
-12-05 20:20:43.321     0     0 I CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1211 CAM_ACQUIRE_DEV Success for imx471 id:0x471,slave-addr:0x34 crm:[0]
-12-05 20:20:43.324    15    15 I CAM_INFO: CAM-SMMU: cam_smmu_map_user_iova: 3257 fd=899 already in list [15:20:43:311] cb=ife idx=0 handle=52499 len=573440,give same addr back
-12-05 20:20:43.324    15    15 I CAM_INFO: CAM-SMMU: cam_smmu_map_user_iova: 3257 fd=900 already in list [15:20:43:311] cb=ife idx=0 handle=52499 len=471040,give same addr back
-12-05 20:20:43.325  1060  1597 I CorePi: AWB cam0: AWBInterface.cpp: 400 createCorePiAWBInterface: Enter
-12-05 20:20:43.324    15    15 I CAM_INFO: CAM-SMMU: cam_smmu_map_user_iova: 3257 fd=901 already in list [15:20:43:311] cb=ife idx=0 handle=52499 len=495616,give same addr back
-12-05 20:20:43.326  1060  1597 I CorePi: AWB cam0: AWBCore.cpp: 438 initialize: Tuning version: 1.0.0
-12-05 20:20:43.326  1060  1597 I CorePi: AWB cam0: AWBCore.cpp: 35 createAWBCoreInterface: create AWB success, version: 1.4.9
-12-05 20:20:43.326  1060  1597 I CorePi: AWB cam0: AWBInterface.cpp: 419 createCorePiAWBInterface: Create Meta AWB interface succeed!
-12-05 20:20:43.337     0     0 I CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1211 CAM_ACQUIRE_DEV Success for imx471 id:0x471,slave-addr:0x34 crm:[0]
-12-05 20:20:43.341    15    15 I CAM_INFO: CAM-SMMU: cam_smmu_map_user_iova: 3257 fd=968 already in list [15:20:43:328] cb=ife idx=0 handle=52499 len=573440,give same addr back
-12-05 20:20:43.341    15    15 I CAM_INFO: CAM-SMMU: cam_smmu_map_user_iova: 3257 fd=969 already in list [15:20:43:329] cb=ife idx=0 handle=52499 len=471040,give same addr back
-12-05 20:20:43.342    15    15 I CAM_INFO: CAM-SMMU: cam_smmu_map_user_iova: 3257 fd=970 already in list [15:20:43:329] cb=ife idx=0 handle=52499 len=495616,give same addr back
-12-05 20:20:43.347     0     0 I CAM_INFO: CAM-CRM: cam_req_mgr_link_v3: 4969 link reserved 0000000000000000 0 trigger_type:1 num_devs:2 sess_hdl:15008276 no_crm:4
-12-05 20:20:43.347     0     0 I CAM_INFO: CAM-ISP: cam_ife_hw_mgr_print_acquire_info: 2027 15:20:43.334 Acquired Single IFE[1] with [9 pix] [0 pd] [0 rdi] ports for ctx:14 per_port_enabled :0 sensor:-559038737 ul: 0
-12-05 20:20:43.347     0     0 I CAM_INFO: CAM-ISP: __cam_isp_ctx_acquire_hw_v2: 9864 NO CRM session,top state machine assigned for no crm ctx 14
-12-05 20:20:43.351     0     0 I CAM_INFO: CAM-ISP: __cam_isp_ctx_start_dev_in_ready: 10898 Start IFE device ctx 14 with irq state machine [Activated State Machine IRQ] in initial SubState [SOF] UL_path 0
-12-05 20:20:43.351     0     0 I CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1352 15:20:43.338 CAM_START_DEV[5] Success for imx471 sensor_id:0x471,sensor_slave_addr:0x34
-12-05 20:20:43.351     0     0 I CAM_INFO: CAM-CRM: cam_req_mgr_link_v3: 4969 link reserved 0000000000000000 0 trigger_type:1 num_devs:2 sess_hdl:15008276 no_crm:4
-12-05 20:20:43.352     0     0 I CAM_INFO: CAM-ISP: cam_ife_hw_mgr_print_acquire_info: 2027 15:20:43.339 Acquired Single IFE[0] with [9 pix] [0 pd] [0 rdi] ports for ctx:15 per_port_enabled :0 sensor:-559038737 ul: 0
-12-05 20:20:43.343  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:EnableCamera: Camera 5 EnableCamera
-12-05 20:20:43.344  1060  1597 E XrCameraHal: Xr3AManager.cpp:getDacModel: camId 5 afCal Slope is 0, invalid calibration
-12-05 20:20:43.344  1060  1597 I XrCameraHal: XrCameraLogical.cpp:onEnableCamera: Camera (logical) 5 already enabled
-12-05 20:20:43.344  1060  1597 I SensorService: doEnableHalCameras[Color] FsyncEventHandler::GetInstance
-12-05 20:20:43.352     0     0 I CAM_INFO: CAM-ISP: __cam_isp_ctx_acquire_hw_v2: 9864 NO CRM session,top state machine assigned for no crm ctx 15
-12-05 20:20:43.355     0     0 I CAM_INFO: CAM-ISP: __cam_isp_ctx_start_dev_in_ready: 10898 Start IFE device ctx 15 with irq state machine [Activated State Machine IRQ] in initial SubState [SOF] UL_path 0
-12-05 20:20:43.348  1008  1049 I SyncBossFW: 6762806 [info   ] {APPI}: Init Cameras: 0x30
-12-05 20:20:43.348  1008  1049 I SyncBossFW: 6762806 [info   ] {GCM }: general_cam_mgr_init for cameras 0x30
-12-05 20:20:43.406  1008  1049 I SyncBossFW: 6762865 [info   ] {GCM }: general_cam_mgr_set_frame_rate_config cams 0x30 period 20000us
-12-05 20:20:43.406  1060  1597 I FrameSetCollator: [{COL:FULPS}] started at 10707.42
-12-05 20:20:43.406  1060  1597 I SensorService: [color] Starting camera streams for purpose: ocal, current muxmode = 1
-12-05 20:20:43.406  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:Start: Camera 4 StartCamera
-12-05 20:20:43.406  1060  1597 I XrCameraHalAdapter: SimpleBufferSelector.h:reset: SimpleBufferSelector reset: 9 buffers, 6 stale in-flight
-12-05 20:20:43.407  1060  1597 I XrCameraHalAdapter: SimpleBufferSelector.h:reset: SimpleBufferSelector reset: 9 buffers, 6 stale in-flight
-12-05 20:20:43.407  1060  1597 I XrCameraHal: XrStreamManager.cpp:startStreaming: Camera (logical) 6 starting stream thread
-12-05 20:20:43.407  1060  1597 W libcamerahal: CameraHalTelemetry::registerCamera: camera 4 already registered, reusing
-12-05 20:20:43.407  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:Start: Camera 5 StartCamera
-12-05 20:20:43.407  1060  1597 I XrCameraHal: XrCameraLogical.cpp:onStartCamera: Camera 5 already started
-12-05 20:20:43.407  1060 15572 I XrCameraHal: Xr3AManager.cpp:applyFrameBasedSettings: isp set Camera: 4, framerate to 50
-12-05 20:20:43.407  1060  1597 W libcamerahal: CameraHalTelemetry::registerCamera: camera 5 already registered, reusing
-12-05 20:20:43.407  1060 15572 I XrCameraHal: Xr3AManager.cpp:applyFrameBasedSettings: isp set Camera: 5, framerate to 50
-12-05 20:20:43.409  1060  1597 I CameraClientManager: [[IOT(989)][ocal]] stream start completed
-12-05 20:20:43.409  1060  1597 D CameraStream: [ocal] Client [IOT(989)]: start complete
-12-05 20:20:43.409   989  1653 I VrSensors-HidlWrapper: Sending mux states (multiple) update to client
-12-05 20:20:43.409   989  1653 I SensorDataTransforms: [iot:ocal] Staging mux mode updates for {color: ind-1, seqId-51},
-12-05 20:20:43.409   989  1653 I SensorDataTransforms: [iot:ocal] Signaling start of the mode transition
-12-05 20:20:43.409   989  1653 I TrackingService: [iot:ocal] Start configuration update starting
-12-05 20:20:43.409   989  1653 I TrackingService: [iot:ocal] Start configuration update done
-12-05 20:20:43.409   989  1653 I SensorDataTransforms: [iot:ocal] Mux mode updates successfully staged
-12-05 20:20:43.409   989  1653 D TrackingService: [ocal]start onMuxStateUpdate. ModeId: default -> default
-12-05 20:20:43.409   989  1653 D TrackingService: [iot][ocal]handleMuxModeNotification started for muxMode[color: default]
-12-05 20:20:43.409   989  1653 W TrackingService: Resetting MuxMode default which is already set
-12-05 20:20:43.410   989  1653 D TrackingService: [ocal]end onMuxStateUpdate. ModeId: default -> default
-12-05 20:20:43.410   989  1653 I TrackingService: [                        iot:ocal] Mux Mode Transition from sensor service: default -> default transition time: 0 ms
-12-05 20:20:43.410  1008  1049 I SyncBossFW: 6762867 [info   ] {GCM }: general_cam_mgr_get_stream_info for cameras 0x10
-12-05 20:20:43.410  1008  1049 I SyncBossFW: 6762869 [info   ] {GCM }: general_cam_mgr_start_streaming for cameras 0x30
-12-05 20:20:43.462  1060  1547 E XrCameraHal: MetadataBufferManager.cpp:acquireBuffer: Failed to acquire metadata buffer 0, buffer is not free
-12-05 20:20:43.462  1060  1547 E XrCameraHal: XrStream.cpp:fillMetadataBuffer: Failed to acquire metadata buffer 0 for stream STREAM_YUV420_FULL_POSTPROCESS
-12-05 20:20:43.462  1060  1547 E SensorService: Invalid buffer state before sending to FrameSetCollator. Did HAL cameras restart without all frames being returned? halCameraId=5, streamType=13, bufferId=0, gammaCompressionUnit=3, refCount=1
-12-05 20:20:43.465  1060  1547 E XrCameraHal: MetadataBufferManager.cpp:acquireBuffer: Failed to acquire metadata buffer 0, buffer is not free
-12-05 20:20:43.465  1060  1547 E XrCameraHal: XrStream.cpp:fillMetadataBuffer: Failed to acquire metadata buffer 0 for stream STREAM_YUV420_FULL_POSTPROCESS
-12-05 20:20:43.465  1060  1547 E SensorService: Invalid buffer state before sending to FrameSetCollator. Did HAL cameras restart without all frames being returned? halCameraId=4, streamType=13, bufferId=0, gammaCompressionUnit=3, refCount=1
-12-05 20:20:43.466   989  1653 I TrackingService: [iot:ocal] Configuration update starting
-12-05 20:20:43.466   989  1653 I TrackingService: [iot:ocal] Configuration update done
-12-05 20:20:43.466   989  1653 I TrackingService: [iot:ocal] Finish configuration update starting
-12-05 20:20:43.466   989  1653 I Tracking: IOTE:SensorConfigurator: Starting sensor configuration update.
-12-05 20:20:43.466   989  1653 I Tracking: IOTE:SensorConfigurator: Setting camera configuration: idx=4 id=4 50Hz
-12-05 20:20:43.466   989  1653 I Tracking: IOTE:SensorConfigurator: Setting camera configuration: idx=5 id=5 50Hz
-12-05 20:20:43.466   989  1653 I Tracking: IOTE:SensorConfigurator: Finishing sensor configuration update.
-12-05 20:20:43.466   989  1653 I TrackingService: [iot:ocal] Finish configuration update done
---------- beginning of system
-12-05 20:20:43.477   701 15552 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
-12-05 20:20:43.482  1060  1547 E XrCameraHal: MetadataBufferManager.cpp:acquireBuffer: Failed to acquire metadata buffer 1, buffer is not free
-12-05 20:20:43.482  1060  1547 E XrCameraHal: XrStream.cpp:fillMetadataBuffer: Failed to acquire metadata buffer 1 for stream STREAM_YUV420_FULL_POSTPROCESS
-12-05 20:20:43.482  1060  1547 E SensorService: Invalid buffer state before sending to FrameSetCollator. Did HAL cameras restart without all frames being returned? halCameraId=4, streamType=13, bufferId=1, gammaCompressionUnit=3, refCount=1
-12-05 20:20:43.497  1008  1049 W SyncBossFW: 6762956 [warning] {RGBT}: RGB stall 1/3: xvs +6, spi ok +28, spi txfull +0
-12-05 20:20:43.504  1060  1547 E FrameSetCollator: [{COL:FULPS}] releasing incomplete frame set(1): (4:1, 5:0), (deadlineMissed, muxModeMisMatch) = (1, 0), (captureDevTs, currentTs, tolerance, current+tolerance) = (6762949800000, 6762929800000, 30000, 6762929830000), (frame.slotIndex) = (0), (frame.modeIndex, frameSet.modeIndex) = (1, 1)
-12-05 20:20:43.528   989  1652 I Tracking: RateLimiter: First Active Window frameset available. Window will remain active for 1 seconds
-12-05 20:20:43.605  1123  1838 D HAS_HasAudioEngine: operator(): [1] EPS disconnected from master mixer (delayed)
-12-05 20:20:43.608  1060  1176 I DUMPSYS_LOG: {"additional_data":{"camera_fps":[{"fps":2.3597880231302626,"frames":50,"id":4},{"fps":2.3597880231302626,"frames":50,"id":5}]},"event":"CameraFPS","service":"SensorService","tid":"527483272048","ts":1796484043608562,"ts_proc":10707618260}
-12-05 20:20:43.619   989  1656 I Tracking: CONSTELLATION_Right: [Throttled count=24] P+C Right: Applying Consistent Zero Velocity Update during slow motion.
-12-05 20:20:43.773   989 13432 I Tracking: INPUT_TRACKING: ControllerInHandClassifier Right (0xdba30753bf33b7f2): Transition from InHand -> OutOfHand due to Static motion and no button pressed recently.
-12-05 20:20:43.795  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.722265
-12-05 20:20:43.795  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.536462
-12-05 20:20:43.795  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 6.949324
-12-05 20:20:43.797  1008  1049 W SyncBossFW: 6763256 [warning] {RGBT}: RGB stall 1/3: xvs +21, spi ok +20, spi txfull +0
-12-05 20:20:43.859  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.685493, dcr 54.735924, pct 0.000928, idx 0.000473, conf 0.058911, snr -11.884942, svm 0.002947, sus 0
-12-05 20:20:43.866  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 75/75/0)] [cam1: (2: 75/75/0)] [cam2: (2: 75/75/0)] [cam3: (2: 75/75/0)]
-12-05 20:20:43.923  2624 13358 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
-12-05 20:20:44.027 15297 15471 V ClientSharedTelemetryStats: App memory usage: PSS=371 MiB, PrivateDirty=238 MiB, PrivateClean=110 MiB, GPU=31.5/31.5 MiB (100% allocated)
-12-05 20:20:44.027 15297 15471 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3923MB,PLS=0,Temp=33.0C/0.0C,TW=0.56ms,App=0.62ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.58ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.13(W0.15),CFL=10.58/16.19,ICFLp95=12.97,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
-12-05 20:20:44.173 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:44.174 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:44.174 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:44.339  1008  1049 W SyncBossFW: 6763799 [warning] {RGBT}: RGB stall 1/3: xvs +34, spi ok +34, spi txfull +0
-12-05 20:20:44.493  5081  5081 W JobService: onNetworkChanged() not implemented in com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService. Must override in a subclass.
-12-05 20:20:44.499  5544  5544 D MetaCam (DeviceLifecycleManager): onCapabilitiesChanged(...). Has NET_CAPABILITY_VALIDATED.
-12-05 20:20:44.512  1060  1176 E libsensortelemetry: imu_headset_0 samples delayed: 6848366ns capture to arrival (ERS limit: 3500000ns)
-12-05 20:20:44.568   989  1652 I Tracking: RateLimiter: Stats: Number of valid framesets = 14 in this active window
-12-05 20:20:44.569  1060  1597 D CameraStream: [ocal] Client [IOT(989)] attempting stop
-12-05 20:20:44.569  1060  1597 I CameraClientManager: [IOT(989)][ocal] client stopped (estimated 0 started clients remaining)
-12-05 20:20:44.569  1060  1597 I CameraClientManager: [[IOT(989)][ocal]] definitely stopping stream
-12-05 20:20:44.569  1060  1597 I SensorService: [color] Stopping cameras for purpose ocal
-12-05 20:20:44.569  1060  1597 I FrameSetCollator: [{COL:FULPS}] stopped. Ran for 1.16s
-12-05 20:20:44.569  1060  1597 I SensorService: [color] Stopping camera streams for purpose: ocal
-12-05 20:20:44.569  1060  1597 I libcamerahal: CameraBase::StopCamera: Camera 4 stopping (forceStop=0)
-12-05 20:20:44.569  1060  1597 I libcamerahal: [INSIGHTS][0.70s] heartbeat (final): [cam4: (13: 56/54/0)] [cam5: (13: 55/54/0)]
-12-05 20:20:44.569  1060  1597 I libcamerahal: CameraHalTelemetry: unregistered camera 4
-12-05 20:20:44.569  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:Stop: Camera 4 StopCamera (forceStop=0)
-12-05 20:20:44.569  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:Stop: Camera 4 Stop successful, state changed to Stopped
-12-05 20:20:44.569  1060  1597 I libcamerahal: CameraBase::StopCamera: Camera 4 Stop() returned 1 (forceStop=0)
-12-05 20:20:44.569  1060  1597 I libcamerahal: CameraBase::StopCamera: Camera 5 stopping (forceStop=0)
-12-05 20:20:44.569  1060  1597 I libcamerahal: [INSIGHTS][0.00s] heartbeat (final): [cam5: (13: 0/0/0)]
-12-05 20:20:44.569  1060  1597 I libcamerahal: CameraHalTelemetry: unregistered camera 5
-12-05 20:20:44.569  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:Stop: Camera 5 StopCamera (forceStop=0)
-12-05 20:20:44.569  1060  1597 I XrCameraHal: XrStreamManager.cpp:stopStreaming: Camera (logical) 6 Camera stop streaming (running_ is currently 1)
-12-05 20:20:44.569  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:3297 LogRequest() Frame Number ## REQUEST_ERROR ## RESULT_ERROR ## BUFFER_ERROR ## Shutter ##  Metadata[Rcvd/Tot] ## Output[Rcvd/Tot(inErr)] ## Input ## S0[Rcvd/StatusOK/BufErrNotify](0xb400007a0ef41000)[0] ## S1[Rcvd/StatusOK/BufErrNotify](0xb400007a0ef41640)[0] ## 
-12-05 20:20:44.569  1060 15572 E CamX    : [ERROR][CORE   ] camxhpsession.cpp:2085 ExecuteSessionRecurrentRequest() Partial batched request submitted for sesssionId : 60.Active PipelineMask : 3 and Request Submitted PipelineMask : 2
-12-05 20:20:44.569  1060  1547 E CamX    : [ERROR][CORE   ] camxnodelite.cpp:6521 CSLFenceCallback() Node::BayerXR_IFE0_cam4 : Type 65536 portId=0 Fence 805306381 signaled with failure 2 in node fence handler FOR 60
-12-05 20:20:44.569  1060 15572 E CamX    : [ERROR][SYNC   ] camxsyncmanager.cpp:703 Signal() Sync signal IOCTL failed: syncObj:1073741834 rc:-1
-12-05 20:20:44.569  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e4166da0(3000000d), request: 60...result willbe an error
-12-05 20:20:44.569  1060 15572 E CamX    : [ERROR][CSL    ] camxcslhw.cpp:4445 CSLFenceSignalHW() Sync Signal() failed: hFence:1073741834 result:1
-12-05 20:20:44.569  1060 15572 E CamX    : [ERROR][CORE   ] camxcsl.cpp:1035 CSLFenceSignal() CSLFenceSignal failed
-12-05 20:20:44.569  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e1c961a0(3000000d), request: 60...result willbe an error
-12-05 20:20:44.569  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e281d020(3000000d), request: 60...result willbe an error
-12-05 20:20:44.569  1060 15572 E CamX    : [ERROR][CORE   ] camxhpsession.cpp:2100 ExecuteSessionRecurrentRequest() Stop processing request
-12-05 20:20:44.569  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e281ec20(3000000d), request: 60...result willbe an error
-12-05 20:20:44.569  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e2820820(3000000d), request: 60...result willbe an error
-12-05 20:20:44.570  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e2822420(3000000d), request: 60...result willbe an error
-12-05 20:20:44.570  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e2824020(3000000d), request: 60...result willbe an error
-12-05 20:20:44.570  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e2825c20(3000000d), request: 60...result willbe an error
-12-05 20:20:44.570  1060 15572 I XrCameraHal: XrStreamManager.cpp:streamLoop: Camera (logical) 6 stream loop complete
-12-05 20:20:44.570  1060  1547 E CamX    : [ERROR][DRQ    ] camxdeferredrequestqueue.cpp:957 UpdateDependency() Failure to update: property: ffffffff , fence: e2827820(3000000d), request: 60...result willbe an error
-12-05 20:20:44.570  1060  1547 E CamX    : [ERROR][CORE   ] camxnodelite.cpp:6521 CSLFenceCallback() Node::BayerXR_IPE0_cam4 : Type 65538 portId=8 Fence 1073741834 signaled with failure 2 in node fence handler FOR 60
-12-05 20:20:44.570  1060  1547 E CamX    : [ERROR][CORE   ] camxhppipeline.cpp:7498 SinkPortFenceErrorSignaled() BayerXR_0_cam_4 Reporting stream done with error for stream=0, sequenceId=0, Buffer type=0 handle=0xb400007a0ed9fd70 requestId=60
-12-05 20:20:44.571  1060  1597 I XrCameraHal: XrStreamManager.cpp:stopStreaming: Camera (logical) 6 Camera flush completed
-12-05 20:20:44.571  1060  1597 I XrCameraHal: XrStreamManager.cpp:destroyRequestThread: Camera (logical) 6 destroyRequestThread: thread joined successfully, running_ is now 0
-12-05 20:20:43.356     0     0 I CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1352 15:20:43.343 CAM_START_DEV[4] Success for imx471 sensor_id:0x471,sensor_slave_addr:0x34
-12-05 20:20:44.571  1060  1597 I XrCameraHal: XrStreamManager.cpp:stopStreaming: Camera (logical) 6 Camera flushed buffers
-12-05 20:20:44.571  1060  1597 I XrCameraHal: XrStreamManager.cpp:stopStreaming: Camera (logical) 6 stopStreaming completed successfully, running_ is now 0
-12-05 20:20:44.571  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:Stop: Camera 5 Stop successful, state changed to Stopped
-12-05 20:20:44.571  1060  1597 I libcamerahal: CameraBase::StopCamera: Camera 5 Stop() returned 1 (forceStop=0)
-12-05 20:20:44.582     0     0 I CAM_ERR : CAM-SYNC: cam_sync_get_obj_ref: 451 Error: accessing an uninitialized sync obj = NodeOutputPortFence_BayerXR_IPE0_cam4_OutputPortId8_Display[10]
-12-05 20:20:44.583     0     0 I CAM_INFO: CAM-ISP: __cam_isp_ctx_flush_req_in_top_state: 6223 Last request id to flush is 60, ctx_id:14
-12-05 20:20:44.583     0     0 I CAM_INFO: CAM-ISP: __cam_isp_ctx_flush_req_in_top_state: 6245 Stop HW complete. Reset HW next.
-12-05 20:20:44.583     0     0 I CAM_INFO: CAM-ISP: __cam_isp_ctx_flush_req_in_top_state: 6223 Last request id to flush is 60, ctx_id:15
-12-05 20:20:44.584     0     0 I CAM_INFO: CAM-ISP: __cam_isp_ctx_flush_req_in_top_state: 6245 Stop HW complete. Reset HW next.
-12-05 20:20:44.584     0     0 I CAM_WARN: CAM-CORE: cam_context_handle_flush_dev: 547 No flush device in dev 7012631, state 4
-12-05 20:20:44.575  1008  1049 I SyncBossFW: 6764034 [info   ] {GCM }: general_cam_mgr_stop_streaming for cameras 0x30
-12-05 20:20:44.577  1008  1049 I SyncBossFW: 6764036 [info   ] {GCM }: general_cam_mgr_deinit for cameras 0x30
-12-05 20:20:44.595  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.571136, dcr 55.069344, pct 0.000850, idx 0.000473, conf 0.052933, snr -12.448830, svm 0.002749, sus 0
-12-05 20:20:44.600  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:DisableCamera: Camera 4 DisableCamera
-12-05 20:20:44.600  1060  1597 I XrCameraHal: XrCameraPhysical.cpp:DisableCamera: Camera 5 DisableCamera
-12-05 20:20:44.600  1060  1597 I XrCameraHal: XrStreamManager.cpp:stopStreaming: Camera (logical) 6 Camera stop streaming (running_ is currently 0)
-12-05 20:20:44.600  1060  1597 E XrCameraHal: XrStreamManager.cpp:stopStreaming: Camera (logical) 6 trying to stop stream that is not running on camera
-12-05 20:20:44.600  1060  1597 E XrCameraHal: XrCameraLogical.cpp:onDisableCamera: Camera 5 stopStreaming() failed during disable
-12-05 20:20:44.600   938   938 I SDM     : ResourceImpl::SetMaxBandwidthMode: new bandwidth mode=0
-12-05 20:20:44.600   938   938 I SDM     : ResourceAlloc::SetMaxBandwidthMode: new bandwidth mode=0
-12-05 20:20:44.600  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:3297 LogRequest() Frame Number ## REQUEST_ERROR ## RESULT_ERROR ## BUFFER_ERROR ## Shutter ##  Metadata[Rcvd/Tot] ## Output[Rcvd/Tot(inErr)] ## Input ## S0[Rcvd/StatusOK/BufErrNotify](0xb400007a0ef41000)[0] ## S1[Rcvd/StatusOK/BufErrNotify](0xb400007a0ef41640)[0] ## 
-12-05 20:20:44.584     0     0 I CAM_WARN: CAM-CORE: cam_context_handle_flush_dev: 547 No flush device in dev 4653339, state 4
-12-05 20:20:44.613     0     0 I CAM_WARN: CAM-CORE: cam_context_handle_flush_dev: 547 No flush device in dev 7012631, state 4
-12-05 20:20:44.613     0     0 I CAM_WARN: CAM-CORE: cam_context_handle_flush_dev: 547 No flush device in dev 4653339, state 4
-12-05 20:20:44.613     0     0 I CAM_WARN: CAM-CORE: cam_context_handle_flush_dev: 547 No flush device in dev 7012631, state 4
-12-05 20:20:44.613     0     0 I CAM_WARN: CAM-CORE: cam_context_handle_flush_dev: 547 No flush device in dev 4653339, state 4
-12-05 20:20:44.615     0     0 I CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1391 15:20:44.603 CAM_STOP_DEV Success for imx471 sensor_id:0x471,sensor_slave_addr:0x34
-12-05 20:20:44.616     0     0 I CAM_INFO: CAM-ISP: cam_ife_mgr_release_hw: 11425 15:20:44.603 Release HW success ctx id: 14
-12-05 20:20:44.618     0     0 I CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1391 15:20:44.605 CAM_STOP_DEV Success for imx471 sensor_id:0x471,sensor_slave_addr:0x34
-12-05 20:20:44.618     0     0 I CAM_INFO: CAM-ISP: cam_ife_mgr_release_hw: 11425 15:20:44.606 Release HW success ctx id: 15
-12-05 20:20:44.622     0     0 I CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1270 CAM_RELEASE_DEV Success for imx471 sensor_id:0x471, slave_addr:0x34
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:3997 PrintErrorSummary() ==================================================================================
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:3999 PrintErrorSummary() + Num Unknown Frame Error                   : 0
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:4001 PrintErrorSummary() + Num Unexpected Shutter                    : 56
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:4003 PrintErrorSummary() + Num Unexpected Request Error Notification : 0
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:4005 PrintErrorSummary() + Num Unexpected Buffer Error Notification  : 0
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:4007 PrintErrorSummary() + Num Unexpected Metadata Error Notification: 0
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:4009 PrintErrorSummary() + Num Unexpected Output buffer result       : 0
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:4011 PrintErrorSummary() + Num Unexpected metadata result            : 0
-12-05 20:20:44.639  1060  1597 I CamX    : [ DUMP][HAL    ] camxhaldevice.cpp:4012 PrintErrorSummary() ==================================================================================
-12-05 20:20:44.639  1060  1597 I XrCameraHal: XrStreamManager.cpp:teardownStreams: Camera (logical) 6 Camera close() complete
-12-05 20:20:44.639  1060  1597 I CameraClientManager: [[IOT(989)][ocal]] stream stop completed
-12-05 20:20:44.639  1060  1597 D CameraStream: [ocal] Client [IOT(989)]: stop complete
-12-05 20:20:44.721   989  1652 I TrackingService: ocal frame sets released 250x in 10.000s, mono period 40.000ms (cutoff cap 30.000ms), Color 27 (10%) pairdt(min/mean/max) 0.000/0.000/0.000ms n=27 dt(min/mean/max) 0.000/29.286/40.000ms n=56
-12-05 20:20:44.894  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.727705
-12-05 20:20:44.894  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.541858
-12-05 20:20:44.894  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 6.950145
-12-05 20:20:44.970   989 13432 I Tracking: INPUT_TRACKING: ControllerInHandClassifier Right (0xdba30753bf33b7f2): Transition from OutOfHand -> InHand due to high dynamic motion (0.71m/s^2, 125deg/s) while vision tracking from static.
-12-05 20:20:45.000 15297 15471 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3923MB,PLS=0,Temp=33.0C/0.0C,TW=0.56ms,App=0.62ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.58ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.13(W0.15),CFL=10.58/16.19,ICFLp95=12.97,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
-12-05 20:20:45.020  2624 13358 I [CT]    : PTApiClients: 1/1:com.oculus.vrshell,PT=1,EnvDepth=0,VrMode=1,LCnt=0/1(rec=0,proj=0,bg=0),NS=0,Sty=0
-12-05 20:20:45.175 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
-12-05 20:20:45.176 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
-12-05 20:20:45.176 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
-12-05 20:20:45.208   989  1652 I Tracking: Vega: [INSIGHTS] Mode=DescriptorVega,6DoF,Agg=51s,Inl=10,27,37,Mem=102.4,FrameDur=7.7,28.3,PoseLat=1.6,8.3,CamImuLat=12.1,33.3,Jit=0.0,0.1,Drops(Cam=0,IMU=0),MeanIr=785.5,Exp(7.7ms,g=11,I=60)(7.7ms,g=11,I=60)(11.4ms,g=15,I=60)(9.1ms,g=13,I=60)(0.0ms,g=0)(0.0ms,g=0)
-12-05 20:20:45.321 23440 23512 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
-12-05 20:20:45.340  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.412628, dcr 55.645161, pct 0.000809, idx 0.000457, conf 0.046944, snr -12.973271, svm 0.002797, sus 0
-12-05 20:20:45.463  4868  7482 W DGW     : W[operator():227] StreamGroupRetriableNetworkLayer[rpsignaling] unable to connect after 9 seconds
-12-05 20:20:45.479  2624 13358 I LayerRender: Explicit geometry layer count: 0, in slice 0
-12-05 20:20:45.699   989  1656 I Tracking: CONSTELLATION_Right: [Throttled count=7] P+C Right: Applying Consistent Zero Velocity Update during slow motion.
-12-05 20:20:45.867  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 75/75/0)] [cam1: (2: 75/75/0)] [cam2: (2: 75/75/0)] [cam3: (2: 75/75/0)]
-12-05 20:20:45.872  4070  4216 I [CT]    : SP:AF:AnchorFramework: calculateRigidScenePose: Located 20 / 20 anchors in e2032dc2-4ec1-80a3-a9b9-2165346271fd for calculating rigid scene pose for com.oculus.guardian
-12-05 20:20:45.873  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New Rigid Scene calculated using 20 anchors attached to 2 IAs. 0.12259204399924784 seconds since last update
-12-05 20:20:45.873  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Translation difference (mean/min/max): 0.01251383422059007 0.0007818747544661164 0.019172439351677895
-12-05 20:20:45.873  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Rotation difference (mean/min/max): 0.005712603544816374 0.005370467901229858 0.005854069720953703
-12-05 20:20:45.873  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose: -2.089658260345459 -0.7571434378623962 0.9256515502929688 : 0.2436099648475647 -0.2436099648475647 0.6638179421424866 0.6638179421424866
-12-05 20:20:45.873  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose moved: 9.844876331044361e-06 translation 2.2829294721304905e-06 rotation
-12-05 20:20:44.636     0     0 I CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 1270 CAM_RELEASE_DEV Success for imx471 sensor_id:0x471, slave_addr:0x34
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_hand_tracking_unextrapolated_poses: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_performance_metrics: Version=2
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_virtual_keyboard: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_detached_controllers: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_MSFT_hand_interaction: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_headset_id: Version=2
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_recommended_layer_resolution: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_EXT_active_action_set_priority: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_automatic_layer_filter: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_EXT_palm_pose: Version=3
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_simultaneous_hands_and_controllers: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_EXT_local_floor: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_EXT_hand_interaction: Version=2
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_EXT_user_presence: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_META_temporal_pixel_synthesis: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_KHR_visibility_mask: Version=2
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_LOGITECH_mx_ink_stylus_interaction: Version=1
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_EXT_future: Version=2
+12-05 20:25:23.132 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.132][Info   ]   XR_EXT_frame_synthesis: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_EXT_stationary_reference_space: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_EXT_haptic_parametric: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_META_tile_properties_hint: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_EXT_spatial_container: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_KHR_maintenance1: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_UNITY_foveation: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Available Layers: (0)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Runtime Name: Oculus
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Runtime Version: 210.164.0
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Form factor: XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Runtime extensions enabled: (15)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_EXT_local_floor: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_EXT_user_presence: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_FB_foveation: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_FB_foveation_configuration: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_FB_foveation_vulkan: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_FB_swapchain_update_state: Version=3
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_KHR_android_create_instance: Version=3
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_KHR_composition_layer_depth: Version=6
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_KHR_visibility_mask: Version=2
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_KHR_vulkan_enable2: Version=4
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_META_vulkan_swapchain_create_info: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_UNITY_foveation: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_META_performance_metrics: Version=2
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_KHR_android_thread_settings: Version=6
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_META_tile_properties_hint: Version=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Available Reference Spaces: (4)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_REFERENCE_SPACE_TYPE_LOCAL
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_REFERENCE_SPACE_TYPE_LOCAL_FLOOR
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_REFERENCE_SPACE_TYPE_VIEW
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_REFERENCE_SPACE_TYPE_STAGE
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Instance Id  : 0x2
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] System Id    : 0xcccc0001
+12-05 20:25:23.133 16044 16218 I RipcClientState [RUNTIMEIPC]: InitServerStateBuffer: SUCCESS. 2, Client: com.playgilla.gilla:com.playgilla.gilla:16044, Server: com.oculus.systemdriver:com.oculus.vrruntimeservice:0 (HandInputDataServer)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Session Id   : 0x3
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Available View Configuration Types: (1)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO (Selected): FovMutable=True
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]     [0]: Recommended: Width=1680, Height=1760, SampleCount=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]     [0]:     Maximum: Width=8192, Height=8192, SampleCount=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]     [1]: Recommended: Width=1680, Height=1760, SampleCount=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]     [1]:     Maximum: Width=8192, Height=8192, SampleCount=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Skip Present To Main Screen: Yes
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Available Environment Blend Modes: (1)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_ENVIRONMENT_BLEND_MODE_OPAQUE (Selected)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Features requested to be enabled: (3)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   Foveated Rendering: Version=1, Company="Unity", Extensions="XR_UNITY_foveation XR_FB_foveation XR_FB_foveation_configuration XR_FB_swapchain_update_state XR_FB_foveation_vulkan XR_META_foveation_eye_tracked XR_META_vulkan_swapchain_create_info"
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   Meta Quest Support: Version=1.0.0, Company="Unity", Extensions="XR_OCULUS_android_initialize_loader"
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   Oculus Touch Controller Profile: Version=0.0.1, Company="Unity"
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Requested feature extensions not supported by runtime: (2)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_META_foveation_eye_tracked: Feature="Foveated Rendering": Version=1, Company="Unity"
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   XR_OCULUS_android_initialize_loader: Feature="Meta Quest Support": Version=1.0.0, Company="Unity"
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] System Properties: Name="Meta Quest 3S", VendorId=10291
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] System Graphics Properties: MaxWidth=8192, MaxHeight=8192, MaxLayers=32
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] System Tracking Properties: OrientationTracking=True, PositionTracking=True
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] ==== OpenXR API Spec Version ====
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] XrInstance Created with OpenXR API Version: 1.1.54
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] ==== OpenXR Input ====
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Action Sets (1): 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   oculustouchcontroller: ActionCount=17
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] ==== OpenXR Swapchain Details ====
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Render Mode: Single Pass Instanced
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Latency Optimization: Prioritize Input Polling
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Color Submission Mode: RGBA, 8 bits per channel (LDR)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Depth Submission Mode: None
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Swapchain Format Preferences: 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    kRenderTextureFormatGroup8888
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Swapchain Formats: 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R8G8_SRGB
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] [c:VK_FORMAT_R8G8B8A8_SRGB]
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R8_UNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R8G8_UNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R8G8B8A8_UNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R8_SNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R8G8_SNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R8G8B8A8_SNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R8_SRGB
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16_UNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16_UNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16B16A16_UNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16_SNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16_SNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16B16A16_SNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16_UINT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16_UINT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16B16A16_UINT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16_SINT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16_SINT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16B16A16_SINT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16_SFLOAT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16_SFLOAT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R16G16B16A16_SFLOAT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R32_SFLOAT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_R4G4B4A4_UNORM_PACK16
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_A1R5G5B5_UNORM_PACK16
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_A2B10G10R10_UNORM_PACK32
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_B10G11R11_UFLOAT_PACK32
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ETC2_R8G8B8_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ETC2_R8G8B8A1_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ETC2_R8G8B8_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ETC2_R8G8B8A1_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ETC2_R8G8B8A8_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_EAC_R11_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_EAC_R11G11_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_EAC_R11_SNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_EAC_R11G11_SNORM_BLOCK
+--------- beginning of events
+12-05 20:25:23.129 16044 16044 I auditd  : type=1400 audit(0.0:1741): avc:  denied  { read } for  comm="OVRInput" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:untrusted_app:s0:c198,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.playgilla.gilla
+12-05 20:25:23.129 16044 16044 W OVRInput: type=1400 audit(0.0:1741): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:untrusted_app:s0:c198,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.playgilla.gilla
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_4x4_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_5x4_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_5x5_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_6x5_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_6x6_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_8x5_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_8x6_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_8x8_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_10x5_UNORM_BLOCK
+12-05 20:25:23.133 16044 16218 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_10x6_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_10x8_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_10x10_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_12x10_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_12x12_UNORM_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_4x4_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_5x4_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_5x5_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_6x5_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_6x6_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_8x5_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_8x6_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_8x8_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_10x5_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_10x6_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_10x8_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_10x10_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_12x10_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_ASTC_12x12_SRGB_BLOCK
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_D16_UNORM
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_X8_D24_UNORM_PACK32
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_D32_SFLOAT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]    VK_FORMAT_D24_UNORM_S8_UINT
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] Swapchain Views: (2)
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ]   [0]: Width=1680, Height=1760, SampleCount=1
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] ==== Last 20 Events ====
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_UNKNOWN->XR_SESSION_STATE_IDLE
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_IDLE->XR_SESSION_STATE_READY
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_READY->XR_SESSION_STATE_SYNCHRONIZED
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_SYNCHRONIZED->XR_SESSION_STATE_VISIBLE
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_FOCUSED
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_FOCUSED->XR_SESSION_STATE_VISIBLE
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] XrEventDataSessionStateChanged: XR_SESSION_STATE_VISIBLE->XR_SESSION_STATE_FOCUSED
+12-05 20:25:23.133 16044 16076 I Unity   : [XR] [484479347184] [20:25:23.133][Info   ] 
+12-05 20:25:23.133 16044 16076 I Unity   : 
+12-05 20:25:23.133 16044 16076 I Unity   : ==== End Unity OpenXR Diagnostic Report ====
+12-05 20:25:23.133 16044 16076 I Unity   : 
+12-05 20:25:23.133 16044 16076 I Unity   : 
+12-05 20:25:23.134 16044 16218 I RipcClientState [RUNTIMEIPC]: InitServerStateBuffer: SUCCESS. 5, Client: com.playgilla.gilla:com.playgilla.gilla:16044, Server: com.oculus.systemdriver:com.oculus.vrruntimeservice:0 (HandInputDataServer)
+12-05 20:25:23.135 16044 16218 I RipcClientState [RUNTIMEIPC]: InitServerStateBuffer: SUCCESS. 6, Client: com.playgilla.gilla:com.playgilla.gilla:16044, Server: com.oculus.systemdriver:com.oculus.vrruntimeservice:0 (HandInputDataServer)
+12-05 20:25:23.153 16044 16044 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Телефон, description=null, status=null, category=RouteCategory{ name=Система types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-05 20:25:23.153 16044 16044 V MediaRouter: Selecting route: RouteInfo{ name=Телефон, description=null, status=null, category=RouteCategory{ name=Система types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-05 20:25:23.160 16044 16218 I InputDevice_TrackedRemote: REMOTE: Hand=1 IndexAnalog=0.00 GripAnalog=0.00 Buttons=0x00000000
+12-05 20:25:23.160 16044 16218 I InputDevice_TrackedRemote: REMOTE: Hand=2 IndexAnalog=0.00 GripAnalog=0.00 Buttons=0x00000000
+12-05 20:25:23.171 16044 16076 I OpenXR_ClientState: [OATS]: IP changed: /user/hand/right/interaction_profiles/oculus/touch_controller, 7
+12-05 20:25:23.171 16044 16076 I OpenXR_ClientState: [OATS]: IP changed: /user/hand/left/interaction_profiles/oculus/touch_controller, 6
+12-05 20:25:23.187 16044 16076 I InputDevice_TrackedRemote: Fetching controller poses from sensor API
+12-05 20:25:23.188 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.188 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.189 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.189 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.220 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.220 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.220 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.220 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.228 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.228 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.228 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.228 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.229 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.229 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.229 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.229 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.234 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.234 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.235 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.235 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.235 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.235 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.236 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.236 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.247 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.247 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.247 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.247 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.248 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.248 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.248 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.248 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.260 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.261 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.261 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.261 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.261 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.262 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.262 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.262 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.274 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.275 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.275 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.275 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.276 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.276 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.276 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.276 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.288 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.288 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.288 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.288 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.289 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.289 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.289 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.289 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.302 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.302 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.302 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.302 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.303 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.303 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.303 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.303 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.316 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.316 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.316 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.316 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.317 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.317 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.317 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.317 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.330 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.330 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.330 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.330 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.331 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.331 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.331 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.331 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.344 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.344 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.344 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.344 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.345 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.345 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.345 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.345 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.358 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.358 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.358 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.358 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.359 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.359 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.359 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.359 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.372 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.372 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.372 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.372 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.373 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.373 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.373 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.373 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.386 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.386 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.386 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.386 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.387 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.387 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.387 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.387 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.399 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.399 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.399 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.399 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.400 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.400 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.400 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.400 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.413 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.413 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.413 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.413 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.414 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.414 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.414 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.414 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.427 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.427 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.427 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.427 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.428 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.428 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.428 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.428 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.441 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.441 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.441 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.441 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.442 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.442 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.442 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.442 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.455 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.455 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.455 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.455 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.456 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.456 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.456 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.456 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.469 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.469 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.469 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.469 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.470 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.470 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.470 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.470 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=128
+12-05 20:25:23.483 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.483 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.484 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.484 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.497 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.497 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.498 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.498 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.510 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.510 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.511 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.511 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.524 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.524 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.525 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.525 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.538 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.538 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.539 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.539 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.552 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.552 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.553 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.553 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.566 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.566 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.567 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.567 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.579 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.579 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.581 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.581 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.593 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.593 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.594 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.594 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.607 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.607 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.608 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.608 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.621 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.621 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.622 16044 16076 W Unity   : [GillaCloud] couldn't sign in (update): trying again in 7 s
+12-05 20:25:23.623 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.623 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.635 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.635 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.637 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.637 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.649 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.649 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.650 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.650 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.663 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.663 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.664 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.664 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.685 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.685 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.686 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.686 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.699 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.699 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.700 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.700 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.713 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.713 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.714 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.714 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.727 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.727 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.728 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.728 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.740 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.741 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.742 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.742 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.755 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.755 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.756 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.756 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.768 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.768 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.769 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.769 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.782 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.782 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.784 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.784 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.796 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.796 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.797 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:23.797 16044 16076 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=128
+12-05 20:25:24.000 16044 16216 I VrApi   : FPS=72/72,Prd=22ms,Tear=0,Early=0,Stale=3,Stale2/5/10/max=1/0/0/3,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.61ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.26ms,LCnt=1(DR55,LM0),GPU%=0.17,CPU%=0.24(W0.31),CFL=10.77/15.53,ICFLp95=13.90,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:24.000 16044 16216 I [CT]    : Telemetry: EventsLimiter: New event limiter created for event: '7' with limits of 300 events every 60 second(s).
+12-05 20:25:24.000 16044 16216 I [CT]    : Telemetry: EventsLimiter: New event limiter created for event: '6' with limits of 300 events every 60 second(s).
+12-05 20:25:24.000 16044 16216 I [CT]    : Telemetry: EventsLimiter: New event limiter created for event: 'oculus_mobile_aloge' with limits of 300 events every 60 second(s).
+12-05 20:25:25.000 16044 16216 I VrApi   : FPS=70/72,Prd=25ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.54ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.94ms,LCnt=1(DR72,LM0),GPU%=0.12,CPU%=0.15(W0.18),CFL=10.77/13.95,ICFLp95=12.70,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:26.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.56ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.68ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.13(W0.16),CFL=10.70/13.91,ICFLp95=12.69,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:26.160 16044 16218 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 20:25:26.156 16044 16044 I auditd  : type=1400 audit(0.0:1745): avc:  denied  { read } for  comm="OVRInput" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:untrusted_app:s0:c198,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.playgilla.gilla
+12-05 20:25:26.156 16044 16044 W OVRInput: type=1400 audit(0.0:1745): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:untrusted_app:s0:c198,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.playgilla.gilla
+12-05 20:25:27.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.57ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=4.09ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.14(W0.15),CFL=10.63/13.95,ICFLp95=12.67,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:28.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.54ms,App=0.57ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.89ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.13(W0.17),CFL=10.62/14.06,ICFLp95=12.67,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:29.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.60ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.82ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.14(W0.17),CFL=10.66/14.06,ICFLp95=12.69,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:30.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.55ms,App=0.60ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=4.04ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.12(W0.17),CFL=10.66/14.02,ICFLp95=12.63,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:31.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.54ms,App=0.62ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.77ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.13(W0.18),CFL=10.65/14.05,ICFLp95=12.63,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:31.034 16044 16076 I Unity   : Message data: {"nonce":"VpYqSEKaTQyqAaF10cbvIMPz1rXPWRGCyPcAtXvwTzcsdYItGqUERdSL7L48iurx"}
+12-05 20:25:32.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.54ms,App=0.59ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.48ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.12(W0.14),CFL=10.61/14.13,ICFLp95=12.72,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:32.965 16044 16076 I Unity   : Message data: eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImJiNmE1ODQ4NjYyZjQyYjdiZTM5YzQ5NDFmNzcxZjhiY2U0ZmU3ZjcifQ.eyJhcHBfc3RhdGUiOnsiYXBwX2ludGVncml0eV9zdGF0ZSI6IlN0b3JlUmVjb2duaXplZCIsInBhY2thZ2VfY2VydF9zaGEyNTZfZGlnZXN0IjpbIjg3ZTgxMGM2ZTkyYzNmMjg1ZDM3ODJjYWQzYzY0NTg5YWZiY2RkYjEzMjU3NmE3MGM2MmM0M2ZiZjYwYTYxNTgiXSwicGFja2FnZV9pZCI6ImNvbS5wbGF5Z2lsbGEuZ2lsbGEiLCJ2ZXJzaW9uIjoiNDc2Nzc0In0sInJlcXVlc3RfZGV0YWlscyI6eyJleHAiOjE3OTY1NzA3MzEsIm5vbmNlIjoiYVBWUnpMTUs2WnZxNkppVG1uUDZudyIsInRpbWVzdGFtcCI6MTc5NjQ4NDMzMX0sImRldmljZV9zdGF0ZSI6eyJkZXZpY2VfaW50ZWdyaXR5X3N0YXRlIjoiQWR2YW5jZWQiLCJ1bmlxdWVfaWQiOiI0ODc1OWRhYzY0NWU1MmQ4YzJjMjc0MTM5NmM1OTgyMWM0YmNjNGYyNThlNzc5MTFlMjRiMzAwY2IyMTA2NWUzIiwic2VjdXJpdHlfdXBkYXRlX3BlbmRpbmdfZGF5cyI6MH19.uVwY9olKTF_cm2TqPkGfaSc2Wd7lB5uyWx7yh_n0G-oBSjaW6JrhynROmflmw0BV-fhXv0g6a4t_lZv_XxAmgU3FhTDDSYvGfHnK7Ju4l0rghliijAWeW4aQZlh0GYq9yzZwAQYgorStuzZmEmIHltVz5uCS64kT-CIqdggao8PusrJP4eoj6A64GZqFkvG-Evgd7nj-uCVGWYd3xmZYS7GCylsxCggDh7M3m4QL3vHlJrzyzFg-VY0bb3TEyHwkhD8l-T4vdb_cF2dOppvUXceY3fVCa
+12-05 20:25:33.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.55ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=4.24ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.24(W0.32),CFL=10.61/14.08,ICFLp95=12.67,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:33.297 16044 16076 W Unity   : [GillaCloud] couldn't sign in (update): trying again in 14 s
+12-05 20:25:34.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.62ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.13(W0.18),CFL=10.72/14.00,ICFLp95=12.68,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:35.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=4.09ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.13(W0.20),CFL=10.71/13.89,ICFLp95=12.70,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:36.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.61ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.89ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.13(W0.17),CFL=10.78/14.03,ICFLp95=12.69,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:37.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.60ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.65ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.15(W0.18),CFL=10.66/14.07,ICFLp95=12.60,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:38.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.54ms,App=0.60ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.74ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.13(W0.16),CFL=10.74/13.95,ICFLp95=12.70,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:39.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.91ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.14(W0.18),CFL=10.74/13.95,ICFLp95=12.70,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:40.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=3926MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.76ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.13(W0.19),CFL=10.70/13.95,ICFLp95=12.65,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:41.028 16044 16216 V ClientSharedTelemetryStats: App memory usage: PSS=366 MiB, PrivateDirty=232 MiB, PrivateClean=110 MiB, GPU=31.5/31.5 MiB (100% allocated)
+12-05 20:25:41.028 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.55ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.77ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.14(W0.16),CFL=10.69/13.98,ICFLp95=12.64,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:42.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.55ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.84ms,LCnt=1(DR72,LM0),GPU%=0.09,CPU%=0.14(W0.17),CFL=10.65/17.29,ICFLp95=13.16,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:43.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=1,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.52ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.57ms,LCnt=1(DR72,LM0),GPU%=0.09,CPU%=0.14(W0.20),CFL=10.61/14.28,ICFLp95=12.68,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:44.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.54ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.35ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.12(W0.14),CFL=10.57/14.16,ICFLp95=12.78,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:45.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.52ms,App=0.57ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.84ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.14(W0.18),CFL=10.72/14.08,ICFLp95=12.69,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:46.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.92ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.12(W0.15),CFL=10.64/14.38,ICFLp95=12.75,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:47.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.59ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.71ms,LCnt=1(DR72,LM0),GPU%=0.09,CPU%=0.13(W0.17),CFL=10.61/13.97,ICFLp95=12.60,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:47.826 16044 16076 I Unity   : Message data: {"nonce":"vbh0P41TY0qi1J8urOmgh0QUzvhlt9aWV3iON4mKvxPtMA12NZiCE1NMsz1ao8mw"}
+12-05 20:25:48.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.57ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.71ms,LCnt=1(DR73,LM0),GPU%=0.09,CPU%=0.13(W0.18),CFL=10.57/14.08,ICFLp95=12.64,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:48.950 16044 16076 I TREX    : Interface 'SpatialPersistence', version 35 was not found. Check debug build for more information.
+12-05 20:25:49.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.66ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.15(W0.19),CFL=10.60/14.12,ICFLp95=12.59,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:49.881 16044 16076 I Unity   : Message data: eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImJiNmE1ODQ4NjYyZjQyYjdiZTM5YzQ5NDFmNzcxZjhiY2U0ZmU3ZjcifQ.eyJhcHBfc3RhdGUiOnsiYXBwX2ludGVncml0eV9zdGF0ZSI6IlN0b3JlUmVjb2duaXplZCIsInBhY2thZ2VfY2VydF9zaGEyNTZfZGlnZXN0IjpbIjg3ZTgxMGM2ZTkyYzNmMjg1ZDM3ODJjYWQzYzY0NTg5YWZiY2RkYjEzMjU3NmE3MGM2MmM0M2ZiZjYwYTYxNTgiXSwicGFja2FnZV9pZCI6ImNvbS5wbGF5Z2lsbGEuZ2lsbGEiLCJ2ZXJzaW9uIjoiNDc2Nzc0In0sInJlcXVlc3RfZGV0YWlscyI6eyJleHAiOjE3OTY1NzA3NDgsIm5vbmNlIjoibzNIdmJRenJlcUlLYTkxMXNaYmNfZyIsInRpbWVzdGFtcCI6MTc5NjQ4NDM0OH0sImRldmljZV9zdGF0ZSI6eyJkZXZpY2VfaW50ZWdyaXR5X3N0YXRlIjoiQWR2YW5jZWQiLCJ1bmlxdWVfaWQiOiI0ODc1OWRhYzY0NWU1MmQ4YzJjMjc0MTM5NmM1OTgyMWM0YmNjNGYyNThlNzc5MTFlMjRiMzAwY2IyMTA2NWUzIiwic2VjdXJpdHlfdXBkYXRlX3BlbmRpbmdfZGF5cyI6MH19.uTAdZiHr9WI29_1COTZlt11QZ-5BlKAbqUXTaWDz5C0WXaSN_fVXygfiJU8eCnQPyfz_zOQrixlkLpZBYrKDPyQjip6NZ-1LxWzXLnjm8pSRxBddII-WW4sDU3stpj3daJ1mvLL3CSji-6wfa7Ll9-tsE0Kre8_wRTkbES9IGODUE0m_sDqnMYZBgD1teAKd4hGv99EEy79c2Rs6RjTbkfkYEO_wE-6MzkTJCGY7vXPvjU2uC2JmrZg_eotj-q5-hlGJ_AiGI76meIMyQYxAJaFIH5HiZ
+12-05 20:25:50.000 16044 16216 I VrApi   : FPS=72/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.58ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.73ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.22(W0.24),CFL=10.60/14.00,ICFLp95=12.63,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
+12-05 20:25:50.298 16044 16076 W Unity   : [GillaCloud] couldn't sign in (update): trying again in 35 s
+12-05 20:25:50.464 16044 16218 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 20:25:50.459 16044 16044 I auditd  : type=1400 audit(0.0:1748): avc:  denied  { read } for  comm="OVRInput" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:untrusted_app:s0:c198,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.playgilla.gilla
+12-05 20:25:50.459 16044 16044 W OVRInput: type=1400 audit(0.0:1748): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:untrusted_app:s0:c198,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.playgilla.gilla
+12-05 20:25:51.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.54ms,App=0.60ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.63ms,LCnt=1(DR72,LM0),GPU%=0.10,CPU%=0.13(W0.19),CFL=10.64/13.92,ICFLp95=12.62,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=144,PoseAgeP95=0.00
+12-05 20:25:52.000 16044 16216 I VrApi   : FPS=73/72,Prd=21ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=2/2,1382/456MHz,OC=3F,TA=0/38/38,SP=N/N/N,Mem=1555MHz,Free=4084MB,PLS=0,Temp=32.0C/0.0C,TW=0.53ms,App=0.59ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=3.73ms,LCnt=1(DR73,LM0),GPU%=0.10,CPU%=0.11(W0.17),CFL=10.60/13.96,ICFLp95=12.61,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=146,PoseAgeP95=0.00
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell screencap -p /sdcard/relay-screen-20.png 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb pull /sdcard/relay-screen-20.png 
-/sdcard/relay-screen-20.png: 1 file pulled, 0 skipped. 40.5 MB/s (1524365 bytes in 0.036s)
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v20 done - skip the meta dialog - did the game reach the world? does X open the mod menu? ==== 
-==== v20 done - skip the meta dialog - did the game reach the world? does X open the mod menu? ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v21 done - olliE now sees the exact entitlement gate ==== 
+==== v21 done - olliE now sees the exact entitlement gate ====
