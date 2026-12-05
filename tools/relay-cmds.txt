@@ -1,18 +1,22 @@
-#VER 33
+#VER 34
 adb shell am force-stop com.playgilla.gilla
-echo ==== v33 launch then dismiss dialog ====
+echo ==== v34 tab-enter dismiss + ui dump ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell sleep 1
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 2
-echo ==== dismissing launch dialog ====
+adb shell input keyevent KEYCODE_TAB
+adb shell sleep 1
 adb shell input keyevent KEYCODE_ENTER
 adb shell sleep 1
-adb shell input keyevent KEYCODE_DPAD_CENTER
+adb shell input keyevent KEYCODE_TAB
+adb shell input keyevent KEYCODE_TAB
 adb shell sleep 1
-adb shell input keyevent KEYCODE_BACK
-adb shell sleep 10
+adb shell input keyevent KEYCODE_ENTER
+adb shell sleep 8
+adb shell uiautomator dump /sdcard/ui.xml
+adb shell cat /sdcard/ui.xml
 adb logcat -d -b all
-echo ==== v33 done ====
+echo ==== v34 done ====
