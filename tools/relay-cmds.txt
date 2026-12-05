@@ -1,16 +1,11 @@
-#VER 14
+#VER 15
 adb shell settings get global private_dns_mode
 adb shell ping -c 1 graph.oculus.com
-adb shell pidof com.playgilla.gilla
-for /f %%p in ('adb shell pidof com.playgilla.gilla') do adb logcat -d --pid=%%p -t 400
-adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
-adb shell screencap -p /sdcard/relay-screen-14a.png
-adb pull /sdcard/relay-screen-14a.png
-echo ==== v14: RESTART THE GAME NOW - close it fully and open it again ====
-adb shell sleep 60
-adb shell pidof com.playgilla.gilla
-for /f %%p in ('adb shell pidof com.playgilla.gilla') do adb logcat -d --pid=%%p -t 400
-adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
-adb shell screencap -p /sdcard/relay-screen-14b.png
-adb pull /sdcard/relay-screen-14b.png
-echo ==== v14 done - tell olliE what the screen shows now ====
+for /f %%p in ('adb shell pidof com.playgilla.gilla') do set GPID=%%p
+adb shell cat /proc/%GPID%/status
+adb shell cat /proc/%GPID%/stat
+adb shell sleep 5
+adb shell cat /proc/%GPID%/stat
+adb logcat -d -b all --pid=%GPID% -t 200
+adb shell dumpsys activity activities
+echo ==== v15 done - olliE needs two answers: did unmodded gilla ever load here, and is a clean original apk on the PC ====
