@@ -1,30 +1,23 @@
-#VER 39
+#VER 40
 adb shell am force-stop com.playgilla.gilla
-echo ==== v39 full cycle ====
+echo ==== v40 menu drive ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell sleep 1
-set "BASEAPK=gilla-mod.apk"
-if exist relay-apk-path.txt set /p BASEAPK=<"relay-apk-path.txt"
-if not exist "%BASEAPK%" goto launch
-if not exist updates mkdir updates
-curl -fL --retry 3 -o gilla-update.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-update.exe
-curl -fL --retry 3 -o updates\libmodmenu.so https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmodmenu.so
-gilla-update.exe "%BASEAPK%" updates\libmodmenu.so gilla-mod-updated.apk
-if errorlevel 1 echo ==== v39 delta rebuild FAILED ====
-if errorlevel 1 goto launch
-adb uninstall com.playgilla.gilla
-adb install -r -i com.oculus.horizon gilla-mod-updated.apk
-if errorlevel 1 adb install -r gilla-mod-updated.apk
-if errorlevel 1 echo ==== v39 install FAILED ====
-if errorlevel 1 goto launch
-echo ==== v39 install OK ====
-:launch
-adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell sleep 1
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 12
+adb shell sleep 15
+echo ==== pressing X for drawer ====
+adb shell input keyevent 98
+adb shell sleep 2
+echo ==== down + enter on first item ====
+adb shell input keyevent 20
+adb shell sleep 1
+adb shell input keyevent 66
+adb shell sleep 3
+echo ==== another enter ====
+adb shell input keyevent 66
+adb shell sleep 4
 adb logcat -d -b all
-echo ==== v39 done ====
+echo ==== v40 done ====
