@@ -56,12 +56,8 @@ set "DOINSTALL="
 set /p "DOINSTALL=install gilla on the headset now? [Y/N]: "
 if /i not "%DOINSTALL%"=="Y" goto afterinstall
 
-rem delta build already on disk - just install it
-if exist "%~dp0gilla-mod-updated.apk" (
-  echo [relay] delta build gilla-mod-updated.apk found - no download.
-  set "APKPATH=%~dp0gilla-mod-updated.apk"
-  goto doinstall
-)
+rem always rebuild the delta - a stale gilla-mod-updated.apk would carry
+rem an old libmodmenu.so into the headset.
 
 rem delta route: swap the new so into a local full apk, about 100KB of traffic
 set "BASEAPK=%~dp0gilla-mod.apk"
@@ -107,7 +103,16 @@ set "APKPATH=%~dp0gilla-mod.apk"
 
 :doinstall
 echo [relay] installing %APKPATH% ... a big apk can take a minute.
-adb install -r "%APKPATH%"
+rem our build is re-signed, so an older copy with a different signature
+rem blocks every update - clear it first. game progress lives on the server.
+adb uninstall com.playgilla.gilla
+rem -i tags the install as store-delivered: the game gates on the installer
+rem name (NOT INSTALLED FROM THE STORE / code NUR). falls back to plain.
+adb install -r -i com.oculus.horizon "%APKPATH%"
+if errorlevel 1 (
+  echo [relay] store-installer tag rejected - retrying plain install.
+  adb install -r "%APKPATH%"
+)
 if errorlevel 1 (
   echo [relay] install FAILED - check the headset is awake + authorized for adb.
   echo [relay] continuing to the command channel anyway.
