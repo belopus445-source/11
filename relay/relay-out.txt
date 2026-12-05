@@ -1,4 +1,4 @@
-==== olliE relay output v14 | 05.12.2026 19:35:01,94 ====
+==== olliE relay output v15 | 05.12.2026 19:45:21,92 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
@@ -10,168 +10,1647 @@ hostname
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell ping -c 1 graph.oculus.com 
 PING oculus.c10r.facebook.com (157.240.205.54) 56(84) bytes of data.
-64 bytes from edge-oculus-shv-01-hel3.fbcdn.net (157.240.205.54): icmp_seq=1 ttl=51 time=53.2 ms
+64 bytes from edge-oculus-shv-01-hel3.fbcdn.net (157.240.205.54): icmp_seq=1 ttl=51 time=49.8 ms
 
 --- oculus.c10r.facebook.com ping statistics ---
 1 packets transmitted, 1 received, 0% packet loss, time 0ms
-rtt min/avg/max/mdev = 53.292/53.292/53.292/0.000 ms
+rtt min/avg/max/mdev = 49.840/49.840/49.840/0.000 ms
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
-6291
+C:\Users\Компьютерный Мир\Desktop\platform-tools>for /F %p in ('adb shell pidof com.playgilla.gilla') do set GPID=%p 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>for /F %p in ('adb shell pidof com.playgilla.gilla') do adb logcat -d --pid=%p -t 400 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>set GPID=9891 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d --pid=6291 -t 400 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cat /proc/9891/status 
+Name:	playgilla.gilla
+Umask:	0077
+State:	S (sleeping)
+Tgid:	9891
+Ngid:	0
+Pid:	9891
+PPid:	3419
+TracerPid:	0
+Uid:	10197	10197	10197	10197
+Gid:	10197	10197	10197	10197
+FDSize:	128
+Groups:	3003 9997 20197 50197 
+VmPeak:	 6560908 kB
+VmSize:	 6109596 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	  104428 kB
+VmRSS:	  103532 kB
+RssAnon:	   29824 kB
+RssFile:	   72976 kB
+RssShmem:	     732 kB
+VmData:	 1236428 kB
+VmStk:	    8192 kB
+VmExe:	       8 kB
+VmLib:	  146736 kB
+VmPTE:	     960 kB
+VmSwap:	   22116 kB
+CoreDumping:	0
+THP_enabled:	0
+Threads:	19
+SigQ:	0/28936
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080001204
+SigIgn:	0000000000001001
+SigCgt:	0000006e400084f8
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	1
+Speculation_Store_Bypass:	thread vulnerable
+Cpus_allowed:	3f
+Cpus_allowed_list:	0-5
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	173
+nonvoluntary_ctxt_switches:	398
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log 
-surface 520x760 win=0xb4000070beff7010
-surface 520x760 win=0xb4000070beff9810
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cat /proc/9891/stat 
+9891 (playgilla.gilla) S 3419 922 0 0 -1 1077936448 6973 0 4 0 1713 324 0 0 10 -10 19 0 2017038 6256226304 25883 18446744073709551615 1 1 0 0 0 0 4612 4097 1073775864 0 0 0 17 3 0 0 0 0 0 0 0 0 0 0 0 0 0
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell screencap -p /sdcard/relay-screen-14a.png 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 5 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb pull /sdcard/relay-screen-14a.png 
-/sdcard/relay-screen-14a.png: 1 file pulled, 0 skipped. 41.2 MB/s (4054184 bytes in 0.094s)
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cat /proc/9891/stat 
+9891 (playgilla.gilla) S 3419 922 0 0 -1 1077936448 6983 0 4 0 1729 327 0 0 10 -10 19 0 2017038 6256226304 25889 18446744073709551615 1 1 0 0 0 0 4612 4097 1073775864 0 0 0 17 3 0 0 0 0 0 0 0 0 0 0 0 0 0
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v14: RESTART THE GAME NOW - close it fully and open it again ==== 
-==== v14: RESTART THE GAME NOW - close it fully and open it again ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b all --pid=9891 -t 200 
+--------- beginning of events
+12-05 19:37:01.852  9891  9891 I wm_on_create_called: [103716396,com.modmenu.ModActivity,performCreate,47]
+12-05 19:37:01.858  9891  9891 I wm_on_start_called: [103716396,com.modmenu.ModActivity,handleStartActivity,4]
+12-05 19:37:01.859  9891  9891 I wm_on_resume_called: [103716396,com.modmenu.ModActivity,RESUME_ACTIVITY,0]
+12-05 19:37:01.864  9891  9891 I wm_on_top_resumed_gained_called: [103716396,com.modmenu.ModActivity,topStateChangedWhenResumed]
+12-05 19:37:01.909  9891  9891 I input_focus: [Giving fake focus to com.playgilla.gilla,reason=unity bug workaround]
+12-05 19:37:01.909  9891  9891 I input_focus: [Removing fake focus from com.playgilla.gilla,reason=timeout callback]
+--------- beginning of main
+12-05 19:41:54.020  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:42:04.452  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:42:14.895  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:42:25.333  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:42:35.787  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:42:46.223  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:42:56.669  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:43:07.111  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:43:17.568  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:43:28.017  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:43:38.446  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:43:48.881  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:43:59.326  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:44:09.758  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:44:20.195  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:44:30.628  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:44:41.072  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:44:51.525  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:45:01.994  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-05 19:45:12.440  9891  9919 I ollie   : hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 60 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell dumpsys activity activities 
+ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
+Display #0 (activities from top to bottom):
+  * Task{24e30b #5312 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=false sz=1}
+    mBounds=Rect(0, 0 - 3664, 1920)
+    mCreatedByOrganizer=true
+    * Task{59f88f5 #5313 type=standard A=10197:com.playgilla.gilla U=0 rootTaskId=5312 visible=true visibleRequested=true mode=multi-window translucent=false sz=1}
+      isSleeping=false
+      topResumedActivity=ActivityRecord{62e962c u0 com.playgilla.gilla/com.modmenu.ModActivity t5313}
+      mMinWidth=400 mMinHeight=300
+      * Hist  #0: ActivityRecord{62e962c u0 com.playgilla.gilla/com.modmenu.ModActivity t5313}
+        packageName=com.playgilla.gilla processName=com.playgilla.gilla
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{fb8a4fb 9891:com.playgilla.gilla/u0a197}
+        Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10810100 pkg=com.playgilla.gilla cmp=com.playgilla.gilla/com.modmenu.ModActivity (has extras) }
+        rootOfTask=true task=Task{59f88f5 #5313 type=standard A=10197:com.playgilla.gilla}
+        taskAffinity=10197:com.playgilla.gilla
+        mActivityComponent=com.playgilla.gilla/com.modmenu.ModActivity
+        baseDir=/data/app/~~Y8nkBgnaoUss_eZOQr3LOA==/com.playgilla.gilla-qXkW3MvM01xCzHjjcvSAnQ==/base.apk
+        dataDir=/data/user/0/com.playgilla.gilla
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f0d0021 icon=0x7f0c0000 theme=0x7f0e00a1
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 3664, 1920) mAppBounds=Rect(0, 0 - 3664, 1920) mMaxBounds=Rect(0, 0 - 3664, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.51 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 3664, 1920) mAppBounds=Rect(0, 0 - 3664, 1920) mMaxBounds=Rect(0, 0 - 3664, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 3664, 1920), taskFragmentBounds=Rect(0, 0 - 3664, 1920)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 3664, 1920) mAppBounds=Rect(0, 0 - 3664, 1920) mMaxBounds=Rect(0, 0 - 3664, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=fff5f5f5
+          backgroundColor=fffafafa statusBarColor=ff757575 navigationBarColor=808080
+         backgroundColorFloating=ffffffff
+        launchFailed=false launchCount=1 lastLaunchTime=-8m20s971ms
+        telemetryLaunchId=be12fca4-fcd7-41d3-b2b1-a06261ecae9b
+        mHaveState=false mIcicle=null
+        state=RESUMED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=true noDisplay=false immersive=false launchMode=2
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=false
+        windows=[Window{2fc4eec u0 com.playgilla.gilla/com.modmenu.ModActivity}, Window{c3f8566 u0 com.playgilla.gilla/com.modmenu.ModActivity}]
+        windowType=2 waitingToShow=true
+        mOccludesParent=true
+        overrideOrientation=SCREEN_ORIENTATION_LANDSCAPE
+        requestedOrientation=SCREEN_ORIENTATION_LANDSCAPE
+        mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+        mNumInterestingWindows=2 mNumDrawnWindows=2 allDrawn=true lastAllDrawn=true)
+        startingData=null firstWindowDrawn=true mIsExiting=false
+        nowVisible=true lastVisibleTime=-8m20s784ms
+        resizeMode=RESIZE_MODE_RESIZEABLE
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x40003fff
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
-6291
+  * Task{d9cac01 #1 type=home U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 3664, 1920)
+    mCreatedByOrganizer=true
+    * Task{c9b6097 #5253 type=home A=10102:com.oculus.vrshell:1047810524 U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{68e5f16 u0 com.oculus.vrshell/.HomeActivity t5253}
+      isSleeping=false
+      * Hist  #0: ActivityRecord{68e5f16 u0 com.oculus.vrshell/.HomeActivity t5253}
+        packageName=com.oculus.vrshell processName=com.oculus.vrshell
+        launchedFromUid=0 launchedFromPackage=null launchedFromFeature=null userId=0
+        app=ProcessRecord{61d8065 3175:com.oculus.vrshell/u0a102}
+        Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10810100 cmp=com.oculus.vrshell/.HomeActivity (has extras) }
+        rootOfTask=true task=Task{c9b6097 #5253 type=home A=10102:com.oculus.vrshell:1047810524}
+        taskAffinity=10102:com.oculus.vrshell:1047810524
+        mActivityComponent=com.oculus.vrshell/.HomeActivity
+        baseDir=/system_ext/priv-app/VrShell/VrShell.apk
+        dataDir=/data/user/0/com.oculus.vrshell
+        stateNotNeeded=false componentSpecified=false mActivityType=home
+        compat={200dpi always-compat} labelRes=0x7f0f003c icon=0x0 theme=0x0
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 3664, 1920) mAppBounds=Rect(0, 0 - 3664, 1920) mMaxBounds=Rect(0, 0 - 3664, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.12 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 3664, 1920) mAppBounds=Rect(0, 0 - 3664, 1920) mMaxBounds=Rect(0, 0 - 3664, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 3664, 1920), taskFragmentBounds=Rect(0, 0 - 3664, 1920)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 3664, 1920) mAppBounds=Rect(0, 0 - 3664, 1920) mMaxBounds=Rect(0, 0 - 3664, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=home mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff191c1e
+          backgroundColor=fff0f0f3 statusBarColor=ff191c1e navigationBarColor=808080
+         backgroundColorFloating=fff0f0f3
+        launchFailed=false launchCount=0 lastLaunchTime=-2h22m53s958ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=1140]
+        state=STOPPED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=true noDisplay=false immersive=false launchMode=3
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=home
+        mImeInsetsFrozenUntilStartInput=true
+        windows=[Window{39789e9 u0 com.oculus.vrshell/com.oculus.vrshell.HomeActivity}]
+        windowType=2
+        mOccludesParent=true
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        nowVisible=false lastVisibleTime=-8m27s974ms
+        resizeMode=RESIZE_MODE_UNRESIZEABLE
+        mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x2df7
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>for /F %p in ('adb shell pidof com.playgilla.gilla') do adb logcat -d --pid=%p -t 400 
+  * Task{b134673 #5268 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 320, 160)
+    mCreatedByOrganizer=true
+    * Task{9c3fe48 #5269 type=standard A=10102:com.oculus.panelapp.controlbar.ControlBarActivity U=0 rootTaskId=5268 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{cb40c3a u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t5269}
+      isSleeping=false
+      topResumedActivity=ActivityRecord{cb40c3a u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t5269}
+      * Hist  #0: ActivityRecord{cb40c3a u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t5269}
+        packageName=com.oculus.vrshell processName=com.oculus.vrshell
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{61d8065 3175:com.oculus.vrshell/u0a102}
+        Intent { act=android.intent.action.MAIN flg=0x10010100 cmp=com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity (has extras) }
+        rootOfTask=true task=Task{9c3fe48 #5269 type=standard A=10102:com.oculus.panelapp.controlbar.ControlBarActivity}
+        taskAffinity=10102:com.oculus.panelapp.controlbar.ControlBarActivity
+        mActivityComponent=com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity
+        baseDir=/system_ext/priv-app/VrShell/VrShell.apk
+        dataDir=/data/user/0/com.oculus.vrshell
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f0f003c icon=0x0 theme=0x7f100064
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1250, 625) mAppBounds=Rect(0, 0 - 1250, 625) mMaxBounds=Rect(0, 0 - 1250, 625) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.12 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw128dp w256dp h128dp 200dpi smll land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 160) mAppBounds=Rect(0, 0 - 320, 160) mMaxBounds=Rect(0, 0 - 320, 160) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.12 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 425, 75), taskFragmentBounds=Rect(0, 0 - 425, 75)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw128dp w256dp h128dp 200dpi smll land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 160) mAppBounds=Rect(0, 0 - 320, 160) mMaxBounds=Rect(0, 0 - 320, 160) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.12 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff212121
+          backgroundColor=0 statusBarColor=ff000000 navigationBarColor=ff000000
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-2h22m45s520ms
+        mHaveState=false mIcicle=null
+        state=RESUMED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=false noDisplay=false immersive=false launchMode=2
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=false
+        windows=[Window{c3f52f2 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity}]
+        windowType=2 waitingToShow=true
+        mOccludesParent=false
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        startingData=null firstWindowDrawn=true mIsExiting=false
+        nowVisible=true lastVisibleTime=-8m27s324ms
+        connections={ConnectionRecord{778a789 u0 CR com.oculus.vrshell/.privateipc.multilayer.MultiLayerService:@dd8290 flags=0x1}, ConnectionRecord{7ec6da7 u0 CR com.oculus.vrshell/.privateipc.LayerIPCService:@5163666 flags=0x1}}
+        resizeMode=RESIZE_MODE_UNRESIZEABLE
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x40003ff7
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d --pid=6291 -t 400 
+  * Task{63bd32d #5264 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 1280, 800)
+    mCreatedByOrganizer=true
+    * Task{57727d #5265 type=standard A=10102:com.oculus.panelapp.desktopmanager.DesktopManagerActivity U=0 rootTaskId=5264 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{da0e341 u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity t5265}
+      isSleeping=false
+      topResumedActivity=ActivityRecord{da0e341 u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity t5265}
+      * Hist  #0: ActivityRecord{da0e341 u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity t5265}
+        packageName=com.oculus.vrshell processName=com.oculus.vrshell:shellui
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{8506953 5894:com.oculus.vrshell:shellui/u0a102}
+        Intent { act=android.intent.action.MAIN flg=0x10010100 cmp=com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity (has extras) }
+        rootOfTask=true task=Task{57727d #5265 type=standard A=10102:com.oculus.panelapp.desktopmanager.DesktopManagerActivity}
+        taskAffinity=10102:com.oculus.panelapp.desktopmanager.DesktopManagerActivity
+        mActivityComponent=com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity
+        baseDir=/system_ext/priv-app/VrShell/VrShell.apk
+        dataDir=/data/user/0/com.oculus.vrshell
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f0f003c icon=0x0 theme=0x7f100064
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw640dp w1024dp h640dp 200dpi lrg land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 800) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.22 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw640dp w1024dp h640dp 200dpi lrg land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 800) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.2 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1280, 800), taskFragmentBounds=Rect(0, 0 - 1280, 800)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw640dp w1024dp h640dp 200dpi lrg land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 800) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.2 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff212121
+          backgroundColor=0 statusBarColor=ff000000 navigationBarColor=ff000000
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-2h22m47s552ms
+        mHaveState=false mIcicle=null
+        state=RESUMED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=false noDisplay=false immersive=false launchMode=0
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=false
+        windows=[Window{1a15b0c u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity}]
+        windowType=2 waitingToShow=true
+        mOccludesParent=false
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        startingData=null firstWindowDrawn=true mIsExiting=false
+        nowVisible=true lastVisibleTime=-26m8s582ms
+        connections={ConnectionRecord{a63d281 u0 CR com.oculus.vrshell/.privateipc.DesktopManagerIPCService:@54f1e68 flags=0x1}, ConnectionRecord{b083987 u0 CR com.oculus.vrshell/.privateipc.LayerIPCService:@81445c6 flags=0x1}}
+        resizeMode=RESIZE_MODE_UNRESIZEABLE
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x40003fb7
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log 
-surface 520x760 win=0xb4000070beff7010
-surface 520x760 win=0xb4000070beff9810
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+  * Task{2bef52 #5260 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 450, 100)
+    mCreatedByOrganizer=true
+    * Task{ee95fc8 #5261 type=standard A=10102:com.oculus.vrshell:693258208 U=0 rootTaskId=5260 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{279cdf3 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t5261}
+      isSleeping=false
+      topResumedActivity=ActivityRecord{279cdf3 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t5261}
+      mMinWidth=1 mMinHeight=1
+      * Hist  #0: ActivityRecord{279cdf3 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t5261}
+        packageName=com.oculus.vrshell processName=com.oculus.vrshell
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{61d8065 3175:com.oculus.vrshell/u0a102}
+        Intent { act=android.intent.action.MAIN flg=0x10010100 cmp=com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity (has extras) }
+        rootOfTask=true task=Task{ee95fc8 #5261 type=standard A=10102:com.oculus.vrshell:693258208}
+        taskAffinity=10102:com.oculus.vrshell:693258208
+        mActivityComponent=com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity
+        baseDir=/system_ext/priv-app/VrShell/VrShell.apk
+        dataDir=/data/user/0/com.oculus.vrshell
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f0f0275 icon=0x0 theme=0x7f100064
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1250, 625) mAppBounds=Rect(0, 0 - 1250, 625) mMaxBounds=Rect(0, 0 - 1250, 625) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.24 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw80dp w360dp h80dp 200dpi smll land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 450, 100) mAppBounds=Rect(0, 0 - 450, 100) mMaxBounds=Rect(0, 0 - 450, 100) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.7 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1, 1), taskFragmentBounds=Rect(0, 0 - 1, 1)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw80dp w360dp h80dp 200dpi smll land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 450, 100) mAppBounds=Rect(0, 0 - 450, 100) mMaxBounds=Rect(0, 0 - 450, 100) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.7 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff212121
+          backgroundColor=0 statusBarColor=ff000000 navigationBarColor=ff000000
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-2h22m50s144ms
+        mHaveState=false mIcicle=null
+        state=RESUMED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=false noDisplay=false immersive=false launchMode=3
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=false
+        windows=[Window{4144b11 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity}]
+        windowType=2 waitingToShow=true
+        mOccludesParent=false
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        startingData=null firstWindowDrawn=true mIsExiting=false
+        nowVisible=true lastVisibleTime=-26m8s569ms
+        connections={ConnectionRecord{50af4ff u0 CR com.oculus.vrshell/.privateipc.multilayer.MultiLayerService:@6f7641e flags=0x1}, ConnectionRecord{785e1a3 u0 CR com.oculus.vrshell/.privateipc.LayerIPCService:@3354cd2 flags=0x1}}
+        resizeMode=RESIZE_MODE_UNRESIZEABLE
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x40001fa3
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell screencap -p /sdcard/relay-screen-14b.png 
+  * Task{b26d784 #5256 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 1, 1)
+    mCreatedByOrganizer=true
+    * Task{79ed811 #5257 type=standard A=10094:com.oculus.systemux:991404322 U=0 rootTaskId=5256 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{8c4a49b u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t5257}
+      isSleeping=false
+      topResumedActivity=ActivityRecord{8c4a49b u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t5257}
+      mMinWidth=1 mMinHeight=1
+      * Hist  #0: ActivityRecord{8c4a49b u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t5257}
+        packageName=com.oculus.systemux processName=com.oculus.systemux:SystemUX
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{b7d533f 5018:com.oculus.systemux:SystemUX/u0a94}
+        Intent { act=android.intent.action.MAIN flg=0x10010100 cmp=com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity (has extras) }
+        rootOfTask=true task=Task{79ed811 #5257 type=standard A=10094:com.oculus.systemux:991404322}
+        taskAffinity=10094:com.oculus.systemux:991404322
+        mActivityComponent=com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity
+        baseDir=/system_ext/priv-app/SystemUX/SystemUX.apk
+        dataDir=/data/user/0/com.oculus.systemux
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f0f001f icon=0x0 theme=0x7f100069
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1dp w1dp h1dp 200dpi smll port night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1, 1) mAppBounds=Rect(0, 0 - 1, 1) mMaxBounds=Rect(0, 0 - 1, 1) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.17 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1dp w1dp h1dp 200dpi smll port night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1, 1) mAppBounds=Rect(0, 0 - 1, 1) mMaxBounds=Rect(0, 0 - 1, 1) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1, 1), taskFragmentBounds=Rect(0, 0 - 1, 1)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw1dp w1dp h1dp 200dpi smll port night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1, 1) mAppBounds=Rect(0, 0 - 1, 1) mMaxBounds=Rect(0, 0 - 1, 1) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff212121
+          backgroundColor=0 statusBarColor=ff000000 navigationBarColor=ff000000
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-2h22m50s626ms
+        mHaveState=false mIcicle=null
+        state=RESUMED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=false noDisplay=false immersive=false launchMode=3
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=false
+        windows=[Window{fda8729 u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity}]
+        windowType=2 waitingToShow=true
+        mOccludesParent=false
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        startingData=null firstWindowDrawn=true mIsExiting=false
+        nowVisible=true lastVisibleTime=-26m8s584ms
+        connections={ConnectionRecord{e9b92e u0 CR com.oculus.vrshell/.privateipc.SystemActionIPCService:@be8efa9 flags=0x1}, ConnectionRecord{319d606 u0 CR com.oculus.vrshell/.privateipc.AppStatusIPCService:@b7698e1 flags=0x1}, ConnectionRecord{4533236 u0 CR com.oculus.vrshell/.privateipc.SecureScreenIPCService:@d6807d1 flags=0x1}, ConnectionRecord{a4e2078 u0 CR com.oculus.presence/.services.presence.PresenceService:@bd09ddb flags=0x1}, ConnectionRecord{a5c2f53 u0 CR com.oculus.vrshell/.privateipc.LayerIPCService:@f428342 flags=0x1}, ConnectionRecord{b663e9f u0 CR com.oculus.presence/.services.persistent.PresencePersistentService:@a31503e flags=0x1}}
+        resizeMode=RESIZE_MODE_RESIZEABLE
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x40001f83
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb pull /sdcard/relay-screen-14b.png 
-/sdcard/relay-screen-14b.png: 1 file pulled, 0 skipped. 41.7 MB/s (4071607 bytes in 0.093s)
+  * Task{ad5ed38 #5296 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 1840, 1000)
+    mCreatedByOrganizer=true
+    * Task{b8df567 #5297 type=standard A=10101:com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity U=0 rootTaskId=5296 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{52e0526 u0 com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity t5297}
+      isSleeping=false
+      * Hist  #0: ActivityRecord{52e0526 u0 com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity t5297}
+        packageName=com.oculus.panelapp.library processName=com.oculus.panelapp.library
+        launchedFromUid=10101 launchedFromPackage=com.oculus.panelapp.library launchedFromFeature=null userId=0
+        app=ProcessRecord{cc39de3 4731:com.oculus.panelapp.library/u0a101}
+        Intent { flg=0x10010100 cmp=com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity (has extras) }
+        rootOfTask=true task=Task{b8df567 #5297 type=standard A=10101:com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity}
+        taskAffinity=10101:com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity
+        mActivityComponent=com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity
+        baseDir=/system_ext/priv-app/LibraryPanelApp/LibraryPanelApp.apk
+        dataDir=/data/user/0/com.oculus.panelapp.library
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f10021b icon=0x0 theme=0x7f110033
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw800dp w1472dp h800dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 1000) mAppBounds=Rect(0, 0 - 1840, 1000) mMaxBounds=Rect(0, 0 - 1840, 1000) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.40 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw800dp w1472dp h800dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 1000) mAppBounds=Rect(0, 0 - 1840, 1000) mMaxBounds=Rect(0, 0 - 1840, 1000) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1840, 1000), taskFragmentBounds=Rect(0, 0 - 1840, 1000)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw800dp w1472dp h800dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 1000) mAppBounds=Rect(0, 0 - 1840, 1000) mMaxBounds=Rect(0, 0 - 1840, 1000) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff191c1e
+          backgroundColor=fff0f0f3 statusBarColor=ff000000 navigationBarColor=ff000000
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-1h21m46s928ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=2276]
+        state=STOPPED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=false noDisplay=false immersive=false launchMode=2
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=true
+        windows=[Window{61a2a5f u0 com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity}]
+        windowType=2
+        mOccludesParent=false
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        nowVisible=false lastVisibleTime=-1h20m54s483ms
+        connections={ConnectionRecord{39803d6 u0 CR com.oculus.vrshell/.privateipc.QuickSettingsIPCService:@c9c9bf1 flags=0x1}}
+        resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x40001fb3
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v14 done - tell olliE what the screen shows now ==== 
-==== v14 done - tell olliE what the screen shows now ====
+  * Task{6b97818 #5292 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 850, 175)
+    mCreatedByOrganizer=true
+    * Task{bd9fdc4 #5293 type=standard A=10101:com.oculus.panelapp.library:1048820175 U=0 rootTaskId=5292 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{fb0d7 u0 com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity t5293}
+      isSleeping=false
+      * Hist  #0: ActivityRecord{fb0d7 u0 com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity t5293}
+        packageName=com.oculus.panelapp.library processName=com.oculus.panelapp.library
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{cc39de3 4731:com.oculus.panelapp.library/u0a101}
+        Intent { flg=0x10010100 cmp=com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity }
+        rootOfTask=true task=Task{bd9fdc4 #5293 type=standard A=10101:com.oculus.panelapp.library:1048820175}
+        taskAffinity=10101:com.oculus.panelapp.library:1048820175
+        mActivityComponent=com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity
+        baseDir=/system_ext/priv-app/LibraryPanelApp/LibraryPanelApp.apk
+        dataDir=/data/user/0/com.oculus.panelapp.library
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x0 icon=0x0 theme=0x7f110033
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw140dp w680dp h140dp 200dpi nrml long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 850, 175) mAppBounds=Rect(0, 0 - 850, 175) mMaxBounds=Rect(0, 0 - 850, 175) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.38 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw140dp w680dp h140dp 200dpi nrml long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 850, 175) mAppBounds=Rect(0, 0 - 850, 175) mMaxBounds=Rect(0, 0 - 850, 175) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 850, 175), taskFragmentBounds=Rect(0, 0 - 850, 175)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw140dp w680dp h140dp 200dpi nrml long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 850, 175) mAppBounds=Rect(0, 0 - 850, 175) mMaxBounds=Rect(0, 0 - 850, 175) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff191c1e
+          backgroundColor=fff0f0f3 statusBarColor=ff000000 navigationBarColor=ff000000
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-1h21m49s360ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=1464]
+        state=STOPPED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=false noDisplay=false immersive=false launchMode=3
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=true
+        windows=[Window{58b6c66 u0 com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity}]
+        windowType=2
+        mOccludesParent=false
+        overrideOrientation=SCREEN_ORIENTATION_LANDSCAPE
+        requestedOrientation=SCREEN_ORIENTATION_LANDSCAPE
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        nowVisible=false lastVisibleTime=-8m25s984ms
+        connections={ConnectionRecord{16b1fd3 u0 CR com.oculus.vrshell/.privateipc.DestinationUIIPCService:@b6ce5c2 flags=0x1}, ConnectionRecord{7ce3992 u0 CR com.oculus.vrshell/.privateipc.AppStatusIPCService:@62f631d flags=0x1}, ConnectionRecord{b0729b6 u0 CR com.oculus.vrshell/.privateipc.multilayer.MultiLayerService:@21b2d51 flags=0x1}, ConnectionRecord{c3de62f u0 CR com.oculus.vrshell/.privateipc.ControlBarIPCService:@d279c0e flags=0x1}}
+        resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x5b3
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
+
+  * Task{c727db #5294 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 1840, 1000)
+    mCreatedByOrganizer=true
+    * Task{882a145 #5295 type=standard A=10101:com.oculus.panelapp.library U=0 rootTaskId=5294 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{a0fae24 u0 com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity t5295}
+      isSleeping=false
+      * Hist  #0: ActivityRecord{a0fae24 u0 com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity t5295}
+        packageName=com.oculus.panelapp.library processName=com.oculus.panelapp.library
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{cc39de3 4731:com.oculus.panelapp.library/u0a101}
+        Intent { flg=0x10010100 cmp=com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity }
+        rootOfTask=true task=Task{882a145 #5295 type=standard A=10101:com.oculus.panelapp.library}
+        taskAffinity=10101:com.oculus.panelapp.library
+        mActivityComponent=com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity
+        baseDir=/system_ext/priv-app/LibraryPanelApp/LibraryPanelApp.apk
+        dataDir=/data/user/0/com.oculus.panelapp.library
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f1001ee icon=0x0 theme=0x7f110033
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw800dp w1472dp h800dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 1000) mAppBounds=Rect(0, 0 - 1840, 1000) mMaxBounds=Rect(0, 0 - 1840, 1000) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.39 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw800dp w1472dp h800dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 1000) mAppBounds=Rect(0, 0 - 1840, 1000) mMaxBounds=Rect(0, 0 - 1840, 1000) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1840, 1000), taskFragmentBounds=Rect(0, 0 - 1840, 1000)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw800dp w1472dp h800dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 1000) mAppBounds=Rect(0, 0 - 1840, 1000) mMaxBounds=Rect(0, 0 - 1840, 1000) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff191c1e
+          backgroundColor=fff0f0f3 statusBarColor=ff000000 navigationBarColor=ff000000
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-1h21m49s216ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=5484]
+        state=STOPPED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=false noDisplay=false immersive=false launchMode=2
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=true
+        windows=[Window{6250e84 u0 com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity}]
+        windowType=2
+        mOccludesParent=false
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        nowVisible=false lastVisibleTime=-8m25s924ms
+        connections={ConnectionRecord{2bdbb16 u0 CR com.oculus.vrshell/.privateipc.AppStatusIPCService:@2f5a831 flags=0x1}}
+        resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x400007b3
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
+
+  * Task{e14807b #5266 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 1280, 800)
+    mCreatedByOrganizer=true
+    * Task{deeaa09 #5267 type=standard A=10105:com.oculus.store U=0 rootTaskId=5266 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{41108f8 u0 com.oculus.store/.StoreActivity t5267}
+      isSleeping=false
+      * Hist  #0: ActivityRecord{41108f8 u0 com.oculus.store/.StoreActivity t5267}
+        packageName=com.oculus.store processName=com.oculus.store
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{b6c0d98 5081:com.oculus.store/u0a105}
+        Intent { act=android.intent.action.MAIN flg=0x10010100 cmp=com.oculus.store/.StoreActivity (has extras) }
+        rootOfTask=true task=Task{deeaa09 #5267 type=standard A=10105:com.oculus.store}
+        taskAffinity=10105:com.oculus.store
+        mActivityComponent=com.oculus.store/.StoreActivity
+        baseDir=/data/app/~~MBO_F6xBBJjGyZrh8KdJfQ==/com.oculus.store-w-9skKBb6o2XP78gC7EfXw==/base.apk
+        dataDir=/data/user/0/com.oculus.store
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f10000e icon=0x7f0e0000 theme=0x7f1100c4
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw640dp w1024dp h640dp 200dpi lrg land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 800) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.23 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw640dp w1024dp h640dp 200dpi lrg land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 800) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1280, 800), taskFragmentBounds=Rect(0, 0 - 1280, 800)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw640dp w1024dp h640dp 200dpi lrg land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 800) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff191c1e
+          backgroundColor=ff303030 statusBarColor=ff000000 navigationBarColor=ff000000
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-2h22m47s213ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=1552]
+        state=STOPPED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=true noDisplay=false immersive=false launchMode=2
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=true
+        windows=[Window{ddfbe84 u0 com.oculus.store/com.oculus.store.StoreActivity}]
+        windowType=2
+        mOccludesParent=true
+        overrideOrientation=SCREEN_ORIENTATION_LANDSCAPE
+        requestedOrientation=SCREEN_ORIENTATION_LANDSCAPE
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        nowVisible=false lastVisibleTime=-8m27s524ms
+        connections={ConnectionRecord{f04fc97 u0 CR com.oculus.vrshell/.privateipc.ControlBarIPCService:@86ceb16 flags=0x1}, ConnectionRecord{f955280 u0 CR com.oculus.vrshell/.privateipc.ModalClosedIPCService:@39cb303 flags=0x1}}
+        resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x40001db3
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
+
+  * Task{589c984 #5270 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+    mBounds=Rect(0, 0 - 1600, 900)
+    mCreatedByOrganizer=true
+    * Task{830bb69 #5271 type=standard A=10130:su.happ.proxyutility U=0 rootTaskId=5270 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{9bf9f0 u0 su.happ.proxyutility/.feature.main.MainActivity t5271}
+      isSleeping=false
+      * Hist  #0: ActivityRecord{9bf9f0 u0 su.happ.proxyutility/.feature.main.MainActivity t5271}
+        packageName=su.happ.proxyutility processName=su.happ.proxyutility
+        launchedFromUid=10102 launchedFromPackage=com.oculus.vrshell launchedFromFeature=null userId=0
+        app=ProcessRecord{7bed4b7 3752:su.happ.proxyutility/u0a130}
+        Intent { act=android.intent.action.MAIN flg=0x10010100 cmp=su.happ.proxyutility/.feature.main.MainActivity (has extras) }
+        rootOfTask=true task=Task{830bb69 #5271 type=standard A=10130:su.happ.proxyutility}
+        taskAffinity=10130:su.happ.proxyutility
+        mActivityComponent=su.happ.proxyutility/.feature.main.MainActivity
+        baseDir=/data/app/~~7eVVm-heEwJguDyECQMK8w==/su.happ.proxyutility-tzEeGJFmooX_k6ZceEEgRA==/base.apk
+        dataDir=/data/user/0/su.happ.proxyutility
+        stateNotNeeded=false componentSpecified=false mActivityType=standard
+        compat={200dpi always-compat} labelRes=0x7f140030 icon=0x7f110000 theme=0x7f15000d
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw720dp w1280dp h720dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1600, 900) mAppBounds=Rect(0, 0 - 1600, 900) mMaxBounds=Rect(0, 0 - 1600, 900) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.25 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw720dp w1280dp h720dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1600, 900) mAppBounds=Rect(0, 0 - 1600, 900) mMaxBounds=Rect(0, 0 - 1600, 900) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.3 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1600, 900), taskFragmentBounds=Rect(0, 0 - 1600, 900)}
+        CurrentConfiguration={1.0 ?mcc0mnc [ru_RU] ldltr sw720dp w1280dp h720dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1600, 900) mAppBounds=Rect(0, 0 - 1600, 900) mMaxBounds=Rect(0, 0 - 1600, 900) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.4 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ffba86fc
+          backgroundColor=ff121212 statusBarColor=0 navigationBarColor=0
+         backgroundColorFloating=ff424242
+        launchFailed=false launchCount=0 lastLaunchTime=-2h21m18s161ms
+        telemetryLaunchId=bf3c3894-5c11-4094-b4a8-837c66af51a8
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=6580]
+        state=STOPPED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=true noDisplay=false immersive=false launchMode=2
+        frozenBeforeDestroy=false forceNewConfig=false
+        mActivityType=standard
+        mImeInsetsFrozenUntilStartInput=true
+        windows=[Window{20b496a u0 su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity}]
+        windowType=2
+        mOccludesParent=true
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+        nowVisible=false lastVisibleTime=-8m27s453ms
+        resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+        mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x3
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        areBoundsLetterboxed=false
+        mCameraCompatControlState=hidden
+        mCameraCompatControlEnabled=false
+
+  Resumed activities in task display areas (from top to bottom):
+    Resumed: ActivityRecord{62e962c u0 com.playgilla.gilla/com.modmenu.ModActivity t5313}
+
+Display #19 (activities from top to bottom):
+
+Display #2 (activities from top to bottom):
+
+Display #5 (activities from top to bottom):
+
+Display #6 (activities from top to bottom):
+
+Display #7 (activities from top to bottom):
+
+Display #8 (activities from top to bottom):
+
+Display #18 (activities from top to bottom):
+
+  ResumedActivity: ActivityRecord{62e962c u0 com.playgilla.gilla/com.modmenu.ModActivity t5313}
+
+ActivityTaskSupervisor state:
+  topDisplayFocusedRootTask=Task{24e30b #5312 type=standard}
+  Display: mDisplayId=0
+    init=3664x1920 200dpi mMinSizeOfResizeableTaskDp=1 cur=3664x1920 app=3664x1920 rng=1920x1920-3664x3664
+    deferred=false mLayoutNeeded=true mTouchExcludeRegion=SkRegion((0,0,3664,1920))
+
+  mLastOrientationSource=DefaultTaskDisplayArea@53922949
+  deepestLastOrientationSource=DefaultTaskDisplayArea@53922949
+  overrideConfig={1.0 ?mcc0mnc [ru_RU] ldltr sw1536dp w2931dp h1536dp 200dpi xlrg long land night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 3664, 1920) mAppBounds=Rect(0, 0 - 3664, 1920) mMaxBounds=Rect(0, 0 - 3664, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.12 fontWeightAdjustment=0}
+  mLayoutSeq=714
+  mCurrentFocus=Window{c3f8566 u0 com.playgilla.gilla/com.modmenu.ModActivity}
+  mFocusedApp=ActivityRecord{62e962c u0 com.playgilla.gilla/com.modmenu.ModActivity t5313}
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  displayId=0
+  mWallpaperTarget=null
+  mLastWallpaperX=-1.0 mLastWallpaperY=-1.0
+
+  Display areas in top down Z order:
+    * Leaf:35:36
+    * VolumetricBootProgress:34:34 (organized)
+      * Leaf:34:34
+    * Leaf:28:33
+    * VolumetricSystemDialog:27:27 (organized)
+      * Leaf:27:27
+    * Leaf:20:26
+    * VolumetricKeyguard:19:19 (organized)
+      * Leaf:19:19
+    * Leaf:15:18
+    * ImePlaceholder:13:14 (organized)
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 1250, 625) mAppBounds=null mMaxBounds=Rect(0, 0 - 1250, 625) mDisplayRotation=undefined mWindowingMode=multi-window mDisplayWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      * ImeContainer
+    * VolumetricSystemDialog:9:12 (organized)
+      * Leaf:9:12
+    * Leaf:8:8
+    * VolumetricToast:7:7 (organized)
+      * Leaf:7:7
+    * VolumetricSystemDialog:6:6 (organized)
+      * Leaf:6:6
+    * Leaf:4:5
+    * VolumetricKeyguard:3:3 (organized)
+      * Leaf:3:3
+    * DefaultTaskDisplayArea
+    * Leaf:0:1
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      mPreferredTopFocusableRootTask=Task{24e30b #5312 type=standard}
+      mLastFocusedRootTask=Task{24e30b #5312 type=standard}
+      Application tokens in top down Z order:
+      * Task{24e30b #5312 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=false sz=1}
+        bounds=[0,0][3664,1920]
+        * Task{59f88f5 #5313 type=standard A=10197:com.playgilla.gilla U=0 rootTaskId=5312 visible=true visibleRequested=true mode=multi-window translucent=false sz=1}
+          bounds=[0,0][3664,1920]
+          * ActivityRecord{62e962c u0 com.playgilla.gilla/com.modmenu.ModActivity t5313}
+      * Task{d9cac01 #1 type=home U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+        bounds=[0,0][3664,1920]
+        * Task{c9b6097 #5253 type=home A=10102:com.oculus.vrshell:1047810524 U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+          bounds=[0,0][3664,1920]
+          * ActivityRecord{68e5f16 u0 com.oculus.vrshell/.HomeActivity t5253}
+      * Task{b134673 #5268 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+        bounds=[0,0][320,160]
+        * Task{9c3fe48 #5269 type=standard A=10102:com.oculus.panelapp.controlbar.ControlBarActivity U=0 rootTaskId=5268 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+          bounds=[0,0][320,160]
+          * ActivityRecord{cb40c3a u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t5269}
+      * Task{63bd32d #5264 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+        bounds=[0,0][1280,800]
+        * Task{57727d #5265 type=standard A=10102:com.oculus.panelapp.desktopmanager.DesktopManagerActivity U=0 rootTaskId=5264 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+          bounds=[0,0][1280,800]
+          * ActivityRecord{da0e341 u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity t5265}
+      * Task{2bef52 #5260 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+        bounds=[0,0][450,100]
+        * Task{ee95fc8 #5261 type=standard A=10102:com.oculus.vrshell:693258208 U=0 rootTaskId=5260 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+          bounds=[0,0][450,100]
+          * ActivityRecord{279cdf3 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t5261}
+      * Task{b26d784 #5256 type=standard U=0 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+        bounds=[0,0][1,1]
+        * Task{79ed811 #5257 type=standard A=10094:com.oculus.systemux:991404322 U=0 rootTaskId=5256 visible=true visibleRequested=true mode=multi-window translucent=true sz=1}
+          bounds=[0,0][1,1]
+          * ActivityRecord{8c4a49b u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t5257}
+      * Task{ad5ed38 #5296 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+        bounds=[0,0][1840,1000]
+        * Task{b8df567 #5297 type=standard A=10101:com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity U=0 rootTaskId=5296 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+          bounds=[0,0][1840,1000]
+          * ActivityRecord{52e0526 u0 com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity t5297}
+      * Task{6b97818 #5292 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+        bounds=[0,0][850,175]
+        * Task{bd9fdc4 #5293 type=standard A=10101:com.oculus.panelapp.library:1048820175 U=0 rootTaskId=5292 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+          bounds=[0,0][850,175]
+          * ActivityRecord{fb0d7 u0 com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity t5293}
+      * Task{c727db #5294 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+        bounds=[0,0][1840,1000]
+        * Task{882a145 #5295 type=standard A=10101:com.oculus.panelapp.library U=0 rootTaskId=5294 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+          bounds=[0,0][1840,1000]
+          * ActivityRecord{a0fae24 u0 com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity t5295}
+      * Task{e14807b #5266 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+        bounds=[0,0][1280,800]
+        * Task{deeaa09 #5267 type=standard A=10105:com.oculus.store U=0 rootTaskId=5266 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+          bounds=[0,0][1280,800]
+          * ActivityRecord{41108f8 u0 com.oculus.store/.StoreActivity t5267}
+      * Task{589c984 #5270 type=standard U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+        bounds=[0,0][1600,900]
+        * Task{830bb69 #5271 type=standard A=10130:su.happ.proxyutility U=0 rootTaskId=5270 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+          bounds=[0,0][1600,900]
+          * ActivityRecord{9bf9f0 u0 su.happ.proxyutility/.feature.main.MainActivity t5271}
+
+  no ScreenRotationAnimation 
+
+  rootHomeTask=Task=1
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=3664 h=1920 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=true mWindowManagerDrawComplete=true
+    mHdmiPlugged=false
+    mLastBehavior=SHOW_TRANSIENT_BARS_BY_SWIPE
+    mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+    mFocusedWindow=Window{c3f8566 u0 com.playgilla.gilla/com.modmenu.ModActivity}
+    mTopFullscreenOpaqueWindowState=Window{2fc4eec u0 com.playgilla.gilla/com.modmenu.ModActivity}
+    mLastStatusBarAppearanceRegions=
+    mLastLetterboxDetails=
+    mTopIsFullscreen=true
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][3664,1920], configFrame=[0,0][3664,1920]}
+      ROTATION_90={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1920,3664], configFrame=[0,0][1920,3664]}
+      ROTATION_180={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][3664,1920], configFrame=[0,0][3664,1920]}
+      ROTATION_270={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1920,3664], configFrame=[0,0][1920,3664]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=0
+      mSwipeStartThreshold=Rect(30, 30 - 30, 30)
+      mSwipeDistanceThreshold=30
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_0 mSeascapeRotation=ROTATION_180
+    mPortraitRotation=ROTATION_270 mUpsideDownRotation=ROTATION_90
+    mSupportAutoRotation=false
+    WindowOrientationListener
+      mEnabled=false
+      mCurrentRotation=ROTATION_0
+      mSensorType=null
+      mSensor=null
+      mRate=2
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
+    mDemoHdmiRotation=ROTATION_0 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 3664, 1920)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=null rotation=0}
+      mDisplayShape=DisplayShape{ spec=-455560939 displayWidth=3664 displayHeight=1920 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+    Control map:
+      com.android.server.wm.DisplayContent$RemoteInsetsControlTarget@a55006b:
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0}}
+    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=6f9536a InputMethod)/@0x96110f8 - animation-leash of insets_animation)/@0x524714 mInitiallyVisible=false mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
+        mIsLeashReadyForDispatching=true
+        mWindowContainer=Window{6f9536a u0 InputMethod}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=6f9536a InputMethod)/@0x96110f8 - animation-leash of insets_animation)/@0x524714
+        mControlTarget=com.android.server.wm.DisplayContent$RemoteInsetsControlTarget@a55006b
+        mImeShowing=false
+
+  Display: mDisplayId=19
+    init=400x313 200dpi mMinSizeOfResizeableTaskDp=1 cur=400x313 app=400x313 rng=313x313-400x400
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion()
+
+  overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw250dp w320dp h250dp 200dpi smll land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 400, 313) mAppBounds=Rect(0, 0 - 400, 313) mMaxBounds=Rect(0, 0 - 400, 313) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+  mLayoutSeq=4
+  mCurrentFocus=null
+  mFocusedApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  displayId=19
+  mWallpaperTarget=null
+  mLastWallpaperX=-1.0 mLastWallpaperY=-1.0
+
+  Display areas in top down Z order:
+    * Leaf:15:36
+    * ImeContainer
+    * Leaf:3:12
+    * DefaultTaskDisplayArea
+    * Leaf:0:1
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      Application tokens in top down Z order:
+
+  no ScreenRotationAnimation 
+
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=400 h=313 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=false mWindowManagerDrawComplete=false
+    mHdmiPlugged=false
+    mLastBehavior=SHOW_TRANSIENT_BARS_BY_SWIPE
+    mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+    mLastStatusBarAppearanceRegions=
+    mLastLetterboxDetails=
+    mTopIsFullscreen=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][400,313], configFrame=[0,0][400,313]}
+      ROTATION_90={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][313,400], configFrame=[0,0][313,400]}
+      ROTATION_180={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][400,313], configFrame=[0,0][400,313]}
+      ROTATION_270={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][313,400], configFrame=[0,0][313,400]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=0
+      mSwipeStartThreshold=Rect(30, 30 - 30, 30)
+      mSwipeDistanceThreshold=30
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_0 mSeascapeRotation=ROTATION_180
+    mPortraitRotation=ROTATION_270 mUpsideDownRotation=ROTATION_90
+    mSupportAutoRotation=false
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
+    mDemoHdmiRotation=ROTATION_0 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 400, 313)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=null rotation=0}
+      mDisplayShape=DisplayShape{ spec=-136184901 displayWidth=400 displayHeight=313 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+    Control map:
+      none    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mIsLeashReadyForDispatching=false
+        mPendingControlTarget=com.android.server.wm.DisplayContent$RemoteInsetsControlTarget@a55006b
+        mImeShowing=false
+
+  Display: mDisplayId=2
+    init=1x1 200dpi mMinSizeOfResizeableTaskDp=1 cur=1x1 app=1x1 rng=1x1-1x1
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion()
+
+  overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw1dp w1dp h1dp 200dpi smll port ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1, 1) mAppBounds=Rect(0, 0 - 1, 1) mMaxBounds=Rect(0, 0 - 1, 1) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+  mLayoutSeq=4
+  mCurrentFocus=null
+  mFocusedApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  displayId=2
+  mWallpaperTarget=null
+  mLastWallpaperX=-1.0 mLastWallpaperY=-1.0
+
+  Display areas in top down Z order:
+    * Leaf:15:36
+    * ImeContainer
+    * Leaf:3:12
+    * DefaultTaskDisplayArea
+    * Leaf:0:1
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      Application tokens in top down Z order:
+
+  no ScreenRotationAnimation 
+
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=1 h=1 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=false mWindowManagerDrawComplete=false
+    mHdmiPlugged=false
+    mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+    mTopIsFullscreen=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1,1], configFrame=[0,0][1,1]}
+      ROTATION_90={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1,1], configFrame=[0,0][1,1]}
+      ROTATION_180={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1,1], configFrame=[0,0][1,1]}
+      ROTATION_270={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1,1], configFrame=[0,0][1,1]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=0
+      mSwipeStartThreshold=Rect(30, 30 - 30, 30)
+      mSwipeDistanceThreshold=30
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
+    mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
+    mSupportAutoRotation=false
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
+    mDemoHdmiRotation=ROTATION_90 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 1, 1)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=null rotation=0}
+      mDisplayShape=DisplayShape{ spec=-1569981477 displayWidth=1 displayHeight=1 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+    Control map:
+      none    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mIsLeashReadyForDispatching=false
+        mImeShowing=false
+
+  Display: mDisplayId=5
+    init=1x1 200dpi mMinSizeOfResizeableTaskDp=1 cur=1x1 app=1x1 rng=1x1-1x1
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion()
+
+  overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw1dp w1dp h1dp 200dpi smll port ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1, 1) mAppBounds=Rect(0, 0 - 1, 1) mMaxBounds=Rect(0, 0 - 1, 1) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+  mLayoutSeq=1
+  mCurrentFocus=null
+  mFocusedApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  displayId=5
+  mWallpaperTarget=null
+  mLastWallpaperX=-1.0 mLastWallpaperY=-1.0
+
+  Display areas in top down Z order:
+    * Leaf:15:36
+    * ImeContainer
+    * Leaf:3:12
+    * DefaultTaskDisplayArea
+    * Leaf:0:1
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      Application tokens in top down Z order:
+
+  no ScreenRotationAnimation 
+
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=1 h=1 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=false mWindowManagerDrawComplete=false
+    mHdmiPlugged=false
+    mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+    mTopIsFullscreen=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1,1], configFrame=[0,0][1,1]}
+      ROTATION_90={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1,1], configFrame=[0,0][1,1]}
+      ROTATION_180={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1,1], configFrame=[0,0][1,1]}
+      ROTATION_270={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1,1], configFrame=[0,0][1,1]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=0
+      mSwipeStartThreshold=Rect(30, 30 - 30, 30)
+      mSwipeDistanceThreshold=30
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
+    mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
+    mSupportAutoRotation=false
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
+    mDemoHdmiRotation=ROTATION_90 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 1, 1)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=null rotation=0}
+      mDisplayShape=DisplayShape{ spec=-1569981477 displayWidth=1 displayHeight=1 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+    Control map:
+      none    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mIsLeashReadyForDispatching=false
+        mImeShowing=false
+
+  Display: mDisplayId=6
+    init=450x100 200dpi mMinSizeOfResizeableTaskDp=1 cur=450x100 app=450x100 rng=100x100-450x450
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion()
+
+  overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw80dp w360dp h80dp 200dpi smll land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 450, 100) mAppBounds=Rect(0, 0 - 450, 100) mMaxBounds=Rect(0, 0 - 450, 100) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+  mLayoutSeq=6
+  mCurrentFocus=null
+  mFocusedApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  displayId=6
+  mWallpaperTarget=null
+  mLastWallpaperX=-1.0 mLastWallpaperY=-1.0
+
+  Display areas in top down Z order:
+    * Leaf:15:36
+    * ImeContainer
+    * Leaf:3:12
+    * DefaultTaskDisplayArea
+    * Leaf:0:1
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      Application tokens in top down Z order:
+
+  no ScreenRotationAnimation 
+
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=450 h=100 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=false mWindowManagerDrawComplete=false
+    mHdmiPlugged=false
+    mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+    mTopIsFullscreen=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][450,100], configFrame=[0,0][450,100]}
+      ROTATION_90={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][100,450], configFrame=[0,0][100,450]}
+      ROTATION_180={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][450,100], configFrame=[0,0][450,100]}
+      ROTATION_270={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][100,450], configFrame=[0,0][100,450]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=0
+      mSwipeStartThreshold=Rect(30, 30 - 30, 30)
+      mSwipeDistanceThreshold=30
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_0 mSeascapeRotation=ROTATION_180
+    mPortraitRotation=ROTATION_270 mUpsideDownRotation=ROTATION_90
+    mSupportAutoRotation=false
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
+    mDemoHdmiRotation=ROTATION_0 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 450, 100)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=null rotation=0}
+      mDisplayShape=DisplayShape{ spec=-662260581 displayWidth=450 displayHeight=100 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+    Control map:
+      none    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mIsLeashReadyForDispatching=false
+        mImeShowing=false
+
+  Display: mDisplayId=7
+    init=1280x800 200dpi mMinSizeOfResizeableTaskDp=1 cur=1280x800 app=1280x800 rng=800x800-1280x1280
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion()
+
+  overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw640dp w1024dp h640dp 200dpi lrg land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 800) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+  mLayoutSeq=1
+  mCurrentFocus=null
+  mFocusedApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  displayId=7
+  mWallpaperTarget=null
+  mLastWallpaperX=-1.0 mLastWallpaperY=-1.0
+
+  Display areas in top down Z order:
+    * Leaf:15:36
+    * ImeContainer
+    * Leaf:3:12
+    * DefaultTaskDisplayArea
+    * Leaf:0:1
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      Application tokens in top down Z order:
+
+  no ScreenRotationAnimation 
+
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=1280 h=800 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=false mWindowManagerDrawComplete=false
+    mHdmiPlugged=false
+    mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+    mTopIsFullscreen=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1280,800], configFrame=[0,0][1280,800]}
+      ROTATION_90={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][800,1280], configFrame=[0,0][800,1280]}
+      ROTATION_180={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][1280,800], configFrame=[0,0][1280,800]}
+      ROTATION_270={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][800,1280], configFrame=[0,0][800,1280]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=0
+      mSwipeStartThreshold=Rect(30, 30 - 30, 30)
+      mSwipeDistanceThreshold=30
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_0 mSeascapeRotation=ROTATION_180
+    mPortraitRotation=ROTATION_270 mUpsideDownRotation=ROTATION_90
+    mSupportAutoRotation=false
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
+    mDemoHdmiRotation=ROTATION_0 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 1280, 800)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=null rotation=0}
+      mDisplayShape=DisplayShape{ spec=-2078287415 displayWidth=1280 displayHeight=800 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+    Control map:
+      none    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mIsLeashReadyForDispatching=false
+        mImeShowing=false
+
+  Display: mDisplayId=8
+    init=320x160 200dpi mMinSizeOfResizeableTaskDp=1 cur=320x160 app=320x160 rng=160x160-320x320
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion()
+
+  overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw128dp w256dp h128dp 200dpi smll land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 160) mAppBounds=Rect(0, 0 - 320, 160) mMaxBounds=Rect(0, 0 - 320, 160) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+  mLayoutSeq=9
+  mCurrentFocus=null
+  mFocusedApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  displayId=8
+  mWallpaperTarget=null
+  mLastWallpaperX=-1.0 mLastWallpaperY=-1.0
+
+  Display areas in top down Z order:
+    * Leaf:15:36
+    * ImeContainer
+    * Leaf:3:12
+    * DefaultTaskDisplayArea
+    * Leaf:0:1
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      Application tokens in top down Z order:
+
+  no ScreenRotationAnimation 
+
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=320 h=160 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=false mWindowManagerDrawComplete=false
+    mHdmiPlugged=false
+    mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+    mTopIsFullscreen=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][320,160], configFrame=[0,0][320,160]}
+      ROTATION_90={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][160,320], configFrame=[0,0][160,320]}
+      ROTATION_180={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][320,160], configFrame=[0,0][320,160]}
+      ROTATION_270={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][160,320], configFrame=[0,0][160,320]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=0
+      mSwipeStartThreshold=Rect(30, 30 - 30, 30)
+      mSwipeDistanceThreshold=30
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_0 mSeascapeRotation=ROTATION_180
+    mPortraitRotation=ROTATION_270 mUpsideDownRotation=ROTATION_90
+    mSupportAutoRotation=false
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
+    mDemoHdmiRotation=ROTATION_0 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 320, 160)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=null rotation=0}
+      mDisplayShape=DisplayShape{ spec=-1996572261 displayWidth=320 displayHeight=160 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+    Control map:
+      none    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mIsLeashReadyForDispatching=false
+        mImeShowing=false
+
+  Display: mDisplayId=18
+    init=900x75 200dpi mMinSizeOfResizeableTaskDp=1 cur=900x75 app=900x75 rng=75x75-900x900
+    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion()
+
+  overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw60dp w720dp h60dp 200dpi nrml long land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 900, 75) mAppBounds=Rect(0, 0 - 900, 75) mMaxBounds=Rect(0, 0 - 900, 75) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+  mLayoutSeq=4
+  mCurrentFocus=null
+  mFocusedApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  displayId=18
+  mWallpaperTarget=null
+  mLastWallpaperX=-1.0 mLastWallpaperY=-1.0
+
+  Display areas in top down Z order:
+    * Leaf:15:36
+    * ImeContainer
+    * Leaf:3:12
+    * DefaultTaskDisplayArea
+    * Leaf:0:1
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      Application tokens in top down Z order:
+
+  no ScreenRotationAnimation 
+
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=900 h=75 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=false mWindowManagerDrawComplete=false
+    mHdmiPlugged=false
+    mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+    mTopIsFullscreen=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mRemoteInsetsControllerControlsSystemBars=false
+    mDecorInsetsInfo:
+      ROTATION_0={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][900,75], configFrame=[0,0][900,75]}
+      ROTATION_90={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][75,900], configFrame=[0,0][75,900]}
+      ROTATION_180={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][900,75], configFrame=[0,0][900,75]}
+      ROTATION_270={nonDecorInsets=[0,0][0,0], configInsets=[0,0][0,0], nonDecorFrame=[0,0][75,900], configFrame=[0,0][75,900]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=0
+      mSwipeStartThreshold=Rect(30, 30 - 30, 30)
+      mSwipeDistanceThreshold=30
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_0 mSeascapeRotation=ROTATION_180
+    mPortraitRotation=ROTATION_270 mUpsideDownRotation=ROTATION_90
+    mSupportAutoRotation=false
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
+    mDemoHdmiRotation=ROTATION_0 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 900, 75)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=null rotation=0}
+      mDisplayShape=DisplayShape{ spec=-1749684025 displayWidth=900 displayHeight=75 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+    Control map:
+      none    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mIsLeashReadyForDispatching=false
+        mImeShowing=false
+
+  KeyguardController:
+    mKeyguardShowing=false
+    mAodShowing=false
+    mKeyguardGoingAway=false
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=0
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=2
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=5
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=6
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=7
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=8
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=18
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=19
+    mDismissalRequested=false
+
+  LockTaskController:
+    mLockTaskModeState=NONE
+    mLockTaskModeTasks=
+    mLockTaskPackages (userId:packages)=
+
+  mCurTaskIdForUser={0=5313}
+  mUserRootTaskInFront={}
+  mVisibilityTransactionDepth=0
+  isHomeRecentsComponent=false
+  mNoHistoryActivities=[]
+
+  TaskOrganizerController:
+      android.window.TaskOrganizer$1@d140120 uid=1000:
+        (multi-window) Task{d9cac01 #1 type=home}
+        (fullscreen) Task{c9b6097 #5253 type=home A=10102:com.oculus.vrshell:1047810524}
+        (multi-window) Task{b26d784 #5256 type=standard}
+        (multi-window) Task{79ed811 #5257 type=standard A=10094:com.oculus.systemux:991404322}
+        (multi-window) Task{2bef52 #5260 type=standard}
+        (multi-window) Task{ee95fc8 #5261 type=standard A=10102:com.oculus.vrshell:693258208}
+        (multi-window) Task{63bd32d #5264 type=standard}
+        (multi-window) Task{57727d #5265 type=standard A=10102:com.oculus.panelapp.desktopmanager.DesktopManagerActivity}
+        (multi-window) Task{e14807b #5266 type=standard}
+        (multi-window) Task{deeaa09 #5267 type=standard A=10105:com.oculus.store}
+        (multi-window) Task{b134673 #5268 type=standard}
+        (multi-window) Task{9c3fe48 #5269 type=standard A=10102:com.oculus.panelapp.controlbar.ControlBarActivity}
+        (multi-window) Task{589c984 #5270 type=standard}
+        (multi-window) Task{830bb69 #5271 type=standard A=10130:su.happ.proxyutility}
+        (multi-window) Task{6b97818 #5292 type=standard}
+        (multi-window) Task{bd9fdc4 #5293 type=standard A=10101:com.oculus.panelapp.library:1048820175}
+        (multi-window) Task{c727db #5294 type=standard}
+        (multi-window) Task{882a145 #5295 type=standard A=10101:com.oculus.panelapp.library}
+        (multi-window) Task{ad5ed38 #5296 type=standard}
+        (multi-window) Task{b8df567 #5297 type=standard A=10101:com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity}
+        (multi-window) Task{24e30b #5312 type=standard}
+        (multi-window) Task{59f88f5 #5313 type=standard A=10197:com.playgilla.gilla}
+
+  VisibleActivityProcess:[ ProcessRecord{fb8a4fb 9891:com.playgilla.gilla/u0a197} ProcessRecord{8506953 5894:com.oculus.vrshell:shellui/u0a102} ProcessRecord{61d8065 3175:com.oculus.vrshell/u0a102} ProcessRecord{b7d533f 5018:com.oculus.systemux:SystemUX/u0a94}]
+  NumNonAppVisibleWindowUidMap:[]
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v15 done - olliE needs two answers: did unmodded gilla ever load here, and is a clean original apk on the PC ==== 
+==== v15 done - olliE needs two answers: did unmodded gilla ever load here, and is a clean original apk on the PC ====
