@@ -1,0 +1,178 @@
+{
+  "comment": "ОБЕЗЛИЧЕННЫЙ ДАМП СТРУКТУРЫ: только методы, пути, статусы и ФОРМЫ JSON (ключи+типы). Значений, токенов и текстов переписки НЕТ.",
+  "source": "CI-зонд, анонимная сессия (без входа). Под логином формы ответов /messenger/* будут богаче — их присылает бот в data/debug/page-*-net.json",
+  "host": "https://api.masked.love",
+  "final_url": "https://masked.love/splash/onboarding",
+  "storage_keys_names_only": [
+    "_ym_synced",
+    "_ym_retryReqs",
+    "_ym108265997:0_reqNum",
+    "flutter.location_name",
+    "_ym_jn",
+    "flutter.device_id",
+    "flutter.add_modern",
+    "flutter.ugc_accepted",
+    "_ym_uid",
+    "_ym108265997_lsid",
+    "flutter.launch_count",
+    "flutter.api_domain_v6",
+    "flutter.show_promo_code",
+    "flutter.location"
+  ],
+  "api_requests": [
+    {
+      "method": "GET",
+      "url": "https://masked.love/version.json?cachebuster=?",
+      "status": 200,
+      "response_shape": {
+        "app_name": "str",
+        "version": "str",
+        "build_number": "str",
+        "package_name": "str"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://api.masked.love/settings",
+      "status": 200,
+      "response_shape": {
+        "thereIsProblemNotification": {
+          "enable": "bool",
+          "blocking": "bool",
+          "reason": "str"
+        },
+        "onboardingAvailability": "bool",
+        "isOnboardingAvailable": "bool",
+        "userCountry": "str",
+        "adBanner": "str",
+        "isPromoCodeAvailable": "bool"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://api.masked.love/ad-search-preferences",
+      "status": 200,
+      "response_shape": {
+        "minAge": "num",
+        "maxAge": "num",
+        "location": {
+          "country": "num",
+          "region": "num",
+          "city": "num",
+          "metro": "num",
+          "location": "str",
+          "countryName": "str",
+          "regionName": "str",
+          "cityName": "str",
+          "metroName": "str"
+        },
+        "seekerGender": "num",
+        "targetGender": "num",
+        "isCouple": "bool",
+        "whoIsSeeker": "num",
+        "whoLookingFor": "num",
+        "tags": [
+          {
+            "id": "…",
+            "value": "…",
+            "title": "…"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://api.masked.love/ad/settings",
+      "status": 200,
+      "response_shape": {
+        "groupedTagList": {
+          "groups": [
+            "…"
+          ]
+        },
+        "seekerGenderOptions": [
+          {
+            "value": "…",
+            "title": "…",
+            "homoTitle": "…"
+          }
+        ],
+        "targetGenderOptions": [
+          {
+            "value": "…",
+            "title": "…",
+            "homoTitle": "…"
+          }
+        ],
+        "seekerCoupleOptions": {
+          "value": "num",
+          "title": "str",
+          "homoTitle": "null"
+        },
+        "isHomoAvailable": "bool",
+        "isPhotoAvailable": "bool"
+      }
+    }
+  ],
+  "messenger_endpoints_from_app_code": {
+    "list_chats": {
+      "method": "GET",
+      "url": "https://api.masked.love/messenger/chats"
+    },
+    "history": {
+      "method": "GET",
+      "url": "https://api.masked.love/messenger/chat/{id}/history"
+    },
+    "new_messages": {
+      "method": "GET",
+      "url": "https://api.masked.love/messenger/chat/{id}/new"
+    },
+    "send_text": {
+      "method": "POST",
+      "url": "https://api.masked.love/messenger/chat/{id}/message",
+      "note": "форму тела подсматривать в живом трафике, не угадывать"
+    },
+    "mark_read": {
+      "method": "POST",
+      "url": "https://api.masked.love/messenger/chat/{id}/read"
+    },
+    "block": {
+      "method": "POST",
+      "url": "https://api.masked.love/messenger/chat/{id}/block"
+    }
+  },
+  "how_user_dump_looks (page-*-net.json)": {
+    "learned": {
+      "list": {
+        "method": "GET",
+        "path": "/messenger/chats"
+      },
+      "messages": {
+        "method": "GET",
+        "path": "/messenger/chat/{id}/history"
+      },
+      "send": {
+        "method": "POST",
+        "path": "/messenger/chat/{id}/message"
+      }
+    },
+    "requests": [
+      {
+        "m": "GET",
+        "path": "/messenger/chats",
+        "st": 200,
+        "shape": {
+          "chats": [
+            {
+              "id": "num",
+              "last_message": {
+                "text": "str"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "note": "это ПРИМЕР ФОРМАТА: shape = только ключи и типы значений"
+  }
+}
