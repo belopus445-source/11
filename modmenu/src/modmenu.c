@@ -659,6 +659,13 @@ static void *wire_fn(int wire) {
     if (!g.il2cpp_base) return 0;
     unsigned long *slot = (unsigned long *)(g.il2cpp_base + WIRE_ARRAY_VA
                                            + (unsigned long)t->idx * 8);
+    /* the method-pointer table page is not guaranteed readable: v37 died
+       SEGV_ACCERR on *slot at base+0x65f3430 the first time base != 0.
+       Probe the page first - fail closed to UNRESOLVED. */
+    if (!probe_ok(slot, 8)) {
+        LOGE("wire %s: slot %p not readable - UNRESOLVED", t->name, (void *)slot);
+        return 0;
+    }
     unsigned long v = *slot;
     if (v >= g.il2cpp_base + 0x29d8670UL && v < g.il2cpp_base + 0x64ab7f8UL) {
         wire_resolved[wire] = v;
@@ -678,6 +685,10 @@ static void call_void(int wire) {
         LOGE("call %s: kind mismatch", t->name);
         return;
     }
+    if (!probe_ok(fn, 4)) {
+        LOGE("call %s: target %p not in a live mapping", t->name, fn);
+        return;
+    }
     LOGI("call %s @ %p", t->name, fn);
     ((void (*)(void))fn)();
 }
@@ -691,6 +702,10 @@ static void call_f32(int wire, float v) {
     }
     if (t->kind != WIRE_F32) {
         LOGE("call %s: kind mismatch", t->name);
+        return;
+    }
+    if (!probe_ok(fn, 4)) {
+        LOGE("call %s: target %p not in a live mapping", t->name, fn);
         return;
     }
     LOGI("call %s(%.2f) @ %p", t->name, v, fn);
