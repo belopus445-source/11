@@ -1,12 +1,12 @@
-#VER 21
+#VER 22
 adb shell pm path com.playgilla.gilla
 adb shell am force-stop com.playgilla.gilla
 adb shell sleep 2
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 35
+adb shell sleep 30
 adb shell pidof com.playgilla.gilla
-adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/
 for /f %%p in ('adb shell pidof com.playgilla.gilla') do set GPID=%%p
-adb logcat -d -b all --pid=%GPID% -t 500
-echo ==== v21 done - olliE now sees the exact entitlement gate ====
+adb shell find /sdcard/Android/data/com.playgilla.gilla -name modmenu*
+adb logcat -d -b all --pid=%GPID% -t 1500
+echo ==== v22 done - full boot session in olliE hands ====
