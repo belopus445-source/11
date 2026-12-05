@@ -1,11 +1,13 @@
-#VER 18
-adb shell pm path com.playgilla.gilla
+#VER 19
+adb shell cmd package resolve-activity -c android.intent.category.LAUNCHER com.playgilla.gilla
 adb shell am force-stop com.playgilla.gilla
 adb shell sleep 2
-adb shell logcat -c
-adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 18
+adb shell am start -n com.playgilla.gilla/com.playgilla.gilla.GillaGameActivity
+adb shell sleep 12
 adb shell pidof com.playgilla.gilla
-adb logcat -d -b crash -t 120
-adb logcat -d -t 400
-echo ==== v18 done - olliE reads the crash and ships the next fix ====
+echo ==== phase 2: now TAP THE GILLA ICON IN THE HEADSET and leave the dialog on screen ====
+adb shell sleep 25
+adb shell dumpsys window windows
+adb shell dumpsys activity top
+adb shell pm list packages
+echo ==== v19 done - did the dialog appear on autostart too, and on icon tap? ====
