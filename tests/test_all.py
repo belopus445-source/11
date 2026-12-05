@@ -1068,6 +1068,17 @@ class TestNetprobe(unittest.TestCase):
         self.assertIn("{id}", browser._learned["messages"]["url"])
         self.assertIsNone(browser._learned["send"])  # send never seeded
 
+    def test_harvest_auth_from_storage(self):
+        browser, _page = self._direct_browser()
+        browser._api_headers = {}
+        browser._harvest_auth()
+        self.assertEqual(browser._api_headers.get("Authorization"),
+                         "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.sig")
+        self.assertIn("flutter.device_id",
+                      browser._storage_keys["localStorage"])
+        snap = browser.schema_snapshot()
+        self.assertNotIn("eyJhbGciOiJIUzI1NiJ9", json.dumps(snap))  # never leaks
+
     def test_schema_snapshot_is_redacted(self):
         browser, _page = self._direct_browser()
         snap = browser.schema_snapshot()
@@ -1118,6 +1129,10 @@ class _FakeApiPage:
         self.mouse = _Mouse()
 
     def evaluate(self, script, arg=None):
+        if "localStorage" in script:
+            return {"ls": {"flutter.access_token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.sig"},
+                    "ss": {}, "lsKeys": ["flutter.access_token",
+                                         "flutter.device_id"], "ssKeys": []}
         if "__mlNet" in script:
             return []
         if "innerWidth" in script:

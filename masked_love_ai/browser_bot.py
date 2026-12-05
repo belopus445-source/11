@@ -371,6 +371,8 @@ class MaskedLoveBrowser:
         # on our direct requests (the page session alone may not auth
         # the api.* subdomain).
         self._api_headers: dict = {}
+        # Storage key NAMES seen in the page (values never recorded).
+        self._storage_keys: dict = {"localStorage": [], "sessionStorage": []}
         self._tpl_fails = {"list": 0, "messages": 0, "send": 0}
         self._net_seen = 0
         self._net_log: list[dict] = []
@@ -618,11 +620,60 @@ class MaskedLoveBrowser:
             self._scroll_list(-3000)
             self._wait(300)
 
+    def _harvest_auth(self) -> None:
+        """Find the app's auth token in page storage (Flutter Web keeps
+        shared_preferences in localStorage under 'flutter.*' keys).
+        The VALUE never leaves memory: it only becomes the replayed
+        Authorization header; dumps expose key NAMES only."""
+        if self._page is None:
+            return
+        try:
+            data = self._page.evaluate(
+                """() => { const out = {ls: {}, ss: {}, lsKeys: [], ssKeys: []};
+                     try { for (let i = 0; i < localStorage.length; i++) {
+                             const k = localStorage.key(i); out.lsKeys.push(k);
+                             if (/token|auth|access|session|jwt/i.test(k))
+                               out.ls[k] = localStorage.getItem(k); } } catch (e) {}
+                     try { for (let i = 0; i < sessionStorage.length; i++) {
+                             const k = sessionStorage.key(i); out.ssKeys.push(k);
+                             if (/token|auth|access|session|jwt/i.test(k))
+                               out.ss[k] = sessionStorage.getItem(k); } } catch (e) {}
+                     return out; }""")
+        except Exception:
+            return
+        if not isinstance(data, dict):
+            return
+        self._storage_keys = {"localStorage": data.get("lsKeys") or [],
+                              "sessionStorage": data.get("ssKeys") or []}
+        cands: list[tuple[int, str]] = []
+        for store_name in ("ls", "ss"):
+            for k, v in (data.get(store_name) or {}).items():
+                if not isinstance(v, str) or len(v) < 16:
+                    continue
+                score = 0
+                lk = k.lower()
+                if "access" in lk:
+                    score += 3
+                if "token" in lk:
+                    score += 2
+                if v.count(".") == 2:  # JWT shape
+                    score += 2
+                cands.append((score, v))
+        if not cands:
+            return
+        cands.sort(key=lambda t: -t[0])
+        token = cands[0][1].strip().strip('"')
+        if token:
+            self._api_headers["Authorization"] = (
+                token if token.lower().startswith("bearer ")
+                else f"Bearer {token}")
+
     # -- 'by code' mode: learn the API, then call it directly --------------
     def pump_network(self) -> None:
         """Drain the in-page capture queue and learn from the traffic."""
         if self._page is None:
             return
+        self._harvest_auth()
         try:
             entries = self._page.evaluate(
                 "() => { const a = window.__mlNet || []; window.__mlNet = []; return a; }")
@@ -816,10 +867,18 @@ class MaskedLoveBrowser:
             return _re.sub(r"\d{5,}", "{id}", urlsplit(url or "").path)
 
         self.pump_network()
+        mlnet = None
+        try:
+            mlnet = self._page.evaluate(
+                "() => Array.isArray(window.__mlNet) ? window.__mlNet.length : -1")
+        except Exception:
+            pass
         snap: dict = {
             "kind": "maskedlove api schema (redacted: keys+types only)",
             "learned": {},
             "api_header_names": sorted((getattr(self, "_api_headers", {}) or {}).keys()),
+            "storage_key_names": getattr(self, "_storage_keys", {}),
+            "netprobe_pending": mlnet,
             "probes": [],
             "recent_requests": [
                 {**r, "path": safe_path(r.get("path", ""))}

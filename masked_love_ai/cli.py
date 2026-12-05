@@ -217,6 +217,8 @@ def cmd_api_schema(_args) -> int:
             print(f"Вход не подтвердился автоматически ({e}).")
             print("Всё равно пробую снять слепок — если браузер уже залогинен, получится.")
         bot.list_chats()  # warm the API cache / learned endpoints
+        bot.pump_network()  # harvest token from page storage + traffic
+        bot.list_chats()  # second pass now carries the Authorization header
         path = bot.write_api_schema()
         print(f"\n✅ Залогиненный слепок схемы сохранён: {path}")
         print("Внутри ТОЛЬКО методы, пути и названия полей (без значений,")
