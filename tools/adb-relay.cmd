@@ -12,6 +12,11 @@ rem usage:
 rem   adb-relay.cmd        - loop forever (new commands run automatically)
 rem   adb-relay.cmd once   - run the current commands once and exit
 rem
+rem at startup it asks whether to install gilla on the headset.
+rem answer Y, put gilla-mod-updated.apk (or gilla-mod.apk) next to this
+rem script, or type the full path at the prompt. install is optional and
+rem never blocks the command channel.
+rem
 rem when the window prints DONE, send relay-out.txt to olliE the same way
 rem you send crash logs. that is the whole workflow.
 
@@ -38,6 +43,34 @@ echo ============================================
 echo fetching commands from the repo, running them on the headset.
 echo keep this window open; to stop, close it.
 
+echo.
+echo ============================================
+echo  install step
+echo ============================================
+set "DOINSTALL="
+set /p "DOINSTALL=install gilla on the headset now? [Y/N]: "
+if /i not "%DOINSTALL%"=="Y" goto afterinstall
+
+set "APKPATH="
+set /p "APKPATH=apk path (enter = gilla-mod-updated.apk next to this script): "
+if "%APKPATH%"=="" set "APKPATH=%~dp0gilla-mod-updated.apk"
+if not exist "%APKPATH%" if exist "%~dp0gilla-mod.apk" set "APKPATH=%~dp0gilla-mod.apk"
+if not exist "%APKPATH%" (
+  echo [relay] apk not found next to this script.
+  echo [relay] put gilla-mod-updated.apk or gilla-mod.apk next to adb-relay.cmd
+  echo [relay] or rerun and type the full path. skipping install.
+  goto afterinstall
+)
+echo [relay] installing %APKPATH% ... a big apk can take a minute.
+adb install -r "%APKPATH%"
+if errorlevel 1 (
+  echo [relay] install FAILED - check the headset is awake + authorized for adb.
+  echo [relay] continuing to the command channel anyway.
+) else (
+  echo [relay] install OK.
+)
+
+:afterinstall
 :loop
 curl -fsSL -o relay-cmds.txt "%URL%" 2>nul
 if errorlevel 1 (
