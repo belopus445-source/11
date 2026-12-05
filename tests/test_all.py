@@ -1068,6 +1068,17 @@ class TestNetprobe(unittest.TestCase):
         self.assertIn("{id}", browser._learned["messages"]["url"])
         self.assertIsNone(browser._learned["send"])  # send never seeded
 
+    def test_schema_snapshot_is_redacted(self):
+        browser, _page = self._direct_browser()
+        snap = browser.schema_snapshot()
+        blob = json.dumps(snap, ensure_ascii=False)
+        self.assertNotIn("Bearer", blob)          # no token values
+        self.assertNotIn("Приветик", blob)        # no message texts
+        self.assertEqual(snap["api_header_names"], ["Authorization"])
+        self.assertTrue(snap["probes"])
+        self.assertTrue(all("{id}" in p["path"] or "chats" in p["path"]
+                            for p in snap["probes"]))
+
     def test_direct_mode_no_screen_at_all(self):
         browser, page = self._direct_browser()
         chats = browser.list_chats()

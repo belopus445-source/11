@@ -86,6 +86,7 @@ class BotEngine:
         self._poll_errors = 0
         self._api_status_done = False
         self._api_ready_done = False
+        self._schema_dump_done = False
 
     def _snap(self) -> None:
         """Send a live-site screenshot to the GUI (worker thread only)."""
@@ -266,6 +267,18 @@ class BotEngine:
         if self.stop_event.is_set():
             return
         self._report_api_status()
+        if chats and not self._schema_dump_done:
+            # One redacted logged-in schema snapshot per run — the file
+            # the operator can safely share for API debugging.
+            self._schema_dump_done = True
+            writer = getattr(self.browser, "write_api_schema", None)
+            if callable(writer):
+                try:
+                    path = writer()
+                    self.emit("info", "", f"Слепок схемы API (обезличенный) "
+                                          f"сохранён: {path} — его можно прислать для отладки.")
+                except Exception:
+                    pass
         if not chats:
             if not self._warned_empty:
                 dump = getattr(browser, "dump_debug", None)

@@ -203,6 +203,30 @@ def _approve(chat_id: str, incoming: str, draft: str) -> str | None:
     return draft
 
 
+def cmd_api_schema(_args) -> int:
+    """Logged-in API schema snapshot (redacted) -> data/debug/api-schema.json."""
+    from .browser_bot import MaskedLoveBrowser
+
+    cfg = load_config()
+    bot = MaskedLoveBrowser(cfg.bot, DEFAULT_SELECTORS_PATH)
+    try:
+        bot.start()
+        try:
+            bot.wait_for_login(timeout_sec=300)
+        except Exception as e:
+            print(f"Вход не подтвердился автоматически ({e}).")
+            print("Всё равно пробую снять слепок — если браузер уже залогинен, получится.")
+        bot.list_chats()  # warm the API cache / learned endpoints
+        path = bot.write_api_schema()
+        print(f"\n✅ Залогиненный слепок схемы сохранён: {path}")
+        print("Внутри ТОЛЬКО методы, пути и названия полей (без значений,")
+        print("текстов и токенов) — этот файл можно безопасно прислать для отладки.")
+        print("НЕ отправляй: data/browser_profile, data/api_endpoints.json, history.db")
+        return 0
+    finally:
+        bot.close()
+
+
 def cmd_run(args) -> int:
     from .browser_bot import BrowserBotError, MaskedLoveBrowser
 
@@ -272,6 +296,7 @@ def build_parser() -> argparse.ArgumentParser:
     d = sub.add_parser("demo", help="Demo with fake inbox (no account needed)")
     d.add_argument("--no-ai", action="store_true", help="Demo without local AI (templates only)")
     sub.add_parser("calibrate", help="Open browser and dump page HTML to tune selectors")
+    sub.add_parser("api-schema", help="Logged-in API schema snapshot (redacted) to data/debug/api-schema.json")
     sub.add_parser("gui", help="Desktop GUI: chats, assistant, settings, bot control")
     r = sub.add_parser("run", help="Run the real bot on masked.love (manual login)")
     r.add_argument("--auto-send", action="store_true", help="Send replies without approval")
@@ -311,6 +336,7 @@ def main(argv: list[str] | None = None) -> int:
     handlers = {"setup": cmd_setup, "check-ai": cmd_check_ai, "demo": cmd_demo,
                 "calibrate": cmd_calibrate, "run": cmd_run, "gui": cmd_gui,
                 "install-browser": cmd_install_browser,
+                "api-schema": cmd_api_schema,
                 "browser-check": cmd_browser_check}
     if args.cmd in handlers:
         return handlers[args.cmd](args)

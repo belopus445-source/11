@@ -804,6 +804,63 @@ class MaskedLoveBrowser:
                 f"чатов из API: {len(self._api_chats)}; эндпоинты — список: {has('list')}, "
                 f"история: {has('messages')}, отправка: {has('send')}")
 
+    def schema_snapshot(self) -> dict:
+        """REDACTED logged-in API schema: methods, paths and JSON shapes
+        (field names + types) only — never values, texts or tokens.
+        Safe to share for debugging; this is the 'logged-in слепок'."""
+        import re as _re
+        from urllib.parse import urlsplit
+        from .apicapture import payload_skeleton
+
+        def safe_path(url: str) -> str:
+            return _re.sub(r"\d{5,}", "{id}", urlsplit(url or "").path)
+
+        self.pump_network()
+        snap: dict = {
+            "kind": "maskedlove api schema (redacted: keys+types only)",
+            "learned": {},
+            "api_header_names": sorted((getattr(self, "_api_headers", {}) or {}).keys()),
+            "probes": [],
+            "recent_requests": [
+                {**r, "path": safe_path(r.get("path", ""))}
+                for r in self._net_log[-40:]],
+        }
+        for k, tpl in self._learned.items():
+            if tpl:
+                snap["learned"][k] = {"method": tpl.get("method"),
+                                      "path": safe_path(tpl.get("url", "")),
+                                      "seeded": bool(tpl.get("seeded"))}
+        tpl = self._learned.get("list")
+        if tpl:
+            status, payload = self._api_request(
+                tpl.get("method", "GET"), tpl["url"], tpl.get("headers"))
+            snap["probes"].append({
+                "method": tpl.get("method", "GET"), "path": safe_path(tpl["url"]),
+                "status": status, "chats_found": len(self._api_chats),
+                "shape": payload_skeleton(payload) if payload is not None else None})
+        mtpl = self._learned.get("messages")
+        for aid in list(self._api_chats)[:2]:
+            if not mtpl:
+                break
+            url = mtpl["url"].replace("{id}", str(aid))
+            status, payload = self._api_request(
+                mtpl.get("method", "GET"), url, mtpl.get("headers"))
+            snap["probes"].append({
+                "method": mtpl.get("method", "GET"), "path": safe_path(url),
+                "status": status,
+                "messages_found": len(self._api_messages.get(str(aid)) or []),
+                "shape": payload_skeleton(payload) if payload is not None else None})
+        return snap
+
+    def write_api_schema(self) -> str:
+        """Save schema_snapshot() to data/debug/api-schema.json."""
+        p = Path(resolve_app_path("data/debug/api-schema.json"))
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(self.schema_snapshot(),
+                                ensure_ascii=False, indent=2, default=str),
+                     encoding="utf-8")
+        return str(p)
+
     # -- helpers -----------------------------------------------------------
     def _check_captcha(self) -> bool:
         try:
