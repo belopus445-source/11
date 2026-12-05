@@ -1229,6 +1229,22 @@ class MaskedLoveBrowser:
                             (self._api_chats.get(aid) or {}).get("last_text"):
                         return True
                     log.info("API gave no usable history for %s — UI open", aid)
+                if not force_ui and self._page is not None:
+                    # The app's own route (seen in the wild):
+                    # https://masked.love/messages?id=<chatId> opens the
+                    # conversation directly — no row hunting on screen.
+                    try:
+                        self._page.goto(
+                            f"https://masked.love/messages?id={chat['api_id']}",
+                            wait_until="domcontentloaded", timeout=30000)
+                        self._wait(2500)
+                        self.pump_network()
+                        self._fetch_history(str(chat["api_id"]))
+                        aid = str(chat["api_id"])
+                        if self._state() == "chat" or self._api_messages.get(aid):
+                            return True
+                    except Exception:
+                        pass
             target = chat.get("chat_id", "")
             _, height = self._viewport()
             if not self._on_list_screen():

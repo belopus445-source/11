@@ -194,15 +194,33 @@ class BotEngine:
                 if not cid.startswith("sem:") or cid in current:
                     continue
                 last = (row.get("last_text") or "").strip()
-                if not last:
-                    continue
+                haystacks = [last, row.get("title") or ""]
+                matched = False
                 for c in api_chats:
                     prev = (c.get("preview") or "").strip()
-                    if prev and (prev[:40] == last[:40] or prev.startswith(last[:25])):
+                    if not prev or len(prev) < 6:
+                        continue
+                    # The screen-era title often CONTAINS the raw preview
+                    # («... — «Привет. Тебе скучно?)» 13:21»), so a plain
+                    # substring match catches twins prefix rules miss.
+                    if prev[:40] == last[:40] or prev.startswith(last[:25]) \
+                            or any(prev in h or prev[:30] in h
+                                   for h in haystacks if h):
                         if store.reassign_chat(cid, c["chat_id"]):
                             log.info("Chat %s superseded by API id %s",
                                      cid, c["chat_id"])
+                        matched = True
                         break
+                if not matched and row.get("status") == "active":
+                    # Screen-era leftover the API no longer returns: it
+                    # can never be opened again (its twin/absence is
+                    # already handled via API), so stop servicing it
+                    # instead of failing to open it every cycle.
+                    store.set_status(cid, "ignored")
+                    self.emit("info", cid,
+                              "Отключил старый экранный чат (API его больше "
+                              "не показывает — обслуживается его API-версия "
+                              f"или диалога нет): {row.get('title')}")
         unknown = [c for c in chats if c["chat_id"].startswith("sem:")
                    and store.get_chat(c["chat_id"]) is None]
         if not unknown:

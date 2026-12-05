@@ -267,6 +267,33 @@ class TestEngine(unittest.TestCase):
             self.assertTrue(store.reports(limit=10))
             store.close()
 
+    def _sync_engine(self, td):
+        store = Store(Path(td) / "h.db")
+        engine = BotEngine(Config(), store, FakeBrowser([], {}), FakeClient())
+        return store, engine
+
+    def test_stale_sem_chat_retired_when_api_active(self):
+        with tempfile.TemporaryDirectory() as td:
+            store, engine = self._sync_engine(td)
+            store.upsert_chat("sem:old", "Объявление — «Привет. Тебе скучно?)» 13:21")
+            store.record("sem:old", "them", "Привет. Тебе скучно?)")
+            chats = [{"chat_id": "api:7", "title": "Anna",
+                      "preview": "Совсем другое сообщение"}]
+            engine._sync_chat_registry(chats)
+            self.assertEqual(store.get_chat("sem:old")["status"], "ignored")
+            store.close()
+
+    def test_sem_twin_superseded_by_substring(self):
+        with tempfile.TemporaryDirectory() as td:
+            store, engine = self._sync_engine(td)
+            store.upsert_chat("sem:twin", "Объявление — «Привет. Тебе скучно?)» 13:21")
+            store.record("sem:twin", "them", "Что-то ещё")
+            chats = [{"chat_id": "api:9", "title": "Anna",
+                      "preview": "Привет. Тебе скучно?)"}]
+            engine._sync_chat_registry(chats)
+            self.assertIsNone(store.get_chat("sem:twin"))
+            store.close()
+
 
 class TestNewFeatures(unittest.TestCase):
     def test_photo_media_suspicious_detection(self):
