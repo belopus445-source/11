@@ -1,4 +1,4 @@
-==== olliE relay output v26 | 05.12.2026 21:13:32,92 ====
+==== olliE relay output v27 | 05.12.2026 21:28:55,95 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
@@ -26,7 +26,7 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=12ms (0ms mobile, 0ms wifi, 12ms not connected)
+## Network stats: elapsed time=14ms (0ms mobile, 0ms wifi, 14ms not connected)
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 12 
 
@@ -37,214 +37,130 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b crash -t 200 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b crash -t 120 
 --------- beginning of crash
-12-05 21:13:37.235 22299 22299 F DEBUG   : Last-Activity-Time: 13881018
-12-05 21:13:37.235 22299 22299 F DEBUG   : Process-Runtime: 12084857
-12-05 21:13:37.235 22299 22299 F DEBUG   : Waiting-To-Kill: 
-12-05 21:13:37.235 22299 22299 F DEBUG   : Killed-By-AM: No
-12-05 21:13:37.235 22299 22299 F DEBUG   : Removed: No
-12-05 21:13:37.235 22299 22299 F DEBUG   : Wanted-ANR-Ui: No
-12-05 21:13:37.235 22299 22299 F DEBUG   : Killed: No
-12-05 21:13:37.235 22299 22299 F DEBUG   : OOM-Score-Adj: 1
-12-05 21:13:37.235 22299 22299 F DEBUG   : Wanted-Error-Ui: No
-12-05 21:13:37.235 22299 22299 F DEBUG   : Kill-Time: 0
-12-05 21:13:37.235 22299 22299 F DEBUG   : State: TOP 
-12-05 21:13:37.235 22299 22299 F DEBUG   : Foreground: Yes
-12-05 21:13:37.235 22299 22299 F DEBUG   : Executable: /system/bin/app_process64
-12-05 21:13:37.235 22299 22299 F DEBUG   : Cmdline: com.playgilla.gilla
-12-05 21:13:37.235 22299 22299 F DEBUG   : pid: 22270, tid: 22270, name: playgilla.gilla  >>> com.playgilla.gilla <<<
-12-05 21:13:37.235 22299 22299 F DEBUG   : uid: 10199
-12-05 21:13:37.235 22299 22299 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-12-05 21:13:37.235 22299 22299 F DEBUG   : syscall: 240 00000000 0x0056fe 0x000006 0x7fd3716960 0x2f31396f6f622d71 0x2f31396f6f622d71
-12-05 21:13:37.235 22299 22299 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
-12-05 21:13:37.235 22299 22299 F DEBUG   : Abort message: 'bionic/linker/linker_phdr.cpp:203: get_string CHECK 'index < strtab_size_' failed'
-12-05 21:13:37.235 22299 22299 F DEBUG   :     x0  0000000000000000  x1  00000000000056fe  x2  0000000000000006  x3  0000007fd3716960
-12-05 21:13:37.235 22299 22299 F DEBUG   :     x4  2f31396f6f622d71  x5  2f31396f6f622d71  x6  2f31396f6f622d71  x7  7f7f7f7f7f7f7f7f
-12-05 21:13:37.235 22299 22299 F DEBUG   :     x8  00000000000000f0  x9  00000000000056fe  x10 ffffff80ffffffdf  x11 000000003b9aca00
-12-05 21:13:37.235 22299 22299 F DEBUG   :     x12 000000719410a020  x13 000000007fffffff  x14 000000000078dd20  x15 0000007416f0bd87
-12-05 21:13:37.235 22299 22299 F DEBUG   :     x16 0000007194259208  x17 0000007194175780  x18 00000071940a4000  x19 00000000000056fe
-12-05 21:13:37.235 22299 22299 F DEBUG   :     x20 00000000000056fe  x21 00000000ffffffff  x22 0000007192ed1191  x23 00000071942647b8
-12-05 21:13:37.235 22299 22299 F DEBUG   :     x24 00000000ffffffff  x25 0000007192f5f618  x26 0000007194113a4e  x27 000000718c345592
-12-05 21:13:37.235 22299 22299 F DEBUG   :     x28 000000718c16ac98  x29 0000007fd37169e0
-12-05 21:13:37.235 22299 22299 F DEBUG   :     lr  0000007194177258  sp  0000007fd3716940  pc  0000007194177288  pst 0000000000001000
-12-05 21:13:37.235 22299 22299 F DEBUG   : 60 total frames
-12-05 21:13:37.235 22299 22299 F DEBUG   : backtrace:
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #00 pc 000000000006a288  /apex/com.android.runtime/bin/linker64 (__dl_abort+168) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #01 pc 00000000000ae620  /apex/com.android.runtime/bin/linker64 (__dl__ZNK9ElfReader10get_stringEj+128) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #02 pc 00000000000a1bd0  /apex/com.android.runtime/bin/linker64 (__dl__ZL12load_libraryP19android_namespace_tP8LoadTaskPNSt3__16vectorIS2_NS3_9allocatorIS2_EEEEiRKNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEEb.__uniq.250007671217850615957365636956552013758+2672) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #03 pc 00000000000a034c  /apex/com.android.runtime/bin/linker64 (__dl__ZL12load_libraryP19android_namespace_tP8LoadTaskP15ZipArchiveCachePNSt3__16vectorIS2_NS5_9allocatorIS2_EEEEib.__uniq.250007671217850615957365636956552013758+332) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #04 pc 0000000000098478  /apex/com.android.runtime/bin/linker64 (__dl__Z14find_librariesP19android_namespace_tP6soinfoPKPKcmPS2_PNSt3__16vectorIS2_NS8_9allocatorIS2_EEEEmiPK17android_dlextinfobPNS9_IS0_NSA_IS0_EEEE+664) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #05 pc 000000000009bd14  /apex/com.android.runtime/bin/linker64 (__dl__Z9do_dlopenPKciPK17android_dlextinfoPKv+2580) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #06 pc 0000000000096cd8  /apex/com.android.runtime/bin/linker64 (__loader_android_dlopen_ext+72) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #07 pc 0000000000001110  /apex/com.android.runtime/lib64/bionic/libdl.so (android_dlopen_ext+16) (BuildId: 9c1eb886046ef229bbcaf7367f86dc8d)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #08 pc 00000000000189cc  /apex/com.android.art/lib64/libnativeloader.so (android::NativeLoaderNamespace::Load(char const*) const+140) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #09 pc 0000000000009e34  /apex/com.android.art/lib64/libnativeloader.so (OpenNativeLibraryInNamespace+68) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #10 pc 00000000000095a4  /apex/com.android.art/lib64/libnativeloader.so (OpenNativeLibrary+132) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #11 pc 000000000045cf34  /apex/com.android.art/lib64/libart.so (art::JavaVMExt::LoadNativeLibrary(_JNIEnv*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, _jobject*, _jclass*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >*)+2260) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #12 pc 000000000000634c  /apex/com.android.art/lib64/libopenjdkjvm.so (JVM_NativeLoad+364) (BuildId: 5832f8bd68d250500ecf59b1cb0932e7)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #13 pc 000000000009c93c  /system/framework/arm64/boot.oat (art_jni_trampoline+156) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #14 pc 00000000000ad57c  /system/framework/arm64/boot.oat (java.lang.Runtime.load0+572) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #15 pc 00000000000b10ec  /system/framework/arm64/boot.oat (java.lang.System.load+92) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #16 pc 0000000000209418  /apex/com.android.art/lib64/libart.so (nterp_helper+152) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #17 pc 00000000002519b2  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayer.loadNative+38)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #18 pc 00000000002093b4  /apex/com.android.art/lib64/libart.so (nterp_helper+52) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #19 pc 00000000002521d0  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayer.initialize+164)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #20 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #21 pc 000000000025039e  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerForGameActivity.<init>+14)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #22 pc 000000000020a9d8  /apex/com.android.art/lib64/libart.so (nterp_helper+5720) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #23 pc 0000000000250376  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerForGameActivity.<init>+14)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #24 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #25 pc 0000000000250914  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerGameActivity.onCreateSurfaceView+112)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #26 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #27 pc 0000000000246ac8  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.google.androidgamesdk.GameActivity.onCreate+0)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #28 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #29 pc 000000000025088c  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerGameActivity.onCreate+0)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #30 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #31 pc 0000000000001402  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.modmenu.ModActivity.onCreate+6)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #32 pc 00000000004c1748  /system/framework/arm64/boot-framework.oat (android.app.Activity.performCreate+952) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #33 pc 00000000002373a0  /system/framework/arm64/boot-framework.oat (android.app.Instrumentation.callActivityOnCreate+80) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #34 pc 00000000003120c4  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.performLaunchActivity+2692) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #35 pc 0000000000319fc0  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.handleLaunchActivity+640) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #36 pc 00000000004cfed8  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.LaunchActivityItem.execute+488) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #37 pc 000000000026862c  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.TransactionExecutor.executeCallbacks+588) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #38 pc 0000000000268368  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.TransactionExecutor.execute+744) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #39 pc 00000000002fa668  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread$H.handleMessage+1656) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #40 pc 000000000056a288  /system/framework/arm64/boot-framework.oat (android.os.Handler.dispatchMessage+168) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #41 pc 000000000056d4dc  /system/framework/arm64/boot-framework.oat (android.os.Looper.loopOnce+1356) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #42 pc 000000000056cf08  /system/framework/arm64/boot-framework.oat (android.os.Looper.loop+552) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #43 pc 00000000003114a8  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.main+1656) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #44 pc 0000000000210c80  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #45 pc 0000000000253f50  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+224) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #46 pc 000000000063d16c  /apex/com.android.art/lib64/libart.so (_jobject* art::InvokeMethod<(art::PointerSize)8>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned long)+1580) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #47 pc 00000000005b4680  /apex/com.android.art/lib64/libart.so (art::Method_invoke(_JNIEnv*, _jobject*, _jobject*, _jobjectArray*) (.__uniq.165753521025965369065708152063621506277)+32) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #48 pc 00000000000a2578  /system/framework/arm64/boot.oat (art_jni_trampoline+120) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #49 pc 000000000075cba4  /system/framework/arm64/boot-framework.oat (com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run+132) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #50 pc 0000000000766ca0  /system/framework/arm64/boot-framework.oat (com.android.internal.os.ZygoteInit.main+3344) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #51 pc 0000000000210c80  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #52 pc 0000000000253f50  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+224) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #53 pc 000000000063d968  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, std::__va_list)+408) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.235 22299 22299 F DEBUG   :       #54 pc 000000000063dec0  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, std::__va_list)+80) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.236 22299 22299 F DEBUG   :       #55 pc 0000000000508e54  /apex/com.android.art/lib64/libart.so (art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, std::__va_list)+692) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.236 22299 22299 F DEBUG   :       #56 pc 00000000000d8fd8  /system/lib64/libandroid_runtime.so (_JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)+104) (BuildId: 0687c48d017ab626a5236499319c4478)
-12-05 21:13:37.236 22299 22299 F DEBUG   :       #57 pc 00000000000e69d4  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+852) (BuildId: 0687c48d017ab626a5236499319c4478)
-12-05 21:13:37.236 22299 22299 F DEBUG   :       #58 pc 00000000000025d4  /system/bin/app_process64 (main+1268) (BuildId: be6af21979fbe4a5228f289ea89f5d2c)
-12-05 21:13:37.236 22299 22299 F DEBUG   :       #59 pc 00000000000c7288  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+104) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
-12-05 21:13:37.351 22306 22306 F libc    : bionic/linker/linker_phdr.cpp:203: get_string CHECK 'index < strtab_size_' failed
-12-05 21:13:37.352 22306 22306 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 22306 (playgilla.gilla), pid 22306 (playgilla.gilla)
-12-05 21:13:37.516 22336 22336 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-12-05 21:13:37.516 22336 22336 F DEBUG   : Build fingerprint: 'oculus/panther/panther:14/UP1A.231005.007.A1/4183210021300610:user/abl_signing_keys:release,amss_signing_keys:release,release-keys'
-12-05 21:13:37.516 22336 22336 F DEBUG   : Revision: '0'
-12-05 21:13:37.516 22336 22336 F DEBUG   : ABI: 'arm64'
-12-05 21:13:37.516 22336 22336 F DEBUG   : Timestamp: 2026-12-05 21:13:37.383419567+0500
-12-05 21:13:37.516 22336 22336 F DEBUG   : Process uptime: 25953s
-12-05 21:13:37.516 22336 22336 F DEBUG   : Diagnostic-Collection-Type: Tombstone Proto
-12-05 21:13:37.516 22336 22336 F DEBUG   : Has-Diagnostic-Summary: Yes
-12-05 21:13:37.516 22336 22336 F DEBUG   : Vm-Swap-Kb: 23024
-12-05 21:13:37.516 22336 22336 F DEBUG   : Rss-Shmem-Kb: 684
-12-05 21:13:37.516 22336 22336 F DEBUG   : Rss-Anon-Kb: 29288
-12-05 21:13:37.516 22336 22336 F DEBUG   : Rss-Hwm-Kb: 90104
-12-05 21:13:37.516 22336 22336 F DEBUG   : APK-Location: /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk
-12-05 21:13:37.516 22336 22336 F DEBUG   : Debugging: No
-12-05 21:13:37.516 22336 22336 F DEBUG   : Rss-Kb: 90104
-12-05 21:13:37.516 22336 22336 F DEBUG   : Has-Waited-For-Debugger: No
-12-05 21:13:37.516 22336 22336 F DEBUG   : Last-Activity-Time: 13881300
-12-05 21:13:37.516 22336 22336 F DEBUG   : Process-Runtime: 12084852
-12-05 21:13:37.516 22336 22336 F DEBUG   : Waiting-To-Kill: 
-12-05 21:13:37.516 22336 22336 F DEBUG   : Killed-By-AM: No
-12-05 21:13:37.516 22336 22336 F DEBUG   : Removed: No
-12-05 21:13:37.516 22336 22336 F DEBUG   : Wanted-ANR-Ui: No
-12-05 21:13:37.516 22336 22336 F DEBUG   : Killed: No
-12-05 21:13:37.516 22336 22336 F DEBUG   : OOM-Score-Adj: 1
-12-05 21:13:37.516 22336 22336 F DEBUG   : Wanted-Error-Ui: No
-12-05 21:13:37.516 22336 22336 F DEBUG   : Kill-Time: 0
-12-05 21:13:37.516 22336 22336 F DEBUG   : State: TOP 
-12-05 21:13:37.516 22336 22336 F DEBUG   : Foreground: Yes
-12-05 21:13:37.516 22336 22336 F DEBUG   : Executable: /system/bin/app_process64
-12-05 21:13:37.516 22336 22336 F DEBUG   : Cmdline: com.playgilla.gilla
-12-05 21:13:37.516 22336 22336 F DEBUG   : pid: 22306, tid: 22306, name: playgilla.gilla  >>> com.playgilla.gilla <<<
-12-05 21:13:37.516 22336 22336 F DEBUG   : uid: 10199
-12-05 21:13:37.516 22336 22336 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-12-05 21:13:37.516 22336 22336 F DEBUG   : syscall: 240 00000000 0x005722 0x000006 0x7fd3716960 0x2f31396f6f622d71 0x2f31396f6f622d71
-12-05 21:13:37.516 22336 22336 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
-12-05 21:13:37.516 22336 22336 F DEBUG   : Abort message: 'bionic/linker/linker_phdr.cpp:203: get_string CHECK 'index < strtab_size_' failed'
-12-05 21:13:37.516 22336 22336 F DEBUG   :     x0  0000000000000000  x1  0000000000005722  x2  0000000000000006  x3  0000007fd3716960
-12-05 21:13:37.516 22336 22336 F DEBUG   :     x4  2f31396f6f622d71  x5  2f31396f6f622d71  x6  2f31396f6f622d71  x7  7f7f7f7f7f7f7f7f
-12-05 21:13:37.516 22336 22336 F DEBUG   :     x8  00000000000000f0  x9  0000000000005722  x10 ffffff80ffffffdf  x11 000000003b9aca00
-12-05 21:13:37.516 22336 22336 F DEBUG   :     x12 000000719410a020  x13 000000007fffffff  x14 000000000078ddcc  x15 000000741744b336
-12-05 21:13:37.516 22336 22336 F DEBUG   :     x16 0000007194259208  x17 0000007194175780  x18 00000071940a4000  x19 0000000000005722
-12-05 21:13:37.516 22336 22336 F DEBUG   :     x20 0000000000005722  x21 00000000ffffffff  x22 0000007192ed1191  x23 00000071942647b8
-12-05 21:13:37.516 22336 22336 F DEBUG   :     x24 00000000ffffffff  x25 0000007192f5f618  x26 0000007194113a4e  x27 000000718c345592
-12-05 21:13:37.516 22336 22336 F DEBUG   :     x28 000000718c16ac98  x29 0000007fd37169e0
-12-05 21:13:37.516 22336 22336 F DEBUG   :     lr  0000007194177258  sp  0000007fd3716940  pc  0000007194177288  pst 0000000000001000
-12-05 21:13:37.516 22336 22336 F DEBUG   : 60 total frames
-12-05 21:13:37.516 22336 22336 F DEBUG   : backtrace:
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #00 pc 000000000006a288  /apex/com.android.runtime/bin/linker64 (__dl_abort+168) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #01 pc 00000000000ae620  /apex/com.android.runtime/bin/linker64 (__dl__ZNK9ElfReader10get_stringEj+128) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #02 pc 00000000000a1bd0  /apex/com.android.runtime/bin/linker64 (__dl__ZL12load_libraryP19android_namespace_tP8LoadTaskPNSt3__16vectorIS2_NS3_9allocatorIS2_EEEEiRKNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEEb.__uniq.250007671217850615957365636956552013758+2672) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #03 pc 00000000000a034c  /apex/com.android.runtime/bin/linker64 (__dl__ZL12load_libraryP19android_namespace_tP8LoadTaskP15ZipArchiveCachePNSt3__16vectorIS2_NS5_9allocatorIS2_EEEEib.__uniq.250007671217850615957365636956552013758+332) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #04 pc 0000000000098478  /apex/com.android.runtime/bin/linker64 (__dl__Z14find_librariesP19android_namespace_tP6soinfoPKPKcmPS2_PNSt3__16vectorIS2_NS8_9allocatorIS2_EEEEmiPK17android_dlextinfobPNS9_IS0_NSA_IS0_EEEE+664) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #05 pc 000000000009bd14  /apex/com.android.runtime/bin/linker64 (__dl__Z9do_dlopenPKciPK17android_dlextinfoPKv+2580) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #06 pc 0000000000096cd8  /apex/com.android.runtime/bin/linker64 (__loader_android_dlopen_ext+72) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #07 pc 0000000000001110  /apex/com.android.runtime/lib64/bionic/libdl.so (android_dlopen_ext+16) (BuildId: 9c1eb886046ef229bbcaf7367f86dc8d)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #08 pc 00000000000189cc  /apex/com.android.art/lib64/libnativeloader.so (android::NativeLoaderNamespace::Load(char const*) const+140) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #09 pc 0000000000009e34  /apex/com.android.art/lib64/libnativeloader.so (OpenNativeLibraryInNamespace+68) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #10 pc 00000000000095a4  /apex/com.android.art/lib64/libnativeloader.so (OpenNativeLibrary+132) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #11 pc 000000000045cf34  /apex/com.android.art/lib64/libart.so (art::JavaVMExt::LoadNativeLibrary(_JNIEnv*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, _jobject*, _jclass*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >*)+2260) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #12 pc 000000000000634c  /apex/com.android.art/lib64/libopenjdkjvm.so (JVM_NativeLoad+364) (BuildId: 5832f8bd68d250500ecf59b1cb0932e7)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #13 pc 000000000009c93c  /system/framework/arm64/boot.oat (art_jni_trampoline+156) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #14 pc 00000000000ad57c  /system/framework/arm64/boot.oat (java.lang.Runtime.load0+572) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #15 pc 00000000000b10ec  /system/framework/arm64/boot.oat (java.lang.System.load+92) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #16 pc 0000000000209418  /apex/com.android.art/lib64/libart.so (nterp_helper+152) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #17 pc 00000000002519b2  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayer.loadNative+38)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #18 pc 00000000002093b4  /apex/com.android.art/lib64/libart.so (nterp_helper+52) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #19 pc 00000000002521d0  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayer.initialize+164)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #20 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #21 pc 000000000025039e  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerForGameActivity.<init>+14)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #22 pc 000000000020a9d8  /apex/com.android.art/lib64/libart.so (nterp_helper+5720) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #23 pc 0000000000250376  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerForGameActivity.<init>+14)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #24 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #25 pc 0000000000250914  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerGameActivity.onCreateSurfaceView+112)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #26 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #27 pc 0000000000246ac8  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.google.androidgamesdk.GameActivity.onCreate+0)
-12-05 21:13:37.516 22336 22336 F DEBUG   :       #28 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #29 pc 000000000025088c  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerGameActivity.onCreate+0)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #30 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #31 pc 0000000000001402  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.modmenu.ModActivity.onCreate+6)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #32 pc 00000000004c1748  /system/framework/arm64/boot-framework.oat (android.app.Activity.performCreate+952) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #33 pc 00000000002373a0  /system/framework/arm64/boot-framework.oat (android.app.Instrumentation.callActivityOnCreate+80) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #34 pc 00000000003120c4  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.performLaunchActivity+2692) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #35 pc 0000000000319fc0  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.handleLaunchActivity+640) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #36 pc 00000000004cfed8  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.LaunchActivityItem.execute+488) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #37 pc 000000000026862c  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.TransactionExecutor.executeCallbacks+588) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #38 pc 0000000000268368  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.TransactionExecutor.execute+744) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #39 pc 00000000002fa668  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread$H.handleMessage+1656) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #40 pc 000000000056a288  /system/framework/arm64/boot-framework.oat (android.os.Handler.dispatchMessage+168) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #41 pc 000000000056d4dc  /system/framework/arm64/boot-framework.oat (android.os.Looper.loopOnce+1356) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #42 pc 000000000056cf08  /system/framework/arm64/boot-framework.oat (android.os.Looper.loop+552) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #43 pc 00000000003114a8  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.main+1656) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #44 pc 0000000000210c80  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #45 pc 0000000000253f50  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+224) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #46 pc 000000000063d16c  /apex/com.android.art/lib64/libart.so (_jobject* art::InvokeMethod<(art::PointerSize)8>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned long)+1580) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #47 pc 00000000005b4680  /apex/com.android.art/lib64/libart.so (art::Method_invoke(_JNIEnv*, _jobject*, _jobject*, _jobjectArray*) (.__uniq.165753521025965369065708152063621506277)+32) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #48 pc 00000000000a2578  /system/framework/arm64/boot.oat (art_jni_trampoline+120) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #49 pc 000000000075cba4  /system/framework/arm64/boot-framework.oat (com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run+132) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #50 pc 0000000000766ca0  /system/framework/arm64/boot-framework.oat (com.android.internal.os.ZygoteInit.main+3344) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #51 pc 0000000000210c80  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #52 pc 0000000000253f50  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+224) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #53 pc 000000000063d968  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, std::__va_list)+408) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #54 pc 000000000063dec0  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, std::__va_list)+80) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #55 pc 0000000000508e54  /apex/com.android.art/lib64/libart.so (art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, std::__va_list)+692) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #56 pc 00000000000d8fd8  /system/lib64/libandroid_runtime.so (_JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)+104) (BuildId: 0687c48d017ab626a5236499319c4478)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #57 pc 00000000000e69d4  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+852) (BuildId: 0687c48d017ab626a5236499319c4478)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #58 pc 00000000000025d4  /system/bin/app_process64 (main+1268) (BuildId: be6af21979fbe4a5228f289ea89f5d2c)
-12-05 21:13:37.517 22336 22336 F DEBUG   :       #59 pc 00000000000c7288  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+104) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #49 pc 000000000075cba4  /system/framework/arm64/boot-framework.oat (com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run+132) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #50 pc 0000000000766ca0  /system/framework/arm64/boot-framework.oat (com.android.internal.os.ZygoteInit.main+3344) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #51 pc 0000000000210c80  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #52 pc 0000000000253f50  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+224) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #53 pc 000000000063d968  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, std::__va_list)+408) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #54 pc 000000000063dec0  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, std::__va_list)+80) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #55 pc 0000000000508e54  /apex/com.android.art/lib64/libart.so (art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, std::__va_list)+692) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #56 pc 00000000000d8fd8  /system/lib64/libandroid_runtime.so (_JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)+104) (BuildId: 0687c48d017ab626a5236499319c4478)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #57 pc 00000000000e69d4  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+852) (BuildId: 0687c48d017ab626a5236499319c4478)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #58 pc 00000000000025d4  /system/bin/app_process64 (main+1268) (BuildId: be6af21979fbe4a5228f289ea89f5d2c)
+12-05 21:29:00.440 23416 23416 F DEBUG   :       #59 pc 00000000000c7288  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+104) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
+12-05 21:29:00.556 23422 23422 F libc    : bionic/linker/linker_phdr.cpp:203: get_string CHECK 'index < strtab_size_' failed
+12-05 21:29:00.556 23422 23422 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 23422 (playgilla.gilla), pid 23422 (playgilla.gilla)
+12-05 21:29:00.725 23455 23455 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-05 21:29:00.725 23455 23455 F DEBUG   : Build fingerprint: 'oculus/panther/panther:14/UP1A.231005.007.A1/4183210021300610:user/abl_signing_keys:release,amss_signing_keys:release,release-keys'
+12-05 21:29:00.725 23455 23455 F DEBUG   : Revision: '0'
+12-05 21:29:00.725 23455 23455 F DEBUG   : ABI: 'arm64'
+12-05 21:29:00.725 23455 23455 F DEBUG   : Timestamp: 2026-12-05 21:29:00.589314765+0500
+12-05 21:29:00.725 23455 23455 F DEBUG   : Process uptime: 26876s
+12-05 21:29:00.725 23455 23455 F DEBUG   : Diagnostic-Collection-Type: Tombstone Proto
+12-05 21:29:00.725 23455 23455 F DEBUG   : Has-Diagnostic-Summary: Yes
+12-05 21:29:00.725 23455 23455 F DEBUG   : Vm-Swap-Kb: 23032
+12-05 21:29:00.725 23455 23455 F DEBUG   : Rss-Shmem-Kb: 684
+12-05 21:29:00.725 23455 23455 F DEBUG   : Rss-Anon-Kb: 29460
+12-05 21:29:00.725 23455 23455 F DEBUG   : Rss-Hwm-Kb: 90200
+12-05 21:29:00.725 23455 23455 F DEBUG   : APK-Location: /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk
+12-05 21:29:00.725 23455 23455 F DEBUG   : Debugging: No
+12-05 21:29:00.725 23455 23455 F DEBUG   : Rss-Kb: 90200
+12-05 21:29:00.725 23455 23455 F DEBUG   : Has-Waited-For-Debugger: No
+12-05 21:29:00.725 23455 23455 F DEBUG   : Last-Activity-Time: 14804509
+12-05 21:29:00.725 23455 23455 F DEBUG   : Process-Runtime: 12084850
+12-05 21:29:00.725 23455 23455 F DEBUG   : Waiting-To-Kill: 
+12-05 21:29:00.725 23455 23455 F DEBUG   : Killed-By-AM: No
+12-05 21:29:00.725 23455 23455 F DEBUG   : Removed: No
+12-05 21:29:00.725 23455 23455 F DEBUG   : Wanted-ANR-Ui: No
+12-05 21:29:00.725 23455 23455 F DEBUG   : Killed: No
+12-05 21:29:00.725 23455 23455 F DEBUG   : OOM-Score-Adj: 1
+12-05 21:29:00.725 23455 23455 F DEBUG   : Wanted-Error-Ui: No
+12-05 21:29:00.725 23455 23455 F DEBUG   : Kill-Time: 0
+12-05 21:29:00.725 23455 23455 F DEBUG   : State: TOP 
+12-05 21:29:00.725 23455 23455 F DEBUG   : Foreground: Yes
+12-05 21:29:00.725 23455 23455 F DEBUG   : Executable: /system/bin/app_process64
+12-05 21:29:00.725 23455 23455 F DEBUG   : Cmdline: com.playgilla.gilla
+12-05 21:29:00.725 23455 23455 F DEBUG   : pid: 23422, tid: 23422, name: playgilla.gilla  >>> com.playgilla.gilla <<<
+12-05 21:29:00.725 23455 23455 F DEBUG   : uid: 10199
+12-05 21:29:00.725 23455 23455 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-05 21:29:00.725 23455 23455 F DEBUG   : syscall: 240 00000000 0x005b7e 0x000006 0x7fd3716960 0x2f31396f6f622d71 0x2f31396f6f622d71
+12-05 21:29:00.725 23455 23455 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-05 21:29:00.725 23455 23455 F DEBUG   : Abort message: 'bionic/linker/linker_phdr.cpp:203: get_string CHECK 'index < strtab_size_' failed'
+12-05 21:29:00.725 23455 23455 F DEBUG   :     x0  0000000000000000  x1  0000000000005b7e  x2  0000000000000006  x3  0000007fd3716960
+12-05 21:29:00.725 23455 23455 F DEBUG   :     x4  2f31396f6f622d71  x5  2f31396f6f622d71  x6  2f31396f6f622d71  x7  7f7f7f7f7f7f7f7f
+12-05 21:29:00.725 23455 23455 F DEBUG   :     x8  00000000000000f0  x9  0000000000005b7e  x10 ffffff80ffffffdf  x11 000000003b9aca00
+12-05 21:29:00.725 23455 23455 F DEBUG   :     x12 000000719410a020  x13 000000007fffffff  x14 0000000000815190  x15 0000007837cade6b
+12-05 21:29:00.725 23455 23455 F DEBUG   :     x16 0000007194259208  x17 0000007194175780  x18 00000071940a4000  x19 0000000000005b7e
+12-05 21:29:00.725 23455 23455 F DEBUG   :     x20 0000000000005b7e  x21 00000000ffffffff  x22 0000007192ed1191  x23 00000071942647b8
+12-05 21:29:00.725 23455 23455 F DEBUG   :     x24 00000000ffffffff  x25 0000007192f5f618  x26 0000007194113a4e  x27 000000718c345592
+12-05 21:29:00.725 23455 23455 F DEBUG   :     x28 000000718c16ac98  x29 0000007fd37169e0
+12-05 21:29:00.725 23455 23455 F DEBUG   :     lr  0000007194177258  sp  0000007fd3716940  pc  0000007194177288  pst 0000000000001000
+12-05 21:29:00.725 23455 23455 F DEBUG   : 60 total frames
+12-05 21:29:00.725 23455 23455 F DEBUG   : backtrace:
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #00 pc 000000000006a288  /apex/com.android.runtime/bin/linker64 (__dl_abort+168) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #01 pc 00000000000ae620  /apex/com.android.runtime/bin/linker64 (__dl__ZNK9ElfReader10get_stringEj+128) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #02 pc 00000000000a1bd0  /apex/com.android.runtime/bin/linker64 (__dl__ZL12load_libraryP19android_namespace_tP8LoadTaskPNSt3__16vectorIS2_NS3_9allocatorIS2_EEEEiRKNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEEb.__uniq.250007671217850615957365636956552013758+2672) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #03 pc 00000000000a034c  /apex/com.android.runtime/bin/linker64 (__dl__ZL12load_libraryP19android_namespace_tP8LoadTaskP15ZipArchiveCachePNSt3__16vectorIS2_NS5_9allocatorIS2_EEEEib.__uniq.250007671217850615957365636956552013758+332) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #04 pc 0000000000098478  /apex/com.android.runtime/bin/linker64 (__dl__Z14find_librariesP19android_namespace_tP6soinfoPKPKcmPS2_PNSt3__16vectorIS2_NS8_9allocatorIS2_EEEEmiPK17android_dlextinfobPNS9_IS0_NSA_IS0_EEEE+664) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #05 pc 000000000009bd14  /apex/com.android.runtime/bin/linker64 (__dl__Z9do_dlopenPKciPK17android_dlextinfoPKv+2580) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #06 pc 0000000000096cd8  /apex/com.android.runtime/bin/linker64 (__loader_android_dlopen_ext+72) (BuildId: ff3edf4efba6620f7105a8abf22114cc)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #07 pc 0000000000001110  /apex/com.android.runtime/lib64/bionic/libdl.so (android_dlopen_ext+16) (BuildId: 9c1eb886046ef229bbcaf7367f86dc8d)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #08 pc 00000000000189cc  /apex/com.android.art/lib64/libnativeloader.so (android::NativeLoaderNamespace::Load(char const*) const+140) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #09 pc 0000000000009e34  /apex/com.android.art/lib64/libnativeloader.so (OpenNativeLibraryInNamespace+68) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #10 pc 00000000000095a4  /apex/com.android.art/lib64/libnativeloader.so (OpenNativeLibrary+132) (BuildId: 9c485a1d0ca607e629d4ed027e54327f)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #11 pc 000000000045cf34  /apex/com.android.art/lib64/libart.so (art::JavaVMExt::LoadNativeLibrary(_JNIEnv*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, _jobject*, _jclass*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >*)+2260) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #12 pc 000000000000634c  /apex/com.android.art/lib64/libopenjdkjvm.so (JVM_NativeLoad+364) (BuildId: 5832f8bd68d250500ecf59b1cb0932e7)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #13 pc 000000000009c93c  /system/framework/arm64/boot.oat (art_jni_trampoline+156) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #14 pc 00000000000ad57c  /system/framework/arm64/boot.oat (java.lang.Runtime.load0+572) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #15 pc 00000000000b10ec  /system/framework/arm64/boot.oat (java.lang.System.load+92) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #16 pc 0000000000209418  /apex/com.android.art/lib64/libart.so (nterp_helper+152) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #17 pc 00000000002519b2  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayer.loadNative+38)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #18 pc 00000000002093b4  /apex/com.android.art/lib64/libart.so (nterp_helper+52) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #19 pc 00000000002521d0  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayer.initialize+164)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #20 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #21 pc 000000000025039e  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerForGameActivity.<init>+14)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #22 pc 000000000020a9d8  /apex/com.android.art/lib64/libart.so (nterp_helper+5720) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #23 pc 0000000000250376  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerForGameActivity.<init>+14)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #24 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #25 pc 0000000000250914  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerGameActivity.onCreateSurfaceView+112)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #26 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #27 pc 0000000000246ac8  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.google.androidgamesdk.GameActivity.onCreate+0)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #28 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #29 pc 000000000025088c  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.unity3d.player.UnityPlayerGameActivity.onCreate+0)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #30 pc 000000000020a2d4  /apex/com.android.art/lib64/libart.so (nterp_helper+3924) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #31 pc 0000000000001402  /data/app/~~-TEU8FOiKAwUHg8umzn0fA==/com.playgilla.gilla-0Npjqb79-JBZBbyqWSrcCw==/base.apk (com.modmenu.ModActivity.onCreate+6)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #32 pc 00000000004c1748  /system/framework/arm64/boot-framework.oat (android.app.Activity.performCreate+952) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #33 pc 00000000002373a0  /system/framework/arm64/boot-framework.oat (android.app.Instrumentation.callActivityOnCreate+80) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #34 pc 00000000003120c4  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.performLaunchActivity+2692) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #35 pc 0000000000319fc0  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.handleLaunchActivity+640) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #36 pc 00000000004cfed8  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.LaunchActivityItem.execute+488) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #37 pc 000000000026862c  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.TransactionExecutor.executeCallbacks+588) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #38 pc 0000000000268368  /system/framework/arm64/boot-framework.oat (android.app.servertransaction.TransactionExecutor.execute+744) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #39 pc 00000000002fa668  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread$H.handleMessage+1656) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #40 pc 000000000056a288  /system/framework/arm64/boot-framework.oat (android.os.Handler.dispatchMessage+168) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #41 pc 000000000056d4dc  /system/framework/arm64/boot-framework.oat (android.os.Looper.loopOnce+1356) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #42 pc 000000000056cf08  /system/framework/arm64/boot-framework.oat (android.os.Looper.loop+552) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #43 pc 00000000003114a8  /system/framework/arm64/boot-framework.oat (android.app.ActivityThread.main+1656) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #44 pc 0000000000210c80  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #45 pc 0000000000253f50  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+224) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #46 pc 000000000063d16c  /apex/com.android.art/lib64/libart.so (_jobject* art::InvokeMethod<(art::PointerSize)8>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned long)+1580) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #47 pc 00000000005b4680  /apex/com.android.art/lib64/libart.so (art::Method_invoke(_JNIEnv*, _jobject*, _jobject*, _jobjectArray*) (.__uniq.165753521025965369065708152063621506277)+32) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #48 pc 00000000000a2578  /system/framework/arm64/boot.oat (art_jni_trampoline+120) (BuildId: 1de2556636733dc26942c3aab77dcfbb03a6f208)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #49 pc 000000000075cba4  /system/framework/arm64/boot-framework.oat (com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run+132) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #50 pc 0000000000766ca0  /system/framework/arm64/boot-framework.oat (com.android.internal.os.ZygoteInit.main+3344) (BuildId: 8b7d381ae350e7826b6d5d6466b66ef60b19b971)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #51 pc 0000000000210c80  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #52 pc 0000000000253f50  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+224) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #53 pc 000000000063d968  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, std::__va_list)+408) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #54 pc 000000000063dec0  /apex/com.android.art/lib64/libart.so (art::JValue art::InvokeWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, std::__va_list)+80) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #55 pc 0000000000508e54  /apex/com.android.art/lib64/libart.so (art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, std::__va_list)+692) (BuildId: 279d4a4aacfd23a9c96758e4f31debde)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #56 pc 00000000000d8fd8  /system/lib64/libandroid_runtime.so (_JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)+104) (BuildId: 0687c48d017ab626a5236499319c4478)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #57 pc 00000000000e69d4  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+852) (BuildId: 0687c48d017ab626a5236499319c4478)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #58 pc 00000000000025d4  /system/bin/app_process64 (main+1268) (BuildId: be6af21979fbe4a5228f289ea89f5d2c)
+12-05 21:29:00.725 23455 23455 F DEBUG   :       #59 pc 00000000000c7288  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+104) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b all -t 600 -s Unity:V ollie:V nativeloader:V linker:V dalvikvm:V AndroidRuntime:V libc:V DEBUG:V 
---------- beginning of main
-12-05 21:13:52.953  1114  2598 W libc    : Access denied finding property "sys.hmt.mounted"
-12-05 21:13:53.185  3175  3479 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
-12-05 21:13:53.711  4070  4216 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v26 done - crash body captured, olliE reads it ==== 
-==== v26 done - crash body captured, olliE reads it ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v27 done - did the game pass the splash? X opens the menu? ==== 
+==== v27 done - did the game pass the splash? X opens the menu? ====
