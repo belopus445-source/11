@@ -147,6 +147,7 @@ typedef struct {
     /* display */
     ANativeWindow *win;
     int surf_w, surf_h;
+    int draw_log;
     int visible;
     /* launcher ("mini location"): shown at start until a mode is picked */
     int launcher;        /* 1 = lobby screen active */
@@ -1162,6 +1163,21 @@ static void *render_thread(void *arg) {
         ANativeWindow_Buffer fb;
         xmemset(&fb, 0, sizeof(fb));
         if (pANativeWindow_lock(w, &fb, 0) != 0) continue;
+        /* fail closed on bogus buffers: v38's fill wandered into il2cpp
+           (stride/bits garbage) and died SEGV_ACCERR at base+0x65f3430. */
+        if (!fb.bits || fb.width <= 0 || fb.width > 8192 || fb.height <= 0 ||
+            fb.height > 8192 || fb.stride < fb.width || fb.stride > 8192 ||
+            !probe_ok(fb.bits, 4)) {
+            LOGE("render: bogus buffer bits=%p %dx%d stride=%d - skip",
+                 fb.bits, fb.width, fb.height, fb.stride);
+            pANativeWindow_unlockAndPost(w);
+            continue;
+        }
+        if (g.draw_log < 3) {
+            g.draw_log++;
+            LOGI("render: buffer bits=%p %dx%d stride=%d",
+                 fb.bits, fb.width, fb.height, fb.stride);
+        }
         lock();
         if (lch) render_launcher(&fb);
         if (vis) render_menu(&fb);
