@@ -452,16 +452,6 @@ int main(int argc, char **argv) {
             method = 0;
             crc = crc32_buf(so, so_len);
             csize = usize = so_len;
-            unsigned long long data_off = hdr_start + 30 + ents[i].nlen;
-            unsigned long long pad = (ALIGN_SO - (data_off % ALIGN_SO)) % ALIGN_SO;
-            if (pad) {
-                if (pad < 4) pad += ALIGN_SO;
-                alen = (unsigned int)pad;
-                alx = (unsigned char *)calloc(1, alen);
-                alx[0] = 0x35; alx[1] = 0xd9;
-                alx[2] = (unsigned char)((pad - 4) & 0xff);
-                alx[3] = (unsigned char)((pad - 4) >> 8);
-            }
         } else {
             method = ru32(lh + 8) & 0xffff;
             crc = ents[i].crc; csize = ents[i].csize; usize = ents[i].usize;
@@ -481,6 +471,29 @@ int main(int argc, char **argv) {
                     free(fix); fix = 0;
                 }
             }
+        }
+
+        /* stored payloads must stay aligned (zipalign contract): .so -> 16 KiB
+           for direct lib loading, every other stored entry (resources.arsc!)
+           -> 4 bytes or Android R+ refuses the install (-124). padding lives
+           in a 0xd935 extra field exactly like patch_apk.py rebuild_zip. */
+        if (method == 0) {
+            int so_name = (ents[i].nlen >= 3 &&
+                           memcmp(names[i] + ents[i].nlen - 3, ".so", 3) == 0);
+            unsigned long long al = so_name ? ALIGN_SO : 4;
+            unsigned long long data_off = hdr_start + 30 + ents[i].nlen;
+            unsigned long long pad = (al - (data_off % al)) % al;
+            if (pad) {
+                if (pad < 4) pad += al;
+                alen = (unsigned int)pad;
+                alx = (unsigned char *)calloc(1, alen);
+                if (!alx) die("oom");
+                alx[0] = 0x35; alx[1] = 0xd9;
+                alx[2] = (unsigned char)((pad - 4) & 0xff);
+                alx[3] = (unsigned char)((pad - 4) >> 8);
+            }
+            if ((hdr_start + 30 + ents[i].nlen + alen) % al)
+                die("stored entry misaligned after padding");
         }
 
         unsigned char nlh[30];

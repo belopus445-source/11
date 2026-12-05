@@ -1,4 +1,4 @@
-#VER 24
+#VER 25
 adb shell cmd package resolve-activity -c android.intent.category.LAUNCHER com.playgilla.gilla
 adb shell pm path com.playgilla.gilla
 adb shell am force-stop com.playgilla.gilla
@@ -11,4 +11,4 @@ adb shell sleep 25
 adb shell pidof com.playgilla.gilla
 for /f %%p in ('adb shell pidof com.playgilla.gilla') do set GPID=%%p
 adb logcat -d -b all --pid=%GPID% -s Unity:V ollie:V nativeloader:V linker:V dalvikvm:V AndroidRuntime:V libc:V DEBUG:V
-echo ==== v24 done - launcher is ModActivity? mod armed? gate gone? ====
+echo ==== v25 done - install OK? launcher is ModActivity? mod armed? gate gone? ====

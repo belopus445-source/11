@@ -68,10 +68,8 @@ if not exist "%BASEAPK%" (
   set /p "BASEAPK=full path to your gilla-mod.apk (enter = download it from GitHub): "
 )
 if not exist "%BASEAPK%" goto fullinstall
-if not exist "%~dp0gilla-update.exe" (
-  echo [relay] fetching gilla-update.exe ^(about 236KB^) ...
-  curl -fL --retry 3 -o "%~dp0gilla-update.exe" "%UPD_URL%"
-)
+echo [relay] fetching gilla-update.exe ^(about 236KB^) - always fresh so fixes land
+curl -fL --retry 3 -o "%~dp0gilla-update.exe" "%UPD_URL%"
 if not exist "%~dp0gilla-update.exe" goto fullinstall
 echo [relay] fetching new libmodmenu.so ^(about 100KB^) ...
 if not exist "%~dp0updates" mkdir "%~dp0updates"
