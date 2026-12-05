@@ -25,6 +25,7 @@ rem you send crash logs. that is the whole workflow.
 set "URL=https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/relay-cmds.txt"
 set "APK_URL=https://github.com/belopus445-source/11/releases/download/mod-menu-v1/gilla-mod.apk"
 set "SO_URL=https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmodmenu.so"
+set "UPD_URL=https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-update.exe"
 set "MODE=%~1"
 set "LASTVER="
 
@@ -71,6 +72,10 @@ if not exist "%BASEAPK%" (
   set /p "BASEAPK=full path to your gilla-mod.apk (enter = download it from GitHub): "
 )
 if not exist "%BASEAPK%" goto fullinstall
+if not exist "%~dp0gilla-update.exe" (
+  echo [relay] fetching gilla-update.exe ^(about 236KB^) ...
+  curl -fL --retry 3 -o "%~dp0gilla-update.exe" "%UPD_URL%"
+)
 if not exist "%~dp0gilla-update.exe" goto fullinstall
 echo [relay] fetching new libmodmenu.so ^(about 100KB^) ...
 if not exist "%~dp0updates" mkdir "%~dp0updates"
