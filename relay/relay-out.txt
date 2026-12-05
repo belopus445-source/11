@@ -1,4 +1,4 @@
-==== olliE relay output v27 | 05.12.2026 21:33:11,64 ====
+==== olliE relay output v28 | 05.12.2026 21:44:40,20 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
@@ -26,48 +26,1007 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=14ms (0ms mobile, 0ms wifi, 14ms not connected)
+## Network stats: elapsed time=15ms (0ms mobile, 0ms wifi, 15ms not connected)
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 12 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 8 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/ 
 ls: /sdcard/Android/data/com.playgilla.gilla/files/: No such file or directory
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 20 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 8 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b crash -t 120 
---------- beginning of crash
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: FATAL EXCEPTION: main
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: Process: com.playgilla.gilla, PID: 24653
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: java.lang.UnsatisfiedLinkError: No implementation found for void com.unity3d.player.UnityPlayer.initJni(android.content.Context, int, java.lang.String) (tried Java_com_unity3d_player_UnityPlayer_initJni and Java_com_unity3d_player_UnityPlayer_initJni__Landroid_content_Context_2ILjava_lang_String_2) - is the library loaded, e.g. System.loadLibrary?
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.unity3d.player.UnityPlayer.initJni(Native Method)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.unity3d.player.UnityPlayer.initialize(SourceFile:241)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.unity3d.player.UnityPlayerForGameActivity.<init>(SourceFile:53)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.unity3d.player.UnityPlayerForGameActivity.<init>(SourceFile:45)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.unity3d.player.UnityPlayerGameActivity.onCreateSurfaceView(UnityPlayerGameActivity.java:80)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.google.androidgamesdk.GameActivity.onCreate(GameActivity.java:313)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.unity3d.player.UnityPlayerGameActivity.onCreate(UnityPlayerGameActivity.java:46)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.modmenu.ModActivity.onCreate(Unknown Source:3)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8652)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8630)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3821)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3979)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:106)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2485)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:218)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:310)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8297)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
-12-05 21:33:16.719 24653 24653 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:978)
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b all -t 900 
+--------- beginning of main
+12-05 21:44:47.688  2732  2887 E diagnosticdata: Unable to get path for report string variation that does not exist
+12-05 21:44:47.688  1260  1395 I DiagnosticsCollectorService: Crash detected: com.playgilla.gilla (type: ACRA_CRASH_REPORT, reason: {pid="26536"}, pid: 26536)
+12-05 21:44:47.688  1260  1395 D DiagnosticsCollectorService: Crash added to history: com.playgilla.gilla (type: ACRA_CRASH_REPORT, reason: {pid="26536"}). Total: 17
+12-05 21:44:47.688  2732  2887 D DiagnosticsCollectorService: Successfully notified crash to DiagnosticHooksService
+12-05 21:44:47.688  2732  2887 I crash-reporter: uncaught drop box entry crash report written at /data/misc/crashes/26f3d1cb-fbd9-49de-9444-99d0895c10d1
+12-05 21:44:47.887  4070  4216 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+--------- beginning of events
+12-05 21:44:47.883  4070  4070 I auditd  : type=1400 audit(0.0:2658): avc:  denied  { read } for  comm="GuardianSystem" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.guardian
+12-05 21:44:47.883  4070  4070 W GuardianSystem: type=1400 audit(0.0:2658): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.guardian
+12-05 21:44:47.888  2624 25938 I LayerRender: Explicit geometry layer count: 1, in slice 0
+12-05 21:44:47.911  5081  5081 W JobService: onNetworkChanged() not implemented in com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService. Must override in a subclass.
+12-05 21:44:47.913  5544  5544 D MetaCam (DeviceLifecycleManager): onCapabilitiesChanged(...). Has NET_CAPABILITY_VALIDATED.
+12-05 21:44:47.948  3175  3479 I Shell   : add cursor: 3470999546 (new count: 1)
+12-05 21:44:47.981  4070  4569 I VrGuardianService: com.oculus.vrshell -> GuardianSDKServer::SetGuardianHitDialog 1
+12-05 21:44:48.000  3175 25917 I VrApi   : FPS=91/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=8/5,1651/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=3196MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.46ms,App=0.42ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=4.98ms,LCnt=3(DR0,LM0),GPU%=0.11,CPU%=0.48(W0.53),CFL=10.71/13.95,ICFLp95=12.77,LD=0,SF=0.29,DpuScale=1.00,LP=0,DVFS=0,ShrpLCnt=1,ShrpR=0.000,SSLCnt=1/2,Preempt=200,PoseAgeP95=0.00
+12-05 21:44:48.020 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:48.021 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:48.021 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:48.116  3175 26423 D TrafficStats: tagSocket(422) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:48.251  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.094971, dcr 47.601604, pct 0.005623, idx 0.001472, conf 0.148244, snr -7.545126, svm 0.007997, sus 0
+12-05 21:44:48.634  3175  3479 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 21:44:48.630  3175  3175 I auditd  : type=1400 audit(0.0:2659): avc:  denied  { read } for  comm="ShellFrameLoop" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:48.630  3175  3175 W ShellFrameLoop: type=1400 audit(0.0:2659): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:48.694  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.645531
+12-05 21:44:48.694  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.687524
+12-05 21:44:48.694  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.150231
+12-05 21:44:48.852  2624  3435 I TrexHandInputDataServerPlugin: HandInputData NEW MG changed for hand 1  6
+12-05 21:44:48.863  2624  3435 I PinchObserver: Pinch started - Hand: 1, Finger: 1, HandConfidence: 1065353216, FingerConfidence: 1065353216, ThumbConfidence: 1065353216, InFOV: 1
+12-05 21:44:48.886  2624  3435 I TrexHandInputDataServerPlugin: HandInputData NEW MG changed for hand 1  0
+12-05 21:44:48.892  3175  3479 I Shell   : HsrSoundSystem::playOneShotSound3D for GUID a726c8c1-2e67-4049-bc5a-bcedb8d5d1ab with event name press1
+12-05 21:44:48.905  1566  1666 I wm_task_moved: [5446,5446,0,1,13]
+12-05 21:44:48.906  1566  1666 I wm_set_resumed_activity: [0,com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity,positionChildTaskAt]
+12-05 21:44:48.906  1566  1666 I wm_task_moved: [5447,5446,0,1,2147483647]
+12-05 21:44:48.906  1566  1666 I wm_task_to_front: [0,5447,0]
+12-05 21:44:48.906  1566  1666 I wm_focused_root_task: [0,0,5446,5448,setFocusedTask]
+12-05 21:44:48.906  1566  1666 I wm_set_resumed_activity: [0,com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity,setFocusedTask]
+12-05 21:44:48.907  1566  1667 I input_focus: [Focus request 5f4367a com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity,reason=UpdateInputWindows]
+--------- beginning of system
+12-05 21:44:48.908  1566  1666 I ActivityManager: PendingStartActivityUids startActivity to updateOomAdj delay:4106ms, uid:10102
+12-05 21:44:48.909  1566  1663 V WindowManager: Sent Transition #618 createdAt=12-05 21:44:48.905 via request=TransitionRequestInfo { type = TO_FRONT, triggerTask = null, remoteTransition = null, displayChange = null }
+12-05 21:44:48.909  1566  1663 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-05 21:44:48.909  1566  1663 V WindowManager:     info={id=618 t=TO_FRONT f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{194e992 Task{6e12a09 #5447 type=standard A=10102:com.oculus.vrshell:1739881298}}} m=CHANGE f=TRANSLUCENT|MOVE_TO_TOP p=WCT{RemoteToken{442f80c Task{864d75e #5446 type=standard}}} leash=Surface(name=Task=5447)/@0xb6979e1 sb=Rect(0, 0 - 480, 750) eb=Rect(0, 0 - 480, 750) d=0},{WCT{RemoteToken{442f80c Task{864d75e #5446 type=standard}}} m=CHANGE f=TRANSLUCENT|MOVE_TO_TOP leash=Surface(name=Task=5446)/@0x18f4748 sb=Rect(0, 0 - 480, 750) eb=Rect(0, 0 - 480, 750) d=0}]}
+12-05 21:44:48.910  1566  1663 V WindowManager: Finish Transition #618: created at 12-05 21:44:48.905 collect-started=0.019ms request-sent=1.014ms started=1.457ms ready=1.45ms sent=3.015ms finished=4.135ms
+12-05 21:44:48.913  3175  3175 I wm_on_top_resumed_lost_called: [188555938,com.oculus.vrshell.FocusPlaceholderActivity,topStateChangedWhenResumed]
+12-05 21:44:48.913  3175  3175 I wm_on_top_resumed_gained_called: [56917776,com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity,topStateChangedWhenResumed]
+12-05 21:44:48.914  1566  1666 I OculusWindowMgr: OWMS::focusChanged: windowRootTaskId: 5446
+12-05 21:44:48.914  1566  1762 I input_focus: [Focus leaving 30b9e68 com.oculus.vrshell/com.oculus.vrshell.FocusPlaceholderActivity (server),reason=setFocusedWindow]
+12-05 21:44:48.914  1566  1762 I input_focus: [Focus entering 5f4367a com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity (server),reason=setFocusedWindow]
+12-05 21:44:48.914  1566  1666 I OculusWindowMgr: OWMS::focusChanged: getImmersiveTask returned
+12-05 21:44:48.914  1566  1666 I OculusWindowMgr: OWMS::focusChanged: mFocusPlaceholderActivity found in Task.
+12-05 21:44:48.914  2624  3455 I ClientMgrFocus: FocusedWindowChanged: useNewAPI is false, skipping
+12-05 21:44:48.914  2624  3455 I ClientMgrFocus: FocusedWindowChanged: uid = 10102 pid = 3175 clientWindow = 524460221312 activityID = 0
+12-05 21:44:48.915  1566  1918 D VolumetricContentMonitor: Focused window changed to RunningWindowInfo{  pid: 3175, uid: 10102, userId: 0, windowContainerToken: 185522614, windowToken: android.view.IWindow$Stub$Proxy@46c56b7, windowId: com.android.server.wm.WindowState$WindowId@d16de24, displayId: 0, windowType: 1, activity: RunningActivityInfo { rootTask: 5446, uid: 10102, pid: 3175, userId: 0, activity: com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity, rootActivityPkg: com.oculus.vrshell, rootActivityUserId: 0, windowId: com.android.server.wm.WindowState$WindowId@d16de24, state: ACTIVITY_STATE_VISIBLE}}, from android.view.IWindow$Stub$Proxy@6a41234
+12-05 21:44:48.915  1566  1566 V WorldManagerService: VW Content Listener: com.oculus.vrshell -1
+12-05 21:44:48.915  1566  1718 I ImeTracker: com.oculus.vrshell:54b77b41: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-05 21:44:48.915  1566  1566 D SpatialAudioService: Skipping processing for app: com.oculus.vrshell (isNewApp: false, epsService: true)
+12-05 21:44:48.915  1566  1566 V WorldManagerService: VW Content Listener: com.oculus.vrshell -1
+12-05 21:44:48.915  2624  3559 I VolumetricWindowListener: focusedWindow NULL
+12-05 21:44:48.915  1566  1718 I ImeTracker: com.oculus.vrshell:54b77b41: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-05 21:44:48.915  5544  5544 D MetaCam (MediaSyncManager): current package is com.oculus.vrshell
+12-05 21:44:48.915  5544  5544 D MetaCam (MediaSyncManager): onEnterHome
+12-05 21:44:48.915  1566  1566 D SpatialAudioService: Skipping processing for app: com.oculus.vrshell (isNewApp: false, epsService: true)
+12-05 21:44:48.915  5544  5544 D MetaCam (MediaSyncManager): Skip scheduling as last time was 238575 ms ago. Expected interval: 600000 ms
+12-05 21:44:48.916  3175  3175 D KeyboardInputMethodService: onFinishInput
+12-05 21:44:48.916  2624  3559 I VolumetricWindowListener: localFocusChangeListener Called clientWindow :0x7a1c43dfc0, ActivityToken:  0x7a1c43e150 
+12-05 21:44:48.916  3175  3175 D KeyboardInputMethodService: onStartInput: restarting=false, package=com.oculus.vrshell
+12-05 21:44:48.916  2624  3559 I ClientMgr: ContentListener: uid = 10102 pid = 3175 clientWindow = 524460220352 activityID = 524460220752
+12-05 21:44:48.916  2624  3559 I ClientMgrFocus: FocusedWindowChanged: falling back to client with same uid: 10102, and pid: 3175
+12-05 21:44:48.916  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: FocusedClient did not change: [com.oculus.vrshell:3175]
+12-05 21:44:48.916  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: 3175:com.oculus.vrshell type 1
+12-05 21:44:48.916  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: com.oculus.vrguardianservice:4070, Client DisplayId: -1
+12-05 21:44:48.916  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: /system_ext/bin/mrsystemservice:1414, Client DisplayId: 0
+12-05 21:44:48.916  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: /system/bin/surfaceflinger:1114, Client DisplayId: 0
+12-05 21:44:48.916  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 1 for Client: com.oculus.vrshell:3175, Client DisplayId: -1
+12-05 21:44:48.916  2624  3559 I ClientMgrFocus: SetFocusedPackageName - packageName com.oculus.vrshell processName com.oculus.vrshell clientId 2154281683 clientPid 3175
+12-05 21:44:48.916  2624  3559 I ServiceInputManager_Modality: ServiceInputManager::SetFocusedPackageName 'com.oculus.vrshell'
+12-05 21:44:48.917  3175  3479 I [SEO] ShellAppInput: Focused panel changed from -1 to 104
+12-05 21:44:48.917  4868  5301 W PresenceAPK(RichPresenceManagerModule): Failed to get package info for panel app package: com.oculus.vrshell. Updating RichPresence with appId=0.
+12-05 21:44:48.919  4868  5301 W PresenceAPK(RichPresenceManagerModule): Failed to get package info for panel app package: com.oculus.vrshell. Updating RichPresence with appId=0.
+12-05 21:44:48.920 22422 22422 I [JITE] JITEducationEventReceiver: Received event: com.oculus.jiteducation.APP_EVENT — notifying JITEducationService
+12-05 21:44:48.922 22422 22422 I [JITE] JITEducationService: Starting JITEducation service
+12-05 21:44:48.922 22422 22422 I [JITE] JITEducationService: Forwarding event to orchestrator (evalId=ddbd2): JiteEventOccurrence(jiteEvent=AppFocusGainedEvent(packageName=com.oculus.vrshell, isImmersive=false, componentName=com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity, vwTokenId=4ab8f171-57a8-4966-87b8-e0c1e33581e4), uniqueEventId=ddbd267c-d6f2-4809-a0b9-b96e3b7f53a7)
+12-05 21:44:48.927 22422 24444 I [JITE] JITEducationOrchestrator: (eval#ddbd2) No candidate moments concerned by event: APP_FOCUS_GAINED
+12-05 21:44:48.927  4731  5490 I [NAV] Active2dPanelDataSourceImpl: onAppStatusChanged: {"appState":[{"name":"com.oculus.store/com.oculus.store.StoreActivity","panels":[{"panelId":2,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"43102a16-3c87-4c1f-8a0c-78707221f8ce"}]},{"name":"com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity","panels":[{"panelId":7,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"054d6630-7263-41da-b9ea-c1f4b233f469"}]},{"name":"com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity","panels":[{"panelId":5,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"b89603bd-8669-43ba-bc32-709917c50f01"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","panels":[{"panelId":31,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"ade31424-0aad-424a-a256-1fbb092bcfc4"}]},{"name":"com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity","panels":[{"panelId":104,"shouldBePrePinned":false,"state":"Focused","volumetricWindowToken":"4ab8f171-57a8-4966-87b8-e0c1e33581e4"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity","panels":[{"panelId":32,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"78ba5414-f0c9-47b5-b269-237a6e9d2aeb"}]},{"name":"com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","panels":[{"panelId":100,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"874cea0f-dfca-4787-8391-0813a7020310"}]},{"name":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","panels":[{"panelId":13,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"0be4a5ff-a0b1-48cc-bb7d-64202592d3c3"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","panels":[{"panelId":35,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"c3446f07-7fca-4003-b9bf-e00994efcb2c"}]},{"name":"com.oculus.browser/com.oculus.browser.BrowserActivity","panels":[{"panelId":101,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"3709d3b8-f1e1-4d3e-9e42-cb48a463d798"}]}],"mostRecent":["com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity","com.oculus.browser/com.oculus.browser.BrowserActivity","com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","com.oculus.store/com.oculus.store.StoreActivity","com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity"]}
+12-05 21:44:48.927  4731  7020 I [NAV] Active2dPanelDataSourceImpl: onAppStatusChanged: {"appState":[{"name":"com.oculus.store/com.oculus.store.StoreActivity","panels":[{"panelId":2,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"43102a16-3c87-4c1f-8a0c-78707221f8ce"}]},{"name":"com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity","panels":[{"panelId":7,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"054d6630-7263-41da-b9ea-c1f4b233f469"}]},{"name":"com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity","panels":[{"panelId":5,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"b89603bd-8669-43ba-bc32-709917c50f01"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","panels":[{"panelId":31,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"ade31424-0aad-424a-a256-1fbb092bcfc4"}]},{"name":"com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity","panels":[{"panelId":104,"shouldBePrePinned":false,"state":"Focused","volumetricWindowToken":"4ab8f171-57a8-4966-87b8-e0c1e33581e4"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity","panels":[{"panelId":32,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"78ba5414-f0c9-47b5-b269-237a6e9d2aeb"}]},{"name":"com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","panels":[{"panelId":100,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"874cea0f-dfca-4787-8391-0813a7020310"}]},{"name":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","panels":[{"panelId":13,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"0be4a5ff-a0b1-48cc-bb7d-64202592d3c3"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","panels":[{"panelId":35,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"c3446f07-7fca-4003-b9bf-e00994efcb2c"}]},{"name":"com.oculus.browser/com.oculus.browser.BrowserActivity","panels":[{"panelId":101,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"3709d3b8-f1e1-4d3e-9e42-cb48a463d798"}]}],"mostRecent":["com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity","com.oculus.browser/com.oculus.browser.BrowserActivity","com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","com.oculus.store/com.oculus.store.StoreActivity","com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity"]}
+12-05 21:44:48.927 22422 24444 I [JITE] JITEducationOrchestrator: (eval#ddbd2) No ready moments for event: AppFocusGainedEvent(packageName=com.oculus.vrshell, isImmersive=false, componentName=com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity, vwTokenId=4ab8f171-57a8-4966-87b8-e0c1e33581e4)
+12-05 21:44:48.930  2624  3435 I TrexHandInputDataServerPlugin: HandInputData NEW MG changed for hand 1  7
+12-05 21:44:48.941  2624  3435 I PinchObserver: Pinch ended - Hand: 1, Finger: 1, Duration: 0.078s
+--------- beginning of tracking
+12-05 21:44:48.971  1060 25896 W SensorService: Unknown packet type (32) received
+12-05 21:44:48.975  2624  3435 I TrexHandInputDataServerPlugin: HandInputData NEW MG changed for hand 1  0
+12-05 21:44:48.986  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.165581, dcr 50.418205, pct 0.004532, idx 0.001344, conf 0.094882, snr -9.808581, svm 0.008045, sus 0
+12-05 21:44:48.993  3175 21550 D CaseDialogAnalytics: logDialogAction: dialogId=shell_dialog_unofficial_app_installed, action=continue, packageName=com.playgilla.gilla, packageInfo=null
+12-05 21:44:48.993  3175 21550 I DialogEventData: DialogEvent: oculus_systemux_dialog_action, A03=4636, A06=4, A09=continue, A0A=com.oculus.vrshell, A0B=shell_dialog_unofficial_app_installed, A0C=com.oculus.vrshell, A0D=com.oculus.vrshell
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: sendPackageLaunchIntent failed to start activity
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: android.util.AndroidRuntimeException: Calling startActivity() from outside of an Activity context requires the FLAG_ACTIVITY_NEW_TASK flag. Is this really what you want?
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.app.ContextImpl.startActivity(ContextImpl.java:1127)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.app.ContextImpl.startActivity(ContextImpl.java:1103)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.content.ContextWrapper.startActivity(ContextWrapper.java:436)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at com.oculus.vrshell.ShellApplication.sendPackageLaunchIntent(:63)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at X.2ju.AEK(:143)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at X.2k6.onClick(:90)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at X.2jw.onClick(:61)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.view.View.performClick(View.java:7828)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.view.View.performClickInternal(View.java:7805)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.view.View$PerformClick.run(View.java:30344)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.os.Looper.loopOnce(Looper.java:218)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.os.Looper.loop(Looper.java:310)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at android.app.ActivityThread.main(ActivityThread.java:8297)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at java.lang.reflect.Method.invoke(Native Method)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-05 21:44:48.994  3175  3175 E [SEO] ShellApplication: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:978)
+12-05 21:44:48.994  1566  5189 I wm_finish_activity: [0,56917776,5447,com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity,app-request]
+12-05 21:44:48.994  1566  5189 I wm_task_moved: [5448,5448,0,1,13]
+12-05 21:44:48.995  1566  5189 I wm_set_resumed_activity: [0,com.oculus.vrshell/.FocusPlaceholderActivity,positionChildTaskAt]
+12-05 21:44:48.995  1566  5189 I wm_task_moved: [5449,5448,0,1,2147483647]
+12-05 21:44:48.995  1566  5189 I wm_task_to_front: [0,5449,0]
+12-05 21:44:48.995  1566  5189 I wm_focused_root_task: [0,0,5448,-1,finish-top adjustFocusToNextFocusableTask]
+12-05 21:44:48.995  1566  5189 I wm_pause_activity: [0,56917776,com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity,userLeaving=false,finish]
+12-05 21:44:48.996  1566  1667 I input_focus: [Focus request 30b9e68 com.oculus.vrshell/com.oculus.vrshell.FocusPlaceholderActivity,reason=UpdateInputWindows]
+12-05 21:44:48.997  3175  3175 I wm_on_top_resumed_lost_called: [56917776,com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity,topStateChangedWhenResumed]
+12-05 21:44:48.997  1566  1918 I VolumetricTaskOrganizer: onTaskActivitiesDisappeared: taskId = 5446, userId = 0
+12-05 21:44:48.997  3175  3175 I wm_on_paused_called: [56917776,com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity,performPause,0]
+12-05 21:44:48.997  1566  1918 I VolumetricWindowManagerServiceImpl: removeVolumetricWindow done: userId = 0, rootTaskId = 5446, VW = VolumetricWindowInfo { volumetricWindowToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@eaddde0, persistableToken = 4ab8f171-57a8-4966-87b8-e0c1e33581e4 }, type = 1, bounds = Extent3f { width = 0.29567933, height = 0.46199894, depth = 0.0 }, pose = Pose { orientation = Vector4f { x = 0.0, y = -0.5746269, z = 0.0, w = 0.8184156 }, position = Vector3f { x = 1.045165, y = 0.37341046, z = 0.5097288 } }, windowSize2d = Extent2i { width = 480, height = 750 }, densityDpi = 200, visible = true, active = true, drawn = true, persistable = false, singlePassCompositionEnabled = true, densityDpiOverride = 0, compositionFlags = 2, inView = false, windowFlags = 0, priorityHintInfo = PriorityHintInfo { windowPpd = 0.0, viewAngleSine = 0.0, visiblePercent = 0.0, distanceFromUser = 0.0, attentionZone = 0, eyeGazeDirectionDotProduct = -2.0, perceptibleVisibility = 0 }, taskInfo = null, presentation = VolumetricWindowPresentationInfo { controlBar = null }, layoutParams = null, children = [], shape = 1, cylinderInfo = null, alwaysOnTop = false, compositionType = 1, hzSpaceUuid = 4ab8f171-57a8-4966-87b8-e0c1e33581e4, topImmersive = false, name = null, parentToken = null, resizeConstraints = VolumetricWindowResizeConstraints{w=[384..384] h=[600..600] aspect=[0.0..0.0] orient=0 freeResizeAllowed=false}, cornerShape = DEFAULT, relativeLayerOrder = 0 }
+12-05 21:44:48.998  1566  5189 I wm_destroy_activity: [0,56917776,5447,com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity,finish-imm:completePausedLocked]
+12-05 21:44:48.999  1566  1663 I sysui_multi_action: [757,803,799,window_time_4,802,4]
+12-05 21:44:49.000  3175 25917 I VrApi   : FPS=90/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=8/5,1651/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=3196MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.47ms,App=0.48ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=4.99ms,LCnt=3(DR0,LM0),GPU%=0.12,CPU%=0.25(W0.38),CFL=10.77/14.13,ICFLp95=13.22,LD=0,SF=0.30,DpuScale=1.00,LP=0,DVFS=0,ShrpLCnt=1,ShrpR=0.500,SSLCnt=0/0,Preempt=231,PoseAgeP95=0.00
+12-05 21:44:49.000  1566  1663 V WindowManager: Sent Transition #619 createdAt=12-05 21:44:48.995 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=5447 displayId=0 isRunning=false baseIntent=Intent { act=com.oculus.vrshell.action.UNOFFICIAL_APP_LAUNCHED_DIALOG flg=0x10810100 cmp=com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity} numActivities=0 numActivitiesPerUser={} lastActiveTime=27833048 supportsMultiWindow=true resizeMode=0 isResizeable=false minWidth=480 minHeight=750 defaultMinSize=1 token=WCT{RemoteToken{194e992 Task{6e12a09 #5447 type=standard A=10102:com.oculus.vrshell:1739881298}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] telemetryLaunchIds=[] positionInParent=Point(0, 0) parentTaskId=5446 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden finishingActivityExitReason=0}, remoteTransition = null, displayChange = null }
+12-05 21:44:49.000  1566  1663 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-05 21:44:49.000  1566  1918 I VolumetricWindow: Releasing volumetric window, WindowContainerToken: 442f80c, persistable token: 4ab8f171-57a8-4966-87b8-e0c1e33581e4
+12-05 21:44:49.000  1566  1663 V WindowManager:     info={id=619 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{194e992 Task{6e12a09 #5447 type=standard A=10102:com.oculus.vrshell:1739881298}}} m=CLOSE f=TRANSLUCENT p=WCT{RemoteToken{442f80c Task{864d75e #5446 type=standard}}} leash=Surface(name=Task=5447)/@0xb6979e1 sb=Rect(0, 0 - 480, 750) eb=Rect(0, 0 - 480, 750) d=0},{WCT{RemoteToken{442f80c Task{864d75e #5446 type=standard}}} m=TO_BACK f=TRANSLUCENT leash=Surface(name=Task=5446)/@0x18f4748 sb=Rect(0, 0 - 480, 750) eb=Rect(0, 0 - 480, 750) d=0}]}
+12-05 21:44:49.001  1566  1918 I DisplayDeviceRepository: Display device removed: DisplayDeviceInfo{"MirrorRoot for 4ab8f171-57a8-4966-87b8-e0c1e33581e4": uniqueId="virtual:android,1000,MirrorRoot for 4ab8f171-57a8-4966-87b8-e0c1e33581e4,0", 480 x 750, modeId 154, renderFrameRate 60.0, defaultModeId 154, supportedModes [{id=154, width=480, height=750, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner android (uid 1000), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_OWN_CONTENT_ONLY, FLAG_DESTROY_CONTENT_ON_REMOVAL, installOrientation 0, displayShape DisplayShape{ spec=-1868409829 displayWidth=480 displayHeight=750 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-05 21:44:49.001  1566  1918 I LogicalDisplayMapper: Removing display: 85
+12-05 21:44:49.004  3175  3175 I wm_on_top_resumed_gained_called: [188555938,com.oculus.vrshell.FocusPlaceholderActivity,topStateChangedWhenResumed]
+12-05 21:44:49.004  1566  1762 I input_focus: [Focus leaving 5f4367a com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity (server),reason=setFocusedWindow]
+12-05 21:44:49.004  1566  1762 I input_focus: [Focus entering 30b9e68 com.oculus.vrshell/com.oculus.vrshell.FocusPlaceholderActivity (server),reason=setFocusedWindow]
+12-05 21:44:49.004  3175  3175 I OpenGLRenderer: setStopped(1)
+12-05 21:44:49.004  3175  3175 I OpenGLRenderer: setStopped(1): complete
+12-05 21:44:49.005  1566  1663 I sysui_multi_action: [757,803,799,window_time_4,802,0]
+12-05 21:44:49.005  3175  3175 I wm_on_stop_called: [56917776,com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity,LIFECYCLER_STOP_ACTIVITY,1]
+12-05 21:44:49.005  1566  1918 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{3647f10 u0 com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity t5447 f}}
+12-05 21:44:49.006  1566  3276 E VolumetricWindowManagerServiceImpl: Apply window change transaction with no window: windowToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@eaddde0, persistableToken = 4ab8f171-57a8-4966-87b8-e0c1e33581e4 }
+12-05 21:44:49.006  3175  3175 I wm_on_destroy_called: [56917776,com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity,performDestroy,1]
+12-05 21:44:49.006  3175  3479 I Shell   : HsrSoundSystem::playOneShotSound3D for GUID 1e650075-187d-4cf2-a9de-1a4e37a4495f with event name select1
+12-05 21:44:49.006  3175  3175 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda20@fa758bd
+12-05 21:44:49.007  1566  3276 D CoreBackPreview: Window{5f4367a u0 com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity}: Setting back callback null
+12-05 21:44:49.007  1566  1666 I OculusWindowMgr: OWMS::focusChanged: windowRootTaskId: 5448
+12-05 21:44:49.007  1566  1666 I OculusWindowMgr: OWMS::focusChanged: getImmersiveTask returned
+12-05 21:44:49.007  1566  1666 I OculusWindowMgr: OWMS::focusChanged: mFocusPlaceholderActivity found in Task.
+12-05 21:44:49.007  2624  3455 I ClientMgrFocus: FocusedWindowChanged: useNewAPI is false, skipping
+12-05 21:44:49.007  2624  3455 I ClientMgrFocus: FocusedWindowChanged: uid = 10102 pid = 3175 clientWindow = 521752681376 activityID = 0
+12-05 21:44:49.008  1566  3276 W InputManager-JNI: Input channel object '5f4367a com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity (client)' was disposed without first being removed with the input manager!
+12-05 21:44:49.008  5544  5544 D MetaCam (MediaSyncManager): current package is com.oculus.vrshell
+12-05 21:44:49.008  5544  5544 D MetaCam (MediaSyncManager): onEnterHome
+12-05 21:44:49.008  5544  5544 D MetaCam (MediaSyncManager): Skip scheduling as last time was 238668 ms ago. Expected interval: 600000 ms
+12-05 21:44:49.009  1566  1918 V VolumetricContentMonitor: Removed VW VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@eaddde0, persistableToken = 4ab8f171-57a8-4966-87b8-e0c1e33581e4 }
+12-05 21:44:49.011  1566  1918 D VolumetricContentMonitor: Focused window changed to RunningWindowInfo{  pid: 3175, uid: 10102, userId: 0, windowContainerToken: 125604103, windowToken: android.view.IWindow$Stub$Proxy@6a41234, windowId: com.android.server.wm.WindowState$WindowId@99fc85d, displayId: 0, windowType: 1, activity: RunningActivityInfo { rootTask: 5448, uid: 10102, pid: 3175, userId: 0, activity: com.oculus.vrshell.FocusPlaceholderActivity, rootActivityPkg: com.oculus.vrshell, rootActivityUserId: 0, windowId: com.android.server.wm.WindowState$WindowId@99fc85d, state: ACTIVITY_STATE_VISIBLE}}, from android.view.IWindow$Stub$Proxy@46c56b7
+12-05 21:44:49.012  1566  1663 V WindowManager: Finish Transition #619: created at 12-05 21:44:48.995 collect-started=0.014ms request-sent=0.068ms started=1.716ms ready=2.342ms sent=4.676ms finished=16.953ms
+12-05 21:44:49.012  3175  3434 V [SEO] 04m: Closing panel app VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@4a11df6, persistableToken = 4ab8f171-57a8-4966-87b8-e0c1e33581e4 }
+12-05 21:44:49.014  1566  1918 I wm_task_removed: [5447,5446,0,removeChild, last child = ActivityRecord{3647f10 u0 com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity t-1 f}} in Task{6e12a09 #5447 type=standard A=10102:com.oculus.vrshell:1739881298}]
+12-05 21:44:49.015  1566  1918 I wm_task_removed: [5446,5446,0,removeChild, last child = Task{6e12a09 #5447 type=standard A=10102:com.oculus.vrshell:1739881298} in Task{864d75e #5446 type=standard}]
+12-05 21:44:49.016  1566  1718 I InputManager: Not applying additional properties for display 85 because the pointer is currently targeting display 0.
+12-05 21:44:49.016  1566  3276 E VolumetricWindowManagerServiceImpl: Apply window change transaction with no window: windowToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@eaddde0, persistableToken = 4ab8f171-57a8-4966-87b8-e0c1e33581e4 }
+12-05 21:44:49.016  2624  3559 I VolumetricWindowListener: focusedWindow NULL
+12-05 21:44:49.016  1566  1566 V WorldManagerService: VW Content Listener: com.oculus.vrshell -1
+12-05 21:44:49.016  1566  1566 D SpatialAudioService: Skipping processing for app: com.oculus.vrshell (isNewApp: false, epsService: true)
+12-05 21:44:49.016  3175  3479 I [SEO] PanelAppHost: Exiting panel application (panelId:104) (com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity) on next frame with reason System Defined Closure.
+12-05 21:44:49.017  2624  3559 I VolumetricWindowListener: localFocusChangeListener Called clientWindow :0x7a1c43e010, ActivityToken:  0x7a1c43e560 
+12-05 21:44:49.017  2624  3559 I ClientMgr: ContentListener: uid = 10102 pid = 3175 clientWindow = 524460220432 activityID = 524460221792
+12-05 21:44:49.017  2624  3559 I ClientMgrFocus: FocusedWindowChanged: falling back to client with same uid: 10102, and pid: 3175
+12-05 21:44:49.017  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: FocusedClient did not change: [com.oculus.vrshell:3175]
+12-05 21:44:49.017  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: 3175:com.oculus.vrshell type 1
+12-05 21:44:49.017  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: com.oculus.vrguardianservice:4070, Client DisplayId: -1
+12-05 21:44:49.017  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: /system_ext/bin/mrsystemservice:1414, Client DisplayId: 0
+12-05 21:44:49.017  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: /system/bin/surfaceflinger:1114, Client DisplayId: 0
+12-05 21:44:49.017  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 1 for Client: com.oculus.vrshell:3175, Client DisplayId: -1
+12-05 21:44:49.017  2624  3559 I ClientMgrFocus: SetFocusedPackageName - packageName com.oculus.vrshell processName com.oculus.vrshell clientId 2154281683 clientPid 3175
+12-05 21:44:49.017  2624  3559 I ServiceInputManager_Modality: ServiceInputManager::SetFocusedPackageName 'com.oculus.vrshell'
+12-05 21:44:49.018  4868  5301 W PresenceAPK(RichPresenceManagerModule): Failed to get package info for panel app package: com.oculus.vrshell. Updating RichPresence with appId=0.
+12-05 21:44:49.022 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:49.023 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:49.023 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:49.024  1114  1114 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-05 21:44:49.027  3175  3479 I [SEO] DialogController: Reprojected OS dialog com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity closing.
+12-05 21:44:49.027  3175  3479 I [SEO] PanelAppHost: PanelAppHost destructor, panel (panelId:104) (com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity)
+12-05 21:44:49.027  3175  3479 I [SEO] PanelAppHost: Panel app (panelId:104) (com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity) changing state from foreground to shutdown
+12-05 21:44:49.027  1566  3276 E VolumetricWindowManagerServiceImpl: Apply window change transaction with no window: windowToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@eaddde0, persistableToken = 4ab8f171-57a8-4966-87b8-e0c1e33581e4 }
+12-05 21:44:49.028  3175  3479 I SpaceManagerClient: Released window space for vwToken '4ab8f171-57a8-4966-87b8-e0c1e33581e4'
+12-05 21:44:49.028  3175  3479 I [SEO] DialogController: Dialog change detected; updating dialog UI.
+12-05 21:44:49.028  3175  3479 I [SEO] DialogController: Old dialog: com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity
+12-05 21:44:49.028  3175  3479 I [SEO] DialogController: New dialog: 
+12-05 21:44:49.028  3175  3175 V [SEO] 036: removeActivity: 104, component=com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity-0
+12-05 21:44:49.029  1566  3084 E VolumetricWindowManagerServiceImpl: Apply window change transaction with no window: windowToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@eaddde0, persistableToken = 4ab8f171-57a8-4966-87b8-e0c1e33581e4 }
+12-05 21:44:49.029  4731  5490 I [NAV] Active2dPanelDataSourceImpl: onAppStatusChanged: {"appState":[{"name":"com.oculus.store/com.oculus.store.StoreActivity","panels":[{"panelId":2,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"43102a16-3c87-4c1f-8a0c-78707221f8ce"}]},{"name":"com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity","panels":[{"panelId":7,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"054d6630-7263-41da-b9ea-c1f4b233f469"}]},{"name":"com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity","panels":[{"panelId":5,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"b89603bd-8669-43ba-bc32-709917c50f01"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","panels":[{"panelId":31,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"ade31424-0aad-424a-a256-1fbb092bcfc4"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity","panels":[{"panelId":32,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"78ba5414-f0c9-47b5-b269-237a6e9d2aeb"}]},{"name":"com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","panels":[{"panelId":100,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"874cea0f-dfca-4787-8391-0813a7020310"}]},{"name":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","panels":[{"panelId":13,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"0be4a5ff-a0b1-48cc-bb7d-64202592d3c3"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","panels":[{"panelId":35,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"c3446f07-7fca-4003-b9bf-e00994efcb2c"}]},{"name":"com.oculus.browser/com.oculus.browser.BrowserActivity","panels":[{"panelId":101,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"3709d3b8-f1e1-4d3e-9e42-cb48a463d798"}]}],"mostRecent":["com.oculus.browser/com.oculus.browser.BrowserActivity","com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","com.oculus.store/com.oculus.store.StoreActivity","com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity"]}
+12-05 21:44:49.029  4731  7020 I [NAV] Active2dPanelDataSourceImpl: onAppStatusChanged: {"appState":[{"name":"com.oculus.store/com.oculus.store.StoreActivity","panels":[{"panelId":2,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"43102a16-3c87-4c1f-8a0c-78707221f8ce"}]},{"name":"com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity","panels":[{"panelId":7,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"054d6630-7263-41da-b9ea-c1f4b233f469"}]},{"name":"com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity","panels":[{"panelId":5,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"b89603bd-8669-43ba-bc32-709917c50f01"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","panels":[{"panelId":31,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"ade31424-0aad-424a-a256-1fbb092bcfc4"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity","panels":[{"panelId":32,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"78ba5414-f0c9-47b5-b269-237a6e9d2aeb"}]},{"name":"com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","panels":[{"panelId":100,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"874cea0f-dfca-4787-8391-0813a7020310"}]},{"name":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","panels":[{"panelId":13,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"0be4a5ff-a0b1-48cc-bb7d-64202592d3c3"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","panels":[{"panelId":35,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"c3446f07-7fca-4003-b9bf-e00994efcb2c"}]},{"name":"com.oculus.browser/com.oculus.browser.BrowserActivity","panels":[{"panelId":101,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"3709d3b8-f1e1-4d3e-9e42-cb48a463d798"}]}],"mostRecent":["com.oculus.browser/com.oculus.browser.BrowserActivity","com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","com.oculus.store/com.oculus.store.StoreActivity","com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity"]}
+12-05 21:44:49.029  3175  3479 I [SEO] ShellAppInput: Focused panel changed from 104 to -1
+12-05 21:44:49.030  3175  3479 I [SEO] FlowController: UpdateActiveFlow from ReprojectedOSDialogFlow to DesktopFlow
+12-05 21:44:49.030  3175  3479 I [SEO] EgocentricPanelController: EgocentricPanelController: Foreground desktop Spatial
+12-05 21:44:49.030 22422 22422 I [JITE] JITEducationEventReceiver: Received event: com.oculus.jiteducation.APP_EVENT — notifying JITEducationService
+12-05 21:44:49.030  3175  3479 I [SEO] ShellFrameAnalytics: Shell Heartbeat activeFlowName: DesktopFlow isFlowRequestingActivation: 1 flowActivationReason: DesktopFlow focusedPanelTimeSpent: {"-1":4736,"101":55} visibleTimeSpent: {"13":348,"2":348} panelIdToComponentName: {"13":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","2":"com.oculus.store/com.oculus.store.StoreActivity"} inputTimeSpent: {"-1":"{\"focus_hand\":4736}","101":"{\"focus_hand\":55}","13":"{\"visible_hand\":348}","2":"{\"visible_hand\":348}"} inputClickCount: {"-1":"{\"focused_hand\":1}","105":"{\"focused_hand\":1}"} mouseMoveTimeSpent: 0 mouseScrollTimeSpent: 0 handTrackingOptIn: 1 handTrackingAutoTransition: 1 directTouchTabletEnabled: 4792 gamepadButtonDestinations: {}
+12-05 21:44:49.032 22422 22422 I [JITE] JITEducationService: Starting JITEducation service
+12-05 21:44:49.032 22422 22422 I [JITE] JITEducationService: Forwarding event to orchestrator (evalId=e653b): JiteEventOccurrence(jiteEvent=AppQuitEvent(packageName=com.oculus.vrshell, isImmersive=false, componentName=com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity, vwTokenId=4ab8f171-57a8-4966-87b8-e0c1e33581e4), uniqueEventId=e653b732-089a-4deb-a2fa-bb8fe3467bef)
+12-05 21:44:49.035  1114  1114 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-05 21:44:49.035  3175  3479 I [SEO] AnchoringSubsystem: Setting anchoring active state to true, reason: Active
+12-05 21:44:49.035 22422 24444 I [JITE] JITEducationOrchestrator: (eval#e653b) No candidate moments concerned by event: APP_QUIT
+12-05 21:44:49.035 22422 24444 I [JITE] JITEducationOrchestrator: (eval#e653b) No ready moments for event: AppQuitEvent(packageName=com.oculus.vrshell, isImmersive=false, componentName=com.oculus.vrshell/com.oculus.vrshell.systemdialog.launchcheck.UnOfficialAppDialogActivity, vwTokenId=4ab8f171-57a8-4966-87b8-e0c1e33581e4)
+12-05 21:44:49.037  3175  3479 I OpenXR_Performance: xrPerfSettingsSetPerformanceLevelEXT [package=com.oculus.vrshell, domain=cpu, level=sustained high]
+12-05 21:44:49.037  3175  3479 I [SEO] AnchoringSystem: Detected transition: space Empty to Empty isAnchoringActive 1
+12-05 21:44:49.037  3175  3479 I [SEO] PanelAnchoringSubsystem: Updating panel com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity visibility to false
+12-05 21:44:49.037  3175  3479 I [SEO] PanelAnchoringSubsystem: Removing panel com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity from monitors
+12-05 21:44:49.037  3175  3479 I [SEO] PanelAnchoringSubsystem: Updating panel com.oculus.browser/com.oculus.browser.BrowserActivity visibility to false
+12-05 21:44:49.037  3175  3479 I [SEO] PanelAnchoringSubsystem: Removing panel com.oculus.browser/com.oculus.browser.BrowserActivity from monitors
+12-05 21:44:49.037  3175  3479 I [SEO] QamFollowPositioningSystem: QAM anchor pose written for state Initial: (0.000, 0.000, 0.000)
+12-05 21:44:49.050  3175  3479 I Shell   : remove cursor: 3470999546 (new count: 0)
+12-05 21:44:49.050  3175  3479 I [SEO] AnchoringSystem: Detected transition: space Empty to MR Home isAnchoringActive 1
+12-05 21:44:49.050  3175  3479 I [SEO] PanelAnchoringSubsystem: Updating panel com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity visibility to false
+12-05 21:44:49.050  3175  3479 I [SEO] PanelAnchoringSubsystem: Removing panel com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity from monitors
+12-05 21:44:49.050  3175  3479 I [SEO] PanelAnchoringSubsystem: Updating panel com.oculus.browser/com.oculus.browser.BrowserActivity visibility to false
+12-05 21:44:49.050  3175  3479 I [SEO] PanelAnchoringSubsystem: Removing panel com.oculus.browser/com.oculus.browser.BrowserActivity from monitors
+12-05 21:44:49.053  4070  4569 I VrGuardianService: com.oculus.vrshell -> GuardianSDKServer::SetGuardianHitDialog 0
+12-05 21:44:49.054  3175  4500 I ShellHsr: Renderer: MHE internal image wrapping external resource destroyed.  Vulkan image: 0x78eece8000  Format: R8G8B8A8Srgb  Dimensions: 480x750x1  Mip count: 1  Sample count: 1
+12-05 21:44:49.054  3175  4500 I ShellHsr: Renderer: MHE internal image wrapping external resource destroyed.  Vulkan image: 0x78cce0bd00  Format: R8G8B8A8Srgb  Dimensions: 480x750x1  Mip count: 1  Sample count: 1
+12-05 21:44:49.054  3175  3479 I [SEO] ControlBarManager: AcquireControlBarLayerResource: acquired layer=controlbar13 for panelId=2
+12-05 21:44:49.054  3175  3479 I [SEO] DesktopPanelApp: ControlBar created panelId=2. instanced=0 displayEvo=1 displayEvoSingleInstance=1
+12-05 21:44:49.054  3175  3479 I [SEO] ControlBarManager: AcquireControlBarLayerResource: acquired layer=controlbar12 for panelId=13
+12-05 21:44:49.054  3175  3479 I [SEO] DesktopPanelApp: ControlBar created panelId=13. instanced=0 displayEvo=1 displayEvoSingleInstance=1
+12-05 21:44:49.055  3175  3479 I [SEO] PanelAppsManager: com.oculus.store/com.oculus.store.StoreActivity:2 is now foregrounded
+12-05 21:44:49.055  3175  3479 I [SEO] PanelAppHost: Panel app (panelId:2) (com.oculus.store/com.oculus.store.StoreActivity) changing state from background to foreground
+12-05 21:44:49.055  3175  3479 I [SEO] PanelAppsManager: su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity:13 is now foregrounded
+12-05 21:44:49.055  3175  3479 I [SEO] PanelAppHost: Panel app (panelId:13) (su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity) changing state from background to foreground
+12-05 21:44:49.055  3175  4553 I Shell   : OpenXRSystem::destroySwapchain: 184(0x0000007a1c47f300): texture, 480x750
+12-05 21:44:49.055  3175  4553 V OpenXR_GPUMemTrace: Swapchain deletion destroy id=352, idx=0
+12-05 21:44:49.055  3175  4553 V OpenXR_GPUMemTrace: Swapchain deletion destroy id=352, idx=1
+12-05 21:44:49.055  3175  4553 V OpenXR_GPUMemTrace: Swapchain deletion destroy id=352, idx=2
+12-05 21:44:49.055  3175  4553 I SwapChain_Vulkan_Memory_Export: DestroyImportedTextureResourcesVulkan: Destroy imported foveation resources: 0x78ccda1bb0
+12-05 21:44:49.055  2624  4028 I VrRuntimeService: DestroySwapChain: swapchain=352, deferred=0, lastSubmittedFrameIndex=408663
+12-05 21:44:49.059  2624 25938 V Context : QueryVersion() - Context Version: 3.2
+12-05 21:44:49.060  1566  3084 D TrackingAccessCache: Tracking access changed: [ProcessTrackingAccess { uid = 10105, pid = 5081, trackingAccessPose = 2, trackingAccessInput = 0 }]
+12-05 21:44:49.060  1566  3084 D TrackingAccessCache: Tracking access changed: [ProcessTrackingAccess { uid = 10130, pid = 3752, trackingAccessPose = 2, trackingAccessInput = 0 }]
+12-05 21:44:49.061  3175  3479 I [SEO] PanelAppAnalytics: Resume to first frame: 6ms for su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity
+12-05 21:44:49.061  3175  3479 I [SEO] PanelAppAnalytics: Resume to first frame: 6ms for com.oculus.store/com.oculus.store.StoreActivity
+12-05 21:44:49.061  4731  5490 I [NAV] Active2dPanelDataSourceImpl: onAppStatusChanged: {"appState":[{"name":"com.oculus.store/com.oculus.store.StoreActivity","panels":[{"panelId":2,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"43102a16-3c87-4c1f-8a0c-78707221f8ce"}]},{"name":"com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity","panels":[{"panelId":7,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"054d6630-7263-41da-b9ea-c1f4b233f469"}]},{"name":"com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity","panels":[{"panelId":5,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"b89603bd-8669-43ba-bc32-709917c50f01"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","panels":[{"panelId":31,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"ade31424-0aad-424a-a256-1fbb092bcfc4"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity","panels":[{"panelId":32,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"78ba5414-f0c9-47b5-b269-237a6e9d2aeb"}]},{"name":"com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","panels":[{"panelId":100,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"874cea0f-dfca-4787-8391-0813a7020310"}]},{"name":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","panels":[{"panelId":13,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"0be4a5ff-a0b1-48cc-bb7d-64202592d3c3"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","panels":[{"panelId":35,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"c3446f07-7fca-4003-b9bf-e00994efcb2c"}]},{"name":"com.oculus.browser/com.oculus.browser.BrowserActivity","panels":[{"panelId":101,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"3709d3b8-f1e1-4d3e-9e42-cb48a463d798"}]}],"mostRecent":["com.oculus.browser/com.oculus.browser.BrowserActivity","com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","com.oculus.store/com.oculus.store.StoreActivity","com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity"]}
+12-05 21:44:49.061  4731  7020 I [NAV] Active2dPanelDataSourceImpl: onAppStatusChanged: {"appState":[{"name":"com.oculus.store/com.oculus.store.StoreActivity","panels":[{"panelId":2,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"43102a16-3c87-4c1f-8a0c-78707221f8ce"}]},{"name":"com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity","panels":[{"panelId":7,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"054d6630-7263-41da-b9ea-c1f4b233f469"}]},{"name":"com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity","panels":[{"panelId":5,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"b89603bd-8669-43ba-bc32-709917c50f01"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","panels":[{"panelId":31,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"ade31424-0aad-424a-a256-1fbb092bcfc4"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity","panels":[{"panelId":32,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"78ba5414-f0c9-47b5-b269-237a6e9d2aeb"}]},{"name":"com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","panels":[{"panelId":100,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"874cea0f-dfca-4787-8391-0813a7020310"}]},{"name":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","panels":[{"panelId":13,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"0be4a5ff-a0b1-48cc-bb7d-64202592d3c3"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","panels":[{"panelId":35,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"c3446f07-7fca-4003-b9bf-e00994efcb2c"}]},{"name":"com.oculus.browser/com.oculus.browser.BrowserActivity","panels":[{"panelId":101,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"3709d3b8-f1e1-4d3e-9e42-cb48a463d798"}]}],"mostRecent":["com.oculus.browser/com.oculus.browser.BrowserActivity","com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","com.oculus.store/com.oculus.store.StoreActivity","com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity"]}
+12-05 21:44:49.062  1566  1918 I wm_resume_activity: [0,68225272,5267,com.oculus.store/.StoreActivity]
+12-05 21:44:49.062  5081  5081 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.063  5081  5081 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.063  5081  5081 I wm_on_restart_called: [68225272,com.oculus.store.StoreActivity,performRestart,0]
+12-05 21:44:49.063  1421  2056 D parfait:service: Received TRACE_START top_app_changed:foregrounded:com.oculus.store request
+12-05 21:44:49.063  5081  5081 W BackgroundStartupDetector: bgMode=FOREGROUND reason=ACTIVITY_STARTED
+12-05 21:44:49.063  3175  4500 I ShellHsr: Renderer: MHE internal image wrapping external resource destroyed.  Vulkan image: 0x79174c2000  Format: R8G8B8A8Srgb  Dimensions: 480x750x1  Mip count: 1  Sample count: 1
+12-05 21:44:49.063  5081  5081 I wm_on_start_called: [68225272,com.oculus.store.StoreActivity,handleStartActivity,0]
+12-05 21:44:49.063  1421  2056 D parfait:tracing: Trigger scenario name: top_app_changed:foregrounded:com.oculus.store
+12-05 21:44:49.063  1421  2056 I parfait:tracing: Trigger scenario top_app_changed:foregrounded:com.oculus.store not found in config, ignoring.
+12-05 21:44:49.063  1421  2056 D parfait:logger: Dropping event /data/oculus/parfait/telemetry_logs/f5436b55-b384-8449-0827-40bded78c015.log
+12-05 21:44:49.063  5081  5081 W BridgelessReact: ReactHost{0}.onHostResume(activity)
+12-05 21:44:49.063  5081  5081 W BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+12-05 21:44:49.064  3175  3175 D [SEO] 0Ls: init{}
+12-05 21:44:49.064  1460  1700 D VrFocus : onForegroundActivitiesChanged: uid: 10105, pid: 5081, fg: 1, display main: 0, secondary: 0
+12-05 21:44:49.065  1566  3084 D HorizonOsWindowManagerUtils: setFocusedWindowSync: Updating top task: t5448 -> t5266 (requested wct: WCT{RemoteToken{5ec52d6 Task{e14807b #5266 type=standard}}})
+12-05 21:44:49.065  1566  3084 I wm_task_moved: [5266,5266,0,1,12]
+12-05 21:44:49.066  5081  6080 I ReactNativeJS: 'warn', 'Analytics', { error: 'exception',
+12-05 21:44:49.066  5081  6080 I ReactNativeJS:   status: 'qp_refresh_cache_failed',
+12-05 21:44:49.066  5081  6080 I ReactNativeJS:   type: 'oculus_config' }
+12-05 21:44:49.066  5081  6080 I ReactNativeJS: 'warn', 'Analytics', { error: 'exception',
+12-05 21:44:49.066  5081  6080 I ReactNativeJS:   error_details: 'app_foreground',
+12-05 21:44:49.066  5081  6080 I ReactNativeJS:   status: 'qp_signal_trigger_failed',
+12-05 21:44:49.066  5081  6080 I ReactNativeJS:   type: 'oculus_config' }
+12-05 21:44:49.066  1566  3084 I wm_set_resumed_activity: [0,com.oculus.store/.StoreActivity,positionChildTaskAt]
+12-05 21:44:49.066  1566  3084 I HorizonOsWindowManagerUtils: setFocusedWindowSync: setting focus to ActivityRecord{41108f8 u0 com.oculus.store/.StoreActivity t5267}
+12-05 21:44:49.066  1566  3084 I wm_set_resumed_activity: [0,com.oculus.store/.StoreActivity,setFocusedTask-alreadyTop]
+12-05 21:44:49.066  1566  3084 I input_focus: [Requesting to set focus to null window,reason=UpdateInputWindows]
+12-05 21:44:49.067  5081  5081 I wm_on_resume_called: [68225272,com.oculus.store.StoreActivity,RESUME_ACTIVITY,4]
+12-05 21:44:49.068  1566  1918 V WindowManager: Queueing transition: TransitionRecord{828e27e id=-1 type=CHANGE flags=0x0}
+12-05 21:44:49.068  1114  1114 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-05 21:44:49.068  1566  1666 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"MirrorRoot for ef042075-2a38-49cf-891f-236cebe93461": uniqueId="virtual:android,1000,MirrorRoot for ef042075-2a38-49cf-891f-236cebe93461,0", 320 x 90, modeId 155, renderFrameRate 60.0, defaultModeId 155, supportedModes [{id=155, width=320, height=90, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner android (uid 1000), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_OWN_CONTENT_ONLY, FLAG_DESTROY_CONTENT_ON_REMOVAL, installOrientation 0, displayShape DisplayShape{ spec=-1334526727 displayWidth=320 displayHeight=90 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-05 21:44:49.069  1566  1762 I input_focus: [Focus leaving 30b9e68 com.oculus.vrshell/com.oculus.vrshell.FocusPlaceholderActivity (server),reason=Waiting for window because NO_WINDOW]
+12-05 21:44:49.070  2624 25938 V Context : QueryVersion() - Context Version: 3.2
+12-05 21:44:49.070  2624 25938 V CompositorUtil: TryDelete: Deleting 1 swapchains
+12-05 21:44:49.070  2624 25938 V CompositorUtil: SwapChainDeferDeletion: destroying texture swap chain id=352 ptr=0x797ffeee00, client id=4
+12-05 21:44:49.070  2624 25938 V SwapChain_Vulkan_Foveated: DestroyTextureResourcesFoveationVulkan: Destroyed foveation resources
+12-05 21:44:49.072  5081 26618 D TrafficStats: tagSocket(118) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:49.072  1566  5189 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13": uniqueId="virtual:com.oculus.vrshell,10102,com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13,0", 530 x 75, modeId 156, renderFrameRate 60.0, defaultModeId 156, supportedModes [{id=156, width=530, height=75, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state OFF, committedState UNKNOWN, owner com.oculus.vrshell (uid 10102), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_NEVER_BLANK, FLAG_OWN_CONTENT_ONLY, installOrientation 0, displayShape DisplayShape{ spec=1615432423 displayWidth=530 displayHeight=75 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-05 21:44:49.073  1566  1667 I input_focus: [Focus request ddfbe84 com.oculus.store/com.oculus.store.StoreActivity,reason=UpdateInputWindows]
+12-05 21:44:49.073  1566  5189 I LogicalDisplayMapper: Applying layout: [{dispId: 0(ON), displayGroupName: , addr: {port=146, model=0x40446d6c1e650e}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}], Previous layout: [{dispId: 0(ON), displayGroupName: , addr: {port=146, model=0x40446d6c1e650e}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}]
+12-05 21:44:49.073  1566  5189 I LogicalDisplayMapper: Setting new display group 0 for display 86, from previous group: null
+12-05 21:44:49.073  1566  5189 I LogicalDisplayMapper: Adding new display: 86: DisplayInfo{"com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13", displayId 86, displayGroupId 0, FLAG_PRIVATE, real 530 x 75, largest app 530 x 75, smallest app 530 x 75, appVsyncOff 0, presDeadline 16666666, mode 15660.0, defaultMode 156, modes [{id=156, width=530, height=75, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state OFF, committedState UNKNOWN, type VIRTUAL, uniqueId "virtual:com.oculus.vrshell,10102,com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13,0", app 530 x 75, density 200 (200.0 x 200.0) dpi, layerStack 86, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.oculus.vrshell (uid 10102), removeMode 1, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+12-05 21:44:49.074  1566  5189 W BrightnessThrottler: DeviceConfig ThermalBrightnessThrottlingData is null
+12-05 21:44:49.074  1566  5189 W DisplayPowerController2[86]: Screen brightness nits configuration is unavailable; falling back
+12-05 21:44:49.077  5081  5081 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.078  1566  1664 I WindowManager: Override config changes=20000c00 {0.0 ?mcc0mnc ?localeList ?layoutDir sw72dp w256dp h72dp 200dpi smll land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 90) mAppBounds=Rect(0, 0 - 320, 90) mMaxBounds=Rect(0, 0 - 320, 90) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment} for displayId=8
+12-05 21:44:49.078  5081  6067 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-05 21:44:49.078  5081  5081 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.080  1566  1664 V WindowManager: Content Recording: Display 8 state is now (2), so update recording?
+12-05 21:44:49.080  1566  1918 V WindowManager: Queueing transition: TransitionRecord{d90e72e id=-1 type=CHANGE flags=0x0}
+12-05 21:44:49.081  1566  1666 E DisplayModeDirector: Asked about unknown display, returning empty display mode specs!(id=86)
+12-05 21:44:49.082  5081  5081 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.086  5081  5081 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.090  1566  5189 I WindowManager: Override config changes=20005df8 {0.0 ?mcc0mnc ?localeList ?layoutDir sw60dp w424dp h60dp 200dpi smll land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 530, 75) mAppBounds=Rect(0, 0 - 530, 75) mMaxBounds=Rect(0, 0 - 530, 75) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment} for displayId=86
+12-05 21:44:49.091  1566  5189 I sysui_multi_action: [757,1659,758,4,759,2,1660,86]
+12-05 21:44:49.091  2356  2487 W DisplayController: Skipping Display Configuration change on non-added display.
+12-05 21:44:49.092  3175  3479 I [SEO] PanelAppAnalytics: Panel render last: 0ms avg: 0ms for com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity
+12-05 21:44:49.093  1566  1762 I input_focus: [Focus entering ddfbe84 com.oculus.store/com.oculus.store.StoreActivity (server),reason=Window became focusable. Previous reason: NO_WINDOW]
+12-05 21:44:49.094  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): setWindowFrameRate() token: horizonos.view.VolumetricWindowToken$InternalVolumetricToken@33e0a6f framerate: 15.0
+12-05 21:44:49.094  1566  1664 V WindowManager: Content Recording: Display 8 state is now (2), so update recording?
+12-05 21:44:49.094  3175  3175 D com.oculus.vrshell.privateipc.multilayer.IMultiLayerService: Acquiring layer controlbar13
+12-05 21:44:49.095  1566  1664 V WindowManager: Queueing transition: TransitionRecord{6142a0e id=-1 type=SLEEP flags=0x0}
+12-05 21:44:49.095  1566  1664 V WindowManager: Content Recording: Display 86 state is now (1), so update recording?
+12-05 21:44:49.095  1566  1666 D DisplayManagerService: Ignore redundant display event 86/2 to 10130/3752
+12-05 21:44:49.095  1566  1666 D DisplayManagerService: Ignore redundant display event 86/2 to 10101/4731
+12-05 21:44:49.095  1566  1666 D DisplayManagerService: Ignore redundant display event 86/2 to 10076/24976
+12-05 21:44:49.096  3175  3175 D MultiLayerService: acquireLayer controlbar13 for token VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@74edfe5, persistableToken = ef042075-2a38-49cf-891f-236cebe93461 }
+12-05 21:44:49.096  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{com.oculus.store/com.oculus.store.StoreActivity} ProcessName:com.oculus.store PerceptionState:(old):NO_PERCEPTION->(new):LOW_PERCEPTION
+12-05 21:44:49.096  3175  3175 D IPCService: Sending command prefix: acquireLay to token: VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@74edfe5, persistableToken = ef042075-2a38-49cf-891f-236cebe93461 } shellSate: true
+12-05 21:44:49.096  3175  3175 D [SEO] ShellApplication: Sending command: acquireLayer 86 controlbar13 530 75 to panelId 8
+12-05 21:44:49.097  3175  3175 D [SEO] 0Ls: init{}
+12-05 21:44:49.097  1566  1663 V WindowManager: Sent Transition #620 createdAt=12-05 21:44:49.060
+12-05 21:44:49.097  1566  1663 V WindowManager:     startWCT=WindowContainerTransaction { changes = {RemoteToken{5ec52d6 Task{e14807b #5266 type=standard}}={}} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-05 21:44:49.097  1566  1663 V WindowManager:     info={id=620 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{cce019 Task{deeaa09 #5267 type=standard A=10105:com.oculus.store}}} m=TO_FRONT f=MOVE_TO_TOP p=WCT{RemoteToken{5ec52d6 Task{e14807b #5266 type=standard}}} leash=Surface(name=Task=5267)/@0x19cfaa9 sb=Rect(0, 0 - 1280, 800) eb=Rect(0, 0 - 1280, 800) d=0},{WCT{RemoteToken{5ec52d6 Task{e14807b #5266 type=standard}}} m=TO_FRONT f=TRANSLUCENT|MOVE_TO_TOP leash=Surface(name=Task=5266)/@0xba0ae30 sb=Rect(0, 0 - 1280, 800) eb=Rect(0, 0 - 1280, 800) d=0}]}
+12-05 21:44:49.098  1566  1666 I OculusWindowMgr: OWMS::focusChanged: windowRootTaskId: 5266
+12-05 21:44:49.098  3675  3693 W AppManagerInternal: Entitlement for packageName=su.happ.proxyutility not found, channels=[Store, Q4B, PcStore]
+12-05 21:44:49.098  1566  1666 I OculusWindowMgr: OWMS::focusChanged: getImmersiveTask returned
+12-05 21:44:49.098  1566  1666 I OculusWindowMgr: OWMS::focusChanged: mFocusPlaceholderActivity found in Task.
+12-05 21:44:49.098  3175 23237 W OVRLibrary: null cursor received for query content://com.oculus.ocms.library/apps/su.happ.proxyutility
+12-05 21:44:49.099  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): setWindowFrameRate() token: horizonos.view.VolumetricWindowToken$InternalVolumetricToken@3f73e16 framerate: 15.0
+12-05 21:44:49.099  3675  3693 W AppManagerInternal: Entitlement for packageName=su.happ.proxyutility not found, channels=[Store, Q4B, PcStore]
+12-05 21:44:49.099  5544  5544 D MetaCam (MediaSyncManager): current package is com.oculus.vrshell
+12-05 21:44:49.099  5544  5544 D MetaCam (MediaSyncManager): onEnterHome
+12-05 21:44:49.099  3175 23237 W OVRLibrary: null cursor received for query content://com.oculus.ocms.library/apps/su.happ.proxyutility
+12-05 21:44:49.099  2624  3455 I ClientMgrFocus: FocusedWindowChanged: useNewAPI is false, skipping
+12-05 21:44:49.099  2624  3455 I ClientMgrFocus: FocusedWindowChanged: uid = 10102 pid = 3175 clientWindow = 524460220432 activityID = 0
+12-05 21:44:49.099  5544  5544 D MetaCam (MediaSyncManager): Skip scheduling as last time was 238759 ms ago. Expected interval: 600000 ms
+12-05 21:44:49.100  1566  1718 I ImeTracker: com.oculus.store:65dff188: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-05 21:44:49.100  1566  1718 I ImeTracker: com.oculus.store:65dff188: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-05 21:44:49.100  1566  1666 I VolumetricWindow: [setDrawn] VW=43102a16-3c87-4c1f-8a0c-78707221f8ce: isDrawn=true (isActive=true, isVisible=true)
+12-05 21:44:49.101  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity} ProcessName:su.happ.proxyutility PerceptionState:(old):NO_PERCEPTION->(new):LOW_PERCEPTION
+12-05 21:44:49.102  1566  1666 I wm_resume_activity: [0,10222064,5271,su.happ.proxyutility/.feature.main.MainActivity]
+12-05 21:44:49.102  3752  3752 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.102  3752  3752 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.103  3752  3752 I wm_on_restart_called: [10222064,su.happ.proxyutility.feature.main.MainActivity,performRestart,0]
+12-05 21:44:49.104  3752  3752 I wm_on_start_called: [10222064,su.happ.proxyutility.feature.main.MainActivity,handleStartActivity,1]
+12-05 21:44:49.105  1566  3084 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12": uniqueId="virtual:com.oculus.vrshell,10102,com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12,0", 530 x 75, modeId 158, renderFrameRate 60.0, defaultModeId 158, supportedModes [{id=158, width=530, height=75, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state OFF, committedState UNKNOWN, owner com.oculus.vrshell (uid 10102), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_NEVER_BLANK, FLAG_OWN_CONTENT_ONLY, installOrientation 0, displayShape DisplayShape{ spec=1615432423 displayWidth=530 displayHeight=75 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-05 21:44:49.106  1566  3084 I LogicalDisplayMapper: Applying layout: [{dispId: 0(ON), displayGroupName: , addr: {port=146, model=0x40446d6c1e650e}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}], Previous layout: [{dispId: 0(ON), displayGroupName: , addr: {port=146, model=0x40446d6c1e650e}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}]
+12-05 21:44:49.106  1566  3084 I LogicalDisplayMapper: Setting new display group 0 for display 87, from previous group: null
+12-05 21:44:49.106  1566  3084 I LogicalDisplayMapper: Adding new display: 87: DisplayInfo{"com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12", displayId 87, displayGroupId 0, FLAG_PRIVATE, real 530 x 75, largest app 530 x 75, smallest app 530 x 75, appVsyncOff 0, presDeadline 16666666, mode 15860.0, defaultMode 158, modes [{id=158, width=530, height=75, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state OFF, committedState UNKNOWN, type VIRTUAL, uniqueId "virtual:com.oculus.vrshell,10102,com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12,0", app 530 x 75, density 200 (200.0 x 200.0) dpi, layerStack 87, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner com.oculus.vrshell (uid 10102), removeMode 1, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+12-05 21:44:49.107  1566  3084 W BrightnessThrottler: DeviceConfig ThermalBrightnessThrottlingData is null
+12-05 21:44:49.107  1566  3084 W DisplayPowerController2[87]: Screen brightness nits configuration is unavailable; falling back
+12-05 21:44:49.108  1421  2056 D parfait:service: Received TRACE_START top_app_changed:foregrounded:su.happ.proxyutility request
+12-05 21:44:49.108  1421  2056 D parfait:tracing: Trigger scenario name: top_app_changed:foregrounded:su.happ.proxyutility
+12-05 21:44:49.108  1421  2056 I parfait:tracing: Trigger scenario top_app_changed:foregrounded:su.happ.proxyutility not found in config, ignoring.
+12-05 21:44:49.108  1421  2056 D parfait:logger: Dropping event /data/oculus/parfait/telemetry_logs/3d42cc0f-29d3-1779-84a8-a7cf79230827.log
+12-05 21:44:49.109  1460  1460 D VrFocus : onForegroundActivitiesChanged: uid: 10130, pid: 3752, fg: 1, display main: 0, secondary: 0
+12-05 21:44:49.110  1566  1666 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"MirrorRoot for ef042075-2a38-49cf-891f-236cebe93461": uniqueId="virtual:android,1000,MirrorRoot for ef042075-2a38-49cf-891f-236cebe93461,0", 320 x 160, modeId 157, renderFrameRate 60.0, defaultModeId 157, supportedModes [{id=157, width=320, height=160, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner android (uid 1000), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_OWN_CONTENT_ONLY, FLAG_DESTROY_CONTENT_ON_REMOVAL, installOrientation 0, displayShape DisplayShape{ spec=-1996572261 displayWidth=320 displayHeight=160 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-05 21:44:49.115  3752  3752 I wm_on_resume_called: [10222064,su.happ.proxyutility.feature.main.MainActivity,RESUME_ACTIVITY,9]
+12-05 21:44:49.116  1566  1718 I WindowManager: Override config changes=20005df8 {0.0 ?mcc0mnc ?localeList ?layoutDir sw60dp w424dp h60dp 200dpi smll land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 530, 75) mAppBounds=Rect(0, 0 - 530, 75) mMaxBounds=Rect(0, 0 - 530, 75) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment} for displayId=87
+12-05 21:44:49.116  1566  1718 I sysui_multi_action: [757,1659,758,4,759,2,1660,87]
+12-05 21:44:49.117  2356  2487 W DisplayController: Skipping Display Configuration change on non-added display.
+12-05 21:44:49.119  3175  3175 D com.oculus.vrshell.privateipc.multilayer.IMultiLayerService: Acquiring layer controlbar12
+12-05 21:44:49.119  1566  1664 I WindowManager: Override config changes=20000c00 {0.0 ?mcc0mnc ?localeList ?layoutDir sw128dp w256dp h128dp 200dpi smll land ?uimode ?night -touch -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 320, 160) mAppBounds=Rect(0, 0 - 320, 160) mMaxBounds=Rect(0, 0 - 320, 160) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment} for displayId=8
+12-05 21:44:49.121  1566  1664 V WindowManager: Content Recording: Display 8 state is now (2), so update recording?
+12-05 21:44:49.124  1566  1666 E DisplayModeDirector: Asked about unknown display, returning empty display mode specs!(id=87)
+12-05 21:44:49.126  1566  1664 V WindowManager: Queueing transition: TransitionRecord{da6a4f0 id=-1 type=SLEEP flags=0x0}
+12-05 21:44:49.126  1566  1664 V WindowManager: Content Recording: Display 87 state is now (1), so update recording?
+12-05 21:44:49.127  1127  1127 I crcs    : complex_nodes::clocks::clocks: Clock levels changed: CPU 8 -> 4 (Requesting CPU level based on Utilization.), GPU 5 -> 5 (Request GPU level based on Utilization.)
+12-05 21:44:49.127  2624  3559 I XrFeedbackController: XrFeedbackController: feature://xr/feedback/cpu_level --> 4 (raw 0.312500)
+12-05 21:44:49.127  1566  1666 D DisplayManagerService: Ignore redundant display event 87/2 to 10101/4731
+12-05 21:44:49.127  1566  1666 D DisplayManagerService: Ignore redundant display event 87/2 to 10076/24976
+12-05 21:44:49.127  3752  7105 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-05 21:44:49.129  3175  3175 D MultiLayerService: acquireLayer controlbar12 for token VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@74edfe5, persistableToken = ef042075-2a38-49cf-891f-236cebe93461 }
+12-05 21:44:49.129  3175  3175 D IPCService: Sending command prefix: acquireLay to token: VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@74edfe5, persistableToken = ef042075-2a38-49cf-891f-236cebe93461 } shellSate: true
+12-05 21:44:49.129  3175  3175 D [SEO] ShellApplication: Sending command: acquireLayer 87 controlbar12 530 75 to panelId 8
+12-05 21:44:49.129  3752  3752 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.129  3752  3752 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.129  3175  3175 I wm_on_top_resumed_lost_called: [188555938,com.oculus.vrshell.FocusPlaceholderActivity,topStateChangedWhenResumed]
+12-05 21:44:49.130  1566  1664 V WindowManager: Content Recording: Display 8 state is now (2), so update recording?
+12-05 21:44:49.131  5081  5081 I wm_on_top_resumed_gained_called: [68225272,com.oculus.store.StoreActivity,topStateChangedWhenResumed]
+12-05 21:44:49.131  3175  3175 D [SEO] ShellApplication: Updating panel visible state: true for vwToken VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@e49044e, persistableToken = 43102a16-3c87-4c1f-8a0c-78707221f8ce }
+12-05 21:44:49.131  3175  3175 I [SEO] ShellApplicationJNI: nativeRequestVWVisbilityChange
+12-05 21:44:49.131  3175  3175 D [SEO] ShellApplication: Updating panel visible state: true for vwToken VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@2e2b7d0, persistableToken = 0be4a5ff-a0b1-48cc-bb7d-64202592d3c3 }
+12-05 21:44:49.131  3175  3175 I [SEO] ShellApplicationJNI: nativeRequestVWVisbilityChange
+12-05 21:44:49.131  3175  3175 D [SEO] ShellApplication: Updating size: 320x90 for panelId 8
+12-05 21:44:49.131  3175  3175 D KeyboardInputMethodService: onUnbindInput
+12-05 21:44:49.132  3175  3175 D KeyboardInputMethodService: onBindInput
+12-05 21:44:49.132  3175  3175 D KeyboardInputMethodService: onFinishInput
+12-05 21:44:49.132  3175  3175 D KeyboardInputMethodService: onStartInput: restarting=false, package=com.oculus.store
+12-05 21:44:49.132  3752  3752 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.134  1566  1918 D VolumetricContentMonitor: Focused window changed to RunningWindowInfo{  pid: 5081, uid: 10105, userId: 0, windowContainerToken: 57898808, windowToken: android.view.IWindow$Stub$Proxy@3cd0311, windowId: com.android.server.wm.WindowState$WindowId@55fac76, displayId: 0, windowType: 1, activity: RunningActivityInfo { rootTask: 5266, uid: 10105, pid: 5081, userId: 0, activity: com.oculus.store.StoreActivity, rootActivityPkg: com.oculus.store, rootActivityUserId: 0, windowId: com.android.server.wm.WindowState$WindowId@55fac76, state: ACTIVITY_STATE_VISIBLE}}, from android.view.IWindow$Stub$Proxy@6a41234
+12-05 21:44:49.137  1566  1918 V WindowManager: Queueing transition: TransitionRecord{c4e1cee id=-1 type=CHANGE flags=0x0}
+12-05 21:44:49.139  3175  3479 W [SEO] ShellAppMessageQueue: Couldn't find volumetric window 43102a16-3c87-4c1f-8a0c-78707221f8ce to change visibility to 1
+12-05 21:44:49.139  3175  3479 W [SEO] ShellAppMessageQueue: Couldn't find volumetric window 0be4a5ff-a0b1-48cc-bb7d-64202592d3c3 to change visibility to 1
+12-05 21:44:49.139  3175  3479 I [SEO] PanelAppHost: Resize layer #main to size 320 x 90 x 0 shape: landscape_cylinder stereo: mono, shouldSetStereoSizeCorrection: false, parsedStereoSizeCorrection: false, panel (panelId:8) (com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity)
+12-05 21:44:49.139  3175  3479 I [SEO] PanelRenderLayer: ResetSurface #main 320 x 90 x 0 - shape:landscape_cylinder stereo:mono shouldSetStereoSizeCorrection:false parsedStereoSizeCorrection:false isVolume: false resizeIsConfirmed:false
+12-05 21:44:49.139  3175  3175 D [SEO] ShellApplication: Updating window drawn state: true for panelId 2
+12-05 21:44:49.140  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): setWindowFrameRate() token: horizonos.view.VolumetricWindowToken$InternalVolumetricToken@33e0a6f framerate: 0.0
+12-05 21:44:49.140  3175  3479 I [SEO] PanelAppHost: Setting displayId 86 for layers: controlbar13 
+12-05 21:44:49.140  3175  3479 I [SEO] PanelCommandHandler: OnLayerAcquired appId:8, layer:controlbar13
+12-05 21:44:49.140  3175  3479 I [SEO] PanelAppHost: Setting displayId 87 for layers: controlbar12 
+12-05 21:44:49.140  3175  3479 I [SEO] PanelCommandHandler: OnLayerAcquired appId:8, layer:controlbar12
+12-05 21:44:49.140  3175  3175 D [SEO] ShellApplication: Updating size: 320x160 for panelId 8
+12-05 21:44:49.140  1566  1663 V WindowManager: Finish Transition #620: created at 12-05 21:44:49.060 collect-started=0.031ms started=0.07ms ready=2.332ms sent=36.748ms finished=79.814ms
+12-05 21:44:49.140  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{com.oculus.store/com.oculus.store.StoreActivity} ProcessName:com.oculus.store PerceptionState:(old):LOW_PERCEPTION->(new):CRITICAL_PERCEPTION
+12-05 21:44:49.142  1566  1566 V WorldManagerService: VW Content Listener: com.oculus.vrshell -1
+12-05 21:44:49.142  1566  1566 D SpatialAudioService: Skipping processing for app: com.oculus.vrshell (isNewApp: false, epsService: true)
+12-05 21:44:49.142  1566  1566 V WorldManagerService: VW Content Listener: com.oculus.store -1
+12-05 21:44:49.142  1566  1566 D SpatialAudioService: Skipping processing for app: com.oculus.store (isNewApp: false, epsService: true)
+12-05 21:44:49.142  2624  3559 I VolumetricWindowListener: focusedWindow NULL
+12-05 21:44:49.142  3752  3752 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.143  4868  5301 W PresenceAPK(RichPresenceManagerModule): Failed to get package info for panel app package: com.oculus.vrshell. Updating RichPresence with appId=0.
+12-05 21:44:49.143  2624  3559 I VolumetricWindowListener: localFocusChangeListener Called clientWindow :0x7a1c43e420, ActivityToken:  0x7a1c43e150 
+12-05 21:44:49.143  2624  3559 I ClientMgr: ContentListener: uid = 10105 pid = 5081 clientWindow = 524460221472 activityID = 524460220752
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: FocusedWindowChanged: focusedWindowUid_ = 10102 is changed so not looking for client with uid = 10105
+12-05 21:44:49.143  2624  3559 W ClientMgrFocus: FocusedWindowChanged: Can't find client for uid = 10105 pid = 5081 when focusedWindowUid_ = 10102
+12-05 21:44:49.143  2624  3559 W ClientMgrFocus:  Dump of client list: 
+12-05 21:44:49.143  2624  3559 W ClientMgrFocus: id 0xc3ee4dd3, pid 4070, uid 10087, packageName com.oculus.guardian, clientName VrRuntimeClient-1, processName com.oculus.vrguardianservice, processNameWithPID com.oculus.vrguardianservice:4070, launchId , permissionFlags 5d, clientType 2, clientFlags 1, isApplication=false, isOsApp=false, clientSessionPlacement 4294967293, clientDisplayId -1, clientVWToken 00000000000000000000000000000000
+12-05 21:44:49.143  2624  3559 W ClientMgrFocus: id 0x8ba8cb9b, pid 1414, uid 1000, packageName native_process.system, clientName VrRuntimeClient-1, processName /system_ext/bin/mrsystemservice, processNameWithPID /system_ext/bin/mrsystemservice:1414, launchId , permissionFlags 40, clientType 3, clientFlags 0, isApplication=true, isOsApp=false, clientSessionPlacement 2147483774, clientDisplayId 0, clientVWToken 00000000000000000000000000000000
+12-05 21:44:49.143  2624  3559 W ClientMgrFocus: id 0x7790b30f, pid 1114, uid 1000, packageName native_process.system, clientName VrRuntimeClient-1, processName /system/bin/surfaceflinger, processNameWithPID /system/bin/surfaceflinger:1114, launchId , permissionFlags 4, clientType 5, clientFlags 2, isApplication=true, isOsApp=false, clientSessionPlacement 4294967295, clientDisplayId 0, clientVWToken 00000000000000000000000000000000
+12-05 21:44:49.143  2624  3559 W ClientMgrFocus: id 0x8067bad3, pid 3175, uid 10102, packageName com.oculus.vrshell, clientName VrRuntimeClient-1, processName com.oculus.vrshell, processNameWithPID com.oculus.vrshell:3175, launchId , permissionFlags 6d, clientType 1, clientFlags 1, isApplication=false, isOsApp=false, clientSessionPlacement 2147483647, clientDisplayId -1, clientVWToken 00000000000000000000000000000000
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: FocusedClient changed from com.oculus.vrshell:3175 to 
+12-05 21:44:49.143  2624  3559 W ClientMgrFocus: ClientMgr::SetFocusedClient: No focused client
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: Releasing clocks.
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: com.oculus.vrguardianservice:4070, Client DisplayId: -1
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: /system_ext/bin/mrsystemservice:1414, Client DisplayId: 0
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: /system/bin/surfaceflinger:1114, Client DisplayId: 0
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: ClientMgr::SetFocusedClient: Updating Focus State: 0 for Client: com.oculus.vrshell:3175, Client DisplayId: -1
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: Clearing focused package name.
+12-05 21:44:49.143  2624  3559 I ClientMgrFocus: SetFocusedPackageName - packageName  processName  clientId 0 clientPid 0
+12-05 21:44:49.143  2624  3559 I TrexHandInputDataServerPlugin: setFocusedClient: , prev=com.oculus.vrshell:3175 (prevPrimaryId=2902740402), pclinkId=0, prestreamingId=0
+12-05 21:44:49.144  4868  4868 W PresenceAPK(UPIPresenceWriteManager): Can't update rich presence: UPI is disconnected
+12-05 21:44:49.145  1566  1663 V WindowManager: Sent Transition #621 createdAt=12-05 21:44:49.067
+12-05 21:44:49.145  1566  1663 V WindowManager:     startWCT=WindowContainerTransaction { changes = {RemoteToken{729356d Task{589c984 #5270 type=standard}}={}} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-05 21:44:49.145  1566  1663 V WindowManager:     info={id=621 t=CHANGE f=0x0 trk=1 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b73c97f Task{830bb69 #5271 type=standard A=10130:su.happ.proxyutility}}} m=TO_FRONT f=NONE p=WCT{RemoteToken{729356d Task{589c984 #5270 type=standard}}} leash=Surface(name=Task=5271)/@0xa726e23 sb=Rect(0, 0 - 1600, 900) eb=Rect(0, 0 - 1600, 900) d=0},{WCT{RemoteToken{729356d Task{589c984 #5270 type=standard}}} m=TO_FRONT f=TRANSLUCENT leash=Surface(name=Task=5270)/@0x8023b52 sb=Rect(0, 0 - 1600, 900) eb=Rect(0, 0 - 1600, 900) d=0}]}
+12-05 21:44:49.147  2624  4028 I VrRuntimeService: UpdateSwapChainSamplerState: 344
+12-05 21:44:49.147  2624  4028 I VrRuntimeService: UpdateSwapChainSamplerState: minFilter=5 magFilter=1 wrapModeS=3 warpModeT=3 maxAniso=1.000000 border={0.000000,0.000000,0.000000,0.000000} swizzle={0,1,2,3}
+12-05 21:44:49.147  1566  1666 I VolumetricWindow: [setDrawn] VW=0be4a5ff-a0b1-48cc-bb7d-64202592d3c3: isDrawn=true (isActive=true, isVisible=true)
+12-05 21:44:49.149  3175  3479 I [SEO] PanelAppHost: Resize layer #main to size 320 x 160 x 0 shape: landscape_cylinder stereo: mono, shouldSetStereoSizeCorrection: false, parsedStereoSizeCorrection: false, panel (panelId:8) (com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity)
+12-05 21:44:49.149  3175  3479 I [SEO] PanelRenderLayer: ResetSurface #main 320 x 160 x 0 - shape:landscape_cylinder stereo:mono shouldSetStereoSizeCorrection:false parsedStereoSizeCorrection:false isVolume: false resizeIsConfirmed:false
+12-05 21:44:49.149  3175  3479 I [SEO] ShellAppInput: Focused panel changed from -1 to 2
+12-05 21:44:49.151  3175  3175 D [SEO] ControlBarActivity: UI mode changed, reapplying theme
+12-05 21:44:49.152  2624  3435 I XrPerformanceManager: Switching MainState: from_state: InHomeVr -> to_state: ImmersiveAppVr
+12-05 21:44:49.153  3175  3479 I [SEO] PanelRenderLayer: ResetSurface controlbar13 530 x 75 x 0 - shape:landscape_cylinder stereo:mono shouldSetStereoSizeCorrection:false parsedStereoSizeCorrection:false isVolume: false resizeIsConfirmed:false
+12-05 21:44:49.153  3175  3479 I [SEO] PanelRenderLayer: ResetSurface controlbar12 530 x 75 x 0 - shape:landscape_cylinder stereo:mono shouldSetStereoSizeCorrection:false parsedStereoSizeCorrection:false isVolume: false resizeIsConfirmed:false
+12-05 21:44:49.153 22422 22422 I [JITE] JITEducationEventReceiver: Received event: com.oculus.jiteducation.APP_EVENT — notifying JITEducationService
+12-05 21:44:49.155 22422 22422 I [JITE] JITEducationService: Starting JITEducation service
+12-05 21:44:49.155 22422 22422 I [JITE] JITEducationService: Forwarding event to orchestrator (evalId=ece70): JiteEventOccurrence(jiteEvent=AppFocusGainedEvent(packageName=com.oculus.store, isImmersive=false, componentName=com.oculus.store/com.oculus.store.StoreActivity, vwTokenId=43102a16-3c87-4c1f-8a0c-78707221f8ce), uniqueEventId=ece700b3-b26d-473e-9a2b-c4f1e114e7de)
+12-05 21:44:49.156  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 50/50/0)] [cam1: (2: 50/50/0)] [cam2: (2: 50/50/0)] [cam3: (2: 50/50/0)]
+12-05 21:44:49.156 25083 25141 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-05 21:44:49.156  1566  1663 V WindowManager: Finish Transition #621: created at 12-05 21:44:49.067 collect-started=29.412ms started=33.144ms ready=34.448ms sent=77.458ms finished=88.827ms
+12-05 21:44:49.157  1114  1114 I sf_frame_dur: [com.oculus.store/com.oculus.store.StoreActivity#3474,2,1,0,6,2,4,18]
+12-05 21:44:49.159  2624  4028 I VrRuntimeService: UpdateSwapChainSamplerState: 344
+12-05 21:44:49.159  2624  4028 I VrRuntimeService: UpdateSwapChainSamplerState: minFilter=1 magFilter=1 wrapModeS=3 warpModeT=3 maxAniso=1.000000 border={0.000000,0.000000,0.000000,0.000000} swizzle={0,1,2,3}
+12-05 21:44:49.159  3175  3499 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-05 21:44:49.160  3175  3175 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.160  3175  3175 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.161  3175  3175 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.161  3175  3175 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.162  2624  3059 I @@@     : setgraphicbuffers: SUCCESS posting result to queue
+12-05 21:44:49.163  1114  2598 W libc    : Access denied finding property "sys.hmt.mounted"
+12-05 21:44:49.160  1114  1114 I auditd  : type=1400 audit(0.0:2660): avc:  denied  { read } for  comm="surfaceflinger" name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:49.160  1114  1114 W surfaceflinger: type=1400 audit(0.0:2660): avc:  denied  { read } for  name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:49.165  4731  7020 I [NAV] Active2dPanelDataSourceImpl: onAppStatusChanged: {"appState":[{"name":"com.oculus.store/com.oculus.store.StoreActivity","panels":[{"panelId":2,"shouldBePrePinned":false,"state":"Focused","volumetricWindowToken":"43102a16-3c87-4c1f-8a0c-78707221f8ce"}]},{"name":"com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity","panels":[{"panelId":7,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"054d6630-7263-41da-b9ea-c1f4b233f469"}]},{"name":"com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity","panels":[{"panelId":5,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"b89603bd-8669-43ba-bc32-709917c50f01"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","panels":[{"panelId":31,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"ade31424-0aad-424a-a256-1fbb092bcfc4"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity","panels":[{"panelId":32,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"78ba5414-f0c9-47b5-b269-237a6e9d2aeb"}]},{"name":"com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","panels":[{"panelId":100,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"874cea0f-dfca-4787-8391-0813a7020310"}]},{"name":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","panels":[{"panelId":13,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"0be4a5ff-a0b1-48cc-bb7d-64202592d3c3"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","panels":[{"panelId":35,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"c3446f07-7fca-4003-b9bf-e00994efcb2c"}]},{"name":"com.oculus.browser/com.oculus.browser.BrowserActivity","panels":[{"panelId":101,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"3709d3b8-f1e1-4d3e-9e42-cb48a463d798"}]}],"mostRecent":["com.oculus.store/com.oculus.store.StoreActivity","com.oculus.browser/com.oculus.browser.BrowserActivity","com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity"]}
+12-05 21:44:49.165  2624 25938 W Image   : eglDestroyImage context (0x7a1c50b800) is different than eglCreateImage context (0x7a0ca61800) for image 0x79735048f0, this can result with a memory leak.
+12-05 21:44:49.165  4731  5490 I [NAV] Active2dPanelDataSourceImpl: onAppStatusChanged: {"appState":[{"name":"com.oculus.store/com.oculus.store.StoreActivity","panels":[{"panelId":2,"shouldBePrePinned":false,"state":"Focused","volumetricWindowToken":"43102a16-3c87-4c1f-8a0c-78707221f8ce"}]},{"name":"com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity","panels":[{"panelId":7,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"054d6630-7263-41da-b9ea-c1f4b233f469"}]},{"name":"com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity","panels":[{"panelId":5,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"b89603bd-8669-43ba-bc32-709917c50f01"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","panels":[{"panelId":31,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"ade31424-0aad-424a-a256-1fbb092bcfc4"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity","panels":[{"panelId":32,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"78ba5414-f0c9-47b5-b269-237a6e9d2aeb"}]},{"name":"com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","panels":[{"panelId":100,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"874cea0f-dfca-4787-8391-0813a7020310"}]},{"name":"su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","panels":[{"panelId":13,"shouldBePrePinned":false,"state":"Foreground","volumetricWindowToken":"0be4a5ff-a0b1-48cc-bb7d-64202592d3c3"}]},{"name":"com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","panels":[{"panelId":35,"shouldBePrePinned":false,"state":"Background","volumetricWindowToken":"c3446f07-7fca-4003-b9bf-e00994efcb2c"}]},{"name":"com.oculus.browser/com.oculus.browser.BrowserActivity","panels":[{"panelId":101,"shouldBePrePinned":true,"state":"Background","volumetricWindowToken":"3709d3b8-f1e1-4d3e-9e42-cb48a463d798"}]}],"mostRecent":["com.oculus.store/com.oculus.store.StoreActivity","com.oculus.browser/com.oculus.browser.BrowserActivity","com.oculus.tv/com.oculus.tv.LivingRoomHomeWorldCanvasActivity","com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity","su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity","com.oculus.panelapp.library/com.oculus.navigator.quickcontrols.app.NavigatorQuickControlsActivity","com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity"]}
+12-05 21:44:49.166  3175  3175 D IPCService: Sending command prefix: layerHitte to token: VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@74edfe5, persistableToken = ef042075-2a38-49cf-891f-236cebe93461 } shellSate: true
+12-05 21:44:49.166  3175  3175 D [SEO] ShellApplication: Sending command: layerHittestable controlbar13 1 to panelId 8
+12-05 21:44:49.166  3175  3175 D IPCService: Sending command prefix: layerResiz to token: VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@74edfe5, persistableToken = ef042075-2a38-49cf-891f-236cebe93461 } shellSate: true
+12-05 21:44:49.166  3175  3175 D [SEO] ShellApplication: Sending command: layerResize controlbar13 0 0 1 -1 598283714287045957 0 to panelId 8
+12-05 21:44:49.167  1566  1666 I DisplayDeviceRepository: Display device changed state: "com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13", ON
+12-05 21:44:49.168  1566  1666 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13": uniqueId="virtual:com.oculus.vrshell,10102,com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13,0", 530 x 75, modeId 156, renderFrameRate 60.0, defaultModeId 156, supportedModes [{id=156, width=530, height=75, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner com.oculus.vrshell (uid 10102), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_NEVER_BLANK, FLAG_OWN_CONTENT_ONLY, installOrientation 0, displayShape DisplayShape{ spec=1615432423 displayWidth=530 displayHeight=75 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-05 21:44:49.168  1566  1667 I DisplayDevice: [86] Layerstack set to 86 for virtual:com.oculus.vrshell,10102,com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13,0
+12-05 21:44:49.170  1566  1663 V WindowManager: Sent Transition #622 createdAt=12-05 21:44:49.080
+12-05 21:44:49.170  1566  1663 V WindowManager:     startWCT=WindowContainerTransaction { changes = {RemoteToken{69e3930 Task{b134673 #5268 type=standard}}={bounds:Rect(0, 0 - 320, 90),}} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-05 21:44:49.170  1566  1663 V WindowManager:     info={id=622 t=CHANGE f=0x0 trk=2 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{69e3930 Task{b134673 #5268 type=standard}}} m=CHANGE f=TRANSLUCENT leash=Surface(name=Task=5268)/@0x760e97 sb=Rect(0, 0 - 320, 160) eb=Rect(0, 0 - 320, 90) d=0}]}
+12-05 21:44:49.172  2624  3059 I @@@     : setgraphicbuffers: SUCCESS posting result to queue
+12-05 21:44:49.172 22422 24444 I [JITE] JITEducationOrchestrator: (eval#ece70) No candidate moments concerned by event: APP_FOCUS_GAINED
+12-05 21:44:49.172 22422 24444 I [JITE] JITEducationOrchestrator: (eval#ece70) No ready moments for event: AppFocusGainedEvent(packageName=com.oculus.store, isImmersive=false, componentName=com.oculus.store/com.oculus.store.StoreActivity, vwTokenId=43102a16-3c87-4c1f-8a0c-78707221f8ce)
+12-05 21:44:49.175  3175  3175 D IPCService: Sending command prefix: layerHitte to token: VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@74edfe5, persistableToken = ef042075-2a38-49cf-891f-236cebe93461 } shellSate: true
+12-05 21:44:49.175  3175  3175 D [SEO] ShellApplication: Sending command: layerHittestable controlbar12 1 to panelId 8
+12-05 21:44:49.175  1566  1664 V WindowManager: Content Recording: Display 86 state is now (2), so update recording?
+12-05 21:44:49.176  1566  1663 V WindowManager: Sent Transition #623 createdAt=12-05 21:44:49.095 via request=TransitionRequestInfo { type = SLEEP, triggerTask = null, remoteTransition = null, displayChange = null }
+12-05 21:44:49.176  1566  1663 V WindowManager:     startWCT=null
+12-05 21:44:49.176  1566  1663 V WindowManager:     info={id=623 t=SLEEP f=0x0 trk=2 r=[] c=[]}
+12-05 21:44:49.176  1566  1663 V WindowManager: Finish Transition #622: created at 12-05 21:44:49.080 collect-started=64.812ms started=66.908ms ready=68.537ms sent=89.654ms finished=95.922ms
+12-05 21:44:49.176  3175  3175 D IPCService: Sending command prefix: layerResiz to token: VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@74edfe5, persistableToken = ef042075-2a38-49cf-891f-236cebe93461 } shellSate: true
+12-05 21:44:49.176  3175  3175 D [SEO] ShellApplication: Sending command: layerResize controlbar12 0 0 1 -1 5341481264405092873 0 to panelId 8
+12-05 21:44:49.177  1566  1666 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12": uniqueId="virtual:com.oculus.vrshell,10102,com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12,0", 530 x 75, modeId 158, renderFrameRate 60.0, defaultModeId 158, supportedModes [{id=158, width=530, height=75, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state OFF, committedState UNKNOWN, owner com.oculus.vrshell (uid 10102), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRIVATE, FLAG_NEVER_BLANK, FLAG_OWN_CONTENT_ONLY, installOrientation 0, displayShape DisplayShape{ spec=1615432423 displayWidth=530 displayHeight=75 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-05 21:44:49.177  1566  1663 V WindowManager: Sent Transition #624 createdAt=12-05 21:44:49.126 via request=TransitionRequestInfo { type = SLEEP, triggerTask = null, remoteTransition = null, displayChange = null }
+12-05 21:44:49.177  1566  1663 V WindowManager:     startWCT=null
+12-05 21:44:49.177  1566  1663 V WindowManager:     info={id=624 t=SLEEP f=0x0 trk=2 r=[] c=[]}
+12-05 21:44:49.178  1566  1667 I DisplayDevice: [87] Layerstack set to 87 for virtual:com.oculus.vrshell,10102,com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12,0
+12-05 21:44:49.183  1566  1918 W Transition: Transition already started id=623 state=2
+12-05 21:44:49.183  1566  1666 I DisplayDeviceRepository: Display device changed state: "com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12", ON
+12-05 21:44:49.183  1566  1918 W Transition: Transition already started id=624 state=2
+12-05 21:44:49.184  2624  3059 I @@@     : setgraphicbuffers: SUCCESS posting result to queue
+12-05 21:44:49.185  1566  1664 V WindowManager: Content Recording: Display 87 state is now (2), so update recording?
+12-05 21:44:49.186  3175  3175 D [SEO] ShellApplication: Updating window drawn state: true for panelId 13
+12-05 21:44:49.187  1566  1663 V WindowManager: Finish Transition #623: created at 12-05 21:44:49.095 collect-started=75.483ms request-sent=81.06ms started=81.081ms ready=81.078ms sent=81.181ms finished=92.361ms
+12-05 21:44:49.187  1566  1663 V WindowManager: Finish Transition #624: created at 12-05 21:44:49.126 collect-started=49.88ms request-sent=50.61ms started=50.624ms ready=50.621ms sent=50.688ms finished=61.304ms
+12-05 21:44:49.189  3175  3175 W VibratorManager: Failed to retrieve vibrator ids; no vibrator manager service.
+12-05 21:44:49.193  1566  1718 D CoreBackPreview: Window{6db1da1 u0 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar13}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e3ea095, mPriority=0, mIsAnimationCallback=false}
+12-05 21:44:49.195  1114  2598 W libc    : Access denied finding property "sys.hmt.mounted"
+12-05 21:44:49.193  1114  1114 I auditd  : type=1400 audit(0.0:2661): avc:  denied  { read } for  comm="surfaceflinger" name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:49.193  1114  1114 W surfaceflinger: type=1400 audit(0.0:2661): avc:  denied  { read } for  name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:49.197  3175  3499 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-05 21:44:49.198  3175  3175 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.198  3175  3175 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.199  3175  3175 W TTRCDrawCounter: Cannot report TTRC without ttrcTrace. The TTRC will be ignored
+12-05 21:44:49.199  3175  3175 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.200  3175  3175 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.203  3175  3175 W VibratorManager: Failed to retrieve vibrator ids; no vibrator manager service.
+12-05 21:44:49.208  1566  1718 D CoreBackPreview: Window{128dfd9 u0 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-controlbar12}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dd5f5aa, mPriority=0, mIsAnimationCallback=false}
+12-05 21:44:49.211  3175  3499 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-05 21:44:49.213  3175  3175 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.213  3175  3175 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.214  3175  3175 W TTRCDrawCounter: Cannot report TTRC without ttrcTrace. The TTRC will be ignored
+12-05 21:44:49.214  3175  3175 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.215  3175  3175 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.217  3175  3175 D [SEO] ControlBarActivity: UI mode changed, reapplying theme
+12-05 21:44:49.218  3175  3175 D [SEO] ShellApplication: Sending command: controlBarLayout {"layer":"controlbar13","grab_target_u_left":0.36981133,"grab_target_u_right":0.6301887,"overflow_menu_button_u_left":0.30377358,"privacy_indicator_u_left":0,"is_theater_control_bar":false} to panelId 8
+12-05 21:44:49.219  3175  3175 D [SEO] ShellApplication: Sending command: controlBarLayout {"layer":"controlbar12","grab_target_u_left":0.36981133,"grab_target_u_right":0.6301887,"overflow_menu_button_u_left":0.30377358,"privacy_indicator_u_left":0,"is_theater_control_bar":false} to panelId 8
+12-05 21:44:49.221  3175  3193 I .oculus.vrshell: Method exceeds compiler instruction limit: 19846 in java.lang.Object X.1LC.A0F(java.lang.Object)
+12-05 21:44:49.223  3175  3499 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-05 21:44:49.223  3175  3175 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.223  3175  3175 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.223  3175  3175 I OpenGLRenderer: setStopped(0)
+12-05 21:44:49.224  3175  3175 I OpenGLRenderer: setStopped(0): complete
+12-05 21:44:49.226  3175  3175 D [SEO] ShellApplication: Sending command: controlBarLayout {"layer":"controlbar13","grab_target_u_left":0.36981133,"grab_target_u_right":0.6301887,"overflow_menu_button_u_left":0.30377358,"privacy_indicator_u_left":0,"is_theater_control_bar":false,"active_target_u_left":0.36981133,"active_target_u_right":0.6301887} to panelId 8
+12-05 21:44:49.227  1127  1127 I crcs    : crcs::subscriber::container_qos: ContainerQosSubscriber: feature feature://container/perception/high/resource changed to 0.25, pushing
+12-05 21:44:49.227  1127  1127 I crcs    : crcs::subscriber::budget_enforcement: BudgetEnforcementSubscriber: setting enforcement mode r#VR_IMMERSIVE_MULTITASKING
+12-05 21:44:49.227  1263  1290 I orchestrator: enforcement::context_manager: Setting enforcement mode to VrImmersiveMultitasking
+12-05 21:44:49.228  1127  1127 I crcs    : crcs::subscriber::container_qos: ContainerQosSubscriber: feature feature://container/perception/critical/resource changed to 0.25, pushing
+12-05 21:44:49.228  3175  3479 I [SEO] PanelRenderLayer: ResetSurface controlbar13 530 x 75 x 0 - shape:flat stereo:mono shouldSetStereoSizeCorrection:true parsedStereoSizeCorrection:false isVolume: false resizeIsConfirmed:false
+12-05 21:44:49.229  3175  3479 I [SEO] PanelRenderLayer: ResetSurface controlbar12 530 x 75 x 0 - shape:flat stereo:mono shouldSetStereoSizeCorrection:true parsedStereoSizeCorrection:false isVolume: false resizeIsConfirmed:false
+12-05 21:44:49.229  1127  1127 I crcs    : crcs::subscriber::container_qos: ContainerQosSubscriber: feature feature://container/perception/immersive/resource changed to 1.00, pushing
+12-05 21:44:49.229  1566  1663 V WindowManager: Sent Transition #625 createdAt=12-05 21:44:49.137
+12-05 21:44:49.229  1566  1663 V WindowManager:     startWCT=WindowContainerTransaction { changes = {RemoteToken{69e3930 Task{b134673 #5268 type=standard}}={bounds:Rect(0, 0 - 320, 160),}} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-05 21:44:49.229  1566  1663 V WindowManager:     info={id=625 t=CHANGE f=0x0 trk=3 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{69e3930 Task{b134673 #5268 type=standard}}} m=CHANGE f=TRANSLUCENT leash=Surface(name=Task=5268)/@0x760e97 sb=Rect(0, 0 - 320, 90) eb=Rect(0, 0 - 320, 160) d=0}]}
+12-05 21:44:49.231  3175  3175 D [SEO] ShellApplication: Sending command: controlBarLayout {"layer":"controlbar12","grab_target_u_left":0.36981133,"grab_target_u_right":0.6301887,"overflow_menu_button_u_left":0.30377358,"privacy_indicator_u_left":0,"is_theater_control_bar":false,"active_target_u_left":0.36981133,"active_target_u_right":0.6301887} to panelId 8
+12-05 21:44:49.231  1566  1663 V WindowManager: Finish Transition #625: created at 12-05 21:44:49.137 collect-started=40.189ms started=40.361ms ready=40.783ms sent=92.372ms finished=94.55ms
+12-05 21:44:49.260  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): setWindowFrameRate() token: horizonos.view.VolumetricWindowToken$InternalVolumetricToken@3f73e16 framerate: 1.0
+12-05 21:44:49.261  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity} ProcessName:su.happ.proxyutility PerceptionState:(old):LOW_PERCEPTION->(new):NO_PERCEPTION
+12-05 21:44:49.354  1414 26579 I MRSS    : DEPTH: DepthSystem: onPause: starting asynchronous core deactivation. Active client ids: 'NONE'
+12-05 21:44:49.354  1414 26579 I MRSS    : DepthComputeCapabilityBase: onStop.
+12-05 21:44:49.354  1414 26631 I MRSS    : MldComputer: deactivate: succeed.
+12-05 21:44:49.354  1414 26631 I MRSS    : DEPTH: DepthSystemCoreImpl: Core deactivated
+--------- beginning of kernel
+12-05 21:44:49.371     0     0 I msm_cvp : pwr: cvp (eva) powered on
+12-05 21:44:49.376  2624 25938 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
+12-05 21:44:49.497     0     0 I msm_cvp : warn: Failed flush DSP frame retried 62
+12-05 21:44:49.486  1414 26631 I MRSS    : BoltSDK::Soc: [EVENT] CvpDspAllocator: Hexagon ref count changed from 8 to 7
+12-05 21:44:49.486  1414 26631 I MRSS    : BoltSDK::Soc: [EVENT] CvpPreprocessor: Hexagon ref count changed from 7 to 6
+12-05 21:44:49.486  1414 26631 I MRSS    : DEPTH: CvpPreprocessorDsp: Deactivated
+12-05 21:44:49.498     0     0 I synx    : info: synx_client_destroy: 1352: [sess :24] session removed cvp-kernel-client
+12-05 21:44:49.498     0     0 I msm_cvp : sess: Closed cvp instance: 0000000000000000 session_id = 2147418134
+12-05 21:44:49.498     0     0 I         : Info: adsprpc (8278): 603: 603: cvp-dsp-thread: fastrpc_driver_unregister: Un-registering fastrpc driver qcom,fastcv0 with handle 1414
+12-05 21:44:49.526  1127  1127 I crcs    : complex_nodes::clocks::clocks: Clock levels changed: CPU 4 -> 4 (Requesting CPU level based on Utilization.), GPU 5 -> 4 (Request GPU level based on Utilization.)
+12-05 21:44:49.526  2624  3559 I XrFeedbackController: XrFeedbackController: feature://xr/feedback/gpu_level --> 4 (raw 0.312500)
+12-05 21:44:49.636  3175  3479 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 21:44:49.633  3175  3175 I auditd  : type=1400 audit(0.0:2662): avc:  denied  { read } for  comm="ShellFrameLoop" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:49.633  3175  3175 W ShellFrameLoop: type=1400 audit(0.0:2662): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:49.700  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.648025
+12-05 21:44:49.700  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.684654
+12-05 21:44:49.700  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.143805
+12-05 21:44:49.741  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): setWindowFrameRate() token: horizonos.view.VolumetricWindowToken$InternalVolumetricToken@3f73e16 framerate: 60.0
+12-05 21:44:49.741  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity} ProcessName:su.happ.proxyutility PerceptionState:(old):NO_PERCEPTION->(new):HIGH_PERCEPTION
+12-05 21:44:49.745  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.113190, dcr 50.418205, pct 0.004531, idx 0.001344, conf 0.094882, snr -9.808581, svm 0.008424, sus 0
+12-05 21:44:49.901  4070  4216 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 21:44:49.896  4070  4070 I auditd  : type=1400 audit(0.0:2663): avc:  denied  { read } for  comm="GuardianSystem" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.guardian
+12-05 21:44:49.896  4070  4070 W GuardianSystem: type=1400 audit(0.0:2663): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.guardian
+12-05 21:44:49.939  3175  3479 I [SEO] ShellFrameAnalytics: ShellFrame frameFunction: 11113us/66809us, trace: 0us/37us, process commands: 0us/280us, system update: 48us/1448us, render 0us/142us, input processing 19us/553us, input dispatch 37us/1442us, stale frames: 2135, refresh rate: 90
+12-05 21:44:50.000  3175 25917 I VrApi   : FPS=91/90,Prd=20ms,Tear=0,Early=0,Stale=2,Stale2/5/10/max=0/0/0/1,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/4,1651/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=3196MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.59ms,App=0.73ms,GD=0.00ms,SPC=0.26ms,CPU&GPU=5.09ms,LCnt=5(DR0,LM0),GPU%=0.13,CPU%=0.41(W0.45),CFL=10.98/14.08,ICFLp95=13.04,LD=0,SF=0.36,DpuScale=1.00,LP=0,DVFS=0,ShrpLCnt=1,ShrpR=0.000,SSLCnt=1/2,Preempt=299,PoseAgeP95=0.00
+12-05 21:44:50.014  1276  1749 D telemetry-tokenbucket: Event rate (events per 60 second) exceeds max, rejecting, event: oculus_spatial_persistence_event, rate: 3943 , max: 300
+12-05 21:44:50.014  1276  1749 D telemetry-tokenbucket: Quota event rate (volume per 60 second) exceeds max, rejecting, process: com.oculus.vrdriver, rate: 705477 , max: 283000
+12-05 21:44:50.014  1276  1749 D telemetry: SessionTelemetryReporter: power state locked mounted False
+12-05 21:44:50.014  1276  1749 D telemetry: SessionTelemetryReporter: power state locked unmounted False
+12-05 21:44:50.024 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:50.025 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:50.025 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:50.085   989 25904 I Tracking: BOLT:HexagonTelemetry: Global DSP utilization: 7.91% (395 / 5002 ms), Scalar Util: 58.20%, HVX Util: 43.48%, HMX Util: 15.41%, DMA Active: 0.00%, Freq: 940.8282021399641 MHz, GetPmu: 0.19 ms
+12-05 21:44:50.085   989 25904 I Tracking: boltlib: DSP Rpc stats over 5002 ms: {"GraphModule":126,"HexagonCornerHarrisEdgeIndexedSlicesAsync":3,"HexagonPyramid3x3Async":47,"deep_descriptor_128_86":3,"dpe_96":125,"dpe_inference_v2_97":126}
+12-05 21:44:50.166   989  1652 I Tracking: Vega: [INSIGHTS] Mode=DescriptorVega,6DoF,Agg=59s,Inl=16,25,37,Mem=95.8,FrameDur=8.4,17.3,PoseLat=1.6,2.9,CamImuLat=22.8,31.5,Jit=0.0,0.1,Drops(Cam=0,IMU=0),MeanIr=819.4,Exp(6.8ms,g=9,I=60)(6.8ms,g=9,I=60)(9.4ms,g=13,I=58)(9.4ms,g=13,I=58)(0.0ms,g=0)(0.0ms,g=0)
+12-05 21:44:50.252  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): setWindowFrameRate() token: horizonos.view.VolumetricWindowToken$InternalVolumetricToken@3f73e16 framerate: 1.0
+12-05 21:44:50.253  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity} ProcessName:su.happ.proxyutility PerceptionState:(old):HIGH_PERCEPTION->(new):NO_PERCEPTION
+12-05 21:44:50.268  1123  1838 D HAS_HasAudioEngine: operator(): [1] EPS disconnected from master mixer (delayed)
+12-05 21:44:50.354  2624 25938 I CompositorVR: Fallback shaders : Using non-optimal shaders
+12-05 21:44:50.493  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.096008, dcr 50.418205, pct 0.004848, idx 0.001472, conf 0.094882, snr -9.808581, svm 0.008919, sus 0
+12-05 21:44:50.526  1127  1127 I crcs    : complex_nodes::clocks::clocks: Clock levels changed: CPU 4 -> 4 (Requesting CPU level based on Utilization.), GPU 4 -> 3 (Request GPU level based on Utilization.)
+12-05 21:44:50.527  2624  3559 I XrFeedbackController: XrFeedbackController: feature://xr/feedback/gpu_level --> 3 (raw 0.250000)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: SocketTimeoutException
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: java.net.SocketTimeoutException: Read timed out
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at java.net.SocketInputStream.socketRead0(Native Method)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at java.net.SocketInputStream.read(SocketInputStream.java:173)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at java.net.SocketInputStream.read(SocketInputStream.java:143)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.io.RealConnection.connectTls(RealConnection.java:196)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:153)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getResponseCode(DelegatingHttpsURLConnection.java:106)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:30)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at com.facebook.react.panelapp.ConnectivityStateModule.A0b(Unknown Source:42)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at X.0f8.run(Unknown Source:2)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at java.util.TimerThread.mainLoop(Timer.java:563)
+12-05 21:44:50.612 24976 25135 E ConnectivityStateModule: 	at java.util.TimerThread.run(Timer.java:513)
+12-05 21:44:50.708  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.668998
+12-05 21:44:50.708  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.703504
+12-05 21:44:50.708  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.147351
+12-05 21:44:50.710  1056 25897 D libflickersensor: Recording telemetry for aggregation period of 29.9 seconds
+12-05 21:44:50.711   989 26077 I Tracking: INPUT_TRACKING: InputTrackingTelemetryStats::populateTelemetry(): controller_device_id: 0x0, handedness: Unknown, tracking_portion: 0, num_ekf_internal_flyaway: 0,num_output_flyaways: 0, num_output_flyaways_v2: 0, num_output_flyaways_v3: 0, num_output_flyaways_v4: 0, num_imu_samples_dropped_max_consecutive: 0, output_jitter_mean: 0, output_reacquisition_jump_distances_mean: nan, internal_reset_jump_distances_mean: nan, process_imu_data_duration_p90: 0
+12-05 21:44:50.711   989 26077 I Tracking: INPUT_TRACKING: InputTrackingTelemetryStats::populateTelemetry(): controller_device_id: 0x0, handedness: Unknown, tracking_portion: 0, num_ekf_internal_flyaway: 0,num_output_flyaways: 0, num_output_flyaways_v2: 0, num_output_flyaways_v3: 0, num_output_flyaways_v4: 0, num_imu_samples_dropped_max_consecutive: 0, output_jitter_mean: 0, output_reacquisition_jump_distances_mean: nan, internal_reset_jump_distances_mean: nan, process_imu_data_duration_p90: 0
+12-05 21:44:50.711   989 26077 I Tracking: INPUT_TRACKING: InputTrackingTelemetryStats::populateTelemetry(): controller_device_id: 0x0, handedness: Unknown, tracking_portion: 0, num_ekf_internal_flyaway: 0,num_output_flyaways: 0, num_output_flyaways_v2: 0, num_output_flyaways_v3: 0, num_output_flyaways_v4: 0, num_imu_samples_dropped_max_consecutive: 0, output_jitter_mean: 0, output_reacquisition_jump_distances_mean: nan, internal_reset_jump_distances_mean: nan, process_imu_data_duration_p90: 0
+12-05 21:44:50.711   989 26077 I Tracking: INPUT_TRACKING: InputTrackingTelemetryStats::populateTelemetry(): controller_device_id: 0x0, handedness: Unknown, tracking_portion: 0, num_ekf_internal_flyaway: 0,num_output_flyaways: 0, num_output_flyaways_v2: 0, num_output_flyaways_v3: 0, num_output_flyaways_v4: 0, num_imu_samples_dropped_max_consecutive: 0, output_jitter_mean: 0, output_reacquisition_jump_distances_mean: nan, internal_reset_jump_distances_mean: nan, process_imu_data_duration_p90: 0
+12-05 21:44:50.711   989 26077 I Tracking: telemetry::MrHandTrackingAggregator: populateTelemetry (hands_environment_ml_periodic_events)
+12-05 21:44:50.712   989 26077 I Tracking: telemetry::MrHandTrackingAggregator: reportHalEvent (hands_environment_ml_periodic_events)
+12-05 21:44:50.713   989 26077 I Tracking: telemetry::MrHandTrackingAggregator: populateTelemetry (hands_performance_ml_essential_periodic_events)
+12-05 21:44:50.714   989 26077 I Tracking: telemetry::MrHandTrackingAggregator: reportHalEvent (hands_performance_ml_essential_periodic_events)
+12-05 21:44:50.714   989 26077 I Tracking: telemetry::MrHandTrackingAggregator: populateTelemetry (hands_quality_ml_essential_periodic_events)
+12-05 21:44:50.715   989 26077 I Tracking: telemetry::MrHandTrackingAggregator: reportHalEvent (hands_quality_ml_essential_periodic_events)
+12-05 21:44:50.825  1414  1625 I MRSS    : MIXEDREALITY: MrService: renderIteration: (every 10 seconds), screen is: ON, PT is: OFF, Depth is: OFF
+12-05 21:44:50.851  1414  1651 I MRSS    : BOLT:HexagonTelemetry: Global DSP utilization: 7.56% (378 / 5002 ms), Scalar Util: 57.22%, HVX Util: 42.17%, HMX Util: 16.01%, DMA Active: 0.00%, Freq: 940.7805171688613 MHz, GetPmu: 0.25 ms
+12-05 21:44:50.851  1414  1651 I MRSS    : boltlib: DSP Rpc stats over 5002 ms: {"HexagonCvpPreprocessorDeinit":1,"HexagonMemUnmap":8}
+12-05 21:44:50.888  2624 25938 I LayerRender: Explicit geometry layer count: 0, in slice 0
+12-05 21:44:50.925  5081  5081 W JobService: onNetworkChanged() not implemented in com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService. Must override in a subclass.
+12-05 21:44:50.929  5544  5544 D MetaCam (DeviceLifecycleManager): onCapabilitiesChanged(...). Has NET_CAPABILITY_VALIDATED.
+12-05 21:44:51.000  3175 25917 I VrApi   : FPS=90/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.48ms,App=0.72ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=4.90ms,LCnt=4(DR0,LM0),GPU%=0.14,CPU%=0.22(W0.36),CFL=11.07/14.13,ICFLp95=13.09,LD=0,SF=0.21,DpuScale=1.00,LP=0,DVFS=0,ShrpLCnt=1,ShrpR=0.000,SSLCnt=1/2,Preempt=348,PoseAgeP95=0.00
+12-05 21:44:51.005   989  1652 I Tracking: VEGA:HM:PERCEPTUAL: [11810.289 [sec]] Bad tracking while exposing 6DoF
+12-05 21:44:51.021  2624 25938 I [CT]    : PTApiClients: 1/1:com.oculus.vrshell,PT=1,EnvDepth=0,VrMode=1,LCnt=0/1(rec=0,proj=0,bg=0),NS=0,Sty=0
+12-05 21:44:51.025 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:51.026 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:51.026 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:51.156  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 50/50/0)] [cam1: (2: 50/50/0)] [cam2: (2: 50/50/0)] [cam3: (2: 50/50/0)]
+12-05 21:44:51.164   989  1659 I Tracking: NIMBLE:UnifiedHandBodyTracking:ExposureControl: [Throttled count=750] FMM: enabled: true; active: false
+12-05 21:44:51.164   989  1659 I Tracking: NIMBLE:UnifiedHandBodyTracking:ExposureControl: [Frame  6006 camera 0] [HT] has_hand = YES, irradiance_proxy =   2248.0, intensity =  136.8, exposure =  6.759ms, gain =    9
+12-05 21:44:51.164   989  1659 I Tracking: NIMBLE:UnifiedHandBodyEngine: Pipeline Latency P50: 14.42ms; Capture Latency P50: 12.92ms [arrival:12.57ms|engine:0.29ms|process:0.03ms]
+12-05 21:44:51.164   989  1659 I Tracking: NIMBLE:UnifiedHandBodyEngine: Pipeline Latency P95: 18.25ms; Capture Latency P95: 13.31ms [arrival:12.92ms|engine:0.60ms|process:0.10ms]
+12-05 21:44:51.164   989  1659 I Tracking: NIMBLE:UnifiedHandBodyEngine: Hand Tracking Processed FPS = 25.01 Hz / Camera FPS = 25.01 Hz
+12-05 21:44:51.226  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 99.961159, dcr 50.013649, pct 0.005146, idx 0.001472, conf 0.106460, snr -9.158900, svm 0.009153, sus 0
+12-05 21:44:51.320   989  1659 I Tracking: NIMBLE:CalibrationRefresher: Calibration refreshed with 4 cameras, timestamp: 1796489090, online confidence: CONVERGED
+12-05 21:44:51.320   989  1659 I Tracking: NIMBLE:CameraHandler: Camera config refreshed from calibration at frame 119200
+12-05 21:44:51.320   989  1659 I Tracking: NIMBLE:DPE_HandTracker: Using optimized resampling with modelTypes: =4, =4, =4, =4, 
+12-05 21:44:51.320   989  1659 I Tracking: UnifiedHandBody: EPF camera order not resolved yet: tracker=absent, cameraLayout=populated
+12-05 21:44:51.360   989  1652 I TrackingService: ocal frame sets released 251x in 10.024s, mono period 40.000ms (cutoff cap 30.000ms), Color 39 (15%) pairdt(min/mean/max) -0.928/-0.025/0.796ms n=39 dt(min/mean/max) 12.960/32.214/52.585ms n=270
+12-05 21:44:51.366  2624 25938 I CompositorVR: Fallback shaders : Using only optimal shaders
+12-05 21:44:51.377  2624 25938 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
+12-05 21:44:51.404   989  1659 I Tracking: TRACKING: MrHandClient: [Throttled count=249] Hand PT mitigation - ptActive: false, dataUpToDate: true, connected: true, fidelityClientInitialized: true, fidelidyActive: false, camerasInitialized: true, hasEyeGeometry: true
+12-05 21:44:51.485   989  1659 I Tracking: UnifiedHandBody: HandBodyPipeline FPS over 10.0s: IOBT=0.0/0.0 PoseSynth=0.0/0.0 CodecAvatar=0.0/0.0 (totals 0/0 0/0 0/0)
+12-05 21:44:51.514  4070  4216 I [CT]    : SP:AF:AnchorFramework: calculateRigidScenePose: Located 20 / 20 anchors in e2032dc2-4ec1-80a3-a9b9-2165346271fd for calculating rigid scene pose for com.oculus.guardian
+12-05 21:44:51.514  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New Rigid Scene calculated using 20 anchors attached to 2 IAs. 0.2013076760013064 seconds since last update
+12-05 21:44:51.514  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Translation difference (mean/min/max): 0.007299600396072492 0.0007599141681566834 0.010899245738983154
+12-05 21:44:51.514  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Rotation difference (mean/min/max): 0.0031640253262594344 0.0027858305256813765 0.0033019885886460543
+12-05 21:44:51.514  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose: -2.092272996902466 -0.7546758651733398 0.9176940321922302 : 0.24364914000034332 -0.24364911019802094 0.6638035178184509 0.6638035178184509
+12-05 21:44:51.514  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose moved: 1.1304787221888546e-05 translation 3.5039429349126294e-06 rotation
+12-05 21:44:51.624  1566  1701 I commit_sys_config_file: [package-user-0,7]
+12-05 21:44:51.629  1114  2598 W libc    : Access denied finding property "sys.hmt.mounted"
+12-05 21:44:51.626  1114  1114 I auditd  : type=1400 audit(0.0:2664): avc:  denied  { read } for  comm="surfaceflinger" name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:51.626  1114  1114 W surfaceflinger: type=1400 audit(0.0:2664): avc:  denied  { read } for  name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:51.636  3175  3479 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 21:44:51.633  3175  3175 I auditd  : type=1400 audit(0.0:2665): avc:  denied  { read } for  comm="ShellFrameLoop" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:51.633  3175  3175 W ShellFrameLoop: type=1400 audit(0.0:2665): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:51.696  1114  2598 W libc    : Access denied finding property "sys.hmt.mounted"
+12-05 21:44:51.693  1114  1114 I auditd  : type=1400 audit(0.0:2666): avc:  denied  { read } for  comm="surfaceflinger" name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:51.693  1114  1114 W surfaceflinger: type=1400 audit(0.0:2666): avc:  denied  { read } for  name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:51.715  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.675206
+12-05 21:44:51.715  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.699561
+12-05 21:44:51.715  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.137532
+12-05 21:44:51.917  4070  4216 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 21:44:51.913  4070  4070 I auditd  : type=1400 audit(0.0:2667): avc:  denied  { read } for  comm="GuardianSystem" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.guardian
+12-05 21:44:51.913  4070  4070 W GuardianSystem: type=1400 audit(0.0:2667): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.guardian
+12-05 21:44:51.961  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 99.963837, dcr 49.474163, pct 0.005564, idx 0.001648, conf 0.123015, snr -8.522347, svm 0.009748, sus 0
+12-05 21:44:52.000  3175 25917 I VrApi   : FPS=90/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.48ms,App=0.71ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=4.87ms,LCnt=4(DR0,LM0),GPU%=0.14,CPU%=0.23(W0.38),CFL=10.97/14.07,ICFLp95=13.02,LD=0,SF=0.21,DpuScale=1.00,LP=0,DVFS=0,Preempt=352,PoseAgeP95=0.00
+12-05 21:44:52.027 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:52.027 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:52.027 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:52.107  3752  3990 D TrafficStats: tagSocket(134) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:52.107  3752  7142 D TrafficStats: tagSocket(143) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:52.107  3752 23569 D TrafficStats: tagSocket(142) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:52.112  3752 26639 D TrafficStats: tagSocket(146) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:52.112  3752 26640 D TrafficStats: tagSocket(150) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:52.197  3752 26641 D TrafficStats: tagSocket(118) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:52.570  1566  2916 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-05 21:44:52.584 23440 26649 I HorizonDsatHelper: fetchTokenValueAsync - callingPackage: com.oculus.horizon, actionName: com.oculus.auth.ACTION_FETCH_HORIZON_DEVICE_SCOPED_CREDENTIALS
+12-05 21:44:52.584 23440 26649 I HorizonDsatHelper: fetchTokenAsync - forceRefresh: false, actionName: com.oculus.auth.ACTION_FETCH_HORIZON_DEVICE_SCOPED_CREDENTIALS
+12-05 21:44:52.584 23440 26649 I HorizonDsatHelper: Returning stored token
+12-05 21:44:52.584 23440 26649 I AuthLogger: Action succeeded: OBTAIN_TOKEN, callingPackage: com.oculus.horizon, accountType: com.oculus, tokenType: dsat, extras: {logging_source=HorizonDsatHelper, options={"forceRefresh":false,"method":"fetchTokenValueAsync","isCachedToken":true}, token_scope=ROOT, outcome=token, status=success}, duration: 0ms
+12-05 21:44:52.584 23440 26649 I HorizonDsatHelper: fetchTokenAsync:: OnResult - callingPackage: com.oculus.horizon, actionName: com.oculus.auth.ACTION_FETCH_HORIZON_DEVICE_SCOPED_CREDENTIALS, forceRefresh: false, isResultPresent: true
+12-05 21:44:52.647  3175  3479 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 21:44:52.643  3175  3175 I auditd  : type=1400 audit(0.0:2668): avc:  denied  { read } for  comm="ShellFrameLoop" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:52.643  3175  3175 W ShellFrameLoop: type=1400 audit(0.0:2668): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:52.709  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.056145, dcr 49.249443, pct 0.005564, idx 0.001648, conf 0.125897, snr -8.402010, svm 0.009525, sus 0
+12-05 21:44:52.723  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.682822
+12-05 21:44:52.723  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.690989
+12-05 21:44:52.723  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.123460
+12-05 21:44:52.746     0     0 I msm_cvp : warn: DBLP Set: status 0 0
+12-05 21:44:52.747     0     0 I msm_cvp : pwr: cvp (eva) power collapsed
+12-05 21:44:53.000  3175 25917 I VrApi   : FPS=91/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.48ms,App=0.71ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=4.86ms,LCnt=4(DR0,LM0),GPU%=0.14,CPU%=0.21(W0.44),CFL=10.64/13.77,ICFLp95=12.67,LD=0,SF=0.23,DpuScale=1.00,LP=0,DVFS=0,Preempt=358,PoseAgeP95=0.00
+12-05 21:44:53.038 25272 25272 I wlan    : [25272:I:CMN_MLME] [16:44:52.898000] [ROAM MSG INFO]: VDEV[0] Roam RSSI TH Reset, Current rssi: 60 dbm, next_rssi_threshold: 66 dbm
+12-05 21:44:53.028 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:53.029 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:53.029 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:53.157  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 50/50/0)] [cam1: (2: 50/50/0)] [cam2: (2: 50/50/0)] [cam3: (2: 50/50/0)]
+12-05 21:44:53.162  1060  1176 I DUMPSYS_LOG: {"additional_data":{"camera_fps":[{"fps":35.373067020759059,"frames":360,"id":0},{"fps":35.373067020759059,"frames":360,"id":1},{"fps":19.651703900421701,"frames":200,"id":2},{"fps":19.651703900421701,"frames":200,"id":3}]},"event":"CameraFPS","service":"SensorService","tid":"527483272048","ts":1796489093162124,"ts_proc":15757171823}
+12-05 21:44:53.289   989  1652 I Tracking: Vega: [INSIGHTS] Mode=DescriptorVega,6DoF,Agg=2s,Inl=25,28,32,Mem=95.8,FrameDur=6.1,18.8,PoseLat=1.6,1.9,CamImuLat=10.7,11.3,Jit=0.0,0.1,Drops(Cam=0,IMU=0),MeanIr=722.4,Exp(7.1ms,g=9,I=60)(7.1ms,g=9,I=60)(9.3ms,g=14,I=59)(9.4ms,g=13,I=60)(0.0ms,g=0)(0.0ms,g=0)
+12-05 21:44:53.377  2624 25938 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
+12-05 21:44:53.440  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.040794, dcr 49.249443, pct 0.005564, idx 0.001648, conf 0.125897, snr -8.402010, svm 0.008954, sus 0
+12-05 21:44:53.712  4868  7482 I DGW     : I[notifyStreamGroupError:1946] StreamGroupTransport[rpsignaling] notify StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 3 detail: AsyncSocketException: SSL connect timed out after 29950ms, type = Timed out)
+12-05 21:44:53.712  4868  7482 I DGW     : I[onStreamGroupError:697] DGW: StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 3 detail: AsyncSocketException: SSL connect timed out after 29950ms, type = Timed out)
+12-05 21:44:53.712  4868  7482 I DGW     : I[clearStream:327] DGW: Clearing stream coordinators
+12-05 21:44:53.712  4868  7482 I DGW     : I[closeStream:358] DGW: Closing stream: streamId=1, reason=StreamCoordinator destroyed; SG: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 3 detail: AsyncSocketException: SSL connect timed out after 29950ms, type = Timed out)
+12-05 21:44:53.712  4868  7482 I DGW     : I[startNewStream:280] DGW: Starting new stream, traceId=395920545641447671291064910097_7709
+12-05 21:44:53.712  4868  7482 I DGW     : I[start:39] DGW: StreamGroup starting: traceId=395920545641447671291064910097_7709, service=rpsignaling
+12-05 21:44:53.712  4868  7482 I DGW     : I[addStreamCoordinator:232] DGW: Adding stream coordinator (DC)
+12-05 21:44:53.712  4868  7482 I DGW     : I[establishStream:295] DGW: Establishing stream: streamId=1
+12-05 21:44:53.712  4868  7482 I DGW     : I[establishStream:96] DGW: StreamGroup establishing stream: traceId=1
+12-05 21:44:53.712  4868  7482 W DGW     : W[setEnabled:243] StreamGroupPinger[rpsignaling]: setEnabled: 0
+12-05 21:44:53.712  4868  7482 I DGW     : I[onConnecting:182] DGW: StreamGroup connecting: traceId=395920545641447671291064910097_7709_1
+12-05 21:44:53.731  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.679543
+12-05 21:44:53.731  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.687076
+12-05 21:44:53.731  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.121463
+12-05 21:44:53.889  2624 25938 I LayerRender: Explicit geometry layer count: 0, in slice 0
+12-05 21:44:54.000  3175 25917 I VrApi   : FPS=90/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.49ms,App=0.74ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=4.93ms,LCnt=4(DR0,LM0),GPU%=0.14,CPU%=0.21(W0.30),CFL=10.56/13.86,ICFLp95=12.52,LD=0,SF=0.28,DpuScale=1.00,LP=0,DVFS=0,Preempt=348,PoseAgeP95=0.00
+12-05 21:44:54.013  4070  4541 V ClientSharedTelemetryStats: App memory usage: PSS=32 MiB, PrivateDirty=19 MiB, PrivateClean=6 MiB, GPU=5.0/5.0 MiB (100% allocated)
+12-05 21:44:54.030 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:54.030 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:54.030 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:54.111  2624  2696 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: SocketTimeoutException
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: java.net.SocketTimeoutException: Read timed out
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at java.net.SocketInputStream.socketRead0(Native Method)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at java.net.SocketInputStream.read(SocketInputStream.java:173)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at java.net.SocketInputStream.read(SocketInputStream.java:143)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.io.RealConnection.connectTls(RealConnection.java:196)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:153)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getResponseCode(DelegatingHttpsURLConnection.java:106)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:30)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at com.facebook.react.panelapp.ConnectivityStateModule.A0N(Unknown Source:41)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at X.0oP.run(Unknown Source:2)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at java.util.TimerThread.mainLoop(Timer.java:563)
+12-05 21:44:54.172  5081  6135 E ConnectivityStateModule: 	at java.util.TimerThread.run(Timer.java:513)
+12-05 21:44:54.181  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.140205, dcr 49.474163, pct 0.005144, idx 0.001558, conf 0.123015, snr -8.522347, svm 0.007840, sus 0
+12-05 21:44:54.474  1114  2598 I TREX    : Interface 'SpatialPersistence', version 35 was not found. Check debug build for more information.
+12-05 21:44:54.548  1060 25896 W SensorService: Unknown packet type (32) received
+12-05 21:44:54.737  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.677794
+12-05 21:44:54.737  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.680538
+12-05 21:44:54.737  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.122087
+12-05 21:44:54.763  1114  2598 W libc    : Access denied finding property "sys.hmt.mounted"
+12-05 21:44:54.760  1114  1114 I auditd  : type=1400 audit(0.0:2669): avc:  denied  { read } for  comm="surfaceflinger" name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:54.760  1114  1114 W surfaceflinger: type=1400 audit(0.0:2669): avc:  denied  { read } for  name="u:object_r:hmt_mounted_prop:s0" dev="tmpfs" ino=271 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:hmt_mounted_prop:s0 tclass=file permissive=0
+12-05 21:44:54.826  3175  3198 I Shell   : [InputLayerSystem] ToggleForcedMirrorDisabled: 0
+12-05 21:44:54.920  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.181725, dcr 49.898491, pct 0.004507, idx 0.001510, conf 0.118651, snr -8.657038, svm 0.006610, sus 0
+12-05 21:44:54.940  4070  4216 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 21:44:54.936  4070  4070 I auditd  : type=1400 audit(0.0:2670): avc:  denied  { read } for  comm="GuardianSystem" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.guardian
+12-05 21:44:54.936  4070  4070 W GuardianSystem: type=1400 audit(0.0:2670): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.guardian
+12-05 21:44:55.000  3175 25917 I VrApi   : FPS=91/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.52ms,App=0.76ms,GD=0.00ms,SPC=0.29ms,CPU&GPU=5.12ms,LCnt=4(DR0,LM0),GPU%=0.14,CPU%=0.19(W0.29),CFL=10.49/14.01,ICFLp95=12.59,LD=0,SF=0.36,DpuScale=1.00,LP=0,DVFS=0,Preempt=344,PoseAgeP95=0.00
+12-05 21:44:55.032 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:55.032 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:55.032 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:55.087   989 25904 I Tracking: BOLT:HexagonTelemetry: Global DSP utilization: 6.47% (323 / 5002 ms), Scalar Util: 56.25%, HVX Util: 42.53%, HMX Util: 14.74%, DMA Active: 0.00%, Freq: 1171.2 MHz, GetPmu: 0.22 ms
+12-05 21:44:55.087   989 25904 I Tracking: boltlib: DSP Rpc stats over 5001 ms: {"GraphModule":125,"HexagonCornerHarrisEdgeIndexedSlicesAsync":2,"HexagonPyramid3x3Async":47,"deep_descriptor_128_86":1,"deep_descriptor_256_87":2,"deep_descriptor_64_85":1,"dpe_96":125,"dpe_inference_v2_97":125}
+12-05 21:44:55.157  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 50/50/0)] [cam1: (2: 50/50/0)] [cam2: (2: 50/50/0)] [cam3: (2: 50/50/0)]
+12-05 21:44:55.272  1123  1838 D HAS_HasAudioEngine: operator(): [1] EPS disconnected from master mixer (delayed)
+12-05 21:44:55.320   989  1659 I Tracking: NIMBLE:CalibrationRefresher: Calibration refreshed with 4 cameras, timestamp: 1796489094, online confidence: CONVERGED
+12-05 21:44:55.321   989  1659 I Tracking: NIMBLE:CameraHandler: Camera config refreshed from calibration at frame 119300
+12-05 21:44:55.321   989  1659 I Tracking: NIMBLE:DPE_HandTracker: Using optimized resampling with modelTypes: =4, =4, =4, =4, 
+12-05 21:44:55.321   989  1659 I Tracking: UnifiedHandBody: EPF camera order not resolved yet: tracker=absent, cameraLayout=populated
+12-05 21:44:55.378  2624 25938 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
+12-05 21:44:55.534 24976 25135 D TrafficStats: tagSocket(82) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:55.656  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.171951, dcr 50.992714, pct 0.003612, idx 0.000971, conf 0.097954, snr -9.550770, svm 0.005908, sus 0
+12-05 21:44:55.659  3175  3479 W libc    : Access denied finding property "persist.ovr.tracking.handtracking.use_pal"
+12-05 21:44:55.656  3175  3175 I auditd  : type=1400 audit(0.0:2671): avc:  denied  { read } for  comm="ShellFrameLoop" name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:55.656  3175  3175 W ShellFrameLoop: type=1400 audit(0.0:2671): avc:  denied  { read } for  name="u:object_r:oculus_tracking_prop:s0" dev="tmpfs" ino=340 scontext=u:r:vrshell_app:s0:c102,c256,c512,c768 tcontext=u:object_r:oculus_tracking_prop:s0 tclass=file permissive=0 app=com.oculus.vrshell
+12-05 21:44:55.746  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.682891
+12-05 21:44:55.746  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.690061
+12-05 21:44:55.746  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.128664
+12-05 21:44:55.797  1276  1819 I telemetry-statsd: Created merged QuestOsPerformance with boot id of 783179dc-a70f-4c28-a602-b13bf71b9bd9 at uptime 27840000
+12-05 21:44:55.853  1414  1651 I MRSS    : BOLT:HexagonTelemetry: Global DSP utilization: 6.55% (327 / 5002 ms), Scalar Util: 56.76%, HVX Util: 42.69%, HMX Util: 14.62%, DMA Active: 0.00%, Freq: 1171.2 MHz, GetPmu: 0.47 ms
+12-05 21:44:55.853  1414  1651 I MRSS    : boltlib: DSP Rpc stats over 5002 ms: null
+12-05 21:44:55.928  3675  3781 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-05 21:44:55.941   989  1636 I Tracking: AnchorCacheDiskIo: Wrote Anchor Cache To Disk: 70 anchors 89 anchor loc edges 4 l1 loc edges
+12-05 21:44:56.000  3175 25917 I VrApi   : FPS=90/90,Prd=19ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=3641MB,PLS=0,Temp=36.0C/0.0C,TW=0.55ms,App=0.75ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=5.10ms,LCnt=4(DR0,LM0),GPU%=0.15,CPU%=0.20(W0.28),CFL=10.41/13.59,ICFLp95=12.34,LD=0,SF=0.43,DpuScale=1.00,LP=0,DVFS=0,Preempt=352,PoseAgeP95=0.00
+12-05 21:44:56.022  2624 25938 I [CT]    : PTApiClients: 1/1:com.oculus.vrshell,PT=1,EnvDepth=0,VrMode=1,LCnt=0/1(rec=0,proj=0,bg=0),NS=0,Sty=0
+12-05 21:44:56.033 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:56.034 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:56.034 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:56.075  1414  1476 I MRSS    : MIXEDREALITY: CapabilityTelemetry: Found a stat too old, resetting it.
+12-05 21:44:56.405   989  1652 I Tracking: Vega: [INSIGHTS] Mode=DescriptorVega,6DoF,Agg=5s,Inl=25,29,37,Mem=95.6,FrameDur=6.1,18.8,PoseLat=1.6,2.0,CamImuLat=10.8,11.6,Jit=0.0,0.1,Drops(Cam=0,IMU=0),MeanIr=720.7,Exp(6.8ms,g=9,I=60)(6.8ms,g=9,I=60)(9.6ms,g=14,I=60)(8.7ms,g=13,I=60)(0.0ms,g=0)(0.0ms,g=0)
+12-05 21:44:56.409  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.188950, dcr 51.984234, pct 0.002983, idx 0.000971, conf 0.091923, snr -9.931355, svm 0.005180, sus 0
+12-05 21:44:56.553  4070  4216 I [CT]    : SP:AF:AnchorFramework: calculateRigidScenePose: Located 20 / 20 anchors in e2032dc2-4ec1-80a3-a9b9-2165346271fd for calculating rigid scene pose for com.oculus.guardian
+12-05 21:44:56.553  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New Rigid Scene calculated using 20 anchors attached to 2 IAs. 0.20188975899873185 seconds since last update
+12-05 21:44:56.553  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Translation difference (mean/min/max): 0.007300145961926319 0.0007594263297505677 0.010898788459599018
+12-05 21:44:56.553  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Rotation difference (mean/min/max): 0.003164137911517173 0.0027858430985361338 0.0033020947594195604
+12-05 21:44:56.553  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose: -2.0922679901123047 -0.7547603249549866 0.9177043437957764 : 0.24365124106407166 -0.24365121126174927 0.6638028025627136 0.6638027429580688
+12-05 21:44:56.553  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose moved: 6.251671948120929e-06 translation 2.1652016357620596e-07 rotation
+12-05 21:44:56.754  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.684016
+12-05 21:44:56.754  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.689389
+12-05 21:44:56.754  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.127264
+12-05 21:44:56.889  2624 25938 I LayerRender: Explicit geometry layer count: 0, in slice 0
+12-05 21:44:57.017  3175 25917 V ClientSharedTelemetryStats: App memory usage: PSS=283 MiB, PrivateDirty=223 MiB, PrivateClean=41 MiB, GPU=71.8/71.8 MiB (100% allocated)
+12-05 21:44:57.017  3175 25917 I VrApi   : FPS=90/90,Prd=19ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=4212MB,PLS=0,Temp=36.0C/0.0C,TW=0.53ms,App=0.72ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=4.85ms,LCnt=4(DR0,LM0),GPU%=0.15,CPU%=0.20(W0.38),CFL=10.36/13.58,ICFLp95=12.31,LD=0,SF=0.38,DpuScale=1.00,LP=0,DVFS=0,Preempt=352,PoseAgeP95=0.00
+12-05 21:44:57.035 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:57.035 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:57.035 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:57.145  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.211990, dcr 52.089722, pct 0.002953, idx 0.000971, conf 0.084897, snr -10.223597, svm 0.005299, sus 0
+12-05 21:44:57.158  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 50/50/0)] [cam1: (2: 50/50/0)] [cam2: (2: 50/50/0)] [cam3: (2: 50/50/0)]
+12-05 21:44:57.294  3175  3479 I Shell   : add cursor: 4159433726 (new count: 1)
+12-05 21:44:57.317  4070  4569 I VrGuardianService: com.oculus.vrshell -> GuardianSDKServer::SetGuardianHitDialog 1
+12-05 21:44:57.373  1566  1762 I input_interaction: Interaction with: 20b496a su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity (server), PointerEventDispatcher0 (server), 
+12-05 21:44:57.378  2624 25938 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
+12-05 21:44:57.409  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): setWindowFrameRate() token: horizonos.view.VolumetricWindowToken$InternalVolumetricToken@3f73e16 framerate: 0.0
+12-05 21:44:57.409  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity} ProcessName:su.happ.proxyutility PerceptionState:(old):NO_PERCEPTION->(new):CRITICAL_PERCEPTION
+12-05 21:44:57.488  1263  1299 I orchestrator: memflow::policy::system_telemetry: System memory stats logged to statsd with collection_reason=Snapshot
+12-05 21:44:57.585 23440 23512 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-05 21:44:57.763  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.687535
+12-05 21:44:57.763  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.688322
+12-05 21:44:57.763  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.122056
+12-05 21:44:57.884  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.149185, dcr 52.409786, pct 0.003102, idx 0.000998, conf 0.084897, snr -10.223597, svm 0.005811, sus 0
+12-05 21:44:58.000  3175 25917 I VrApi   : FPS=91/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=4212MB,PLS=0,Temp=36.0C/0.0C,TW=0.48ms,App=0.72ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=5.37ms,LCnt=4(DR0,LM0),GPU%=0.14,CPU%=0.21(W0.37),CFL=10.38/13.52,ICFLp95=12.30,LD=0,SF=0.20,DpuScale=1.00,LP=0,DVFS=0,Preempt=356,PoseAgeP95=0.00
+12-05 21:44:58.036 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:58.037 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:58.037 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:58.395  1566  1762 I input_cancel: [PointerEventDispatcher0 (server),reason=input event injection failed]
+12-05 21:44:58.406  4070  4569 I VrGuardianService: com.oculus.vrshell -> GuardianSDKServer::SetGuardianHitDialog 0
+12-05 21:44:58.427  3175  3479 I Shell   : remove cursor: 4159433726 (new count: 0)
+12-05 21:44:58.431  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): setWindowFrameRate() token: horizonos.view.VolumetricWindowToken$InternalVolumetricToken@3f73e16 framerate: 1.0
+12-05 21:44:58.431  1566  2623 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{su.happ.proxyutility/su.happ.proxyutility.feature.main.MainActivity} ProcessName:su.happ.proxyutility PerceptionState:(old):CRITICAL_PERCEPTION->(new):NO_PERCEPTION
+12-05 21:44:58.454  2624  3435 I ServiceHandStateProcessor: HANDTRACKING hand 0 status set to OutOfView
+12-05 21:44:58.460  3175  3479 I ShellHsr: Input: Destroying hand instance: hand=Left
+12-05 21:44:58.623  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.056572, dcr 52.956711, pct 0.002861, idx 0.001001, conf 0.073680, snr -11.002705, svm 0.006209, sus 0
+12-05 21:44:58.771  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.695313
+12-05 21:44:58.771  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.689446
+12-05 21:44:58.771  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.118836
+12-05 21:44:59.000  3175 25917 I VrApi   : FPS=91/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=4212MB,PLS=0,Temp=36.0C/0.0C,TW=0.48ms,App=0.68ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=4.10ms,LCnt=5(DR0,LM0),GPU%=0.14,CPU%=0.32(W0.44),CFL=10.36/14.07,ICFLp95=12.31,LD=0,SF=0.10,DpuScale=1.00,LP=0,DVFS=0,Preempt=352,PoseAgeP95=0.00
+12-05 21:44:59.038 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:44:59.039 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:44:59.039 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:44:59.095  5081  6135 D TrafficStats: tagSocket(117) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:59.111  2624  2696 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-05 21:44:59.159  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 51/51/0)] [cam1: (2: 51/51/0)] [cam2: (2: 50/50/0)] [cam3: (2: 50/50/0)]
+12-05 21:44:59.320   989  1659 I Tracking: NIMBLE:CalibrationRefresher: Calibration refreshed with 4 cameras, timestamp: 1796489099, online confidence: CONVERGED
+12-05 21:44:59.320   989  1659 I Tracking: NIMBLE:CameraHandler: Camera config refreshed from calibration at frame 119400
+12-05 21:44:59.320   989  1659 I Tracking: NIMBLE:DPE_HandTracker: Using optimized resampling with modelTypes: =4, =4, =4, =4, 
+12-05 21:44:59.320   989  1659 I Tracking: UnifiedHandBody: EPF camera order not resolved yet: tracker=absent, cameraLayout=populated
+12-05 21:44:59.362  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.109390, dcr 52.956711, pct 0.002861, idx 0.001133, conf 0.073680, snr -11.002705, svm 0.006456, sus 0
+12-05 21:44:59.378  2624 25938 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
+12-05 21:44:59.526   989  1652 I Tracking: Vega: [INSIGHTS] Mode=DescriptorVega,6DoF,Agg=8s,Inl=25,29,37,Mem=95.5,FrameDur=5.9,18.8,PoseLat=1.6,2.0,CamImuLat=10.8,11.6,Jit=0.0,0.1,Drops(Cam=0,IMU=0),MeanIr=750.6,Exp(6.5ms,g=8,I=61)(6.5ms,g=8,I=61)(9.4ms,g=13,I=60)(8.7ms,g=13,I=61)(0.0ms,g=0)(0.0ms,g=0)
+12-05 21:44:59.779  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.695861
+12-05 21:44:59.779  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.687159
+12-05 21:44:59.779  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.116065
+12-05 21:44:59.889  2624 25938 I LayerRender: Explicit geometry layer count: 0, in slice 0
+12-05 21:44:59.959  3175 26423 D TrafficStats: tagSocket(422) with statsTag=0xffffffff, statsUid=-1
+12-05 21:44:59.965  1060 25896 W SensorService: Unknown packet type (32) received
+12-05 21:44:59.966  5081  5081 W JobService: onNetworkChanged() not implemented in com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService. Must override in a subclass.
+12-05 21:44:59.968  5544  5544 D MetaCam (DeviceLifecycleManager): onCapabilitiesChanged(...). Has NET_CAPABILITY_VALIDATED.
+12-05 21:45:00.000  3175 25917 I VrApi   : FPS=90/90,Prd=20ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/3,1920/492MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=2736MHz,Free=4212MB,PLS=0,Temp=36.0C/0.0C,TW=0.48ms,App=0.67ms,GD=0.00ms,SPC=0.28ms,CPU&GPU=4.28ms,LCnt=4(DR0,LM0),GPU%=0.14,CPU%=0.20(W0.35),CFL=10.36/13.67,ICFLp95=12.28,LD=0,SF=0.09,DpuScale=1.00,LP=0,DVFS=0,Preempt=356,PoseAgeP95=0.00
+12-05 21:45:00.040 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 21:45:00.040 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 21:45:00.040 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 21:45:00.074  1060  1176 D libsensortelemetry: FrameSet 'wt_0_1_raw10' valid dispatches: count=20, allInvalidDrops=1, maxConsecutive=1
+12-05 21:45:00.074  1060  1176 D libsensortelemetry: FrameSet 'wt_raw10' valid dispatches: count=388, allInvalidDrops=1, maxConsecutive=1
+12-05 21:45:00.074  1060  1176 D libsensortelemetry: FrameSet 'col_fulps' valid dispatches: count=44, allInvalidDrops=0, maxConsecutive=0
+12-05 21:45:00.075  1060  1176 E SensorService: Error sensor_service_cgroup_memory_current: value: 65187840,  
+12-05 21:45:00.088   989 25904 I Tracking: BOLT:HexagonTelemetry: Global DSP utilization: 7.05% (352 / 5001 ms), Scalar Util: 53.43%, HVX Util: 41.14%, HMX Util: 17.03%, DMA Active: 0.00%, Freq: 1171.2 MHz, GetPmu: 0.17 ms
+12-05 21:45:00.088   989 25904 I Tracking: boltlib: DSP Rpc stats over 5001 ms: {"GraphModule":125,"HexagonCornerHarrisEdgeIndexedSlicesAsync":1,"HexagonPyramid3x3Async":41,"deep_descriptor_128_86":1,"dpe_96":125,"dpe_inference_v2_97":125,"iobt_encoder_boltnn_delegate":44}
+12-05 21:45:00.096  1056 25894 I VD628x  : Flicker results: freq 100.000000, max 100.209152, dcr 52.409786, pct 0.003686, idx 0.001181, conf 0.084824, snr -10.342292, svm 0.006583, sus 0
+12-05 21:45:00.182  4070  4216 I IStateMachineRecordKeeper: AddHistoryEntry AnchorQuery: Transition  ReadyToQuery -> Querying
+12-05 21:45:00.182  4267  4589 I [CT]    : SP:AP:AnchorPersistence: loadAvailableAnchorsLocal: appId: com.oculus.guardian, queryMultipleRoomsEnabledAppId: , queryMultipleRoomsEnabledByOpenXrVersion: true, applyEffectiveSingleRoomFilter: false
+12-05 21:45:00.215  4267  4589 I [CT]    : SP:AP:AnchorLocalStorage: SingleEffectiveRoomFilter: 67 -> 67 anchors, IAFilter: 67 -> 24 anchors
+12-05 21:45:00.217  1276  1749 D telemetry-tokenbucket: Event rate (events per 60 second) exceeds max, rejecting, event: spatial_persistence_operational_event, rate: 11750 , max: 300
+12-05 21:45:00.217  1276  1749 D telemetry-tokenbucket: Quota event rate (volume per 60 second) exceeds max, rejecting, process: com.facebook.spatial_persistence_service, rate: 247974 , max: 32000
+12-05 21:45:00.218  4267  4589 I [CT]    : SP:AP:AnchorPersistence: loadAvailableAnchors: Checking for killswitch based filtering
+12-05 21:45:00.218  4267  4589 I [CT]    : SP:SceneAnchorFilterUtil: filterOutEntitiesAndComponents : Guardian:true, App OpenXR Version patch:53 (vs. min patch without filtering 45), appIdInOverrideString:false, ocKillswitch:false, fsKillswitch:false
+12-05 21:45:00.276  1123  1838 D HAS_HasAudioEngine: operator(): [1] EPS disconnected from master mixer (delayed)
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 3
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.384  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.384  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 I TREX    : Spatial Persistence event: QuerySpacesFound
+12-05 21:45:00.385  4070  4216 I TREX    : Updating enabled data components from query results for entity type 2
+12-05 21:45:00.385  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.385  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 3
+12-05 21:45:00.386  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000553000
+12-05 21:45:00.387  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.387  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 3
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.388  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 4
+12-05 21:45:00.389  4070  4216 W RuntimeTelemetryThread: [OpenXR_Anchor] component enabled cannot be changed; 1000269000
+12-05 21:45:00.389  4070  4216 I [CT]    : MrTrackerMgr: Ignoring abandoned query result. request [674309865794] != current request [0]
+12-05 21:45:00.390  4070  4216 I GuardianTelemetry: [ovrStatsThreadGuardian::sendGuardianStateChangeTelemetry] Sending state change event ANCHOR_QUERY_FAILED, dialog 
+12-05 21:45:00.390  4070  4216 I GuardianTelemetry: [ovrStatsThreadGuardian::sendGuardianStateChangeTelemetry] Sending state change event GARBAGE_ANCHORS_RETURNED, dialog 
+12-05 21:45:00.390  4070  4216 I [CT]    : MrTrackerMgr: Ignoring abandoned query complete event result. request [674309865794] != current request [0]
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b all -t 600 -s Unity:V ollie:V nativeloader:V linker:V dalvikvm:V AndroidRuntime:V libc:V DEBUG:V 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v27 done - did the game pass the splash? X opens the menu? ==== 
-==== v27 done - did the game pass the splash? X opens the menu? ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v28 done - the full boot story is in olliE hands ==== 
+==== v28 done - the full boot story is in olliE hands ====
