@@ -385,6 +385,23 @@ static void speed_set(float f) {
    branched straight into 0x26c00000000 - a GPU constant in some module's
    data). fail closed: the slot must live in this module's PLTGOT range and
    hold either a PLT stub from the module itself or resolved lib code. */
+/* probe_ok: every page of [p, p+len) must sit in a live VMA. mincore's
+   RESULT (not the resident bit) is the check - it returns ENOMEM for
+   address holes and 0 for any valid mapping. Crash #10 taught the maps
+   scan this lesson; got_patch_module learned it again in v36 when the
+   engine libs (stitched micro-PT_LOAD layouts, memsz > mapped) turned
+   mod_end arithmetic into a wild read (SIGSEGV at 0x70cd46f0e0). Bounded:
+   at most 128 pages per probe. */
+static int probe_ok(const void *p, unsigned long len) {
+    unsigned long a = (unsigned long)p & ~0xfffUL;
+    unsigned long e = ((unsigned long)p + len + 0xfff) & ~0xfffUL;
+    unsigned char vec[1];
+    if (e < a || e - a > 128UL * 0x1000UL) return 0;
+    for (unsigned long q = a; q < e; q += 0x1000UL)
+        if (mincore((void *)q, 0x1000UL, vec) != 0) return 0;
+    return 1;
+}
+
 static int got_patch_module(unsigned long base, const char *sym, void *hook) {
     unsigned char *eh = (unsigned char *)base;
     if (eh[0] != 0x7f || eh[1] != 'E') return 0;
@@ -392,10 +409,12 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
     xmemcpy(&phoff, eh + 32, 8);
     xmemcpy(&phentsize, eh + 54, 2);
     xmemcpy(&phnum, eh + 56, 2);
+    if (phentsize < 56 || phnum == 0 || phnum > 128) return 0;
     unsigned long dyn_vaddr = 0, dyn_sz = 0, load_bias = 0, first = 0;
     unsigned long mod_end = base + 0x1000;
     for (int i = 0; i < phnum; i++) {
         unsigned char *ph = eh + phoff + (unsigned long)i * phentsize;
+        if (!probe_ok(ph, phentsize)) return 0;
         unsigned int ptype; xmemcpy(&ptype, ph, 4);
         unsigned long pv, psz;
         xmemcpy(&pv, ph + 16, 8);
@@ -415,6 +434,7 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
        misparsed the table and once made us call a garbage "orig" pointer) */
     unsigned char *dyn = (unsigned char *)(load_bias + dyn_vaddr);
     if ((unsigned long)dyn < base || (unsigned long)dyn + dyn_sz > mod_end) return 0;
+    if (!probe_ok(dyn, dyn_sz)) return 0;
     unsigned long jmprel = 0, pltrelsz = 0, strtab = 0, symtab = 0, pltgot = 0;
     for (unsigned long o = 0; o + 16 <= dyn_sz; o += 16) {
         unsigned long tag, val;
@@ -432,6 +452,8 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
     unsigned long str = load_bias + strtab;
     if (rel < base || rel + pltrelsz > mod_end) return 0;
     if (str < base || str >= mod_end) return 0;
+    if (!probe_ok((void *)rel, pltrelsz)) return 0;
+    if (!probe_ok((void *)str, 1)) return 0;
     int patched = 0;
     for (unsigned long o = 0; o + 24 <= pltrelsz; o += 24) {
         unsigned long roff, rinfo, radd;
@@ -440,10 +462,12 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
         unsigned long si = rinfo >> 32;
         unsigned long sy = load_bias + symtab + si * 24;
         if (sy < base || sy + 24 > mod_end) continue;
+        if (!probe_ok((void *)sy, 24)) continue;
         unsigned long nameoff;
         xmemcpy(&nameoff, (void *)sy, 4);
         if (nameoff >= mod_end - str) continue;
         const char *nm = (const char *)(str + nameoff);
+        if (!probe_ok(nm, 64)) continue;
         /* bounded compare: the name must terminate inside the module */
         int k = 0, match = 0;
         for (; k < 64 && sym[k]; k++)
@@ -459,6 +483,11 @@ static int got_patch_module(unsigned long base, const char *sym, void *hook) {
             continue;
         }
         void **slot = (void **)slot_va;
+        if (!probe_ok(slot, 8)) {
+            LOGE("hook %s: slot=%p not in a live mapping - skipped",
+                 sym, (void *)slot_va);
+            continue;
+        }
         unsigned long v = (unsigned long)*slot;
         if (v == (unsigned long)hook) continue;      /* already ours (rescan) */
         /* slot content must be a PLT stub from this module or resolved lib
