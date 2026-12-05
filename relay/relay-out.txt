@@ -1,30 +1,296 @@
-==== olliE relay output v12 | 05.12.2026 19:19:52,52 ====
+==== olliE relay output v13 | 05.12.2026 19:29:59,01 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
 
 
-==== olliE relay output v12 - v18 net trail after crash fix ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
+6291
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log 
+surface 520x760 win=0xb4000070beff7010
+surface 520x760 win=0xb4000070beff9810
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell settings get global private_dns_mode 
 off
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell settings get global private_dns_specifier 
 null
 
----- name resolution ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell ping -c 2 graph.oculus.com 
 ping: unknown host graph.oculus.com
-/system/bin/sh: nslookup: inaccessible or not found
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell ping -c 2 8.8.8.8 
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-64 bytes from 8.8.8.8: icmp_seq=1 ttl=114 time=77.8 ms
-64 bytes from 8.8.8.8: icmp_seq=2 ttl=114 time=75.3 ms
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=114 time=65.9 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=114 time=60.8 ms
 
 --- 8.8.8.8 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 999ms
-rtt min/avg/max/mdev = 75.398/76.645/77.892/1.247 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 60.872/63.394/65.916/2.522 ms
 
----- modmenu trail (game process view) ----
-cat: /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log: No such file or directory
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -t 120 
+--------- beginning of main
+12-05 19:29:52.104   921  8691 E resolv  : res_nsend: used send_dg 38 terrno: 0
+12-05 19:29:52.104   921  8691 W resolv  : doQuery: rcode=3, ancount=0, return value=38
+12-05 19:29:52.123  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.775331
+12-05 19:29:52.123  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.672890
+12-05 19:29:52.123  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.044297
+12-05 19:29:52.205  4868  7482 I DGW     : I[notifyStreamGroupError:1946] StreamGroupTransport[rpsignaling] notify StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:52.205  4868  7482 I DGW     : I[onStreamGroupError:697] DGW: StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:52.205  4868  7482 W DGW     : W[getReconnectDelay:667] DGW: StreamGroup reconnection throttled; reconnecting in 880
+12-05 19:29:52.205  4868  7482 I DGW     : I[clearStream:327] DGW: Clearing stream coordinators
+12-05 19:29:52.205  4868  7482 I DGW     : I[closeStream:358] DGW: Closing stream: streamId=1, reason=StreamCoordinator destroyed; SG: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+--------- beginning of tracking
+12-05 19:29:52.222  1060  5085 W SensorService: Unknown packet type (32) received
+12-05 19:29:52.484   989  1636 I Tracking: AnchorCacheDiskIo: Wrote Anchor Cache To Disk: 68 anchors 83 anchor loc edges 4 l1 loc edges
+12-05 19:29:52.591  1056  5082 I VD628x  : Flicker results: freq 100.000000, max 99.957870, dcr 40.514542, pct 0.017480, idx 0.004931, conf 0.335548, snr -2.867546, svm 0.025678, sus 0
+12-05 19:29:52.780 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 19:29:52.780 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 19:29:52.780 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 19:29:52.806  2624  5131 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
+12-05 19:29:53.023  3175  5067 V ClientSharedTelemetryStats: App memory usage: PSS=276 MiB, PrivateDirty=222 MiB, PrivateClean=35 MiB, GPU=62.0/62.0 MiB (100% allocated)
+12-05 19:29:53.024  3175  5067 I VrApi   : FPS=91/90,Prd=22ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/4,1920/545MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=1555MHz,Free=4346MB,PLS=0,Temp=30.0C/0.0C,TW=0.76ms,App=2.25ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=6.94ms,LCnt=1(DR91,LM0),GPU%=0.29,CPU%=0.15(W0.17),CFL=10.99/13.99,ICFLp95=12.90,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=190,PoseAgeP95=0.00
+12-05 19:29:53.085  4868  7482 I DGW     : I[clearStream:327] DGW: Clearing stream coordinators
+12-05 19:29:53.085  4868  7482 I DGW     : I[startNewStream:280] DGW: Starting new stream, traceId=395920545641447671291064910097_7437
+12-05 19:29:53.085  4868  7482 I DGW     : I[start:39] DGW: StreamGroup starting: traceId=395920545641447671291064910097_7437, service=rpsignaling
+12-05 19:29:53.085  4868  7482 I DGW     : I[addStreamCoordinator:232] DGW: Adding stream coordinator (DC)
+12-05 19:29:53.085  4868  7482 I DGW     : I[establishStream:295] DGW: Establishing stream: streamId=1
+12-05 19:29:53.085  4868  7482 I DGW     : I[establishStream:96] DGW: StreamGroup establishing stream: traceId=1
+12-05 19:29:53.085  4868  7482 W DGW     : W[setEnabled:243] StreamGroupPinger[rpsignaling]: setEnabled: 0
+12-05 19:29:53.085  4868  7482 I DGW     : I[onConnecting:182] DGW: StreamGroup connecting: traceId=395920545641447671291064910097_7437_1
+12-05 19:29:53.102   921  8693 E resolv  : res_nsend: used send_dg 38 terrno: 0
+12-05 19:29:53.102   921  8693 W resolv  : doQuery: rcode=3, ancount=0, return value=38
+12-05 19:29:53.175  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 50/50/0)] [cam1: (2: 50/50/0)] [cam2: (2: 50/50/0)] [cam3: (2: 50/50/0)]
+12-05 19:29:53.203  4868  7482 I DGW     : I[notifyStreamGroupError:1946] StreamGroupTransport[rpsignaling] notify StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:53.203  4868  7482 I DGW     : I[onStreamGroupError:697] DGW: StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:53.203  4868  7482 W DGW     : W[getReconnectDelay:667] DGW: StreamGroup reconnection throttled; reconnecting in 881
+12-05 19:29:53.203  4868  7482 I DGW     : I[clearStream:327] DGW: Clearing stream coordinators
+12-05 19:29:53.203  4868  7482 I DGW     : I[closeStream:358] DGW: Closing stream: streamId=1, reason=StreamCoordinator destroyed; SG: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:53.223  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.751764
+12-05 19:29:53.223  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.658920
+12-05 19:29:53.223  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.043821
+12-05 19:29:53.334  1056  5082 I VD628x  : Flicker results: freq 100.000000, max 99.983696, dcr 40.995403, pct 0.017480, idx 0.004913, conf 0.313272, snr -3.265260, svm 0.026024, sus 0
+12-05 19:29:53.473  1060  1176 I DUMPSYS_LOG: {"additional_data":{"camera_fps":[{"fps":25.165663267341913,"frames":260,"id":0},{"fps":25.165663267341913,"frames":260,"id":1},{"fps":25.165663267341913,"frames":260,"id":2},{"fps":25.165663267341913,"frames":260,"id":3}]},"event":"CameraFPS","service":"SensorService","tid":"527483272048","ts":1796480993473368,"ts_proc":7657483067}
+12-05 19:29:53.505   989  1659 I Tracking: NIMBLE:CalibrationRefresher: Calibration refreshed with 4 cameras, timestamp: 1796480992, online confidence: CONVERGED
+12-05 19:29:53.505   989  1659 I Tracking: NIMBLE:CameraHandler: Camera config refreshed from calibration at frame 18500
+12-05 19:29:53.505   989  1659 I Tracking: NIMBLE:DPE_HandTracker: Using optimized resampling with modelTypes: =4, =4, =4, =4, 
+12-05 19:29:53.505   989  1659 I Tracking: UnifiedHandBody: EPF camera order not resolved yet: tracker=absent, cameraLayout=populated
+12-05 19:29:53.781 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 19:29:53.782 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 19:29:53.782 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 19:29:53.963 23440  5769 I BaseAuthenticator: getAuthToken - callingPackage: com.oculus.companion.server, tokenType: is_logged_in
+12-05 19:29:53.964 23440  5769 I BaseAuthenticator: getAuthTokenSync - calling doGetAuthToken, callingPackage: com.oculus.companion.server, action: OBTAIN_TOKEN, appPackageName: , requestId: 337f1705-d280-49c4-8d45-20d3c39d4baa
+12-05 19:29:53.964 23440  5769 I OculusAuthenticator: doGetAuthToken - obtainRootToken:true callingPackage:com.oculus.companion.serverappPackageName:appId:nulltokenType:is_logged_intokenScopeTypeACCOUNT_SCOPED
+12-05 19:29:53.964 23440  5769 I TokenProvider: obtainRootToken requestType: 3, callingPackage: com.oculus.companion.server
+12-05 19:29:53.965 23440  5769 I OculusAuthenticator: doGetAuthToken - calling GetAuthTokenResult forToken:true callingPackage:com.oculus.companion.serverappPackageName:appId:nulltokenType:is_logged_intokenScopeTypeACCOUNT_SCOPED
+12-05 19:29:53.965 23440  5769 I BaseAuthenticator: getAuthTokenSync - calling produceReturnResult  - callingPackage: com.oculus.companion.server, action: OBTAIN_TOKEN, appPackageName: 
+12-05 19:29:53.965 23440  5769 I AuthLogger: Action succeeded: OBTAIN_TOKEN, callingPackage: com.oculus.companion.server, accountType: com.oculus, tokenType: is_logged_in, extras: {client_request_id=337f1705-d280-49c4-8d45-20d3c39d4baa, calling_app_id=null, token_scope=ACCOUNT_SCOPED, expiration_time_ms=0, outcome=token}, duration: 1ms
+12-05 19:29:53.970 23440 23474 I BaseAuthenticator: getAuthToken - callingPackage: com.oculus.companion.server, tokenType: is_logged_in
+12-05 19:29:53.970 23440 23474 I BaseAuthenticator: getAuthTokenSync - calling doGetAuthToken, callingPackage: com.oculus.companion.server, action: OBTAIN_TOKEN, appPackageName: , requestId: e6b0a6c9-30bb-48be-835a-6a265d6b458a
+12-05 19:29:53.971 23440 23474 I BaseAuthenticator: getAuthTokenSync - calling produceReturnResult  - callingPackage: com.oculus.companion.server, action: OBTAIN_TOKEN, appPackageName: 
+12-05 19:29:53.971 23440 23474 I AuthLogger: Action succeeded: OBTAIN_TOKEN, callingPackage: com.oculus.companion.server, accountType: com.meta, tokenType: is_logged_in, extras: {client_request_id=e6b0a6c9-30bb-48be-835a-6a265d6b458a, calling_app_id=null, token_scope=ACCOUNT_SCOPED, expiration_time_ms=0, outcome=token}, duration: 1ms
+12-05 19:29:53.980  2243  2733 D DeviceCertLibrary: verifyKey for device_registration_key returned status: 0
+12-05 19:29:53.980  2243  2733 D DeviceCertLibrary: containsAlias for device_registration_key: true
+12-05 19:29:54.000  3175  5067 I VrApi   : FPS=91/90,Prd=22ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/4,1920/545MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=1555MHz,Free=4346MB,PLS=0,Temp=30.0C/0.0C,TW=0.76ms,App=2.25ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=6.94ms,LCnt=1(DR91,LM0),GPU%=0.29,CPU%=0.15(W0.17),CFL=10.99/13.99,ICFLp95=12.90,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=190,PoseAgeP95=0.00
+12-05 19:29:54.074  1056  5082 I VD628x  : Flicker results: freq 100.000000, max 100.011093, dcr 41.389332, pct 0.016863, idx 0.004913, conf 0.311573, snr -3.315509, svm 0.025095, sus 0
+12-05 19:29:54.085  4868  7482 I DGW     : I[clearStream:327] DGW: Clearing stream coordinators
+12-05 19:29:54.085  4868  7482 I DGW     : I[startNewStream:280] DGW: Starting new stream, traceId=395920545641447671291064910097_7438
+12-05 19:29:54.085  4868  7482 I DGW     : I[start:39] DGW: StreamGroup starting: traceId=395920545641447671291064910097_7438, service=rpsignaling
+12-05 19:29:54.085  4868  7482 I DGW     : I[addStreamCoordinator:232] DGW: Adding stream coordinator (DC)
+12-05 19:29:54.085  4868  7482 I DGW     : I[establishStream:295] DGW: Establishing stream: streamId=1
+12-05 19:29:54.085  4868  7482 I DGW     : I[establishStream:96] DGW: StreamGroup establishing stream: traceId=1
+12-05 19:29:54.085  4868  7482 W DGW     : W[setEnabled:243] StreamGroupPinger[rpsignaling]: setEnabled: 0
+12-05 19:29:54.085  4868  7482 I DGW     : I[onConnecting:182] DGW: StreamGroup connecting: traceId=395920545641447671291064910097_7438_1
+12-05 19:29:54.101   921  8695 E resolv  : res_nsend: used send_dg 38 terrno: 0
+12-05 19:29:54.101   921  8695 W resolv  : doQuery: rcode=3, ancount=0, return value=38
+12-05 19:29:54.202  4868  7482 I DGW     : I[notifyStreamGroupError:1946] StreamGroupTransport[rpsignaling] notify StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:54.202  4868  7482 I DGW     : I[onStreamGroupError:697] DGW: StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:54.202  4868  7482 W DGW     : W[getReconnectDelay:667] DGW: StreamGroup reconnection throttled; reconnecting in 882
+12-05 19:29:54.202  4868  7482 I DGW     : I[clearStream:327] DGW: Clearing stream coordinators
+12-05 19:29:54.202  4868  7482 I DGW     : I[closeStream:358] DGW: Closing stream: streamId=1, reason=StreamCoordinator destroyed; SG: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:54.316   989  1652 I Tracking: Vega: [INSIGHTS] Mode=DescriptorVega,6DoF,Agg=39s,Inl=19,24,34,Mem=101.1,FrameDur=6.9,13.3,PoseLat=1.6,2.4,CamImuLat=10.6,31.0,Jit=0.0,0.0,Drops(Cam=0,IMU=0),MeanIr=1145.3,Exp(6.1ms,g=7,I=62)(6.1ms,g=7,I=62)(7.6ms,g=11,I=60)(8.0ms,g=11,I=62)(0.0ms,g=0)(0.0ms,g=0)
+12-05 19:29:54.321  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.794714
+12-05 19:29:54.321  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.671533
+12-05 19:29:54.321  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.029970
+12-05 19:29:54.343  3675  3781 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-05 19:29:54.461   989  5105 I Tracking: BOLT:HexagonTelemetry: Global DSP utilization: 7.23% (361 / 5001 ms), Scalar Util: 52.53%, HVX Util: 41.93%, HMX Util: 13.27%, DMA Active: 0.00%, Freq: 1171.1999999999998 MHz, GetPmu: 0.22 ms
+12-05 19:29:54.461   989  5105 I Tracking: boltlib: DSP Rpc stats over 5001 ms: {"GraphModule":125,"HexagonCornerHarrisEdgeIndexedSlicesAsync":5,"HexagonPyramid3x3Async":43,"deep_descriptor_128_44":4,"deep_descriptor_64_43":1,"dpe_54":125,"dpe_inference_v2_55":125,"iobt_encoder_boltnn_delegate":2}
+12-05 19:29:54.474   989  1652 W Tracking: VEGA:HM:MAP_TRACKING: Validation failed on Submap id = 2, version = 1551162982
+12-05 19:29:54.622  2624  5131 I LayerRender: Explicit geometry layer count: 0, in slice 1
+12-05 19:29:54.687  4070  4216 I [CT]    : SP:AF:AnchorFramework: calculateRigidScenePose: Located 20 / 20 anchors in e2032dc2-4ec1-80a3-a9b9-2165346271fd for calculating rigid scene pose for com.oculus.guardian
+12-05 19:29:54.687  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New Rigid Scene calculated using 20 anchors attached to 2 IAs. 0.1216836579997107 seconds since last update
+12-05 19:29:54.687  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Translation difference (mean/min/max): 0.01277533866232261 0.0012729621957987547 0.018848253414034843
+12-05 19:29:54.687  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: Rotation difference (mean/min/max): 0.006152344064321369 0.003281310899183154 0.006391300354152918
+12-05 19:29:54.687  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose: -2.100212812423706 -0.7427993416786194 0.9290536642074585 : 0.2441328912973404 -0.2441328912973404 0.6636257767677307 0.6636257171630859
+12-05 19:29:54.687  4070  4216 I [CT]    : SP:AF:AnchorAccuracy: New scene origin pose moved: 6.419893452402903e-06 translation 3.2536572689423338e-06 rotation
+12-05 19:29:54.783 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 19:29:54.784 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 19:29:54.784 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 19:29:54.790  1123  1838 D HAS_HasAudioEngine: operator(): [1] EPS disconnected from master mixer (delayed)
+12-05 19:29:54.802  1056  5082 I VD628x  : Flicker results: freq 100.000000, max 100.027611, dcr 41.423054, pct 0.016324, idx 0.004784, conf 0.310907, snr -3.330635, svm 0.023658, sus 0
+12-05 19:29:54.806  2624  5131 I [CT]    : MIXEDREALITY: PassthroughApiManager: GetUpdatedLayerState: (every 2 seconds) PT is: ON numLayers: 0
+12-05 19:29:55.000  3175  5067 I VrApi   : FPS=91/90,Prd=22ms,Tear=0,Early=0,Stale=0,Stale2/5/10/max=0/0/0/0,VSnc=1,Lat=-4,Fov=0,CPU4/GPU=4/4,1920/545MHz,OC=3F,TA=0/0/0,SP=N/N/N,Mem=1555MHz,Free=4346MB,PLS=0,Temp=30.0C/0.0C,TW=0.57ms,App=2.21ms,GD=0.00ms,SPC=0.00ms,CPU&GPU=6.32ms,LCnt=1(DR91,LM0),GPU%=0.28,CPU%=0.17(W0.20),CFL=10.94/14.15,ICFLp95=12.87,LD=0,SF=1.00,DpuScale=1.00,LP=0,DVFS=0,Preempt=190,PoseAgeP95=0.00
+12-05 19:29:55.084  4868  7482 I DGW     : I[clearStream:327] DGW: Clearing stream coordinators
+12-05 19:29:55.084  4868  7482 I DGW     : I[startNewStream:280] DGW: Starting new stream, traceId=395920545641447671291064910097_7439
+12-05 19:29:55.084  4868  7482 I DGW     : I[start:39] DGW: StreamGroup starting: traceId=395920545641447671291064910097_7439, service=rpsignaling
+12-05 19:29:55.084  4868  7482 I DGW     : I[addStreamCoordinator:232] DGW: Adding stream coordinator (DC)
+12-05 19:29:55.084  4868  7482 I DGW     : I[establishStream:295] DGW: Establishing stream: streamId=1
+12-05 19:29:55.084  4868  7482 I DGW     : I[establishStream:96] DGW: StreamGroup establishing stream: traceId=1
+12-05 19:29:55.084  4868  7482 W DGW     : W[setEnabled:243] StreamGroupPinger[rpsignaling]: setEnabled: 0
+12-05 19:29:55.084  4868  7482 I DGW     : I[onConnecting:182] DGW: StreamGroup connecting: traceId=395920545641447671291064910097_7439_1
+12-05 19:29:55.104   921  8717 E resolv  : res_nsend: used send_dg 38 terrno: 0
+12-05 19:29:55.104   921  8717 W resolv  : doQuery: rcode=3, ancount=0, return value=38
+12-05 19:29:55.175  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 50/50/0)] [cam1: (2: 50/50/0)] [cam2: (2: 50/50/0)] [cam3: (2: 50/50/0)]
+12-05 19:29:55.205  4868  7482 I DGW     : I[notifyStreamGroupError:1946] StreamGroupTransport[rpsignaling] notify StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:55.205  4868  7482 I DGW     : I[onStreamGroupError:697] DGW: StreamGroup error: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:55.205  4868  7482 W DGW     : W[getReconnectDelay:667] DGW: StreamGroup reconnection throttled; reconnecting in 879
+12-05 19:29:55.205  4868  7482 I DGW     : I[clearStream:327] DGW: Clearing stream coordinators
+12-05 19:29:55.205  4868  7482 I DGW     : I[closeStream:358] DGW: Closing stream: streamId=1, reason=StreamCoordinator destroyed; SG: StreamGroupNetworkRequest request cancelled: max retries reached; last err (TransientError domain: TigonLigerErrorDomain code: 44 detail: getaddrinfo failure: No address associated with hostname)
+12-05 19:29:55.419  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [1916902757] Distance to HMD: 12.806033
+12-05 19:29:55.419  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [363781011] Distance to HMD: 2.688084
+12-05 19:29:55.419  4070  4216 I AutoStationaryHelper: [AutoStationaryHelper::getGuardianDataFromNearbyRoomscale] [871296581] Distance to HMD: 7.046106
+12-05 19:29:55.545   989  1652 I TrackingService: ocal frame sets released 250x in 10.000s, mono period 40.000ms (cutoff cap 30.000ms), Color 0 (0%)
+12-05 19:29:55.545  1056  5082 I VD628x  : Flicker results: freq 100.000000, max 100.025627, dcr 41.693314, pct 0.016143, idx 0.004634, conf 0.309489, snr -3.402804, svm 0.020988, sus 0
 
----- ollie tag + crash + pid ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell settings put global private_dns_specifier dns.google 
 
----- screen ----
-/sdcard/relay-screen-10.png: 1 file pulled, 0 skipped. 40.2 MB/s (7002984 bytes in 0.166s)
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell settings put global private_dns_mode hostname 
 
-==== v11 done - report to olliE, then launch the game ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 8 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell ping -c 2 graph.oculus.com 
+PING oculus.c10r.facebook.com (157.240.205.54) 56(84) bytes of data.
+64 bytes from edge-oculus-shv-01-hel3.fbcdn.net (157.240.205.54): icmp_seq=1 ttl=51 time=54.1 ms
+64 bytes from edge-oculus-shv-01-hel3.fbcdn.net (157.240.205.54): icmp_seq=2 ttl=51 time=55.1 ms
+
+--- oculus.c10r.facebook.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 54.141/54.643/55.145/0.502 ms
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>if errorlevel 1 adb shell settings put global private_dns_mode opportunistic 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log 
+surface 520x760 win=0xb4000070beff7010
+surface 520x760 win=0xb4000070beff9810
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
+6291
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell screencap -p /sdcard/relay-screen-13.png 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb pull /sdcard/relay-screen-13.png 
+/sdcard/relay-screen-13.png: 1 file pulled, 0 skipped. 41.7 MB/s (4307703 bytes in 0.099s)
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v13 done - watch the headset screen and tell olliE what you see ==== 
+==== v13 done - watch the headset screen and tell olliE what you see ====
