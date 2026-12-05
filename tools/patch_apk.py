@@ -332,6 +332,19 @@ def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
                     so = so[:off + 8] + struct.pack(endian + "Q", strsz + len(libname) + 1) + so[off + 16:]
                     tags[i] = (off, t, strsz + len(libname) + 1)
                     break
+            # mirror the growth into the SHT_STRTAB sh_size as well: the
+            # consistency gate wants sh_size == DT_STRSZ after every mutation
+            so = bytearray(so)
+            e_shoff, = struct.unpack_from(endian + "Q", so, 40)
+            e_shentsize, e_shnum = struct.unpack_from(endian + "HH", so, 58)
+            for i in range(e_shnum):
+                o = e_shoff + i * e_shentsize
+                sh_type, = struct.unpack_from(endian + "I", so, o + 4)
+                sh_offset, = struct.unpack_from(endian + "Q", so, o + 24)
+                if sh_type == 3 and sh_offset == stroff:
+                    struct.pack_into(endian + "Q", so, o + 32, strsz + len(libname) + 1)
+                    break
+            so = bytes(so)
     if name_off is None:
         # no slack: clone dynstr at end of the widest PT_LOAD and re-point
         # DT_STRTAB/DT_STRSZ (all existing offsets stay valid).
@@ -414,8 +427,13 @@ def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
                     need = (new_off + len(blob)) - p_offset
                     struct.pack_into(endian + "QQ", so, o + 32, need, max(p_memsz, need))
                 elif p_type == 2:
-                    struct.pack_into(endian + "QQQQ", so, o + 8,
-                                     new_off, va0 + (new_off - off0),
+                    # p_offset@8, p_vaddr@16, p_paddr@24, p_filesz@32,
+                    # p_memsz@40: write pairs at +8 and +32 - a 4-Q write
+                    # from +8 lands in p_paddr and leaves p_memsz stale,
+                    # which the filesz==memsz gate (rightly) rejects.
+                    struct.pack_into(endian + "QQ", so, o + 8,
+                                     new_off, va0 + (new_off - off0))
+                    struct.pack_into(endian + "QQ", so, o + 32,
                                      len(blob), len(blob))
             # repoint the SHT_DYNAMIC section header too: section-view tools
             # (pyelftools, readelf) read .dynamic via the section header, and a

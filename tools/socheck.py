@@ -20,7 +20,7 @@ import struct
 import sys
 
 KNOWN_BIONIC = {
-    "__errno", "accept", "bind", "close", "dlopen", "dlsym", "listen",
+    "__errno", "accept", "bind", "close", "dlclose", "dlerror", "dlopen", "dlsym", "listen",
     "free", "getaddrinfo", "malloc", "mincore", "mkdir", "mprotect", "open", "pthread_create", "pthread_mutex_lock",
     "pthread_mutex_unlock", "read", "recv", "send", "setsockopt", "snprintf",
     "socket", "strcmp", "strlen", "strncmp", "usleep", "vsnprintf", "write",

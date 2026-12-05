@@ -32,6 +32,7 @@ typedef unsigned long size_t_x;
 extern void *dlopen(const char *, int);
 extern void *dlsym(void *, const char *);
 extern int   dlclose(void *);
+extern const char *dlerror(void);
 extern int   __android_log_print(int, const char *, const char *, ...);
 extern int   vsnprintf(char *, unsigned long, const char *, __builtin_va_list);
 extern void *memcpy(void *, const void *, unsigned long);
@@ -1161,11 +1162,74 @@ static const JNINativeMethod g_methods[] = {
     { "onSurfaceGone", "()V", (void *)n_onSurfaceGone },
 };
 
+/* ---- engine boot: fix for UnsatisfiedLinkError UnityPlayer.initJni ----
+ * The stock Unity GameActivity stub (libmain.so) is supposed to load
+ * libunity.so/libil2cpp.so via NativeLoader.load(dir) during
+ * UnityPlayer.loadNative. On this headset that chain returns success on the
+ * stub's SILENT path (dlopen ok + dlsym("JNI_OnLoad") == NULL -> handle
+ * stored, no log), so libunity's RegisterNatives never runs, initJni stays
+ * unregistered and UnityPlayer.initialize(SourceFile:241) dies with
+ * UnsatisfiedLinkError. We run the same load EARLIER - in ModActivity.
+ * onCreate, before super.onCreate reaches initialize - with full telemetry:
+ * dlopen + dlsym JNI_OnLoad + call it, whose RegisterNatives binds initJni
+ * for real. Fail closed: every step logged, a failure never throws into the
+ * game. Risk: Unity's JNI_OnLoad runs twice (ours + the stub's later);
+ * its body is a 204-byte RegisterNatives stub, re-registration is benign. */
+static void engine_boot(JNIEnv *env, jobject activity) {
+    void *vm = 0;
+    if (!env || (*env)->GetJavaVM(env, &vm) != 0 || !vm) {
+        LOGI("engine: GetJavaVM fail - engine boot skipped");
+        return;
+    }
+    static const char *kLibs[2] = { "libunity.so", "libil2cpp.so" };
+    for (int i = 0; i < 2; i++) {
+        const char *lib = kLibs[i];
+        void *h = dlopen(lib, 2 /* RTLD_NOW */);
+        char abspath[256];
+        if (!h) LOGI("engine: dlopen(%s) bare fail: %s", lib, dlerror() ? dlerror() : "?");
+        if (!h && activity) {
+            /* namespace lookup can miss unextracted libs - try the real dir */
+            jclass cls = (*env)->GetObjectClass(env, activity);
+            jmethodID getApp = cls ? (*env)->GetMethodID(env, cls,
+                "getApplicationInfo", "()Landroid/content/pm/ApplicationInfo;") : 0;
+            jobject app = (cls && getApp) ? (*env)->CallObjectMethod(env, activity, getApp) : 0;
+            jclass appCls = app ? (*env)->GetObjectClass(env, app) : 0;
+            jfieldID dirF = appCls ? (*env)->GetFieldID(env, appCls,
+                "nativeLibraryDir", "Ljava/lang/String;") : 0;
+            jstring dir = (app && dirF) ? (jstring)(*env)->GetObjectField(env, app, dirF) : 0;
+            const char *dirU = dir ? (*env)->GetStringUTFChars(env, dir, 0) : 0;
+            if (dirU) {
+                snprintf(abspath, sizeof(abspath), "%s/%s", dirU, lib);
+                h = dlopen(abspath, 2);
+                if (!h) LOGI("engine: dlopen(%s) fail: %s", abspath, dlerror() ? dlerror() : "?");
+                (*env)->ReleaseStringUTFChars(env, dir, dirU);
+            }
+            if ((*env)->ExceptionOccurred(env)) (*env)->ExceptionClear(env);
+        }
+        if (!h) {
+            LOGI("engine: %s NOT loaded - initJni will fail", lib);
+            continue;
+        }
+        void *fn = dlsym(h, "JNI_OnLoad");
+        LOGI("engine: %s handle=%p JNI_OnLoad=%p", lib, h, fn);
+        if (!fn) {
+            LOGI("engine: %s has no JNI_OnLoad export", lib);
+            continue;
+        }
+        jint (*onload)(void *, void *) = (jint (*)(void *, void *))fn;
+        jint r = onload(vm, 0);
+        LOGI("engine: %s JNI_OnLoad ret=0x%x", lib, (unsigned)r);
+    }
+}
+
 static int g_registered;
 /* resolved by JNI name mangling (no RegisterNatives needed for entry) */
 __attribute__((visibility("default")))
 void Java_com_modmenu_Natives_preload(JNIEnv *env, jclass cls, jobject activity) {
     (void)cls;
+    /* engine first: bind UnityPlayer.initJni before UnityPlayer.initialize
+       reaches it (super.onCreate runs right after this returns) */
+    engine_boot(env, activity);
     /* called from ModActivity.onCreate (Java context -> FindClass sees our
        dex): register natives first, then attach the overlay drawer */
     if (!g_registered && activity) {

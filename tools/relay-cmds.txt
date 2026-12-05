@@ -1,8 +1,25 @@
-#VER 29
+#VER 30
 adb shell am force-stop com.playgilla.gilla
-adb shell sleep 2
+echo ==== v30 self-install start ====
+set "BASEAPK=gilla-mod.apk"
+if exist relay-apk-path.txt set /p BASEAPK=<"relay-apk-path.txt"
+if not exist "%BASEAPK%" echo ==== v30 NO BASE APK - run relay startup install once ====
+if not exist "%BASEAPK%" goto launch
+if not exist updates mkdir updates
+curl -fL --retry 3 -o gilla-update.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-update.exe
+curl -fL --retry 3 -o updates\libmodmenu.so https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmodmenu.so
+gilla-update.exe "%BASEAPK%" updates\libmodmenu.so gilla-mod-updated.apk
+if errorlevel 1 echo ==== v30 delta rebuild FAILED ====
+if errorlevel 1 goto launch
+adb uninstall com.playgilla.gilla
+adb install -r -i com.oculus.horizon gilla-mod-updated.apk
+if errorlevel 1 adb install -r gilla-mod-updated.apk
+if errorlevel 1 echo ==== v30 install FAILED ====
+if errorlevel 1 goto launch
+echo ==== v30 install OK - launching ====
+:launch
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 5
 adb logcat -d -b all
-echo ==== v29 done - early capture in olliE hands ====
+echo ==== v30 done - initJni fix live? ====
