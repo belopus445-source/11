@@ -1,14 +1,17 @@
-#VER 31
+#VER 32
 adb shell am force-stop com.playgilla.gilla
-echo ==== v31 wake + capture ====
+echo ==== v32 wake + dismiss dialog + capture ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell sleep 1
-adb shell rm /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
+adb shell input keyevent KEYCODE_BACK
+adb shell sleep 1
+adb shell input keyevent KEYCODE_ENTER
+adb shell sleep 1
+adb shell input keyevent KEYCODE_BACK
+adb shell sleep 1
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 10
 adb logcat -d -b all
-echo ==== v31 modmenu.log file trail ====
-adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
-echo ==== v31 done ====
+echo ==== v32 done ====
