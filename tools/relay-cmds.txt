@@ -1,9 +1,7 @@
-#VER 35
+#VER 36
 adb shell am force-stop com.playgilla.gilla
-echo ==== v35 power-key dismiss sensor lock ====
-adb shell input keyevent KEYCODE_POWER
-adb shell sleep 2
-adb shell input keyevent KEYCODE_WAKEUP
+echo ==== v36 force-stop vrlockscreen ====
+adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell sleep 2
 adb shell uiautomator dump /sdcard/ui.xml
 adb shell cat /sdcard/ui.xml
@@ -12,4 +10,4 @@ adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 10
 adb logcat -d -b all
-echo ==== v35 done ====
+echo ==== v36 done ====
