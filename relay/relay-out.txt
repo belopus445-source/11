@@ -1,45 +1,30 @@
-==== olliE relay output v10 | 29.11.2026 21:30:21,53 ====
+==== olliE relay output v12 | 05.12.2026 19:19:52,52 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
 
 
-==== olliE relay output v10 - verify DNS after manual fix ====
+==== olliE relay output v12 - v18 net trail after crash fix ====
 off
 null
 
 ---- name resolution ----
-PING oculus.c10r.facebook.com (179.60.195.50) 56(84) bytes of data.
-
---- oculus.c10r.facebook.com ping statistics ---
-2 packets transmitted, 0 received, 100% packet loss, time 1001ms
-
+ping: unknown host graph.oculus.com
 /system/bin/sh: nslookup: inaccessible or not found
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-64 bytes from 8.8.8.8: icmp_seq=1 ttl=113 time=82.7 ms
-64 bytes from 8.8.8.8: icmp_seq=2 ttl=113 time=80.7 ms
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=114 time=77.8 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=114 time=75.3 ms
 
 --- 8.8.8.8 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 80.768/81.758/82.749/1.030 ms
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 75.398/76.645/77.892/1.247 ms
 
 ---- modmenu trail (game process view) ----
-surface 520x760 win=0xb4000076ca2a1010
-surface 520x760 win=0xb4000076ca2a3810
-modmenu: android window api OK
-natives registered
-il2cpp base = 0x0
-hooks: patched=0 mods=4 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK
-modmenu: core up, waiting for ModActivity preload
-modmenu up
-udp control on 127.0.0.1:27015
-preload: overlay attach requested
-surface 520x760 win=0xb4000076ca2a7010
-surface 520x760 win=0xb4000076ca2a9810
+cat: /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log: No such file or directory
 
 ---- ollie tag + crash + pid ----
 
 ---- screen ----
-/sdcard/relay-screen-10.png: 1 file pulled, 0 skipped. 41.8 MB/s (6459271 bytes in 0.147s)
+/sdcard/relay-screen-10.png: 1 file pulled, 0 skipped. 40.2 MB/s (7002984 bytes in 0.166s)
 
-==== v10 done - report to olliE, then launch the game ====
+==== v11 done - report to olliE, then launch the game ====
