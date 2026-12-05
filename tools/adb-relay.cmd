@@ -13,14 +13,16 @@ rem   adb-relay.cmd        - loop forever (new commands run automatically)
 rem   adb-relay.cmd once   - run the current commands once and exit
 rem
 rem at startup it asks whether to install gilla on the headset.
-rem answer Y, put gilla-mod-updated.apk (or gilla-mod.apk) next to this
-rem script, or type the full path at the prompt. install is optional and
-rem never blocks the command channel.
+rem answer Y and it downloads gilla-mod.apk from the GitHub release
+rem itself (reusing the local copy when the size already matches), then
+rem adb install -r. a local gilla-mod-updated.apk wins without any
+rem download. install is optional and never blocks the command channel.
 rem
 rem when the window prints DONE, send relay-out.txt to olliE the same way
 rem you send crash logs. that is the whole workflow.
 
 set "URL=https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/relay-cmds.txt"
+set "APK_URL=https://github.com/belopus445-source/11/releases/download/mod-menu-v1/gilla-mod.apk"
 set "MODE=%~1"
 set "LASTVER="
 
@@ -51,16 +53,33 @@ set "DOINSTALL="
 set /p "DOINSTALL=install gilla on the headset now? [Y/N]: "
 if /i not "%DOINSTALL%"=="Y" goto afterinstall
 
-set "APKPATH="
-set /p "APKPATH=apk path (enter = gilla-mod-updated.apk next to this script): "
-if "%APKPATH%"=="" set "APKPATH=%~dp0gilla-mod-updated.apk"
-if not exist "%APKPATH%" if exist "%~dp0gilla-mod.apk" set "APKPATH=%~dp0gilla-mod.apk"
-if not exist "%APKPATH%" (
-  echo [relay] apk not found next to this script.
-  echo [relay] put gilla-mod-updated.apk or gilla-mod.apk next to adb-relay.cmd
-  echo [relay] or rerun and type the full path. skipping install.
+set "APKPATH=%~dp0gilla-mod.apk"
+if exist "%~dp0gilla-mod-updated.apk" (
+  set "APKPATH=%~dp0gilla-mod-updated.apk"
+  echo [relay] local delta build gilla-mod-updated.apk found - no download.
+  goto doinstall
+)
+
+echo [relay] checking gilla-mod.apk size on GitHub ...
+set "RSIZE="
+for /f "tokens=2" %%s in ('curl -sIL "%APK_URL%" ^| findstr /i /c:"content-length:"') do set "RSIZE=%%s"
+set "LSIZE="
+if exist "%~dp0gilla-mod.apk" for %%A in ("%~dp0gilla-mod.apk") do set "LSIZE=%%~zA"
+if not "%RSIZE%"=="" if "%LSIZE%"=="%RSIZE%" (
+  echo [relay] gilla-mod.apk already on disk ^(%RSIZE% bytes^) - reusing it.
+  echo [relay] delete it before the next run if you want a fresh copy.
+  goto doinstall
+)
+echo [relay] downloading gilla-mod.apk from the GitHub release ^(about 700MB^).
+echo [relay] this is the only big download - the relay keeps the file.
+curl -fL --retry 3 -# -o "%~dp0gilla-mod.apk" "%APK_URL%"
+if errorlevel 1 (
+  echo [relay] download FAILED - check the internet connection and retry.
+  echo [relay] continuing to the command channel anyway.
   goto afterinstall
 )
+
+:doinstall
 echo [relay] installing %APKPATH% ... a big apk can take a minute.
 adb install -r "%APKPATH%"
 if errorlevel 1 (
