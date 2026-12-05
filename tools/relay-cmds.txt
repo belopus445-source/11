@@ -1,13 +1,12 @@
-#VER 20
+#VER 21
 adb shell pm path com.playgilla.gilla
 adb shell am force-stop com.playgilla.gilla
 adb shell sleep 2
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 45
+adb shell sleep 35
 adb shell pidof com.playgilla.gilla
-adb shell cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log
-adb logcat -d -b all -t 350
-adb shell screencap -p /sdcard/relay-screen-20.png
-adb pull /sdcard/relay-screen-20.png
-echo ==== v20 done - skip the meta dialog - did the game reach the world? does X open the mod menu? ====
+adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/
+for /f %%p in ('adb shell pidof com.playgilla.gilla') do set GPID=%%p
+adb logcat -d -b all --pid=%GPID% -t 500
+echo ==== v21 done - olliE now sees the exact entitlement gate ====
