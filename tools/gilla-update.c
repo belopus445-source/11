@@ -254,6 +254,58 @@ static void c3_roll_file(chunker3 *c, FILE *f, unsigned long long n) {
     }
 }
 
+/* ---------------- ELF heal: stale SHT_DYNAMIC vs PT_DYNAMIC ----------------
+   older builders of this repo relocated .dynamic and re-pointed PT_DYNAMIC
+   without syncing the section header; Android 14's linker validates both and
+   refuses the lib ("section has invalid offset, expected to match PT_DYNAMIC").
+   repair = mirror PT_DYNAMIC into the SHT_DYNAMIC header (and tidy p_memsz).
+   in-place, size-preserving: only valid for STORED zip payloads. */
+static int elf_repair_dynamic(unsigned char *b, unsigned int len) {
+    if (len < 64 || memcmp(b, "\x7f""ELF", 4) != 0) return 0;
+    if (b[4] != 2 || b[5] != 1) return 0;              /* LE ELF64 only */
+    unsigned long long e_phoff = ru64(b + 32);
+    unsigned long long e_shoff = ru64(b + 40);
+    unsigned int e_phentsize = ru32(b + 54) & 0xffff;
+    unsigned int e_phnum = (ru32(b + 54) >> 16) & 0xffff;
+    unsigned int e_shentsize = ru32(b + 58) & 0xffff;
+    unsigned int e_shnum = (ru32(b + 58) >> 16) & 0xffff;
+    if (!e_phnum || e_phentsize < 56) return 0;
+    if (e_phoff + (unsigned long long)e_phnum * e_phentsize > len) return 0;
+    unsigned long long p_off = 0, p_va = 0, p_fsz = 0, p_msz = 0;
+    int have_dyn = 0;
+    for (unsigned int i = 0; i < e_phnum; i++) {
+        const unsigned char *o = b + e_phoff + (unsigned long long)i * e_phentsize;
+        if (ru32(o) != 2) continue;                      /* PT_DYNAMIC */
+        p_off = ru64(o + 8); p_va = ru64(o + 16);
+        p_fsz = ru64(o + 32); p_msz = ru64(o + 40);
+        have_dyn = 1;
+        break;
+    }
+    if (!have_dyn || !p_fsz || p_off + p_fsz > len) return 0;
+    int changed = 0;
+    if (p_msz != p_fsz) {
+        /* p_memsz drift is harmless to the walk but keep the file honest */
+        for (unsigned int i = 0; i < e_phnum; i++) {
+            unsigned char *o = b + e_phoff + (unsigned long long)i * e_phentsize;
+            if (ru32(o) == 2) { wu64(o + 40, p_fsz); changed = 1; break; }
+        }
+    }
+    if (!e_shnum || e_shentsize < 64) return changed;
+    if (e_shoff + (unsigned long long)e_shnum * e_shentsize > len) return changed;
+    for (unsigned int i = 0; i < e_shnum; i++) {
+        unsigned char *o = b + e_shoff + (unsigned long long)i * e_shentsize;
+        if (ru32(o + 4) != 6) continue;                  /* SHT_DYNAMIC */
+        if (ru64(o + 16) == p_va && ru64(o + 24) == p_off && ru64(o + 32) == p_fsz)
+            break;
+        wu64(o + 16, p_va);
+        wu64(o + 24, p_off);
+        wu64(o + 32, p_fsz);
+        changed = 1;
+        break;
+    }
+    return changed;
+}
+
 /* ---------------- carry foreign signing pairs from base ---------------- */
 static unsigned char *carry_pairs(const char *src_path, unsigned int *out_len) {
     unsigned char *empty = (unsigned char *)calloc(1, 1);
@@ -394,6 +446,7 @@ int main(int argc, char **argv) {
 
         unsigned int method, crc, csize, usize;
         unsigned char *alx = 0;
+        unsigned char *fix = 0;
         unsigned int alen = 0;
         if (is_so) {
             method = 0;
@@ -412,6 +465,22 @@ int main(int argc, char **argv) {
         } else {
             method = ru32(lh + 8) & 0xffff;
             crc = ents[i].crc; csize = ents[i].csize; usize = ents[i].usize;
+            /* heal stale ELF section headers on STORED .so payloads */
+            if (method == 0 && usize == csize && usize >= 64 &&
+                usize <= 16u * 1024 * 1024 &&
+                ents[i].nlen >= 3 &&
+                memcmp(names[i] + ents[i].nlen - 3, ".so", 3) == 0) {
+                fix = (unsigned char *)malloc(usize);
+                if (!fix) die("oom");
+                fseek(in, (long)ents[i].off + 30 + onlen + oelen, SEEK_SET);
+                if (fread(fix, 1, usize, in) != usize) die("payload short");
+                if (elf_repair_dynamic(fix, usize)) {
+                    crc = crc32_buf(fix, usize);
+                    printf("gilla-update: healed ELF headers in %s\n", names[i]);
+                } else {
+                    free(fix); fix = 0;
+                }
+            }
         }
 
         unsigned char nlh[30];
@@ -430,6 +499,8 @@ int main(int argc, char **argv) {
         if (alen && fwrite(alx, 1, alen, tmp) != alen) die("write");
         if (is_so) {
             if (fwrite(so, 1, so_len, tmp) != so_len) die("write");
+        } else if (fix) {
+            if (fwrite(fix, 1, usize, tmp) != usize) die("write");
         } else {
             fseek(in, (long)ents[i].off + 30 + onlen + oelen, SEEK_SET);
             copy_bytes(in, tmp, csize);
@@ -439,6 +510,7 @@ int main(int argc, char **argv) {
         ents[i].time2 = time2;
         ents[i].off = (unsigned int)hdr_start;
         free(alx);
+        free(fix);
     }
 
     /* ---- central directory (patch_apk layout: extras dropped) ---- */

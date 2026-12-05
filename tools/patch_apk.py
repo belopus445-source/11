@@ -191,6 +191,30 @@ def elf_zero_nobits(so: bytearray, loads: list) -> None:
                 break
 
 
+def elf_dynamic_consistent(so: bytes) -> bool:
+    """fail closed: SHT_DYNAMIC must mirror PT_DYNAMIC after any surgery.
+    android 14's linker validates both and rejects stale section headers
+    ("section has invalid offset, expected to match PT_DYNAMIC")."""
+    endian = "<" if so[5] == 1 else ">"
+    e_phoff, = struct.unpack_from(endian + "Q", so, 32)
+    e_shoff, = struct.unpack_from(endian + "Q", so, 40)
+    e_phentsize, e_phnum, e_shentsize, e_shnum = struct.unpack_from(endian + "HHHH", so, 54)
+    dyn = None
+    for i in range(e_phnum):
+        o = e_phoff + i * e_phentsize
+        if struct.unpack_from(endian + "I", so, o)[0] == 2:
+            dyn = struct.unpack_from(endian + "QQQQQQ", so, o + 8)
+            break
+    if dyn is None:
+        return False
+    for i in range(e_shnum):
+        o = e_shoff + i * e_shentsize
+        if struct.unpack_from(endian + "I", so, o + 4)[0] == 6:
+            sh = struct.unpack_from(endian + "QQQ", so, o + 16)
+            return sh == (dyn[1], dyn[0], dyn[3]) and dyn[3] == dyn[4]
+    return False
+
+
 def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
     if so[:4] != b"\x7fELF" or so[4] != 2:
         raise SystemExit("libmain.so: not ELF64")
@@ -366,11 +390,17 @@ def elf_dt_needed_inject(so: bytes, libname: str) -> bytes:
                                      va0 + (new_off - off0), new_off, len(blob))
                     break
             log("DT_NEEDED %s via .dynamic relocation at 0x%x" % (libname, new_off))
-            return bytes(so)
+            out = bytes(so)
+            if not elf_dynamic_consistent(out):
+                raise SystemExit("libmain.so: SHT_DYNAMIC/PT_DYNAMIC inconsistent after relocation")
+            return out
     so = bytearray(so)
     struct.pack_into(endian + "QQ", so, slot, 1, rel)   # DT_NEEDED
     log("DT_NEEDED %s injected (strtab+%d)" % (libname, rel))
-    return bytes(so)
+    out = bytes(so)
+    if not elf_dynamic_consistent(out):
+        raise SystemExit("libmain.so: SHT_DYNAMIC/PT_DYNAMIC inconsistent after injection")
+    return out
 
 
 # ---------- 3. dex guard neutralizer ----------
