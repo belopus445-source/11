@@ -1,4 +1,4 @@
-==== olliE relay output v17 | 05.12.2026 20:09:52,08 ====
+==== olliE relay output v18 | 05.12.2026 20:14:56,08 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
@@ -11,6 +11,8 @@ package:/data/app/~~2rt08u8ELbwnBmvjsm_k2Q==/com.playgilla.gilla-bAN3hpDOHhT78fH
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell am force-stop com.playgilla.gilla 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 2 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell logcat -c 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1 
   bash arg: -p
@@ -27,21 +29,418 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=14ms (0ms mobile, 0ms wifi, 14ms not connected)
+## Network stats: elapsed time=9ms (0ms mobile, 0ms wifi, 9ms not connected)
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 40 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 18 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell pidof com.playgilla.gilla 
+14367
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>for /F %p in ('adb shell pidof com.playgilla.gilla') do set GPID=%p 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b crash -t 120 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -b all --pid= -t 300 
-logcat: pid  out of range.
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb logcat -d -t 400 
+--------- beginning of main
+12-05 20:15:17.246 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.246 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.259 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.259 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.259 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.259 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.260 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.260 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.260 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.260 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.273 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.273 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.273 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.273 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.274 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.274 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.274 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.275 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.288 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.288 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.288 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.288 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.289 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.289 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.289 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.289 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.301 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.301 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.301 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.301 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.302 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.302 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.302 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.302 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.315 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.315 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.315 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.315 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.316 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.316 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.316 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.316 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.322   989  1652 W Tracking: VEGA:HM:MAP_TRACKING: Validation failed on Submap id = 2, version = 694033698
+12-05 20:15:17.328 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.329 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.329 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.329 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.330 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.330 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.330 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.330 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.342 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.342 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.343 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.343 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.344 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.344 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.344 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.344 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.356 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.357 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.357 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.357 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.358 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.358 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.358 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.358 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.370 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.370 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.370 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.370 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.372 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.372 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.372 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.372 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.384 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.384 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.384 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.384 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.385 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.385 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.385 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.385 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.398 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.398 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.398 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.398 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.400 14367 14406 I Unity   : Message data: eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImJiNmE1ODQ4NjYyZjQyYjdiZTM5YzQ5NDFmNzcxZjhiY2U0ZmU3ZjcifQ.eyJhcHBfc3RhdGUiOnsiYXBwX2ludGVncml0eV9zdGF0ZSI6IlN0b3JlUmVjb2duaXplZCIsInBhY2thZ2VfY2VydF9zaGEyNTZfZGlnZXN0IjpbIjg3ZTgxMGM2ZTkyYzNmMjg1ZDM3ODJjYWQzYzY0NTg5YWZiY2RkYjEzMjU3NmE3MGM2MmM0M2ZiZjYwYTYxNTgiXSwicGFja2FnZV9pZCI6ImNvbS5wbGF5Z2lsbGEuZ2lsbGEiLCJ2ZXJzaW9uIjoiNDc2Nzc0In0sInJlcXVlc3RfZGV0YWlscyI6eyJleHAiOjE3OTY1NzAxMTYsIm5vbmNlIjoia0s2bkJfUDcwQUxZWF9UeklHWEFhUSIsInRpbWVzdGFtcCI6MTc5NjQ4MzcxNX0sImRldmljZV9zdGF0ZSI6eyJkZXZpY2VfaW50ZWdyaXR5X3N0YXRlIjoiQWR2YW5jZWQiLCJ1bmlxdWVfaWQiOiI0ODc1OWRhYzY0NWU1MmQ4YzJjMjc0MTM5NmM1OTgyMWM0YmNjNGYyNThlNzc5MTFlMjRiMzAwY2IyMTA2NWUzIiwic2VjdXJpdHlfdXBkYXRlX3BlbmRpbmdfZGF5cyI6MH19.uWfeOUNdUmlq5A6SF8ZpGAOMvjXY__oyvtQ2k6sU6w0v_DxCT_6_czUf67DVk_Mp96q9Voob8EyKG1MYFM_ngI-Hw74YWhi0U4xJOt-OqIv617zPaz6JvJlyXlg5ZRDudTlunUBZxcb77drnBtHdFKz0Nny7yHJtWqcKets9d-W16fHg8GBfUjlbWQbTGH6hgQWoKxvjrnIKNTDio7HWwYgAeIZYFE2DiVRviBsA9Q8ZdC4XxA42rZQiYxmJkCfioRhsNCh3xJZEbSxRAywm9cFubyB3u
+12-05 20:15:17.401 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.401 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.401 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.401 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.412 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.412 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.412 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.412 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.413 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.413 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.413 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.413 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.426 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.426 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.426 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.426 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.427 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.427 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.427 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.427 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.440 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.440 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.440 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.440 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.441 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.441 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.441 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.441 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.454  1414  1625 I MRSS    : MIXEDREALITY: MrService: renderIteration: (every 10 seconds), screen is: ON, PT is: OFF, Depth is: OFF
+12-05 20:15:17.454 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.454 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.454 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.454 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.455 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.455 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.455 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.455 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.468 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.468 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.468 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.468 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.469 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.469 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.469 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.469 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.482 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.482 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.482 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.482 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.483 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.483 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.483 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.483 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.496 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.496 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.496 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.496 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.497 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.497 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.497 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.497 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.509 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.509 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.509 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.509 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.510 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.510 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.510 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.510 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.523 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.523 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.524 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.524 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.525 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.525 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.525 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.525 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.537 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.537 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.538 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.538 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.538 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.539 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.539 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.539 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.551 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.551 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.551 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.551 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.552 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.552 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.552 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.552 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.565 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.565 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.565 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.565 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.566 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.566 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.566 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.566 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.579 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.579 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.579 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.579 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.580 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.580 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.580 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.580 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.593 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.593 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.593 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.593 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.594 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.594 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.594 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.594 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.607 23345 23594 I [CT]    : highwind.dap.lan: LanDiscoverer::discoverEndpoints: 0 currently-known LAN endpoint(s)
+12-05 20:15:17.607 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.607 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.607 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.607 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.607 23345 23579 I DiscoLinkPreStreamingService: getRememberedAirlinkHost() = 
+12-05 20:15:17.608 23345 23579 I LinkPrestreaming: rememberedAirlinkHost() = ''
+12-05 20:15:17.608 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.608 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.608 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.608 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.620 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.620 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.620 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.620 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.621 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.621 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.621 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.621 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.634 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.634 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.634 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.634 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.636 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.636 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.636 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.636 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.649 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.649 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.649 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.649 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.650 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.650 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.650 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.650 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.662 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.662 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.662 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.662 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.663 14367 14406 W Unity   : [GillaCloud] couldn't sign in (update): trying again in 17 s
+12-05 20:15:17.663 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.663 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.663 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.663 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.676 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.676 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.676 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.676 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.677 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.677 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.677 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.677 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.690 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.690 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.690 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.690 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.691 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.691 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.691 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.691 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.696  1056 13318 I VD628x  : Flicker results: freq 100.000000, max 99.721283, dcr 56.384682, pct 0.000833, idx 0.000583, conf 0.025768, snr -15.609615, svm 0.004140, sus 0
+12-05 20:15:17.704 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.704 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.704 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.704 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.705 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.705 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.705 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.705 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.718 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.718 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.718 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.718 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.719 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.719 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.719 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.719 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.722   989  1652 W Tracking: VEGA:HM:MAP_TRACKING: Validation failed on Submap id = 2, version = 694033698
+12-05 20:15:17.722   989  1652 I Tracking: VEGA:HM:PERCEPTUAL: [6437.169 [sec]] Bad tracking while exposing 6DoF
+12-05 20:15:17.732 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.732 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.732 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.732 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.733 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.733 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.733 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.733 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.746 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.746 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.746 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.746 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.747 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.747 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.747 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.747 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.760 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.760 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.760 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.760 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.761 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.761 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.761 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.761 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.773 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.773 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.773 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.773 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.774 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.774 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.774 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.774 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.787 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.787 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.787 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.787 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.788 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.788 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.788 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.788 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.793  1060  2447 I libcamerahal: [INSIGHTS][2.00s] heartbeat: [cam0: (2: 75/75/0)] [cam1: (2: 75/75/0)] [cam2: (2: 75/75/0)] [cam3: (2: 75/75/0)]
+12-05 20:15:17.801 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.801 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.801 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.801 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.802 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.802 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.802 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.802 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.815 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.815 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.815 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.815 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.816 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.816 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.816 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.816 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.829 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.829 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.829 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.829 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.830 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.830 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.830 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.830 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.843 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.843 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.843 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.843 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.844 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.844 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.844 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.844 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.857 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.857 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.857 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.857 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.858 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.858 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.858 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.858 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.871 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.871 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.871 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.871 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.872 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.872 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.872 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.872 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+--------- beginning of kernel
+12-05 20:15:17.893     0     0 I logd    : logdr: UID=2000 GID=2000 PID=14617 n tail=120 logMask=10 pid=0 start=0ns deadline=0ns
+12-05 20:15:17.884 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.885 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.885 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.885 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.886 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.886 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.886 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.886 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.898  1414  1651 I MRSS    : BOLT:HexagonTelemetry: Global DSP utilization: 6.84% (342 / 5002 ms), Scalar Util: 70.06%, HVX Util: 49.06%, HMX Util: 1.50%, DMA Active: 0.00%, Freq: 1171.2 MHz, GetPmu: 0.35 ms
+12-05 20:15:17.898  1414  1651 I MRSS    : boltlib: DSP Rpc stats over 5002 ms: null
+12-05 20:15:17.898 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.898 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.898 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.898 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.899 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.899 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.899 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.899 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.912 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.912 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.912 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.912 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.913 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.913 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=6 status=0
+12-05 20:15:17.913 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
+12-05 20:15:17.914 14367 14406 W RuntimeTelemetryThread: [oatsGetActionSpaceController] controller connected and type-matched but perception reported no valid pose; space not locatable; deviceType=7 status=0
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell screencap -p /sdcard/relay-screen-17.png 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb pull /sdcard/relay-screen-17.png 
-/sdcard/relay-screen-17.png: 1 file pulled, 0 skipped. 41.7 MB/s (7520495 bytes in 0.172s)
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v17 done - did the game pass the splash? tell olliE ==== 
-==== v17 done - did the game pass the splash? tell olliE ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v18 done - olliE reads the crash and ships the next fix ==== 
+==== v18 done - olliE reads the crash and ships the next fix ====
