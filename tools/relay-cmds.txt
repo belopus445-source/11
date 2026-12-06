@@ -1,10 +1,13 @@
-#VER 64
-echo ==== v64: clean relaunch + forensics capture ====
+#VER 65
+echo ==== v65: wake + taps + launch + capture ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell am force-stop com.playgilla.gilla
 adb shell input tap 240 315
+adb shell sleep 1
+adb shell input tap 240 315
+adb shell sleep 1
+adb shell input tap 240 400
 adb shell sleep 2
 adb shell "pkill -f 'logcat -f'"
 adb shell rm -f /data/local/tmp/ollie-lc.txt
@@ -13,10 +16,11 @@ adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 25
 adb shell "pidof com.playgilla.gilla"
+adb shell "dumpsys window | grep -E 'mCurrentFocus'"
 echo ==== grepped stream 1 ====
-adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt"
+adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading|Launch is blocked|Caching launch|vrlockscreen|sensorlock' /data/local/tmp/ollie-lc.txt"
 adb shell sleep 35
 adb shell "pidof com.playgilla.gilla"
 echo ==== grepped stream 2 ====
-adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt"
-echo ==== v64 done ====
+adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading|Launch is blocked|Caching launch|vrlockscreen|sensorlock' /data/local/tmp/ollie-lc.txt"
+echo ==== v65 done ====
