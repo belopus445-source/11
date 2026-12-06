@@ -1,42 +1,24 @@
-#VER 60
-echo ==== v60: forensics build delta install + launch ====
-adb shell input keyevent KEYCODE_WAKEUP
-adb shell svc power stayon true
-adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell am force-stop com.playgilla.gilla
-adb shell input tap 240 315
-set "BASEAPK=gilla-mod.apk"
-if not exist "gilla-mod.apk" if exist "relay-apk-path.txt" set /p BASEAPK=<relay-apk-path.txt
-if not exist "%BASEAPK%" goto deltafail
-curl -fL --retry 3 -o gilla-update.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-update.exe
-if errorlevel 1 goto deltafail
-if not exist updates mkdir updates
-curl -fL --retry 3 -o updates\libmain.so https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmain.so
-curl -fL --retry 3 -o updates\classes2.dex https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/classes2.dex
-gilla-update.exe "%BASEAPK%" updates gilla-mod-updated.apk
-if errorlevel 1 goto deltafail
-certutil -hashfile gilla-mod-updated.apk SHA256
-adb uninstall com.playgilla.gilla
-adb install -r -i com.oculus.horizon gilla-mod-updated.apk
-if errorlevel 1 adb install -r gilla-mod-updated.apk
-adb shell "pkill -f 'logcat -f'"
-adb shell rm -f /data/local/tmp/ollie-lc.txt
-adb shell "nohup logcat -f /data/local/tmp/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &"
+#VER 61
+echo ==== v61: post-install launch + forensics capture ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell input tap 240 315
 adb shell sleep 2
+adb shell input tap 240 315
+adb shell sleep 3
+adb shell "pkill -f 'logcat -f'"
+adb shell rm -f /data/local/tmp/ollie-lc.txt
+adb shell "nohup logcat -f /data/local/tmp/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &"
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 25
+adb shell "pidof com.playgilla.gilla"
+adb shell "wc -l /data/local/tmp/ollie-lc.txt"
 echo ==== grepped stream 1 ====
 adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt"
 adb shell sleep 35
+adb shell "pidof com.playgilla.gilla"
 echo ==== grepped stream 2 ====
 adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt"
-echo ==== v60 done ====
-goto done
-:deltafail
-echo DELTA FAILED - no install this round
-:done
+echo ==== v61 done ====
