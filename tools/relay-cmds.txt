@@ -1,24 +1,23 @@
-#VER 61
-echo ==== v61: post-install launch + forensics capture ====
+#VER 62
+echo ==== v62: what is on screen + why app not running ====
+adb shell "pidof com.playgilla.gilla"
+echo ---- grep gilla/fatal in stream ----
+adb shell "grep -E 'playgilla|FATAL|AndroidRuntime|UnOfficial|oculus.vrshell|Caching' /data/local/tmp/ollie-lc.txt"
+echo ---- current focus ----
+adb shell "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"
+echo ---- try tap skip dialog ----
+adb shell input tap 240 315
+adb shell sleep 2
+adb shell "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell input tap 240 315
 adb shell sleep 2
-adb shell input tap 240 315
-adb shell sleep 3
-adb shell "pkill -f 'logcat -f'"
-adb shell rm -f /data/local/tmp/ollie-lc.txt
-adb shell "nohup logcat -f /data/local/tmp/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &"
-adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 25
+adb shell sleep 20
 adb shell "pidof com.playgilla.gilla"
 adb shell "wc -l /data/local/tmp/ollie-lc.txt"
-echo ==== grepped stream 1 ====
-adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt"
-adb shell sleep 35
-adb shell "pidof com.playgilla.gilla"
-echo ==== grepped stream 2 ====
-adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt"
-echo ==== v61 done ====
+echo ---- grep gilla/ollie after launch ----
+adb shell "grep -E 'ollie|playgilla|GillaIntegrity|GillaCloud|Tampered|FATAL' /data/local/tmp/ollie-lc.txt"
+echo ==== v62 done ====
