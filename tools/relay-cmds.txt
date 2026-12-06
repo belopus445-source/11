@@ -1,30 +1,17 @@
-#VER 50
-echo ==== v49: merged-libmain delta install + launch ====
+#VER 51
+echo ==== v51: dismiss dialog by dump coords + launch ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell am force-stop com.playgilla.gilla
 adb shell input tap 240 315
 adb shell sleep 2
-curl -fL --retry 3 -o gilla-update.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-update.exe
-if errorlevel 1 goto deltafail
-mkdir updates
-curl -fL --retry 3 -o updates\libmain.so https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmain.so
-curl -fL --retry 3 -o updates\classes2.dex https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/classes2.dex
-gilla-update.exe "%BASEAPK%" updates gilla-mod-updated.apk
-if errorlevel 1 goto deltafail
-powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead(\"gilla-mod-updated.apk\"); $z.Entries.FullName; $z.Dispose()"
-certutil -hashfile gilla-mod-updated.apk SHA256
-adb uninstall com.playgilla.gilla
-adb install -r -i com.oculus.horizon gilla-mod-updated.apk
-if errorlevel 1 adb install -r gilla-mod-updated.apk
-adb shell input keyevent KEYCODE_WAKEUP
-adb shell svc power stayon true
-adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell input tap 640 560
-adb shell input tap 240 315
-adb shell input tap 640 625
+adb shell uiautomator dump /sdcard/u0.xml
+adb shell cat /sdcard/u0.xml > u0.xml
+powershell -NoProfile -Command "$x=Get-Content -Raw -Encoding UTF8 u0.xml; if($x -match \"text=.(\u041f\u0440\u043e\u043f\u0443\u0441\u0442\u0438\u0442\u044c|\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c).[^>]*bounds=.\[(\d+),(\d+)\]\[(\d+),(\d+)\].\"){ $cx=([int]$matches[1]+[int]$matches[3])/2; $cy=([int]$matches[2]+[int]$matches[4])/2; adb shell input tap $cx $cy; Write-Output (\"TAPPED \"+$cx+\" \"+$cy) } else { Write-Output \"SKIP-BUTTON-NOT-FOUND\" }"
 adb shell sleep 2
+adb shell cat /sdcard/u0.xml
+adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 25
@@ -33,8 +20,4 @@ adb logcat -d -b all
 adb shell sleep 45
 echo ==== capture 2 ====
 adb logcat -d -b all
-echo ==== v49 done ====
-goto done
-:deltafail
-echo DELTA FAILED - no install this round
-:done
+echo ==== v51 done ====
