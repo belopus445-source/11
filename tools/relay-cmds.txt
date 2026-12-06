@@ -1,18 +1,17 @@
-#VER 57
-echo ==== v57 part A: read existing stream ====
-adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk' /sdcard/ollie-lc.txt"
-echo ==== v57 part B: fresh stream + relaunch ====
+#VER 58
+echo ==== v58: stream to /data/local/tmp + relaunch ====
+adb shell "pkill -f 'logcat -f'"
 adb shell am force-stop com.playgilla.gilla
-adb shell rm -f /sdcard/ollie-lc.txt
-adb shell "nohup logcat -f /sdcard/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &"
+adb shell rm -f /data/local/tmp/ollie-lc.txt /sdcard/ollie-lc.txt
+adb shell "nohup logcat -f /data/local/tmp/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &"
 adb shell input tap 240 315
 adb shell sleep 1
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 25
-echo ==== grepped stream verdict window ====
-adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk' /sdcard/ollie-lc.txt"
+echo ==== grepped stream 1 ====
+adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt"
 adb shell sleep 35
 echo ==== grepped stream 2 ====
-adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk' /sdcard/ollie-lc.txt"
-echo ==== v57 done ====
+adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt"
+echo ==== v58 done ====
