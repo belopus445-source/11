@@ -1,32 +1,20 @@
-==== olliE relay output v57 | 06.12.2026 14:51:09,00 ====
+==== olliE relay output v58 | 06.12.2026 15:01:24,05 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
 
  
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v57 part A: read existing stream ==== 
-==== v57 part A: read existing stream ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v58: stream to /data/local/tmp + relaunch ==== 
+==== v58: stream to /data/local/tmp + relaunch ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk' /sdcard/ollie-lc.txt" 
-12-06 14:44:10.174 I/auditd  (28680): type=1400 audit(0.0:1509): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt.2" dev="fuse" ino=1696167 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:44:10.174 W/logcat  (28680): type=1400 audit(0.0:1509): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt.2" dev="fuse" ino=1696167 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:44:10.181 W/MediaProvider( 2829): Database update failed while renaming /storage/emulated/0/ollie-lc.txt.2
-12-06 14:44:10.181 I/auditd  (28680): type=1400 audit(0.0:1510): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt.1" dev="fuse" ino=1696168 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:44:10.181 W/logcat  (28680): type=1400 audit(0.0:1510): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt.1" dev="fuse" ino=1696168 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:44:10.184 I/auditd  (28680): type=1400 audit(0.0:1511): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696165 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:44:10.184 W/logcat  (28680): type=1400 audit(0.0:1511): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696165 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:44:10.188 I/auditd  (28680): type=1400 audit(0.0:1512): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696166 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:44:10.188 W/logcat  (28680): type=1400 audit(0.0:1512): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696166 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v57 part B: fresh stream + relaunch ==== 
-==== v57 part B: fresh stream + relaunch ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "pkill -f 'logcat -f'" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell am force-stop com.playgilla.gilla 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell rm -f /sdcard/ollie-lc.txt 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell rm -f /data/local/tmp/ollie-lc.txt /sdcard/ollie-lc.txt 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "nohup logcat -f /sdcard/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "nohup logcat -f /data/local/tmp/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell input tap 240 315 
 
@@ -49,214 +37,58 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=12ms (0ms mobile, 0ms wifi, 12ms not connected)
+## Network stats: elapsed time=9ms (0ms mobile, 0ms wifi, 9ms not connected)
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 25 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== grepped stream verdict window ==== 
-==== grepped stream verdict window ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== grepped stream 1 ==== 
+==== grepped stream 1 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk' /sdcard/ollie-lc.txt" 
-12-06 14:51:31.891 I/auditd  (30724): type=1400 audit(0.0:1561): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt.2" dev="fuse" ino=1696165 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:51:31.891 W/logcat  (30724): type=1400 audit(0.0:1561): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt.2" dev="fuse" ino=1696165 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:51:31.898 W/MediaProvider( 2829): Database update failed while renaming /storage/emulated/0/ollie-lc.txt.2
-12-06 14:51:31.898 I/auditd  (30724): type=1400 audit(0.0:1562): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt.1" dev="fuse" ino=1696169 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:51:31.898 W/logcat  (30724): type=1400 audit(0.0:1562): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt.1" dev="fuse" ino=1696169 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:51:31.901 I/auditd  (30724): type=1400 audit(0.0:1563): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696167 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:51:31.901 W/logcat  (30724): type=1400 audit(0.0:1563): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696167 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:51:31.910 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:31.966 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.022 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.079 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.136 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.193 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.251 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.307 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.363 I/ollie   (30767): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-12-06 14:51:32.363 I/ollie   (30767): FR dir /data/user/0/com.playgilla.gilla/files
-12-06 14:51:32.363 I/ollie   (30767): FR dir /data/user/0/com.playgilla.gilla/cache
-12-06 14:51:32.363 I/ollie   (30767): FR dir /data/user/0/com.playgilla.gilla/cache/oat_primary
-12-06 14:51:32.363 I/ollie   (30767): FR file /data/user/0/com.playgilla.gilla/cache/vulkan_pso_cache.bin
-12-06 14:51:32.363 I/ollie   (30767): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files
-12-06 14:51:32.363 I/ollie   (30767): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp
-12-06 14:51:32.363 I/ollie   (30767): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp/unity.ver
-12-06 14:51:32.363 I/ollie   (30767): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/modmenu.log
-12-06 14:51:32.363 I/ollie   (30767): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/cache
-12-06 14:51:32.371 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.429 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.487 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.544 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.601 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.657 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.714 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.771 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.828 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.885 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.942 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:32.999 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.056 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.113 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.170 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.226 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.283 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.339 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.396 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.452 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.509 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.567 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.624 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.681 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.738 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.795 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.852 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.909 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:33.965 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:34.022 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:34.079 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:34.137 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:34.194 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:34.252 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:34.308 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:51:34.365 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt" 
+12-06 15:01:39.156 W/Unity   (32354): [GillaCloud] couldn't sign in (Meta gave no proof): trying again in 14 s
+12-06 15:01:46.453 I/ollie   (32354): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-06 15:01:46.453 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/files
+12-06 15:01:46.453 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/cache
+12-06 15:01:46.453 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/cache/oat_primary
+12-06 15:01:46.453 I/ollie   (32354): FR file /data/user/0/com.playgilla.gilla/cache/vulkan_pso_cache.bin
+12-06 15:01:46.453 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files
+12-06 15:01:46.453 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp
+12-06 15:01:46.453 I/ollie   (32354): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp/unity.ver
+12-06 15:01:46.453 I/ollie   (32354): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/modmenu.log
+12-06 15:01:46.453 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/cache
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 35 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== grepped stream 2 ==== 
 ==== grepped stream 2 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk' /sdcard/ollie-lc.txt" 
-12-06 14:52:02.711 I/auditd  (28680): type=1400 audit(0.0:1566): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt.2" dev="fuse" ino=1696169 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:52:02.711 W/logcat  (28680): type=1400 audit(0.0:1566): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt.2" dev="fuse" ino=1696169 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:52:02.715 W/MediaProvider( 2829): Database update failed while renaming /storage/emulated/0/ollie-lc.txt.2
-12-06 14:52:02.714 I/auditd  (28680): type=1400 audit(0.0:1567): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt.1" dev="fuse" ino=1696167 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:52:02.714 W/logcat  (28680): type=1400 audit(0.0:1567): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt.1" dev="fuse" ino=1696167 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:52:02.718 I/auditd  (28680): type=1400 audit(0.0:1568): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696168 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:52:02.718 W/logcat  (28680): type=1400 audit(0.0:1568): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696168 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:52:02.721 I/auditd  (28680): type=1400 audit(0.0:1569): avc:  denied  { ioctl } for  comm="logcat" path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696165 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:52:02.721 W/logcat  (28680): type=1400 audit(0.0:1569): avc:  denied  { ioctl } for  path="/storage/emulated/0/ollie-lc.txt" dev="fuse" ino=1696165 ioctlcmd=0xf50d scontext=u:r:shell:s0 tcontext=u:object_r:fuse:s0 tclass=file permissive=0
-12-06 14:52:02.768 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:02.825 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:02.882 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:02.938 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:02.995 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.052 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.108 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.165 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.223 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.280 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.337 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.393 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.450 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.507 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.564 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.620 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.677 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.735 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.792 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.849 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.906 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:03.962 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.019 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.075 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.132 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.188 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.245 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.302 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.359 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.417 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.473 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.531 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.588 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.645 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.701 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.758 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.814 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.871 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.928 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:04.985 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.042 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.099 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.156 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.212 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.269 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.326 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.383 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.440 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.496 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.554 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.612 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.669 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.726 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.782 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.839 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.896 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:05.952 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.009 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.066 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.123 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.180 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.237 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.295 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.351 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.408 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.464 I/ollie   (30767): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-12-06 14:52:06.464 I/ollie   (30767): FR dir /data/user/0/com.playgilla.gilla/files
-12-06 14:52:06.464 I/ollie   (30767): FR dir /data/user/0/com.playgilla.gilla/cache
-12-06 14:52:06.464 I/ollie   (30767): FR dir /data/user/0/com.playgilla.gilla/cache/oat_primary
-12-06 14:52:06.464 I/ollie   (30767): FR file /data/user/0/com.playgilla.gilla/cache/vulkan_pso_cache.bin
-12-06 14:52:06.464 I/ollie   (30767): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files
-12-06 14:52:06.464 I/ollie   (30767): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp
-12-06 14:52:06.464 I/ollie   (30767): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp/unity.ver
-12-06 14:52:06.464 I/ollie   (30767): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/modmenu.log
-12-06 14:52:06.464 I/ollie   (30767): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/cache
-12-06 14:52:06.470 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.528 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.585 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.641 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.699 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.755 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.812 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.868 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.925 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:06.982 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.039 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.095 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.152 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.208 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.265 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.321 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.378 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.434 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.491 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.547 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.604 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.661 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.717 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.774 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.830 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.887 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:07.944 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.001 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.058 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.115 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.172 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.228 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.285 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.342 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.398 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.456 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.513 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.570 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.627 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.684 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.740 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.797 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.854 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.910 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:08.967 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:09.024 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
-12-06 14:52:09.081 E/ollie   (30767): wire TeleportToSpawn: slot 0x7a665f1430 not readable - UNRESOLVED
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt" 
+12-06 15:01:39.156 W/Unity   (32354): [GillaCloud] couldn't sign in (Meta gave no proof): trying again in 14 s
+12-06 15:01:46.453 I/ollie   (32354): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-06 15:01:46.453 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/files
+12-06 15:01:46.453 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/cache
+12-06 15:01:46.453 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/cache/oat_primary
+12-06 15:01:46.453 I/ollie   (32354): FR file /data/user/0/com.playgilla.gilla/cache/vulkan_pso_cache.bin
+12-06 15:01:46.453 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files
+12-06 15:01:46.453 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp
+12-06 15:01:46.453 I/ollie   (32354): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp/unity.ver
+12-06 15:01:46.453 I/ollie   (32354): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/modmenu.log
+12-06 15:01:46.453 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/cache
+12-06 15:01:53.892 W/Unity   (32354): [GillaCloud] couldn't sign in (Meta gave no proof): trying again in 27 s
+12-06 15:01:57.746 I/ollie   (32354): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-06 15:02:09.055 I/ollie   (32354): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-06 15:02:20.351 I/ollie   (32354): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+12-06 15:02:20.351 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/files
+12-06 15:02:20.351 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/cache
+12-06 15:02:20.351 I/ollie   (32354): FR dir /data/user/0/com.playgilla.gilla/cache/oat_primary
+12-06 15:02:20.351 I/ollie   (32354): FR file /data/user/0/com.playgilla.gilla/cache/vulkan_pso_cache.bin
+12-06 15:02:20.351 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files
+12-06 15:02:20.352 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp
+12-06 15:02:20.352 I/ollie   (32354): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/il2cpp/unity.ver
+12-06 15:02:20.352 I/ollie   (32354): FR file /storage/emulated/0/Android/data/com.playgilla.gilla/files/modmenu.log
+12-06 15:02:20.352 I/ollie   (32354): FR dir /storage/emulated/0/Android/data/com.playgilla.gilla/cache
+12-06 15:02:21.281 W/Unity   (32354): [GillaCloud] couldn't sign in (Meta gave no proof): trying again in 66 s
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v57 done ==== 
-==== v57 done ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v58 done ==== 
+==== v58 done ====
 ==== live-tail-end ====
