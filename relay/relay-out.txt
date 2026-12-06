@@ -1,12 +1,12 @@
-==== olliE relay output v63 | 06.12.2026 15:32:29,99 ====
+==== olliE relay output v64 | 06.12.2026 15:37:43,00 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
 
  
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v63: dismiss dialog + launch + forensics ==== 
-==== v63: dismiss dialog + launch + forensics ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v64: clean relaunch + forensics capture ==== 
+==== v64: clean relaunch + forensics capture ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell input keyevent KEYCODE_WAKEUP 
 
@@ -14,17 +14,9 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell svc po
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell am force-stop com.oculus.os.vrlockscreen 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>del tap.b64 tap.ps1 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell am force-stop com.playgilla.gilla 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo JEVycm9yQWN0aW9uUHJlZmVyZW5jZT0nU2lsZW50bHlDb250aW51ZScKJiBhZGIgc2hlbGwgdWlhdXRvbWF0b3IgZHVtcCAvZGF0YS9sb2NhbC90bXAvdWkueG1sIHwgT3V0LU51bGwKJHggPSAmIGFkYiBzaGVsbCBjYXQgL2RhdGEvbG9jYWwvdG1wL3VpLnhtbAokbSA9IFtyZWdleF06Ok1hdGNoZXMoKCR4IC1qb2luICcgJyksICd0ZXh0PSIoW14iXSopIltePl0qYm91bmRzPSJcWyhcZCspLChcZCspXF1cWyhcZCspLChcZCspXF0iJykKJHJlID0gJ9Cf0YDQvtC/0YPRgdGC0LjRgtGMfNCf0YDQvtC00L7Qu9C20LjRgtGMJwpmb3JlYWNoICgkbW0gaW4gJG0pIHsgaWYgKCRtbS5Hcm91cHNbMV0uVmFsdWUgLW1hdGNoICRyZSkgeyAkY3g9W2ludF0oKCRtbS5Hcm91cHNbMl0uVmFsdWUrJG1tLkdyb3Vwc1s0XS5WYWx1ZSkvMik7ICRjeT1baW50XSgoJG1tLkdyb3Vwc1szXS5WYWx1ZSskbW0uR3JvdXBzWzVdLlZhbHVlKS8yKTsgJiBhZGIgc2hlbGwgaW5wdXQgdGFwICRjeCAkY3k7IFdyaXRlLUhvc3QgVEFQUEVEICRjeCAkY3kgJG1tLkdyb3Vwc1sxXS5WYWx1ZTsgZXhpdCAwIH0gfQpXcml0ZS1Ib3N0IFNLSVAtQlVUVE9OLU5PVC1GT1VORAo=  1>tap.b64 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>certutil -decode tap.b64 tap.ps1 
-Входная длина = 795
-Выходная длина = 593
-CertUtil: -decode — команда успешно выполнена.
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>powershell -NoProfile -ExecutionPolicy Bypass -File tap.ps1 
-SKIP-BUTTON-NOT-FOUND
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell input tap 240 315 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 2 
 
@@ -56,27 +48,21 @@ Events injected: 1
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 25 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "pidof com.playgilla.gilla" 
-7250
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== grepped stream 1 ==== 
 ==== grepped stream 1 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading|Launch is blocked|Caching launch' /data/local/tmp/ollie-lc.txt" 
-12-06 15:32:46.323 I/ollie   ( 7250): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-12-06 15:32:57.673 I/ollie   ( 7250): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 35 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "pidof com.playgilla.gilla" 
-7250
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== grepped stream 2 ==== 
 ==== grepped stream 2 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading|Launch is blocked|Caching launch' /data/local/tmp/ollie-lc.txt" 
-12-06 15:33:20.373 I/ollie   ( 7250): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
-12-06 15:33:31.404 I/ollie   ( 7250): hooks: patched=0 mods=64 orig clock=OK gettimeofday=OK time=OK connect=OK sendto=OK sendmsg=OK gai=OK
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v63 done ==== 
-==== v63 done ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v64 done ==== 
+==== v64 done ====
 ==== live-tail-end ====
