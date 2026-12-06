@@ -68,12 +68,12 @@ typedef struct JNINativeInterface {
 typedef const struct JNINativeInterface *JNIEnv;
 
 typedef struct JNIInvokeInterface {
-    void *reserved0, *reserved1, *reserved2, *reserved3;   /* 0..3 */
-    void *DestroyJavaVM;                                   /* 4 */
-    jint (*AttachCurrentThread)(void *vm, JNIEnv **penv, void *args); /* 5 */
-    void *pad6;                                            /* 6 DetachCurrentThread */
-    void *pad7;                                            /* 7 GetEnv */
-    void *pad8;                                            /* 8 AttachCurrentThreadAsDaemon */
+    void *reserved0, *reserved1, *reserved2;               /* 0..2 */
+    void *DestroyJavaVM;                                   /* 3 */
+    jint (*AttachCurrentThread)(void *vm, JNIEnv **penv, void *args); /* 4 */
+    void *pad5;                                            /* 5 DetachCurrentThread */
+    void *pad6;                                            /* 6 GetEnv */
+    void *pad7;                                            /* 7 AttachCurrentThreadAsDaemon */
 } JNIInvokeInterface;
 
 typedef const struct JNIInvokeInterface *JavaVM;

@@ -241,10 +241,11 @@ def build() -> bytes:
     R_NA_KEY = d.m(T_NA, "onKey", P_VII, ACC_PUBLIC | ACC_STATIC | ACC_NATIVE, None)
     R_NA_SFC = d.m(T_NA, "onSurface", P_VSI, ACC_PUBLIC | ACC_STATIC | ACC_NATIVE, None)
     R_NA_SFG = d.m(T_NA, "onSurfaceGone", P_V, ACC_PUBLIC | ACC_STATIC | ACC_NATIVE, None)
-    # System.loadLibrary("modmenu") in Natives.<clinit> - the .so must be dlopened
-    # BEFORE the first native call resolves, else UnsatisfiedLinkError (device log:
-    # "No implementation found for Natives.preload ... is the library loaded?")
-    d.s("modmenu")
+    # System.loadLibrary("main") in Natives.<clinit> - the MERGED libmain.so
+    # (modmenu + stock loader) must be dlopened BEFORE the first native call
+    # resolves, else UnsatisfiedLinkError (device log: "No implementation found
+    # for Natives.preload ... is the library loaded?")
+    d.s("main")
     T_JS = d.t("Ljava/lang/String;")
     T_JL = d.t("Ljava/lang/System;")
     P_VS = d.p("VL", T_V, (T_JS,))
@@ -329,9 +330,9 @@ def build() -> bytes:
     M_SFC = d.m(T_OV, "surfaceCreated", P_VSH, ACC_PUBLIC, code_sfc)
     M_SCH = d.m(T_OV, "surfaceChanged", P_VSH3, ACC_PUBLIC, code_sch)
     M_SFD = d.m(T_OV, "surfaceDestroyed", P_VSH, ACC_PUBLIC, code_sfd)
-    # Natives.<clinit>()V : regs=1 ins=0 outs=1 - loads libmodmenu.so
+    # Natives.<clinit>()V : regs=1 ins=0 outs=1 - loads libmain.so (merged build)
     code_clinit = {"regs": 1, "ins": 0, "outs": 1, "ops": [
-        lambda midx, tidx, sidx: asm([cstr(0, sidx["modmenu"]),
+        lambda midx, tidx, sidx: asm([cstr(0, sidx["main"]),
                               inv_static(midx[R_SYS_LL], [0]),
                               ret_void()])]}
     M_NA_CL = d.m(T_NA, "<clinit>", P_V,

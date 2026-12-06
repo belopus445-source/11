@@ -23,7 +23,14 @@
 #define APK_SIG_V2_ID 0x7109871a
 static const unsigned char APK_SIG_MAGIC[16] = "APK Sig Block 42";
 #define ALIGN_SO 0x4000
-#define REPLACED_NAME "lib/arm64-v8a/libmodmenu.so"
+/* merged-build delta policy: the payload dir carries the two replacement
+ * files (libmain.so = modmenu + stock loader merged, classes2.dex = loadLibrary
+ * "main"), and the old unlisted library entry is deleted outright - the
+ * integrity verdict flags any lib name the game does not ship, and W (the
+ * unlisted-library warning) is the only flag the user is ever shown. */
+#define REPLACED_SO   "lib/arm64-v8a/libmain.so"
+#define REPLACED_DEX  "classes2.dex"
+#define DELETED_NAME  "lib/arm64-v8a/libmodmenu.so"
 
 /* ---------------- sha256 (FIPS 180-4) ---------------- */
 typedef struct { unsigned int h[8]; unsigned long long len; unsigned char buf[64]; } sha256_ctx;
@@ -516,20 +523,42 @@ static unsigned char *carry_pairs(const char *src_path, unsigned int *out_len) {
 /* ---------------- main ---------------- */
 int main(int argc, char **argv) {
     if (argc != 4) {
-        fprintf(stderr, "usage: gilla-update <base.apk> <new libmodmenu.so> <out.apk>\n");
+        fprintf(stderr, "usage: gilla-update <base.apk> <payload dir> <out.apk>\n");
+        fprintf(stderr, "  payload dir must contain libmain.so and classes2.dex\n");
         return 2;
     }
-    const char *src = argv[1], *so_path = argv[2], *out_path = argv[3];
-    FILE *sf = fopen(so_path, "rb");
-    if (!sf) die("cannot open so");
-    fseek(sf, 0, SEEK_END);
-    long so_len_l = ftell(sf);
-    fseek(sf, 0, SEEK_SET);
-    if (so_len_l <= 0 || so_len_l > (16 << 20)) die("so size");
-    unsigned char *so = (unsigned char *)malloc((size_t)so_len_l);
-    if (fread(so, 1, (size_t)so_len_l, sf) != (size_t)so_len_l) die("so short");
-    fclose(sf);
-    unsigned int so_len = (unsigned int)so_len_l;
+    const char *src = argv[1], *pay_dir = argv[2], *out_path = argv[3];
+    char pay_path[1200];
+    unsigned char *so = 0, *dex = 0;
+    unsigned int so_len = 0, dex_len = 0;
+    {
+        snprintf(pay_path, sizeof(pay_path), "%s/libmain.so", pay_dir);
+        FILE *sf = fopen(pay_path, "rb");
+        if (!sf) die("cannot open payload libmain.so");
+        fseek(sf, 0, SEEK_END);
+        long so_len_l = ftell(sf);
+        fseek(sf, 0, SEEK_SET);
+        if (so_len_l <= 0 || so_len_l > (16 << 20)) die("libmain.so size");
+        so = (unsigned char *)malloc((size_t)so_len_l);
+        if (fread(so, 1, (size_t)so_len_l, sf) != (size_t)so_len_l) die("so short");
+        fclose(sf);
+        so_len = (unsigned int)so_len_l;
+        if (so_len < 64 || memcmp(so, "\x7f""ELF", 4) != 0) die("libmain.so not ELF");
+    }
+    {
+        snprintf(pay_path, sizeof(pay_path), "%s/classes2.dex", pay_dir);
+        FILE *sf = fopen(pay_path, "rb");
+        if (!sf) die("cannot open payload classes2.dex");
+        fseek(sf, 0, SEEK_END);
+        long dex_len_l = ftell(sf);
+        fseek(sf, 0, SEEK_SET);
+        if (dex_len_l <= 0 || dex_len_l > (4 << 20)) die("classes2.dex size");
+        dex = (unsigned char *)malloc((size_t)dex_len_l);
+        if (fread(dex, 1, (size_t)dex_len_l, sf) != (size_t)dex_len_l) die("dex short");
+        fclose(sf);
+        dex_len = (unsigned int)dex_len_l;
+        if (dex_len < 112 || memcmp(dex, "dex\n", 4) != 0) die("classes2.dex not dex");
+    }
 
     FILE *in = fopen(src, "rb");
     if (!in) die("cannot open base apk");
@@ -587,9 +616,17 @@ int main(int argc, char **argv) {
     }
     free(cd);
 
-    /* ---- rewrite entries (raw copies / replaced so) ---- */
+    /* ---- rewrite entries (raw copies / replaced payloads / deleted) ---- */
+    unsigned int kept = 0;
     for (unsigned int i = 0; i < cd_count; i++) {
-        int is_so = strcmp(names[i], REPLACED_NAME) == 0;
+        int is_so = strcmp(names[i], REPLACED_SO) == 0;
+        int is_dex = strcmp(names[i], REPLACED_DEX) == 0;
+        int is_del = strcmp(names[i], DELETED_NAME) == 0;
+        if (is_del) {
+            printf("gilla-update: deleted entry %s\n", names[i]);
+            continue;
+        }
+        kept++;
         unsigned char lh[30];
         fseek(in, (long)ents[i].off, SEEK_SET);
         if (fread(lh, 1, 30, in) != 30 || memcmp(lh, "PK\x03\x04", 4) != 0) die("bad local hdr");
@@ -607,6 +644,10 @@ int main(int argc, char **argv) {
             method = 0;
             crc = crc32_buf(so, so_len);
             csize = usize = so_len;
+        } else if (is_dex) {
+            method = 0;
+            crc = crc32_buf(dex, dex_len);
+            csize = usize = dex_len;
         } else {
             method = ru32(lh + 8) & 0xffff;
             crc = ents[i].crc; csize = ents[i].csize; usize = ents[i].usize;
@@ -667,6 +708,8 @@ int main(int argc, char **argv) {
         if (alen && fwrite(alx, 1, alen, tmp) != alen) die("write");
         if (is_so) {
             if (fwrite(so, 1, so_len, tmp) != so_len) die("write");
+        } else if (is_dex) {
+            if (fwrite(dex, 1, dex_len, tmp) != dex_len) die("write");
         } else if (fix) {
             if (fwrite(fix, 1, usize, tmp) != usize) die("write");
         } else {
@@ -684,6 +727,7 @@ int main(int argc, char **argv) {
     /* ---- central directory (patch_apk layout: extras dropped) ---- */
     unsigned long long new_cd_off = (unsigned long long)ftell(tmp);
     for (unsigned int i = 0; i < cd_count; i++) {
+        if (strcmp(names[i], DELETED_NAME) == 0) continue;
         unsigned char e[46];
         memcpy(e, "PK\x01\x02", 4);
         wu16(e + 4, ents[i].ver);
@@ -711,7 +755,7 @@ int main(int argc, char **argv) {
     unsigned char ne[22];
     memcpy(ne, "PK\x05\x06", 4);
     wu32(ne + 4, 0); wu32(ne + 6, 0);
-    wu32(ne + 8, cd_count); wu32(ne + 10, cd_count);
+    wu32(ne + 8, kept); wu32(ne + 10, kept);
     wu32(ne + 12, (unsigned int)new_cd_size);
     wu32(ne + 16, (unsigned int)new_cd_off);
     wu32(ne + 20, 0);

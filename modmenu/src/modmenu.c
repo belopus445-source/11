@@ -83,7 +83,8 @@ static int (*p_log)(int, const char *, const char *, ...) = 0;
 static void *log_h;
 static int log_lines;
 static int log_dirs;
-static void xlog(int prio, const char *tag, const char *fmt, ...) {
+/* non-static: libmain_stub.c links the same .so and logs through this */
+void xlog(int prio, const char *tag, const char *fmt, ...) {
     char buf[512];
     __builtin_va_list ap;
     __builtin_va_start(ap, fmt);
