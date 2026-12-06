@@ -1,20 +1,18 @@
-#VER 54
-echo ==== v54: persistent logcat stream + verdict hunt ====
-adb shell input keyevent KEYCODE_WAKEUP
-adb shell svc power stayon true
-adb shell am force-stop com.oculus.os.vrlockscreen
+#VER 55
+echo ==== v55 part A: read existing stream ====
+adb shell "grep -E ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk /sdcard/ollie-lc.txt"
+echo ==== v55 part B: fresh stream + relaunch ====
 adb shell am force-stop com.playgilla.gilla
 adb shell rm -f /sdcard/ollie-lc.txt
 adb shell "nohup logcat -f /sdcard/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &"
 adb shell input tap 240 315
-adb shell sleep 2
+adb shell sleep 1
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 30
+adb shell sleep 25
 echo ==== grepped stream verdict window ====
-adb shell grep -E "ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading" /sdcard/ollie-lc.txt
-adb shell sleep 40
+adb shell "grep -E ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk /sdcard/ollie-lc.txt"
+adb shell sleep 35
 echo ==== grepped stream 2 ====
-adb shell grep -E "ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading" /sdcard/ollie-lc.txt
-adb shell pkill -f logcat
-echo ==== v54 done ====
+adb shell "grep -E ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk /sdcard/ollie-lc.txt"
+echo ==== v55 done ====
