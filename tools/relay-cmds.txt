@@ -1,30 +1,27 @@
-#VER 43
-adb shell am force-stop com.playgilla.gilla
-echo ==== v43 read_ok + forensics ====
+#VER 44
+echo ==== v44 launch + dialog dismiss + forensics capture ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell sleep 1
-set "BASEAPK=gilla-mod.apk"
-if exist relay-apk-path.txt set /p BASEAPK=<"relay-apk-path.txt"
-if not exist "%BASEAPK%" goto launch
-if not exist updates mkdir updates
-curl -fL --retry 3 -o gilla-update.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-update.exe
-curl -fL --retry 3 -o updates\libmodmenu.so https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmodmenu.so
-gilla-update.exe "%BASEAPK%" updates\libmodmenu.so gilla-mod-updated.apk
-if errorlevel 1 echo ==== v43 delta rebuild FAILED ====
-if errorlevel 1 goto launch
-adb uninstall com.playgilla.gilla
-adb install -r -i com.oculus.horizon gilla-mod-updated.apk
-if errorlevel 1 adb install -r gilla-mod-updated.apk
-if errorlevel 1 echo ==== v43 install FAILED ====
-if errorlevel 1 goto launch
-echo ==== v43 install OK ====
-:launch
-adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell sleep 1
+adb shell am force-stop com.playgilla.gilla
+adb shell sleep 2
+echo ==== ui dump pre ====
+adb shell uiautomator dump /sdcard/u0.xml
+adb shell cat /sdcard/u0.xml
 adb shell logcat -c
+adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
+adb shell sleep 4
+adb shell am force-stop com.oculus.os.vrlockscreen
+echo ==== ui dump post ====
+adb shell uiautomator dump /sdcard/u1.xml
+adb shell cat /sdcard/u1.xml
+echo ==== tap candidates ====
+adb shell input tap 640 625
+adb shell input tap 985 625
+adb shell input tap 640 489
+adb shell input tap 295 625
+adb shell sleep 2
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 75
 adb logcat -d -b all
-echo ==== v43 done ====
+echo ==== v44 done ====
