@@ -1,23 +1,20 @@
-#VER 40
+#VER 41
 adb shell am force-stop com.playgilla.gilla
-echo ==== v40 menu drive ====
+echo ==== v41 integrity capture ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
+adb shell dumpsys package com.playgilla.gilla
 adb shell sleep 1
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 15
-echo ==== pressing X for drawer ====
-adb shell input keyevent 98
-adb shell sleep 2
-echo ==== down + enter on first item ====
-adb shell input keyevent 20
-adb shell sleep 1
-adb shell input keyevent 66
-adb shell sleep 3
-echo ==== another enter ====
-adb shell input keyevent 66
-adb shell sleep 4
+adb shell sleep 20
+echo ==== ui dump 1 ====
+adb shell uiautomator dump /sdcard/ui.xml
+adb shell cat /sdcard/ui.xml
+adb shell sleep 10
+echo ==== ui dump 2 ====
+adb shell uiautomator dump /sdcard/ui2.xml
+adb shell cat /sdcard/ui2.xml
 adb logcat -d -b all
-echo ==== v40 done ====
+echo ==== v41 done ====
