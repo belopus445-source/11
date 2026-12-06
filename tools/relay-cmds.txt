@@ -1,7 +1,5 @@
-#VER 52
-echo ==== v52: safe battery - dialog tap via decoded ps1 + launch ====
-curl -fL --retry 3 -o adb-relay-safe.cmd https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/adb-relay.cmd
-echo [relay] hardened relay saved as adb-relay-safe.cmd - close this window and run that file
+#VER 53
+echo ==== v53: del stale tap files + dialog report + launch ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
@@ -10,20 +8,23 @@ adb shell input tap 240 315
 adb shell sleep 2
 adb shell uiautomator dump /sdcard/u0.xml
 adb shell cat /sdcard/u0.xml > u0.xml
-echo JHggPSBHZXQtQ29udGVudCAtUmF3IC1FbmNvZGluZyBVVEY4IHUwLnhtbAppZiAoJHggLW1hdGNoICd0ZXh0PS4 > tap.b64
-echo oXHUwNDFmXHUwNDQwXHUwNDNlXHUwNDNmXHUwNDQzXHUwNDQxXHUwNDQyXHUwNDM4XHUwNDQyXHUwNDRjfFx1MD >> tap.b64
-echo QxZlx1MDQ0MFx1MDQzZVx1MDQzNFx1MDQzZVx1MDQzYlx1MDQzNlx1MDQzOFx1MDQ0Mlx1MDQ0YykuW14+XSpib >> tap.b64
-echo 3VuZHM9LlxbKFxkKyksKFxkKylcXVxbKFxkKyksKFxkKylcXS4nKSB7CiAgJGN4ID0gKFtpbnRdJG1hdGNoZXNb >> tap.b64
-echo MV0gKyBbaW50XSRtYXRjaGVzWzNdKSAvIDIKICAkY3kgPSAoW2ludF0kbWF0Y2hlc1syXSArIFtpbnRdJG1hdGN >> tap.b64
-echo oZXNbNF0pIC8gMgogIGFkYiBzaGVsbCBpbnB1dCB0YXAgJGN4ICRjeQogIFdyaXRlLU91dHB1dCAoIlRBUFBFRC >> tap.b64
-echo AiICsgJGN4ICsgIiAiICsgJGN5KQp9IGVsc2UgewogIFdyaXRlLU91dHB1dCAiU0tJUC1CVVRUT04tTk9ULUZPV >> tap.b64
-echo U5EIgp9Cg== >> tap.b64
+del /q tap.b64 tap.ps1 2>nul
+echo JHggPSBHZXQtQ29udGVudCAtUmF3IC1FbmNvZGluZyBVVEY4IHUwLnhtbAppZiAoJHggLW1hdGNoICd2cmxvY2t > tap.b64
+echo zY3JlZW4nKSB7CiAgV3JpdGUtT3V0cHV0ICJTRU5TT1JMT0NLLVVQIC0gUFJFU1MgVEhFIFBPV0VSIEJVVFRPTi >> tap.b64
+echo IKfQppZiAoJHggLW1hdGNoICd0ZXh0PS4oXHUwNDFmXHUwNDQwXHUwNDNlXHUwNDNmXHUwNDQzXHUwNDQxXHUwN >> tap.b64
+echo DQyXHUwNDM4XHUwNDQyXHUwNDRjfFx1MDQxZlx1MDQ0MFx1MDQzZVx1MDQzNFx1MDQzZVx1MDQzYlx1MDQzNlx1 >> tap.b64
+echo MDQzOFx1MDQ0Mlx1MDQ0YykuW14+XSpib3VuZHM9LlxbKFxkKyksKFxkKylcXVxbKFxkKyksKFxkKylcXS4nKSB >> tap.b64
+echo 7CiAgJGN4ID0gKFtpbnRdJG1hdGNoZXNbMV0gKyBbaW50XSRtYXRjaGVzWzNdKSAvIDIKICAkY3kgPSAoW2ludF >> tap.b64
+echo 0kbWF0Y2hlc1syXSArIFtpbnRdJG1hdGNoZXNbNF0pIC8gMgogIGFkYiBzaGVsbCBpbnB1dCB0YXAgJGN4ICRje >> tap.b64
+echo QogIFdyaXRlLU91dHB1dCAoIlRBUFBFRCAiICsgJGN4ICsgIiAiICsgJGN5KQp9IGVsc2UgewogIFdyaXRlLU91 >> tap.b64
+echo dHB1dCAiU0tJUC1CVVRUT04tTk9ULUZPVU5EIgp9Cg== >> tap.b64
 certutil -decode tap.b64 tap.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tap.ps1
 adb shell sleep 2
-adb shell cat /sdcard/u0.xml
 adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell logcat -c
+adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
+adb shell sleep 20
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 25
 echo ==== capture 1 verdict window ====
@@ -31,4 +32,4 @@ adb logcat -d -b all
 adb shell sleep 45
 echo ==== capture 2 ====
 adb logcat -d -b all
-echo ==== v52 done ====
+echo ==== v53 done ====
