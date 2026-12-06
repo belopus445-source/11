@@ -1,20 +1,20 @@
-#VER 41
-adb shell am force-stop com.playgilla.gilla
-echo ==== v41 integrity capture ====
+#VER 42
+echo ==== v42 integrity capture: PHASE A manual ====
+adb shell logcat -c
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
-adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell dumpsys package com.playgilla.gilla
-adb shell sleep 1
-adb shell logcat -c
-adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 20
-echo ==== ui dump 1 ====
+echo ==== user: put on headset, press power, open gilla, wait at error ====
+adb shell sleep 180
 adb shell uiautomator dump /sdcard/ui.xml
 adb shell cat /sdcard/ui.xml
-adb shell sleep 10
-echo ==== ui dump 2 ====
+echo ==== PHASE B auto launch ====
+adb shell am force-stop com.playgilla.gilla
+adb shell am force-stop com.oculus.os.vrlockscreen
+adb shell sleep 1
+adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
+adb shell sleep 45
 adb shell uiautomator dump /sdcard/ui2.xml
 adb shell cat /sdcard/ui2.xml
+adb shell sleep 5
 adb logcat -d -b all
-echo ==== v41 done ====
+echo ==== v42 done ====
