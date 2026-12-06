@@ -1,4 +1,4 @@
-#VER 49
+#VER 50
 echo ==== v49: merged-libmain delta install + launch ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
@@ -11,7 +11,7 @@ if errorlevel 1 goto deltafail
 mkdir updates
 curl -fL --retry 3 -o updates\libmain.so https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmain.so
 curl -fL --retry 3 -o updates\classes2.dex https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/classes2.dex
-gilla-update.exe %BASEAPK% updates gilla-mod-updated.apk
+gilla-update.exe "%BASEAPK%" updates gilla-mod-updated.apk
 if errorlevel 1 goto deltafail
 powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead(\"gilla-mod-updated.apk\"); $z.Entries.FullName; $z.Dispose()"
 certutil -hashfile gilla-mod-updated.apk SHA256
