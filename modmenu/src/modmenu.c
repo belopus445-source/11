@@ -466,23 +466,9 @@ static int read_ok(const void *p, unsigned long len, int need_x) {
     return ok;
 }
 
-/* ---- forensics: the integrity verdict reads a "version file" we have
-   never seen ("the version file doesn't list…"). Walk the app's own data
-   dirs late in boot and sniff likely candidates into logcat. Bounded:
-   depth 2, 48 entries/dir, 384-byte sniff. ---- */
-static int fr_want(const char *n) {
-    static const char *keys[] = { "version", "manifest", "integrity", "gilla",
-                                  "auth", "config", "store", "key", ".json",
-                                  ".txt", ".dat", ".xml", 0 };
-    for (int k = 0; keys[k]; k++) {
-        for (const char *p = n; *p; p++) {
-            const char *a = p, *b = keys[k];
-            while (*a && *b && *a == *b) { a++; b++; }
-            if (!*b) return 1;
-        }
-    }
-    return 0;
-}
+/* ---- forensics: the integrity verdict reads a version file we have
+   never seen. Walk the app's own data dirs late in boot and sniff every
+   file head into logcat. Bounded: depth 3, 48 entries/dir, 384-byte sniff. ---- */
 
 static void fr_sniff(const char *path) {
     int fd = open(path, 0, 0);
@@ -500,7 +486,7 @@ static void fr_sniff(const char *path) {
 }
 
 static void fr_walk(const char *dir, int depth) {
-    if (depth > 2) return;
+    if (depth > 3) return;
     void *d = opendir(dir);
     if (!d) return;
     LOGI("FR dir %s", dir);
@@ -520,14 +506,20 @@ static void fr_walk(const char *dir, int depth) {
         for (long k = 0; k <= nl; k++) path[dl + 1 + k] = n[k];
         if (de->d_type == 4) fr_walk(path, depth + 1);
         else if (de->d_type == 8 || de->d_type == 0) {
-            if (fr_want(n)) fr_sniff(path);
-            else LOGI("FR file %s", path);
+            /* list EVERY file (names are the map) and sniff every one -
+               384 bytes each is cheap and the version file may be named
+               anything (shared_prefs xml, db, webview cache, v.dat...) */
+            LOGI("FR file %s", path);
+            fr_sniff(path);
         }
     }
     closedir(d);
 }
 
 static void fr_all(void) {
+    /* the app ROOT first: shared_prefs/, databases/, app_webview/ live
+       NEXT TO files/, not inside it - the earlier walk missed them */
+    fr_walk("/data/user/0/com.playgilla.gilla", 1);
     fr_walk("/data/user/0/com.playgilla.gilla/files", 1);
     fr_walk("/data/user/0/com.playgilla.gilla/cache", 1);
     fr_walk("/data/user/0/com.playgilla.gilla/no_backup", 1);
@@ -796,7 +788,13 @@ static void *wire_fn(int wire) {
        SEGV_ACCERR on *slot at base+0x65f3430 the first time base != 0.
        Probe the page first - fail closed to UNRESOLVED. */
     if (!read_ok(slot, 8, 0)) {
-        LOGE("wire %s: slot %p not readable - UNRESOLVED", t->name, (void *)slot);
+        /* throttle: the render loop retries ~18/s and the spam alone was
+           rotating our log stream. first miss + every 64th per wire. */
+        static unsigned char wire_fail_logged[64];
+        if (wire < 64 && (wire_fail_logged[wire] == 0 ||
+                          (wire_fail_logged[wire] & 63) == 0))
+            LOGE("wire %s: slot %p not readable - UNRESOLVED", t->name, (void *)slot);
+        if (wire < 64) wire_fail_logged[wire]++;
         return 0;
     }
     unsigned long v = *slot;
