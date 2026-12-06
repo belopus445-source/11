@@ -1,73 +1,12 @@
-==== olliE relay output v60 | 06.12.2026 15:17:06,42 ====
+==== olliE relay output v61 | 06.12.2026 15:22:12,01 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир ====
 List of devices attached
 340YC20G7C0BYN	device
 
  
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v60: forensics build delta install + launch ==== 
-==== v60: forensics build delta install + launch ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell input keyevent KEYCODE_WAKEUP 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell svc power stayon true 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell am force-stop com.oculus.os.vrlockscreen 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell am force-stop com.playgilla.gilla 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell input tap 240 315 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>set "BASEAPK=gilla-mod.apk" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>if not exist "gilla-mod.apk" if exist "relay-apk-path.txt" set /p BASEAPK= 0<relay-apk-path.txt 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>if not exist "gilla-mod.apk" goto deltafail 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>curl -fL --retry 3 -o gilla-update.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-update.exe 
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 92672    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 92672  100 92672    0     0  91234      0  0:00:01  0:00:01 --:--:-- 91482
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>if errorlevel 1 goto deltafail 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>if not exist updates mkdir updates 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>curl -fL --retry 3 -o updates\libmain.so https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmain.so 
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0 62  126k   62 80970    0     0  22707      0  0:00:05  0:00:03  0:00:02 22725100  126k  100  126k    0     0  36164      0  0:00:03  0:00:03 --:--:-- 36186
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>curl -fL --retry 3 -o updates\classes2.dex https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/classes2.dex 
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  2832  100  2832    0     0   3587      0 --:--:-- --:--:-- --:--:--  3603
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>gilla-update.exe "gilla-mod.apk" updates gilla-mod-updated.apk 
-gilla-update: deleted entry lib/arm64-v8a/libmodmenu.so
-gilla-update: ok  digest=c6144af5d38a4706..  (v2 block 8264 bytes)
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>if errorlevel 1 goto deltafail 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>certutil -hashfile gilla-mod-updated.apk SHA256 
-Хэш SHA256 gilla-mod-updated.apk:
-4b6977885a4dfb064c61b26a5761c7f8efd3bf9cc643896e8a8653b215241401
-CertUtil: -hashfile — команда успешно выполнена.
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb uninstall com.playgilla.gilla 
-Success
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb install -r -i com.oculus.horizon gilla-mod-updated.apk 
-Performing Streamed Install
-Success
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>if errorlevel 1 adb install -r gilla-mod-updated.apk 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "pkill -f 'logcat -f'" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell rm -f /data/local/tmp/ollie-lc.txt 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "nohup logcat -f /data/local/tmp/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v61: post-install launch + forensics capture ==== 
+==== v61: post-install launch + forensics capture ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell input keyevent KEYCODE_WAKEUP 
 
@@ -78,6 +17,16 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell am for
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell input tap 240 315 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 2 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell input tap 240 315 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 3 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "pkill -f 'logcat -f'" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell rm -f /data/local/tmp/ollie-lc.txt 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "nohup logcat -f /data/local/tmp/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell logcat -c 
 
@@ -96,9 +45,14 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=10ms (0ms mobile, 0ms wifi, 10ms not connected)
+## Network stats: elapsed time=9ms (0ms mobile, 0ms wifi, 9ms not connected)
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 25 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "pidof com.playgilla.gilla" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "wc -l /data/local/tmp/ollie-lc.txt" 
+1579 /data/local/tmp/ollie-lc.txt
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== grepped stream 1 ==== 
 ==== grepped stream 1 ====
@@ -107,13 +61,13 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell sleep 35 
 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "pidof com.playgilla.gilla" 
+
 C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== grepped stream 2 ==== 
 ==== grepped stream 2 ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools>adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading' /data/local/tmp/ollie-lc.txt" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v60 done ==== 
-==== v60 done ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools>goto done 
+C:\Users\Компьютерный Мир\Desktop\platform-tools>echo ==== v61 done ==== 
+==== v61 done ====
 ==== live-tail-end ====
