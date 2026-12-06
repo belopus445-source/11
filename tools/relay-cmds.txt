@@ -1,23 +1,24 @@
-#VER 62
-echo ==== v62: what is on screen + why app not running ====
-adb shell "pidof com.playgilla.gilla"
-echo ---- grep gilla/fatal in stream ----
-adb shell "grep -E 'playgilla|FATAL|AndroidRuntime|UnOfficial|oculus.vrshell|Caching' /data/local/tmp/ollie-lc.txt"
-echo ---- current focus ----
-adb shell "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"
-echo ---- try tap skip dialog ----
-adb shell input tap 240 315
-adb shell sleep 2
-adb shell "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"
+#VER 63
+echo ==== v63: dismiss dialog + launch + forensics ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell input tap 240 315
+del tap.b64 tap.ps1
+echo JEVycm9yQWN0aW9uUHJlZmVyZW5jZT0nU2lsZW50bHlDb250aW51ZScKJiBhZGIgc2hlbGwgdWlhdXRvbWF0b3IgZHVtcCAvZGF0YS9sb2NhbC90bXAvdWkueG1sIHwgT3V0LU51bGwKJHggPSAmIGFkYiBzaGVsbCBjYXQgL2RhdGEvbG9jYWwvdG1wL3VpLnhtbAokbSA9IFtyZWdleF06Ok1hdGNoZXMoKCR4IC1qb2luICcgJyksICd0ZXh0PSIoW14iXSopIltePl0qYm91bmRzPSJcWyhcZCspLChcZCspXF1cWyhcZCspLChcZCspXF0iJykKJHJlID0gJ9Cf0YDQvtC/0YPRgdGC0LjRgtGMfNCf0YDQvtC00L7Qu9C20LjRgtGMJwpmb3JlYWNoICgkbW0gaW4gJG0pIHsgaWYgKCRtbS5Hcm91cHNbMV0uVmFsdWUgLW1hdGNoICRyZSkgeyAkY3g9W2ludF0oKCRtbS5Hcm91cHNbMl0uVmFsdWUrJG1tLkdyb3Vwc1s0XS5WYWx1ZSkvMik7ICRjeT1baW50XSgoJG1tLkdyb3Vwc1szXS5WYWx1ZSskbW0uR3JvdXBzWzVdLlZhbHVlKS8yKTsgJiBhZGIgc2hlbGwgaW5wdXQgdGFwICRjeCAkY3k7IFdyaXRlLUhvc3QgVEFQUEVEICRjeCAkY3kgJG1tLkdyb3Vwc1sxXS5WYWx1ZTsgZXhpdCAwIH0gfQpXcml0ZS1Ib3N0IFNLSVAtQlVUVE9OLU5PVC1GT1VORAo= > tap.b64
+certutil -decode tap.b64 tap.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tap.ps1
 adb shell sleep 2
+adb shell "pkill -f 'logcat -f'"
+adb shell rm -f /data/local/tmp/ollie-lc.txt
+adb shell "nohup logcat -f /data/local/tmp/ollie-lc.txt -r 2048 -n 3 -b all -v time >/dev/null 2>&1 &"
+adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 20
+adb shell sleep 25
 adb shell "pidof com.playgilla.gilla"
-adb shell "wc -l /data/local/tmp/ollie-lc.txt"
-echo ---- grep gilla/ollie after launch ----
-adb shell "grep -E 'ollie|playgilla|GillaIntegrity|GillaCloud|Tampered|FATAL' /data/local/tmp/ollie-lc.txt"
-echo ==== v62 done ====
+echo ==== grepped stream 1 ====
+adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading|Launch is blocked|Caching launch' /data/local/tmp/ollie-lc.txt"
+adb shell sleep 35
+adb shell "pidof com.playgilla.gilla"
+echo ==== grepped stream 2 ====
+adb shell "grep -E 'ollie|GillaIntegrity|GillaCloud|Tampered|told|slvrk|GillaLoading|Launch is blocked|Caching launch' /data/local/tmp/ollie-lc.txt"
+echo ==== v63 done ====
