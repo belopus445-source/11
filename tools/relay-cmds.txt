@@ -1,17 +1,21 @@
-#VER 47
-echo ==== v47: tap continue-without-tracking + launch ====
+#VER 48
+echo ==== v48: verdict capture + libmain.so extraction ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell am force-stop com.playgilla.gilla
-adb shell sleep 1
 adb shell input tap 240 315
-adb shell sleep 3
-adb shell am force-stop com.oculus.os.vrlockscreen
+adb shell sleep 2
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 25
-adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 75
+echo ==== capture 1 verdict window ====
 adb logcat -d -b all
-echo ==== v47 done ====
+adb shell sleep 45
+echo ==== capture 2 ====
+adb logcat -d -b all
+echo ==== lib dir ====
+adb shell ls -la /data/app
+echo ==== libmain.so entry from the local apk base64 ====
+powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead(\"gilla-mod-updated.apk\"); $e=$z.GetEntry(\"lib/arm64-v8a/libmain.so\"); if($e -eq $null){ Write-Output \"LIBMAIN-EXTRACT-FAILED\" } else { $ms=New-Object System.IO.MemoryStream; $s=$e.Open(); $s.CopyTo($ms); $s.Close(); $z.Dispose(); [Convert]::ToBase64String($ms.ToArray()) }"
+echo ==== v48 done ====
