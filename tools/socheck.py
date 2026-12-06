@@ -20,9 +20,9 @@ import struct
 import sys
 
 KNOWN_BIONIC = {
-    "__errno", "accept", "bind", "close", "dlclose", "dlerror", "dlopen", "dlsym", "listen",
-    "free", "getaddrinfo", "malloc", "mincore", "mkdir", "mprotect", "open", "pthread_create", "pthread_mutex_lock",
-    "pthread_mutex_unlock", "read", "recv", "send", "setsockopt", "snprintf",
+    "__errno", "accept", "bind", "close", "closedir", "dlclose", "dlerror", "dlopen", "dlsym", "listen",
+    "free", "getaddrinfo", "malloc", "memcpy", "mincore", "mkdir", "mprotect", "open", "opendir", "pthread_create", "pthread_mutex_lock",
+    "pthread_mutex_unlock", "read", "readdir", "recv", "send", "setsockopt", "snprintf",
     "socket", "strcmp", "strlen", "strncmp", "usleep", "vsnprintf", "write",
     "__android_log_print",  # weak ok too
 }

@@ -1,20 +1,30 @@
-#VER 42
-echo ==== v42 integrity capture: PHASE A manual ====
-adb shell logcat -c
+#VER 43
+adb shell am force-stop com.playgilla.gilla
+echo ==== v43 read_ok + forensics ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
-echo ==== user: put on headset, press power, open gilla, wait at error ====
-adb shell sleep 180
-adb shell uiautomator dump /sdcard/ui.xml
-adb shell cat /sdcard/ui.xml
-echo ==== PHASE B auto launch ====
-adb shell am force-stop com.playgilla.gilla
 adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell sleep 1
+set "BASEAPK=gilla-mod.apk"
+if exist relay-apk-path.txt set /p BASEAPK=<"relay-apk-path.txt"
+if not exist "%BASEAPK%" goto launch
+if not exist updates mkdir updates
+curl -fL --retry 3 -o gilla-update.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-update.exe
+curl -fL --retry 3 -o updates\libmodmenu.so https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/updates/libmodmenu.so
+gilla-update.exe "%BASEAPK%" updates\libmodmenu.so gilla-mod-updated.apk
+if errorlevel 1 echo ==== v43 delta rebuild FAILED ====
+if errorlevel 1 goto launch
+adb uninstall com.playgilla.gilla
+adb install -r -i com.oculus.horizon gilla-mod-updated.apk
+if errorlevel 1 adb install -r gilla-mod-updated.apk
+if errorlevel 1 echo ==== v43 install FAILED ====
+if errorlevel 1 goto launch
+echo ==== v43 install OK ====
+:launch
+adb shell am force-stop com.oculus.os.vrlockscreen
+adb shell sleep 1
+adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 45
-adb shell uiautomator dump /sdcard/ui2.xml
-adb shell cat /sdcard/ui2.xml
-adb shell sleep 5
+adb shell sleep 75
 adb logcat -d -b all
-echo ==== v42 done ====
+echo ==== v43 done ====

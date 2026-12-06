@@ -65,6 +65,16 @@ extern void *malloc(unsigned long);
 extern int   mkdir(const char *, unsigned int);
 extern int   getaddrinfo(const char *, const char *, const void *, void **);
 extern int   mincore(void *, unsigned long, unsigned char *);
+extern void *opendir(const char *);
+extern int   closedir(void *);
+struct oll_dirent {
+    unsigned long d_ino;
+    unsigned long d_off;
+    unsigned short d_reclen;
+    unsigned char  d_type;
+    char d_name[256];
+};
+extern struct oll_dirent *readdir(void *);
 
 /* log: bound via dlopen/dlsym handle (dlsym(0,...) semantics are shaky in
    this freestanding build), AND always appended to a file trail - a weak
@@ -403,6 +413,127 @@ static int probe_ok(const void *p, unsigned long len) {
     return 1;
 }
 
+/* read_ok: the range must sit inside ONE mapped VMA whose perms allow the
+   access ('r', plus 'x' for call targets). mincore only proves a live VMA -
+   v40 died SEGV_ACCERR on a mapped-but-unreadable wire slot (the page is
+   there, the perms aren't) 0.75 s after boot. Parse /proc/self/maps; fail
+   closed on holes, short parses and perm gaps. */
+static int read_ok(const void *p, unsigned long len, int need_x) {
+    unsigned long a = (unsigned long)p, e = a + len;
+    if (!len || e < a) return 0;
+    char *buf = (char *)malloc(262144);
+    if (!buf) return 0;
+    long n = read_maps(buf, 262144);
+    long i = 0;
+    int ok = 0;
+    while (i < n) {
+        unsigned long vs = 0, ve = 0;
+        int pass;
+        for (pass = 0; pass < 2; pass++) {
+            unsigned long v = 0;
+            int any = 0;
+            while (i < n) {
+                char c = buf[i];
+                int d;
+                if (c >= '0' && c <= '9') d = c - '0';
+                else if (c >= 'a' && c <= 'f') d = c - 'a' + 10;
+                else break;
+                v = (v << 4) | (unsigned long)d;
+                any = 1;
+                i++;
+            }
+            if (!any) break;
+            if (pass == 0) {
+                if (i >= n || buf[i] != '-') break;
+                i++;
+                vs = v;
+            } else ve = v;
+        }
+        if (pass == 2 && i < n && buf[i] == ' ') {
+            i++;
+            char pr = (i < n) ? buf[i] : 0;
+            char px = (i + 2 < n) ? buf[i + 2] : 0;
+            if (vs <= a && ve >= e) {
+                ok = (pr == 'r' && (!need_x || px == 'x'));
+                break;
+            }
+        }
+        while (i < n && buf[i] != '\n') i++;
+        if (i < n) i++;
+    }
+    free(buf);
+    return ok;
+}
+
+/* ---- forensics: the integrity verdict reads a "version file" we have
+   never seen ("the version file doesn't list…"). Walk the app's own data
+   dirs late in boot and sniff likely candidates into logcat. Bounded:
+   depth 2, 48 entries/dir, 384-byte sniff. ---- */
+static int fr_want(const char *n) {
+    static const char *keys[] = { "version", "manifest", "integrity", "gilla",
+                                  "auth", "config", "store", "key", ".json",
+                                  ".txt", ".dat", ".xml", 0 };
+    for (int k = 0; keys[k]; k++) {
+        for (const char *p = n; *p; p++) {
+            const char *a = p, *b = keys[k];
+            while (*a && *b && *a == *b) { a++; b++; }
+            if (!*b) return 1;
+        }
+    }
+    return 0;
+}
+
+static void fr_sniff(const char *path) {
+    int fd = open(path, 0, 0);
+    if (fd < 0) return;
+    char b[384];
+    long n = read(fd, b, 383);
+    close(fd);
+    if (n <= 0) return;
+    for (long i = 0; i < n; i++) {
+        char c = b[i];
+        if (c != '\t' && (c < 0x20 || c > 0x7e)) b[i] = '.';
+    }
+    b[n] = 0;
+    LOGI("FR sniff %s: %s", path, b);
+}
+
+static void fr_walk(const char *dir, int depth) {
+    if (depth > 2) return;
+    void *d = opendir(dir);
+    if (!d) return;
+    LOGI("FR dir %s", dir);
+    char path[512];
+    int count = 0;
+    for (;;) {
+        struct oll_dirent *de = readdir(d);
+        if (!de || ++count > 48) break;
+        const char *n = de->d_name;
+        if (n[0] == '.' && (!n[1] || (n[1] == '.' && !n[2]))) continue;
+        long dl = 0, nl = 0;
+        while (dir[dl]) dl++;
+        while (n[nl]) nl++;
+        if (dl + nl + 2 >= (long)sizeof(path)) continue;
+        for (long k = 0; k < dl; k++) path[k] = dir[k];
+        path[dl] = '/';
+        for (long k = 0; k <= nl; k++) path[dl + 1 + k] = n[k];
+        if (de->d_type == 4) fr_walk(path, depth + 1);
+        else if (de->d_type == 8 || de->d_type == 0) {
+            if (fr_want(n)) fr_sniff(path);
+            else LOGI("FR file %s", path);
+        }
+    }
+    closedir(d);
+}
+
+static void fr_all(void) {
+    fr_walk("/data/user/0/com.playgilla.gilla/files", 1);
+    fr_walk("/data/user/0/com.playgilla.gilla/cache", 1);
+    fr_walk("/data/user/0/com.playgilla.gilla/no_backup", 1);
+    fr_walk("/storage/emulated/0/Android/data/com.playgilla.gilla/files", 1);
+    fr_walk("/storage/emulated/0/Android/data/com.playgilla.gilla/cache", 1);
+}
+
 static int got_patch_module(unsigned long base, const char *sym, void *hook) {
     unsigned char *eh = (unsigned char *)base;
     if (eh[0] != 0x7f || eh[1] != 'E') return 0;
@@ -663,7 +794,7 @@ static void *wire_fn(int wire) {
     /* the method-pointer table page is not guaranteed readable: v37 died
        SEGV_ACCERR on *slot at base+0x65f3430 the first time base != 0.
        Probe the page first - fail closed to UNRESOLVED. */
-    if (!probe_ok(slot, 8)) {
+    if (!read_ok(slot, 8, 0)) {
         LOGE("wire %s: slot %p not readable - UNRESOLVED", t->name, (void *)slot);
         return 0;
     }
@@ -686,7 +817,7 @@ static void call_void(int wire) {
         LOGE("call %s: kind mismatch", t->name);
         return;
     }
-    if (!probe_ok(fn, 4)) {
+    if (!read_ok(fn, 4, 1)) {
         LOGE("call %s: target %p not in a live mapping", t->name, fn);
         return;
     }
@@ -705,7 +836,7 @@ static void call_f32(int wire, float v) {
         LOGE("call %s: kind mismatch", t->name);
         return;
     }
-    if (!probe_ok(fn, 4)) {
+    if (!read_ok(fn, 4, 1)) {
         LOGE("call %s: target %p not in a live mapping", t->name, fn);
         return;
     }
@@ -1144,6 +1275,7 @@ static void *render_thread(void *arg) {
             tick = 0;
             rescans++;
             scan_patch_modules();
+            if (rescans == 2 || rescans == 5) fr_all();
             if (!g.wire_ok) {
                 g.il2cpp_base = find_il2cpp_base();
                 if (g.il2cpp_base) {
@@ -1167,7 +1299,7 @@ static void *render_thread(void *arg) {
            (stride/bits garbage) and died SEGV_ACCERR at base+0x65f3430. */
         if (!fb.bits || fb.width <= 0 || fb.width > 8192 || fb.height <= 0 ||
             fb.height > 8192 || fb.stride < fb.width || fb.stride > 8192 ||
-            !probe_ok(fb.bits, 4)) {
+            !read_ok(fb.bits, 4, 0)) {
             LOGE("render: bogus buffer bits=%p %dx%d stride=%d - skip",
                  fb.bits, fb.width, fb.height, fb.stride);
             pANativeWindow_unlockAndPost(w);
