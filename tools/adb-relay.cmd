@@ -19,8 +19,10 @@ rem installs the result. only the very first run downloads the full
 rem 700MB apk - every later round is delta. install is optional and
 rem never blocks the command channel.
 rem
-rem when the window prints DONE, send relay-out.txt to olliE the same way
-rem you send crash logs. that is the whole workflow.
+rem the window now prints EVERY command's output live while it runs
+rem (a tail follows relay-out.txt right in this console) - you can watch
+rem the whole battery go by. when the window prints DONE, the output has
+rem already been pushed to olliE automatically.
 
 set "URL=https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/relay-cmds.txt"
 set "APK_URL=https://github.com/belopus445-source/11/releases/download/mod-menu-v1/gilla-mod.apk"
@@ -157,13 +159,21 @@ rem then execute it as one script so pipes/quotes work like normal cmd
   echo @echo off
 ) > relay-run.tmp.cmd
 
+rem fresh output file + live tail: the window shows every command and its
+rem output as it runs, while relay-out.txt keeps the exact same bytes
+rem (UTF-8) for the auto-push. the tailer exits on the end marker.
+type nul > relay-out.txt
+echo [relay] live tail on - watch this window during the run
+start "" /b powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Content -Wait -Encoding UTF8 .\relay-out.txt | ForEach-Object { Write-Host $_; if ($_ -like '*live-tail-end*') { exit 0 } }"
 (
   echo ==== olliE relay output v!VER! ^| !DATE! !TIME! ====
   echo ==== host: %COMPUTERNAME% ^| user: %USERNAME% ====
   adb devices
   echo.
   call relay-run.tmp.cmd
-) > relay-out.txt 2>&1
+) >> relay-out.txt 2>&1
+echo ==== live-tail-end ==== >> relay-out.txt
+timeout /t 2 /nobreak >nul
 del relay-run.tmp.cmd >nul 2>&1
 
 copy /y relay-out.txt "relay-out-v!VER!.txt" >nul 2>&1

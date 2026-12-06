@@ -1,27 +1,12 @@
-#VER 44
-echo ==== v44 launch + dialog dismiss + forensics capture ====
+#VER 45
+adb shell am force-stop com.playgilla.gilla
+echo ==== v45 forensics capture ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
-adb shell am force-stop com.playgilla.gilla
-adb shell sleep 2
-echo ==== ui dump pre ====
-adb shell uiautomator dump /sdcard/u0.xml
-adb shell cat /sdcard/u0.xml
+adb shell sleep 1
 adb shell logcat -c
-adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
-adb shell sleep 4
-adb shell am force-stop com.oculus.os.vrlockscreen
-echo ==== ui dump post ====
-adb shell uiautomator dump /sdcard/u1.xml
-adb shell cat /sdcard/u1.xml
-echo ==== tap candidates ====
-adb shell input tap 640 625
-adb shell input tap 985 625
-adb shell input tap 640 489
-adb shell input tap 295 625
-adb shell sleep 2
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 75
 adb logcat -d -b all
-echo ==== v44 done ====
+echo ==== v45 done ====
