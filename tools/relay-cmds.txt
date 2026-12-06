@@ -1,25 +1,17 @@
-#VER 46
-echo ==== v46: grab live-output relay + clear dialog + launch ====
-curl -fL --retry 3 -o adb-relay.new.cmd https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/adb-relay.cmd
-echo [relay] NEW relay saved as adb-relay.new.cmd - close this window and run that file for live output
+#VER 47
+echo ==== v47: tap continue-without-tracking + launch ====
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell svc power stayon true
 adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell am force-stop com.playgilla.gilla
 adb shell sleep 1
-echo ==== ui dump (which dialog is blocking) ====
-adb shell uiautomator dump /sdcard/u0.xml
-adb shell cat /sdcard/u0.xml
-echo ==== tap candidates on the dialog ====
-adb shell input tap 640 560
-adb shell input tap 985 560
-adb shell input tap 330 560
-adb shell input tap 640 625
-adb shell sleep 2
+adb shell input tap 240 315
+adb shell sleep 3
+adb shell am force-stop com.oculus.os.vrlockscreen
 adb shell logcat -c
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 25
 adb shell monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1
 adb shell sleep 75
 adb logcat -d -b all
-echo ==== v46 done ====
+echo ==== v47 done ====
