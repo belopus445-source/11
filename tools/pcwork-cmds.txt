@@ -1,8 +1,7 @@
-#VER 7
-:: battery 7: passive headset recon - dns cache + connections + logs.
-:: nothing is launched, nothing is changed on the headset.
-echo ==== pcwork battery 7 : headset network recon ====
-del /q gilla-servers.exe 2>nul
+#VER 8
+:: battery 8: same recon, adb via full platform-tools path.
+set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
+echo ==== pcwork battery 8 : headset recon (adb fixed) ====
 del /q dns.txt 2>nul
 del /q tcp1.txt 2>nul
 del /q tcp2.txt 2>nul
@@ -10,18 +9,16 @@ del /q log.txt 2>nul
 adb devices
 echo ---- is the game running right now ----
 adb shell 'pidof com.playgilla.gilla'
-echo ---- dns resolver cache (hostnames the device asked for) ----
+echo ---- dns resolver cache ----
 adb shell 'dumpsys dnsresolver' > dns.txt 2>&1
-findstr /i "gilla playfab photon azure windows workers pages cloudapp api graph oculus github" dns.txt
-echo ---- live tcp connections ----
+findstr /i "gilla playfab photon azure windows workers pages cloudapp graph oculus github" dns.txt
+echo ---- live tcp ----
 adb shell 'cat /proc/net/tcp' > tcp1.txt 2>&1
 adb shell 'cat /proc/net/tcp6' >> tcp1.txt 2>&1
 timeout /t 10 /nobreak >nul
 adb shell 'cat /proc/net/tcp' > tcp2.txt 2>&1
 adb shell 'cat /proc/net/tcp6' >> tcp2.txt 2>&1
-echo ---- recent logcat mentioning gilla/http/url ----
+echo ---- logcat tail ----
 adb shell 'logcat -d -t 3000' > log.txt 2>&1
-findstr /i "gilla signin sign_in ticket photon playfab" log.txt
-echo ---- dns lines with urls ----
-findstr /i "http" dns.txt
-echo ---- battery 7 done ----
+findstr /i "gilla signin ticket photon playfab http" log.txt
+echo ---- battery 8 done ----
