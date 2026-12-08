@@ -26,6 +26,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <time.h>
+#include <stdarg.h>
 
 #ifdef _WIN32
 #include <winsock2.h>
@@ -69,6 +70,48 @@ static int sk_timed(sock_t s, int ms) {
     return select(s + 1, &r, NULL, NULL, &tv) > 0;
 }
 #endif
+
+/* every console line also lands in gilla-servers.log next to the exe, so a
+   double-click run that closes instantly still leaves the whole story. */
+static FILE *g_log;
+static int xprintf(const char *fmt, ...) {
+    va_list ap; va_start(ap, fmt);
+    int r = vprintf(fmt, ap);
+    va_end(ap);
+    if (g_log) { va_start(ap, fmt); vfprintf(g_log, fmt, ap); va_end(ap); fflush(g_log); }
+    return r;
+}
+static int xfprintf(FILE *s, const char *fmt, ...) {
+    va_list ap; va_start(ap, fmt);
+    int r = vfprintf(s, fmt, ap);
+    va_end(ap);
+    if (g_log) { va_start(ap, fmt); vfprintf(g_log, fmt, ap); va_end(ap); fflush(g_log); }
+    return r;
+}
+#define printf xprintf
+#define fprintf xfprintf
+
+static void log_open(void) {
+    char path[1024] = "gilla-servers.log";
+#ifdef _WIN32
+    char mod[1024];
+    if (GetModuleFileNameA(NULL, mod, sizeof mod)) {
+        char *slash = strrchr(mod, '\\');
+        if (slash) { *slash = 0; snprintf(path, sizeof path, "%s\\gilla-servers.log", mod); }
+    }
+#endif
+    g_log = fopen(path, "ab");
+    if (g_log) {
+        time_t t = time(NULL);
+        struct tm *tmv = localtime(&t);
+        char stamp[128];
+        int n = snprintf(stamp, sizeof stamp, "\n==== gilla-servers %04d-%02d-%02d %02d:%02d:%02d ====\n",
+                         tmv->tm_year + 1900, tmv->tm_mon + 1, tmv->tm_mday,
+                         tmv->tm_hour, tmv->tm_min, tmv->tm_sec);
+        if (n > 0) fwrite(stamp, 1, (size_t)n, g_log);
+        fflush(g_log);
+    }
+}
 
 static uint64_t now_ms(void) {
 #ifdef _WIN32
@@ -928,9 +971,24 @@ static void usage(void) {
         "are cached in gilla-servers.cfg next to the exe.\n");
 }
 
-int main(int argc, char **argv) {
+#ifdef _WIN32
+static void maybe_pause(void) {
+    /* double-clicked from explorer: the console would vanish with the
+       output; leave the window up. a shell/automation run never pauses. */
+    DWORD list[4] = { 0 };
+    if (GetConsoleProcessList(list, 4) == 1) {
+        printf("\n(close the window or press Enter)\n");
+        (void)getchar();
+    }
+}
+#else
+static void maybe_pause(void) {}
+#endif
+
+static int run_main(int argc, char **argv) {
     const char *apk = NULL;
     int want = 1, all = 0, watch = 0;
+    log_open();
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) { usage(); return 0; }
         else if (!strcmp(argv[i], "--count") && i + 1 < argc) want = atoi(argv[++i]);
@@ -966,6 +1024,42 @@ int main(int argc, char **argv) {
                 FILE *f = fopen(cands[i], "rb");
                 if (f) { fclose(f); apk = cands[i]; break; }
             }
+        }
+        if (!apk) {
+            /* next to the exe, and the relay remembers its base apk path */
+#ifdef _WIN32
+            static const char *hints[] = { "gilla-mod.apk", "gilla-mod-updated.apk",
+                                           "relay-apk-path.txt", NULL };
+            char try_path[1200];
+            char mod[1024]; mod[0] = 0;
+            if (GetModuleFileNameA(NULL, mod, sizeof mod)) {
+                char *slash = strrchr(mod, '\\');
+                if (slash) *slash = 0; else mod[0] = 0;
+            }
+            if (mod[0]) {
+                for (int i = 0; hints[i]; i++) {
+                    snprintf(try_path, sizeof try_path, "%s\\%s", mod, hints[i]);
+                    FILE *f = fopen(try_path, "rb");
+                    if (!f) continue;
+                    fclose(f);
+                    if (!strcmp(hints[i], "relay-apk-path.txt")) {
+                        FILE *g = fopen(try_path, "rb");
+                        static char from_relay[1200];
+                        if (g && fgets(from_relay, sizeof from_relay, g)) {
+                            from_relay[strcspn(from_relay, "\r\n")] = 0;
+                            FILE *h = fopen(from_relay, "rb");
+                            if (h) { fclose(h); apk = from_relay; }
+                        }
+                        if (g) fclose(g);
+                    } else {
+                        static char beside[1200];
+                        strncpy(beside, try_path, sizeof beside - 1);
+                        apk = beside;
+                    }
+                    if (apk) break;
+                }
+            }
+#endif
         }
         if (apk) {
             FILE *f = fopen(apk, "rb");
@@ -1046,7 +1140,8 @@ int main(int argc, char **argv) {
                     conn_close(&probe);
                 }
                 if (!keep[0]) {
-                    fprintf(stderr, "no candidate authenticated - is the network up? wrong region? try --region\n");
+                    fprintf(stderr, "no candidate authenticated - is the network up? wrong region? try --region\n"
+                    "(full story in gilla-servers.log)\n");
                     free(base);
                     return 3;
                 }
@@ -1054,7 +1149,9 @@ int main(int argc, char **argv) {
             }
             free(base);
         } else {
-            fprintf(stderr, "no apk given and no gilla-servers.cfg - cannot learn the app id\n");
+            fprintf(stderr, "no apk given and no gilla-servers.cfg - cannot learn the app id\n"
+                    "put gilla-mod.apk next to the exe or run: gilla-servers.exe C:\\path\\to\\gilla-mod.apk\n"
+                    "(full story in gilla-servers.log)\n");
             return 2;
         }
         save_cfg(cfgpath);
@@ -1195,4 +1292,11 @@ done_round:
     free(token);
     net_done();
     return 0;
+}
+
+int main(int argc, char **argv) {
+    int rc = run_main(argc, argv);
+    if (g_log) { fclose(g_log); g_log = NULL; }
+    maybe_pause();
+    return rc;
 }
