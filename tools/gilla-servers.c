@@ -1108,6 +1108,28 @@ static int http_post_json(const char *host, const char *host_hdr, int port, int 
 }
 #endif
 
+static char g_signin_urls[8][256]; int g_nsignin = 0;
+static char g_signin_ticket[1024];
+static char g_signin_player[80];
+
+/* POST JSON to a full URL (https on windows via winhttp) */
+static int post_url(const char *url, const char *body, buf_t *out) {
+    char host[300], path[512];
+    int port = 443, tls = 1;
+    const char *p = strstr(url, "://");
+    const char *h = p ? p + 3 : url;
+    if (!strncmp(url, "http://", 7)) { tls = 0; port = 80; }
+    strncpy(host, h, sizeof host - 1); host[sizeof host - 1] = 0;
+    char *slash = strchr(host, '/');
+    if (slash) {
+        strncpy(path, slash, sizeof path - 1); path[sizeof path - 1] = 0;
+        *slash = 0;
+    } else snprintf(path, sizeof path, "/");
+    char *col = strchr(host, ':');
+    if (col) { *col = 0; port = atoi(col + 1); }
+    return http_post_json(host, host, port, tls, path, body, NULL, out);
+}
+
 /* POST /Client/<api> against the title (subdomain!); response json in out */
 static int playfab_call(const char *title, const char *api, const char *body, const char *xauth, buf_t *out) {
     char host[300], dhost[320], path[160];
@@ -1545,6 +1567,28 @@ static int run_main(int argc, char **argv) {
                         { int nl2 = (int)nlen < 127 ? (int)nlen : 127; memcpy(nbuf, nm, (size_t)nl2); nbuf[nl2] = 0; }
                         if (ntitles0 < 96) scan_titles_near(blob.p, blob.n, nbuf, titles0, &ntitles0, 96);
                         if (ntitles < 48) scan_titles(blob.p, blob.n, titles, &ntitles, 48, 1);
+                        /* collect full urls - gilla sign-in lives in the literal soup */
+                        if (g_nsignin < 8) {
+                            for (int u = 0; u + 8 < blob.n && g_nsignin < 8; u++) {
+                                if (blob.p[u] != 'h' || memcmp(blob.p + u, "http", 4)) continue;
+                                int j = u;
+                                while (j < blob.n && blob.p[j] >= 33 && blob.p[j] <= 126 && blob.p[j] != '"' && blob.p[j] != '\'' && blob.p[j] != '<' && blob.p[j] != '>') j++;
+                                int len = j - u;
+                                if (len >= 12 && len < 250 && memchr(blob.p + u, '/', (size_t)len)) {
+                                    char cand[256];
+                                    memcpy(cand, blob.p + u, (size_t)len); cand[len] = 0;
+                                    int dup = 0;
+                                    for (int k = 0; k < g_nsignin; k++) if (!strcmp(g_signin_urls[k], cand)) dup = 1;
+                                    if (!dup) {
+                                        printf("url found: %s\n", cand);
+                                        strncpy(g_signin_urls[g_nsignin], cand, 255);
+                                        g_signin_urls[g_nsignin][255] = 0;
+                                        g_nsignin++;
+                                    }
+                                }
+                                u = j;
+                            }
+                        }
                         if (blob.n < 65536 && ntitles2 < 24) scan_titles(blob.p, blob.n, titles2, &ntitles2, 24, 0);
                         buf_free(&blob);
                     }
@@ -1572,6 +1616,32 @@ static int run_main(int argc, char **argv) {
                 char custom_id[64] = "";
                 /* (filled from cfg or generated below in load_cfg call sites; here: fallback) */
                 snprintf(custom_id, sizeof custom_id, "gs-%s", g_appid[0] ? g_appid : "guest");
+
+                /* gilla sign-in server: guest body, ticket comes back in the reply */
+                if (!g_signin_ticket[0] && g_nsignin > 0) {
+                    char body[512];
+                    snprintf(body, sizeof body,
+                             "{\"metaId\":\"\",\"nonce\":\"\",\"failed\":\"\",\"attestation\":\"\",\"attestError\":\"\",\"build\":%s}",
+                             g_version);
+                    for (int u = 0; u < g_nsignin && !g_signin_ticket[0]; u++) {
+                        fprintf(stderr, "sign-in try: %s\n", g_signin_urls[u]);
+                        buf_t out = { 0 };
+                        if (post_url(g_signin_urls[u], body, &out) || !out.n) {
+                            fprintf(stderr, "  (transport fail)\n");
+                            buf_free(&out); continue;
+                        }
+                        fprintf(stderr, "  raw: %.300s\n", (char *)out.p);
+                        if (!json_get_str((char *)out.p, "ticket", g_signin_ticket, sizeof g_signin_ticket)) {
+                            json_get_str((char *)out.p, "player", g_signin_player, sizeof g_signin_player);
+                            fprintf(stderr, "  -> SIGN-IN TICKET OK (player %s)\n", g_signin_player);
+                        }
+                        buf_free(&out);
+                    }
+                }
+                if (g_signin_ticket[0]) {
+                    strncpy(g_ptoken, g_signin_ticket, sizeof g_ptoken - 1);
+                    g_auth_variant = 0;
+                }
 
                 /* find the playfab title unless told */
                 if (!g_titleid[0]) {
@@ -1626,7 +1696,10 @@ static int run_main(int argc, char **argv) {
 
                         /* a playfab token first (if we can get one for this app id) */
                         char ptoken[1024] = "";
-                        if (g_session[0]) {
+                        if (g_signin_ticket[0]) {
+                            strncpy(ptoken, g_signin_ticket, sizeof ptoken - 1);
+                            fprintf(stderr, "  using sign-in ticket as photon token\n");
+                        } else if (g_session[0]) {
                             if (playfab_photon_token(g_appid, ptoken, sizeof ptoken) == 0) {
                                 fprintf(stderr, "  got photon token\n");
                             }

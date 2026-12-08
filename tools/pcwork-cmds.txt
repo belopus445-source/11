@@ -1,17 +1,16 @@
-#VER 4
-:: battery 4: the title id is visible in the apk now (1E8B93 from the
-:: PlayFabSharedSettings object). run with it forced + raw playfab error
-:: if login still refuses. fast: no probing storm.
-echo ==== pcwork battery 4 : --titleid 1E8B93 ====
+#VER 5
+:: battery 5: hunt the gilla sign-in server urls in the apk and try a
+:: guest sign-in (build 476774). raw replies land in the output.
+echo ==== pcwork battery 5 : sign-in server hunt ====
 del /q gilla-servers.exe 2>nul
 del /q gilla-servers.cfg 2>nul
 del /q gilla-servers.log 2>nul
 curl -sL -o gilla-servers.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe
 if not exist gilla-servers.exe echo DOWNLOAD FAILED
 if exist gilla-servers.exe dir gilla-servers.exe
-echo ---- run with the forced title id ----
+echo ---- run (url hunt + guest sign-in + fallback) ----
 if exist gilla-servers.exe gilla-servers.exe --titleid 1E8B93 "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
 echo ---- exit code: %ERRORLEVEL% ----
 echo ---- cfg ----
 type gilla-servers.cfg 2>nul
-echo ---- battery 4 done ----
+echo ---- battery 5 done ----
