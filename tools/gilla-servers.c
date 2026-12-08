@@ -383,25 +383,52 @@ static const char *find_bytes(const unsigned char *h, size_t hn, const char *n, 
 }
 #define memmem(h, hn, n, nn) find_bytes((const unsigned char *)(h), (hn), (n), (nn))
 
-/* strings near the settings object anchor: the TitleId value sits right there */
-static void scan_titles_near(const unsigned char *p, int n, char out[][40], int *nout, int max) {
-    static const char *anchors[] = { "PlayFabSharedSettings", "TitleId", "playfabapi", "layfabapi", NULL };
-    long aoff = -1;
+/* strings near playfab/settings anchors: the TitleId value sits right there.
+   every found string is DUMPED to the log so the real id is visible even
+   when probing cannot try it. skip meta-anchors in global-metadata blobs -
+   those are class names, not settings. */
+static int str_ok(int c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
+           c == '-' || c == '_' || c == '.';
+}
+static void scan_titles_near(const unsigned char *p, int n, const char *fname,
+                             char out[][44], int *nout, int max) {
+    static const char *anchors[] = { "playfabapi", "TitleId", "PlayFabSharedSettings", "PlayFabId", NULL };
+    int is_meta = fname && strstr(fname, "global-metadata") != NULL;
     for (int a = 0; anchors[a]; a++) {
-        const char *hit = find_bytes(p, (size_t)n, anchors[a], strlen(anchors[a]));
-        if (hit) { aoff = (long)(hit - (const char *)p); break; }
-    }
-    if (aoff < 0) return;
-    for (int i = 0; i < n && *nout < max; i++) {
-        int j = i;
-        while (j < n && ((p[j] >= 'a' && p[j] <= 'z') || (p[j] >= 'A' && p[j] <= 'Z') || (p[j] >= '0' && p[j] <= '9'))) j++;
-        int len = j - i;
-        if (len >= 5 && len <= 32 && (long)i >= aoff - 2048 && (long)i <= aoff + 2048) {
-            int dup = 0;
-            for (int k = 0; k < *nout; k++) if ((int)strlen(out[k]) == len && !memcmp(out[k], p + i, (size_t)len)) dup = 1;
-            if (!dup) { memcpy(out[*nout], p + i, (size_t)len); out[*nout][len] = 0; (*nout)++; }
+        if (is_meta && a > 0) continue;   /* class-name noise lives in metadata */
+        const char *hay = (const char *)p;
+        long base = 0;
+        for (;;) {
+            const char *hit = find_bytes((const unsigned char *)hay + base, (size_t)(n - base), anchors[a], strlen(anchors[a]));
+            if (!hit) break;
+            long aoff = (long)(hit - (const char *)p);
+            base = aoff + 1;
+            if (aoff < 0) break;
+            long lo = aoff - 4096 > 0 ? aoff - 4096 : 0;
+            long hi = aoff + 4096 < n ? aoff + 4096 : n;
+            printf("str near %s @%ld in %s:\n", anchors[a], aoff, fname ? fname : "?");
+            int shown = 0;
+            for (long i = lo; i < hi && shown < 60; ) {
+                long j = i;
+                while (j < hi && str_ok(p[j])) j++;
+                int len = (int)(j - i);
+                if (len >= 4 && len <= 40) {
+                    printf("  str: %.*s\n", len, (const char *)p + i);
+                    shown++;
+                    if (*nout < max) {
+                        int dup = 0;
+                        for (int k = 0; k < *nout; k++)
+                            if ((int)strlen(out[k]) == len && !memcmp(out[k], p + i, (size_t)len)) dup = 1;
+                        if (!dup && len < 44) {
+                            memcpy(out[*nout], p + i, (size_t)len); out[*nout][len] = 0; (*nout)++;
+                        }
+                    }
+                }
+                i = j + 1;
+            }
+            if (shown >= 60) printf("  str: ... (more not shown)\n");
         }
-        i = j;
     }
 }
 
@@ -1462,7 +1489,7 @@ static int run_main(int argc, char **argv) {
                 char tryname[300];
                 char guids[MAX_GUID][40];
                 int ng = 0, examined = 0;
-                char titles0[32][40]; int ntitles0 = 0;
+                char titles0[96][44]; int ntitles0 = 0;
                 char titles[48][40]; int ntitles = 0;
                 char titles2[24][40]; int ntitles2 = 0;
                 char pair_guids[8][40]; int npair = 0;
@@ -1505,7 +1532,9 @@ static int run_main(int argc, char **argv) {
                                 npair += 2;
                             }
                         }
-                        if (ntitles0 < 32) scan_titles_near(blob.p, blob.n, titles0, &ntitles0, 32);
+                        char nbuf[128];
+                        { int nl2 = (int)nlen < 127 ? (int)nlen : 127; memcpy(nbuf, nm, (size_t)nl2); nbuf[nl2] = 0; }
+                        if (ntitles0 < 96) scan_titles_near(blob.p, blob.n, nbuf, titles0, &ntitles0, 96);
                         if (ntitles < 48) scan_titles(blob.p, blob.n, titles, &ntitles, 48, 1);
                         if (blob.n < 65536 && ntitles2 < 24) scan_titles(blob.p, blob.n, titles2, &ntitles2, 24, 0);
                         buf_free(&blob);
