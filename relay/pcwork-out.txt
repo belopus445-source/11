@@ -1,68 +1,471 @@
-==== olliE pcwork output v1 | 08.12.2026 22:05:13,46 ====
+==== olliE pcwork output v2 | 08.12.2026 22:10:19,74 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 1 : hello from this pc ==== 
-==== pcwork battery 1 : hello from this pc ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 2 : gilla-servers full run ==== 
+==== pcwork battery 2 : gilla-servers full run ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ver
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q gilla-servers.exe  2>nul 
 
-Microsoft Windows [Version 10.0.19045.6456]
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q gilla-servers.cfg  2>nul 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>date /t 
-08.12.2026 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q gilla-servers.log  2>nul 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>time /t 
-22:05
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -sL -o gilla-servers.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo computer: DESKTOP-4J042LV 
-computer: DESKTOP-4J042LV
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if not exist gilla-servers.exe echo DOWNLOAD FAILED 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo user: Компьютерный Мир 
-user: Компьютерный Мир
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist gilla-servers.exe dir gilla-servers.exe 
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ 
-dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tools ---- 
----- tools ----
+08.12.2026  22:10           268 288 gilla-servers.exe
+               1 File(s)        268 288 bytes
+               0 Dir(s)  11 219 361 792 bytes free
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>where curl 
-C:\Windows\System32\curl.exe
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- run against the real apk (this is the long part) ---- 
+---- run against the real apk (this is the long part) ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>where powershell 
-C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist gilla-servers.exe gilla-servers.exe "C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod.apk" 
+1 id candidate(s) in assets/bin/Data/6b1304928eb2feb45b549349716992ae
+build stamp 476774 found in assets/bin/Data/7fb06837455a75b41818c12ea0727327
+12 id candidate(s) in assets/bin/Data/Managed/Metadata/global-metadata.dat
+2 id candidate(s) in assets/bin/Data/b4f9ad51c9dc6874eaf44427e0994289
+33 id candidate(s) in assets/bin/Data/globalgamemanagers.assets.split7
+scanned 85 data file(s) of 497 entries
+apk scan: 48 candidate id(s), 32+48+24 title id candidate(s)
+  title cand (near settings): globalgamemanagers
+  title cand (near settings): assets
+  title cand (near settings): PlayFabSharedSettings
+  title cand (near settings): 1E8B93
+  title cand (near settings): 5PlayFab
+  title cand (near settings): ProgressionModels
+  title cand (near settings): LeaderboardVersionEndConfig
+  title cand (near settings): PlayFab
+  title cand (near settings): LinkedStatisticColumn
+  title cand (near settings): 9PlayFab
+  title cand (near settings): ListStatisticDefinitionsRequest
+  title cand (near settings): ListStatisticDefinitionsResponse
+  title cand (near settings): StatisticColumn
+  title cand (near settings): 3PlayFab
+  title cand (near settings): StatisticColumnCollection
+  title cand (near settings): StatisticDefinition
+  title cand (near settings): StatisticDelete
+  title cand (near settings): 7PlayFab
+  title cand (near settings): StatisticsEventEmissionConfig
+  title cand (near settings): StatisticsUpdateEventConfig
+  title cand (near settings): StatisticUpdate
+  title cand (near settings): EPlayFab
+  title cand (near settings): UpdateLeaderboardEntriesRequest
+  title cand (near settings): UpdateStatisticDefinitionRequest
+  title cand (near settings): 1PlayFab
+  title cand (near settings): UpdateStatisticsRequest
+  title cand (near settings): 2PlayFab
+  title cand (near settings): UpdateStatisticsResponse
+  title cand (near settings): VersionConfiguration
+  title cand (near settings): SimpleJsonInstance
+  title cand (near settings): PlayFabSimpleJsonCuztomization
+  title cand (near settings): Internal
+  title cand: globalgamemanagers
+  title cand: assets
+  title cand: PlayFabSharedSettings
+  title cand: 1E8B93
+  title cand: VMA4tB
+  title cand: FsTLX3N
+  title cand: OPp1yh
+  title cand: 2xzVJk
+  title cand: jIzL2U
+  title cand: 6g3yLqhc
+  title cand: ebkd3b
+  title cand: JSLLQty
+  title cand: zy3bM4
+  title cand: 2qc2UE
+  title cand: LZNxse
+  title cand: ybPgYx8
+  title cand: emqozZ
+  title cand: r5ol2q
+  title cand: wXKMYz
+  title cand: CFeCx3
+  title cand: n0CVApQ
+  title cand: zp8INS
+  title cand: BpxAU4
+  title cand: VRWItu
+  title cand: rqIa4rQ
+  title cand: eHHBDj3
+  title cand: 3yi1jz
+  title cand: 0CkllQD
+  title cand: 155gY2
+  title cand: EwMydvG
+  title cand: fwtq6L
+  title cand: EmvDZI
+  title cand: umBsBM
+  title cand: Q4gapoZ
+  title cand: EqNWzi
+  title cand: EyM9KM
+  title cand: bZrztv
+  title cand: QfvV84
+  title cand: noW37F
+  title cand: dqmOUt
+  title cand: MbpjGe
+  title cand: gB9YIb
+  title cand: Lz5LLS
+  title cand: 7J3Eauk
+  title cand: QakRqD
+  title cand: lbWDHj
+  title cand: C2dBAm
+  title cand: gRf4Lj
+probing title globalgamemanagers ...
+  (no such title)
+probing title assets ...
+  (no such title)
+probing title PlayFabSharedSettings ...
+  (no such title)
+probing title 1E8B93 ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title 5PlayFab ...
+  (no such title)
+probing title ProgressionModels ...
+  (no such title)
+probing title LeaderboardVersionEndConfig ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title PlayFab ...
+  (no such title)
+probing title LinkedStatisticColumn ...
+  (no such title)
+probing title 9PlayFab ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title ListStatisticDefinitionsRequest ...
+  (no such title)
+probing title ListStatisticDefinitionsResponse ...
+  (no such title)
+probing title StatisticColumn ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title 3PlayFab ...
+  (no such title)
+probing title StatisticColumnCollection ...
+  (no such title)
+probing title StatisticDefinition ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title StatisticDelete ...
+  (no such title)
+probing title 7PlayFab ...
+  (no such title)
+probing title StatisticsEventEmissionConfig ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title StatisticsUpdateEventConfig ...
+  (no such title)
+probing title StatisticUpdate ...
+  (no such title)
+probing title EPlayFab ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title UpdateLeaderboardEntriesRequest ...
+  (no such title)
+probing title UpdateStatisticDefinitionRequest ...
+  (no such title)
+probing title 1PlayFab ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title UpdateStatisticsRequest ...
+  (no such title)
+probing title 2PlayFab ...
+  (no such title)
+probing title UpdateStatisticsResponse ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title VersionConfiguration ...
+  (no such title)
+probing title SimpleJsonInstance ...
+  (no such title)
+probing title PlayFabSimpleJsonCuztomization ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title Internal ...
+  (no such title)
+probing title globalgamemanagers ...
+  (no such title)
+probing title assets ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title PlayFabSharedSettings ...
+  (no such title)
+probing title 1E8B93 ...
+  (no such title)
+probing title VMA4tB ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title FsTLX3N ...
+  (no such title)
+probing title OPp1yh ...
+  (no such title)
+probing title 2xzVJk ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title jIzL2U ...
+  (no such title)
+probing title 6g3yLqhc ...
+  (no such title)
+probing title ebkd3b ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title JSLLQty ...
+  (no such title)
+probing title zy3bM4 ...
+  (no such title)
+probing title 2qc2UE ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title LZNxse ...
+  (no such title)
+probing title ybPgYx8 ...
+  (no such title)
+probing title emqozZ ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title r5ol2q ...
+  (no such title)
+probing title wXKMYz ...
+  (no such title)
+probing title CFeCx3 ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title n0CVApQ ...
+  (no such title)
+probing title zp8INS ...
+  (no such title)
+probing title BpxAU4 ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title VRWItu ...
+  (no such title)
+probing title rqIa4rQ ...
+  (no such title)
+probing title eHHBDj3 ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title 3yi1jz ...
+  (no such title)
+probing title 0CkllQD ...
+  (no such title)
+probing title 155gY2 ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title EwMydvG ...
+  (no such title)
+probing title fwtq6L ...
+  (no such title)
+probing title EmvDZI ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title umBsBM ...
+  (no such title)
+probing title Q4gapoZ ...
+  (no such title)
+probing title EqNWzi ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title EyM9KM ...
+  (no such title)
+probing title bZrztv ...
+  (no such title)
+probing title QfvV84 ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title noW37F ...
+  (no such title)
+probing title dqmOUt ...
+  (no such title)
+probing title MbpjGe ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title gB9YIb ...
+  (no such title)
+probing title Lz5LLS ...
+  (no such title)
+probing title 7J3Eauk ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title QakRqD ...
+  (no such title)
+probing title lbWDHj ...
+  (no such title)
+probing title C2dBAm ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title gRf4Lj ...
+  (no such title)
+probing title 9cb691ed12f573842860b94cad8331e1 ...
+  (no such title)
+probing title FacePickerURP ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title MOTIONVECTORS ...
+  (no such title)
+probing title QueueControl ...
+  (no such title)
+probing title QueueOffset ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title BaseColor ...
+  (no such title)
+probing title RadialChartIcon ...
+  (no such title)
+probing title 8f14e15b2825c714fa545a42f3b23e76 ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title FusionRadialChartShader ...
+  (no such title)
+probing title INVERT ...
+  (no such title)
+probing title Invert ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title ColorHigh ...
+  (no such title)
+probing title ColorLow ...
+  (no such title)
+probing title ColorMedium ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title globalgamemanagers ...
+  (no such title)
+probing title assets ...
+  (no such title)
+probing title 0000000000000000f000000000000000 ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title cd47be5e43c45cb4e9341fe41d571689 ...
+  (no such title)
+probing title ed6dc841b3679da48aced99029a36e1e ...
+  (no such title)
+probing title Sliding ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title MaxCount ...
+  (no such title)
+probing title Placeholder ...
+  (no such title)
+probing title Search ...
+  (rate limited, waiting 15s)
+  (no such title)
+probing title Handle ...
+  (no such title)
+no playfab title found in the apk - pass --titleid
+(full story in gilla-servers.log)
+probing 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b ...
+auth refused (32755) Authentication type 'None' not supported
+probing 3d840be1-61d4-452e-804a-195890327972 ...
+auth refused (32755) Authentication type 'None' not supported
+probing 41a670cd-e5c3-4164-8d62-ab185061e6df ...
+auth refused (32767) ApplicationNotFound
+probing 1A5E0066-58DC-428A-B21C-0AD6CDAE2789 ...
+auth refused (32767) ApplicationNotFound
+probing 03973551-57A1-3900-A2B5-9083E3FF2943 ...
+auth refused (32767) ApplicationNotFound
+probing 17156360-2F1A-384A-BC52-FDE93C215C5B ...
+auth refused (32767) ApplicationNotFound
+probing B42B6AAC-317E-34D5-9FA9-093BB4160C50 ...
+auth refused (32767) ApplicationNotFound
+probing D002E9BA-D9E3-3749-B1D3-D565A08B13E7 ...
+auth refused (32767) ApplicationNotFound
+probing 993634C4-E47A-32CC-BE08-85F567DC27D6 ...
+auth refused (32767) ApplicationNotFound
+probing 35167F8E-49B2-4b96-AB86-435B59336B5E ...
+auth refused (32767) ApplicationNotFound
+probing 0866B2B8-5CEF-5DB9-2612-0C0FFD814A44 ...
+auth refused (32767) ApplicationNotFound
+probing BED7F4EA-1A96-11D2-8F08-00A0C9A6186D ...
+auth refused (32767) ApplicationNotFound
+probing 9ca358aa-317b-4925-8ada-4a29e943a363 ...
+auth refused (32767) ApplicationNotFound
+probing d4f464c7-9b15-460d-b4bc-2cacd1c1df73 ...
+auth refused (32767) ApplicationNotFound
+probing a9b8c4b5-b4a9-4800-8268-e8ec3b93d9ac ...
+auth refused (32767) ApplicationNotFound
+probing df70fa95-8a34-4494-b137-73ab6b9c7d37 ...
+auth refused (32767) ApplicationNotFound
+probing 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408 ...
+auth refused (32767) ApplicationNotFound
+probing 6b444451-8a00-4d00-a97e-f47457f736a8 ...
+auth refused (32767) ApplicationNotFound
+probing 6c2ab1b8-8984-453a-af3d-a3c78ae1679a ...
+auth refused (32767) ApplicationNotFound
+probing 852140f2-7766-474d-8707-702459ba45f3 ...
+auth refused (32767) ApplicationNotFound
+probing 27c5f898-bc57-4ee1-8800-db469aca5fe3 ...
+auth refused (32767) ApplicationNotFound
+probing f1ba0d36-48eb-4cd5-b651-1c94a6531f70 ...
+auth refused (32767) ApplicationNotFound
+probing 2776c80d-3c14-4091-8c56-d04ced07a2b0 ...
+auth refused (32767) ApplicationNotFound
+probing b7230bb6-fc9b-4f52-8b25-f5e19cb2c2ba ...
+auth refused (32767) ApplicationNotFound
+probing 641cd816-40e6-41b4-8c3d-04687c349290 ...
+auth refused (32767) ApplicationNotFound
+probing 978bfe49-cc26-4a3d-ab7b-7d7a29327403 ...
+auth refused (32767) ApplicationNotFound
+probing 00ca640b-d935-4593-8157-c05846ea39b3 ...
+auth refused (32767) ApplicationNotFound
+probing e2062cb9-1b15-46a2-838c-2f8d72a0bdd9 ...
+auth refused (32767) ApplicationNotFound
+probing 8180e8bd-4097-4f4e-ab88-4523101a6ce9 ...
+auth refused (32767) ApplicationNotFound
+probing 320bffee-a40b-4347-ac70-c210eb8bc73a ...
+auth refused (32767) ApplicationNotFound
+probing 1c5327b5-f71c-4f60-99c7-4e737386f1d1 ...
+auth refused (32767) ApplicationNotFound
+probing d2581a9b-1d11-4566-b27d-b92aff5fabbc ...
+auth refused (32767) ApplicationNotFound
+probing 2e46982e-44cc-431b-9f0b-c11910bf467a ...
+auth refused (32767) ApplicationNotFound
+probing fcfe95b8-67b9-4526-84b5-5d0bc98d6400 ...
+auth refused (32767) ApplicationNotFound
+probing 77bff152-3580-4b21-b6de-dcd0c7e41164 ...
+auth refused (32767) ApplicationNotFound
+probing 1635d3fe-58b6-4ba9-a4e2-f4b964f6b5c8 ...
+auth refused (32767) ApplicationNotFound
+probing 3ea4d645-4504-4529-b061-ab81934c3752 ...
+auth refused (32767) ApplicationNotFound
+probing c1f7a91b-d0fd-4a62-997e-7fb9b69bf235 ...
+auth refused (32767) ApplicationNotFound
+probing 8c8e490b-c610-4785-884f-f04217b23ca4 ...
+auth refused (32767) ApplicationNotFound
+probing 3e5f5442-8668-4b27-a940-df99bad7e831 ...
+auth refused (32767) ApplicationNotFound
+probing 143bb1cd-cc10-4eca-a2f0-a3664166fe91 ...
+auth refused (32767) ApplicationNotFound
+probing 05f6913d-c316-48b2-a6bb-e225f14c7960 ...
+auth refused (32767) ApplicationNotFound
+probing 886e731e-7071-4ae4-95c0-e61739dad6fd ...
+auth refused (32767) ApplicationNotFound
+probing ee3d0cd2-254e-47a7-a8cb-bc94d9658c54 ...
+auth refused (32767) ApplicationNotFound
+probing 8255d333-5683-4943-a58a-ccb207ff1dce ...
+auth refused (32767) ApplicationNotFound
+probing b3c1c7f0-bd20-4ee7-a0f1-899b24bca6d7 ...
+auth refused (32767) ApplicationNotFound
+probing cbac6039-9c09-46a1-b5f2-4e5124ccb5ed ...
+auth refused (32767) ApplicationNotFound
+probing e15ca19d-e649-4852-97d5-7fe8ccc44e94 ...
+auth refused (32767) ApplicationNotFound
+no candidate authenticated - is the network up? wrong region? try --region
+(full story in gilla-servers.log)
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- token file presence (never print the token) ---- 
----- token file presence (never print the token) ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- exit code: 3 ---- 
+---- exit code: 3 ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist relay-token.txt (echo token-file: present )  else (echo token-file: missing ) 
-token-file: present
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- cfg ---- 
+---- cfg ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if defined RELAY_TOKEN (echo token-env: present )  else (echo token-env: missing ) 
-token-env: missing
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>type gilla-servers.cfg  2>nul 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- looking for gilla-mod.apk ---- 
----- looking for gilla-mod.apk ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-mod.apk" (echo apk: next to relay ) 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod.apk" (echo apk: desktop platform-tools ) 
-apk: desktop platform-tools
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod-updated.apk" (echo apk-updated: desktop platform-tools ) 
-apk-updated: desktop platform-tools
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Downloads\gilla-mod.apk" (echo apk: downloads ) 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>dir /s /b "C:\Users\Компьютерный Мир\Desktop\gilla-mod.apk"  2>nul 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod.apk
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- gilla-servers.exe next to relay ---- 
----- gilla-servers.exe next to relay ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.exe" (dir "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.exe" )  else (echo exe: not here yet ) 
-exe: not here yet
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 1 done ---- 
----- battery 1 done ----
-==== end v1 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 2 done ---- 
+---- battery 2 done ----
+==== end v2 ====
