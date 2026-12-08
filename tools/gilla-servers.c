@@ -1182,7 +1182,7 @@ static int run_main(int argc, char **argv) {
                 char guids[MAX_GUID][40];
                 int ng = 0, examined = 0;
                 if (!zip_cdir(&z, &cd_off, &count)) {
-                    for (unsigned e = 0; e < count && examined < 48; e++) {
+                    for (unsigned e = 0; e < count && examined < 512; e++) {
                         const char *nm; unsigned nlen, flags, usize, loff, cs, m;
                         if (zip_cd_entry(&z, cd_off, count, e, &nm, &nlen, &flags, &m, &cs, &usize, &loff)) break;
                         (void)flags; (void)usize; (void)loff;
@@ -1195,7 +1195,6 @@ static int run_main(int argc, char **argv) {
                             continue;
                         }
                         examined++;
-                        printf("data entry: %.*s (%u bytes)\n", (int)nlen, nm, cs);
 
                         if (!g_version[0] && blob.n > 0) {
                             const char *id = (const char *)memmem(blob.p, (size_t)blob.n, "\"identifier\"", 12);
@@ -1207,18 +1206,18 @@ static int run_main(int argc, char **argv) {
                                 while (p + n < (const char *)blob.p + blob.n && p[n] >= '0' && p[n] <= '9') n++;
                                 if (n > 0 && n < (int)sizeof g_version) {
                                     memcpy(g_version, p, (size_t)n); g_version[n] = 0;
-                                    printf("build stamp found: %s\n", g_version);
+                                    printf("build stamp %s found in %.*s\n", g_version, (int)nlen, nm);
                                 }
                             }
                         }
                         if (!g_appid[0] && blob.n > 36) {
                             int before = ng;
                             scan_guids(blob.p, blob.n, guids, MAX_GUID, &ng);
-                            if (ng > before) printf("  %d id candidate(s) here\n", ng - before);
+                            if (ng > before) printf("%d id candidate(s) in %.*s\n", ng - before, (int)nlen, nm);
                         }
                         buf_free(&blob);
-                        if (g_version[0] && ng > 0 && examined > 2) break;
                     }
+                    printf("scanned %d data file(s) of %u entries\n", examined, count);
                 } else {
                     printf("apk has no readable central directory\n");
                 }
@@ -1242,7 +1241,7 @@ static int run_main(int argc, char **argv) {
                     conn_t probe; memset(&probe, 0, sizeof probe); probe.s = SOCK_BAD;
                     char master[256] = "";
                     unsigned char *tok = NULL; int tokn = 0;
-                    if (g_verbose) fprintf(stderr, "probing %s ...\n", g_appid);
+                    fprintf(stderr, "probing %s ...\n", g_appid);
                     if (!server_round(&probe, ns_host(), ns_port(), NULL, 0, &tok, &tokn, master, sizeof master) && master[0]) {
                         strncpy(keep, g_appid, sizeof keep - 1);
                         fprintf(stderr, "  -> works (%s)\n", master);
