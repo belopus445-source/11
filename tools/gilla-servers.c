@@ -1067,32 +1067,46 @@ static int playfab_call(const char *title, const char *api, const char *body, co
     return http_post_json(host, dhost, port, tls, path, body, xauth, out);
 }
 
-static int playfab_time_ok(const char *title) {
-    char body[256];
-    snprintf(body, sizeof body, "{\"TitleId\":\"%s\"}", title);
+/* probe a title with a real login: GetTime is auth-only nowadays, login is open.
+   on success the session/uid are filled in - the probe IS the login. */
+static int playfab_try_login(const char *title, const char *custom_id) {
+    char body[512];
+    snprintf(body, sizeof body,
+             "{\"CustomId\":\"%s\",\"CreateAccount\":true,\"InfoRequestParameters\":{\"GetUserAccountInfo\":false}}",
+             custom_id);
     buf_t out = { 0 };
-    int rc = playfab_call(title, "GetTime", body, NULL, &out);
+    int rc = -1;
+    for (int attempt = 0; attempt < 2; attempt++) {
+        buf_free(&out); memset(&out, 0, sizeof out);
+        rc = playfab_call(title, "LoginWithCustomID", body, NULL, &out);
+        if (rc == 0 && out.n) break;
+    }
     if (rc || !out.n) { fprintf(stderr, "  (transport fail)\n"); buf_free(&out); return 0; }
     const char *c = strstr((char *)out.p, "\"code\"");
     while (c && (*c < '0' || *c > '9')) c++;
     int code = c ? atoi(c) : -1;
-    if (code != 200) { fprintf(stderr, "  (playfab code %d)\n", code); buf_free(&out); return 0; }
-    if (!strstr((char *)out.p, "Time")) { fprintf(stderr, "  (no Time in answer)\n"); buf_free(&out); return 0; }
+    if (code != 200) {
+        char err[80] = "";
+        json_get_str((char *)out.p, "error", err, sizeof err);
+        if (code == 404 || code == 400 || strstr(err, "InvalidTitleId") || strstr(err, "TitleNotFound") ||
+            strstr(err, "TitleNotSet") || strstr(err, "TitleDeleted"))
+            fprintf(stderr, "  (no such title)\n");
+        else
+            fprintf(stderr, "  (playfab code %d %s)\n", code, err);
+        buf_free(&out);
+        return 0;
+    }
+    if (json_get_str((char *)out.p, "SessionTicket", g_session, sizeof g_session)) {
+        fprintf(stderr, "  (login ok but no session ticket)\n");
+        buf_free(&out); return 0;
+    }
+    if (json_get_str((char *)out.p, "PlayFabId", g_userid, sizeof g_userid)) g_userid[0] = 0;
     buf_free(&out);
     return 1;
 }
 
 static int playfab_login(const char *title, const char *custom_id) {
-    char body[512];
-    snprintf(body, sizeof body,
-             "{\"CustomId\":\"%s\",\"CreateAccount\":true,\"TitleId\":\"%s\",\"InfoRequestParameters\":{\"GetUserAccountInfo\":false}}",
-             custom_id, title);
-    buf_t out = { 0 };
-    if (playfab_call(title, "LoginWithCustomID", body, NULL, &out)) { buf_free(&out); return -1; }
-    if (json_get_str((char *)out.p, "SessionTicket", g_session, sizeof g_session)) { buf_free(&out); return -1; }
-    if (json_get_str((char *)out.p, "PlayFabId", g_userid, sizeof g_userid)) g_userid[0] = 0;
-    buf_free(&out);
-    return 0;
+    return playfab_try_login(title, custom_id) ? 0 : -1;
 }
 
 static int playfab_photon_token(const char *appid, char *tok, int cap) {
@@ -1483,9 +1497,10 @@ static int run_main(int argc, char **argv) {
                         for (int t = 0; t < nt && !g_titleid[0]; t++) {
                             const char *cand = pass2 == 0 ? titles[t] : titles2[t];
                             fprintf(stderr, "probing title %s ...\n", cand);
-                            if (playfab_time_ok(cand)) {
+                            if (playfab_try_login(cand, "gs-guest")) {
                                 strncpy(g_titleid, cand, sizeof g_titleid - 1);
-                                fprintf(stderr, "  -> playfab title %s answers\n", g_titleid);
+                                fprintf(stderr, "  -> playfab title %s answers (player %s)\n", g_titleid,
+                                        g_userid[0] ? g_userid : "?");
                                 break;
                             }
                         }
@@ -1497,6 +1512,10 @@ static int run_main(int argc, char **argv) {
                     } else {
                         fprintf(stderr, "playfab login ok (player %s)\n", g_userid[0] ? g_userid : "?");
                     }
+                }
+                if (!g_titleid[0]) {
+                    fprintf(stderr, "no playfab title found in the apk - pass --titleid\n"
+                                    "(full story in gilla-servers.log)\n");
                 }
 
                 /* probe app id candidates: photonappsettings pair first, then the rest */
