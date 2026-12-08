@@ -1,24 +1,280 @@
-#VER 8
-:: battery 8: same recon, adb via full platform-tools path.
+#VER 9
+:: battery 9: dns existence probe for the gilla sign-in server candidates.
+:: nslookup only - nothing is sent to the hosts themselves.
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
-echo ==== pcwork battery 8 : headset recon (adb fixed) ====
-del /q dns.txt 2>nul
-del /q tcp1.txt 2>nul
-del /q tcp2.txt 2>nul
-del /q log.txt 2>nul
-adb devices
-echo ---- is the game running right now ----
-adb shell 'pidof com.playgilla.gilla'
-echo ---- dns resolver cache ----
-adb shell 'dumpsys dnsresolver' > dns.txt 2>&1
-findstr /i "gilla playfab photon azure windows workers pages cloudapp graph oculus github" dns.txt
-echo ---- live tcp ----
-adb shell 'cat /proc/net/tcp' > tcp1.txt 2>&1
-adb shell 'cat /proc/net/tcp6' >> tcp1.txt 2>&1
-timeout /t 10 /nobreak >nul
-adb shell 'cat /proc/net/tcp' > tcp2.txt 2>&1
-adb shell 'cat /proc/net/tcp6' >> tcp2.txt 2>&1
-echo ---- logcat tail ----
-adb shell 'logcat -d -t 3000' > log.txt 2>&1
-findstr /i "gilla signin ticket photon playfab http" log.txt
-echo ---- battery 8 done ----
+echo ==== pcwork battery 9 : sign-in host hunt ====
+nslookup gillavr.com
+nslookup playfabapi.com
+echo -- signin.gillavr.com
+nslookup signin.gillavr.com 2>&1
+echo -- sign.gillavr.com
+nslookup sign.gillavr.com 2>&1
+echo -- auth.gillavr.com
+nslookup auth.gillavr.com 2>&1
+echo -- security.gillavr.com
+nslookup security.gillavr.com 2>&1
+echo -- secure.gillavr.com
+nslookup secure.gillavr.com 2>&1
+echo -- check.gillavr.com
+nslookup check.gillavr.com 2>&1
+echo -- gate.gillavr.com
+nslookup gate.gillavr.com 2>&1
+echo -- api.gillavr.com
+nslookup api.gillavr.com 2>&1
+echo -- play.gillavr.com
+nslookup play.gillavr.com 2>&1
+echo -- voice.gillavr.com
+nslookup voice.gillavr.com 2>&1
+echo -- relay.gillavr.com
+nslookup relay.gillavr.com 2>&1
+echo -- integrity.gillavr.com
+nslookup integrity.gillavr.com 2>&1
+echo -- attest.gillavr.com
+nslookup attest.gillavr.com 2>&1
+echo -- shift.gillavr.com
+nslookup shift.gillavr.com 2>&1
+echo -- login.gillavr.com
+nslookup login.gillavr.com 2>&1
+echo -- account.gillavr.com
+nslookup account.gillavr.com 2>&1
+echo -- id.gillavr.com
+nslookup id.gillavr.com 2>&1
+echo -- sso.gillavr.com
+nslookup sso.gillavr.com 2>&1
+echo -- gateway.gillavr.com
+nslookup gateway.gillavr.com 2>&1
+echo -- backend.gillavr.com
+nslookup backend.gillavr.com 2>&1
+echo -- server.gillavr.com
+nslookup server.gillavr.com 2>&1
+echo -- cloud.gillavr.com
+nslookup cloud.gillavr.com 2>&1
+echo -- worker.gillavr.com
+nslookup worker.gillavr.com 2>&1
+echo -- workers.gillavr.com
+nslookup workers.gillavr.com 2>&1
+echo -- pages.gillavr.com
+nslookup pages.gillavr.com 2>&1
+echo -- app.gillavr.com
+nslookup app.gillavr.com 2>&1
+echo -- www.gillavr.com
+nslookup www.gillavr.com 2>&1
+echo -- api-signin.gillavr.com
+nslookup api-signin.gillavr.com 2>&1
+echo -- api-auth.gillavr.com
+nslookup api-auth.gillavr.com 2>&1
+echo -- api-play.gillavr.com
+nslookup api-play.gillavr.com 2>&1
+echo -- signin-api.gillavr.com
+nslookup signin-api.gillavr.com 2>&1
+echo -- gilla-signin.gillavr.com
+nslookup gilla-signin.gillavr.com 2>&1
+echo -- gilla-auth.gillavr.com
+nslookup gilla-auth.gillavr.com 2>&1
+echo -- gilla-security.gillavr.com
+nslookup gilla-security.gillavr.com 2>&1
+echo -- gilla-check.gillavr.com
+nslookup gilla-check.gillavr.com 2>&1
+echo -- gilla-api.gillavr.com
+nslookup gilla-api.gillavr.com 2>&1
+echo -- play-api.gillavr.com
+nslookup play-api.gillavr.com 2>&1
+echo -- playfab.gillavr.com
+nslookup playfab.gillavr.com 2>&1
+echo -- photon.gillavr.com
+nslookup photon.gillavr.com 2>&1
+echo -- updates.gillavr.com
+nslookup updates.gillavr.com 2>&1
+echo -- version.gillavr.com
+nslookup version.gillavr.com 2>&1
+echo -- build.gillavr.com
+nslookup build.gillavr.com 2>&1
+echo -- download.gillavr.com
+nslookup download.gillavr.com 2>&1
+echo -- files.gillavr.com
+nslookup files.gillavr.com 2>&1
+echo -- static.gillavr.com
+nslookup static.gillavr.com 2>&1
+echo -- cdn.gillavr.com
+nslookup cdn.gillavr.com 2>&1
+echo -- signin.gilla.org
+nslookup signin.gilla.org 2>&1
+echo -- sign.gilla.org
+nslookup sign.gilla.org 2>&1
+echo -- auth.gilla.org
+nslookup auth.gilla.org 2>&1
+echo -- security.gilla.org
+nslookup security.gilla.org 2>&1
+echo -- api.gilla.org
+nslookup api.gilla.org 2>&1
+echo -- check.gilla.org
+nslookup check.gilla.org 2>&1
+echo -- gate.gilla.org
+nslookup gate.gilla.org 2>&1
+echo -- login.gilla.org
+nslookup login.gilla.org 2>&1
+echo -- integrity.gilla.org
+nslookup integrity.gilla.org 2>&1
+echo -- attest.gilla.org
+nslookup attest.gilla.org 2>&1
+echo -- shift.gilla.org
+nslookup shift.gilla.org 2>&1
+echo -- relay.gilla.org
+nslookup relay.gilla.org 2>&1
+echo -- voice.gilla.org
+nslookup voice.gilla.org 2>&1
+echo -- play.gilla.org
+nslookup play.gilla.org 2>&1
+echo -- www.gilla.org
+nslookup www.gilla.org 2>&1
+echo -- gilla.workers.dev
+nslookup gilla.workers.dev 2>&1
+echo -- gilla.pages.dev
+nslookup gilla.pages.dev 2>&1
+echo -- gilla-signin.workers.dev
+nslookup gilla-signin.workers.dev 2>&1
+echo -- gilla-signin.pages.dev
+nslookup gilla-signin.pages.dev 2>&1
+echo -- gillasignin.workers.dev
+nslookup gillasignin.workers.dev 2>&1
+echo -- gillasignin.pages.dev
+nslookup gillasignin.pages.dev 2>&1
+echo -- gilla-sign.workers.dev
+nslookup gilla-sign.workers.dev 2>&1
+echo -- gilla-sign.pages.dev
+nslookup gilla-sign.pages.dev 2>&1
+echo -- gilla-auth.workers.dev
+nslookup gilla-auth.workers.dev 2>&1
+echo -- gilla-auth.pages.dev
+nslookup gilla-auth.pages.dev 2>&1
+echo -- gilla-security.workers.dev
+nslookup gilla-security.workers.dev 2>&1
+echo -- gilla-security.pages.dev
+nslookup gilla-security.pages.dev 2>&1
+echo -- gilla-check.workers.dev
+nslookup gilla-check.workers.dev 2>&1
+echo -- gilla-check.pages.dev
+nslookup gilla-check.pages.dev 2>&1
+echo -- gilla-gate.workers.dev
+nslookup gilla-gate.workers.dev 2>&1
+echo -- gilla-gate.pages.dev
+nslookup gilla-gate.pages.dev 2>&1
+echo -- gilla-integrity.workers.dev
+nslookup gilla-integrity.workers.dev 2>&1
+echo -- gilla-integrity.pages.dev
+nslookup gilla-integrity.pages.dev 2>&1
+echo -- gilla-attest.workers.dev
+nslookup gilla-attest.workers.dev 2>&1
+echo -- gilla-attest.pages.dev
+nslookup gilla-attest.pages.dev 2>&1
+echo -- gilla-shift.workers.dev
+nslookup gilla-shift.workers.dev 2>&1
+echo -- gilla-shift.pages.dev
+nslookup gilla-shift.pages.dev 2>&1
+echo -- gilla-relay.workers.dev
+nslookup gilla-relay.workers.dev 2>&1
+echo -- gilla-relay.pages.dev
+nslookup gilla-relay.pages.dev 2>&1
+echo -- gilla-worker.workers.dev
+nslookup gilla-worker.workers.dev 2>&1
+echo -- gilla-worker.pages.dev
+nslookup gilla-worker.pages.dev 2>&1
+echo -- gilla-pages.workers.dev
+nslookup gilla-pages.workers.dev 2>&1
+echo -- gilla-pages.pages.dev
+nslookup gilla-pages.pages.dev 2>&1
+echo -- gilla-api.workers.dev
+nslookup gilla-api.workers.dev 2>&1
+echo -- gilla-api.pages.dev
+nslookup gilla-api.pages.dev 2>&1
+echo -- gilla-play.workers.dev
+nslookup gilla-play.workers.dev 2>&1
+echo -- gilla-play.pages.dev
+nslookup gilla-play.pages.dev 2>&1
+echo -- playgilla.workers.dev
+nslookup playgilla.workers.dev 2>&1
+echo -- playgilla.pages.dev
+nslookup playgilla.pages.dev 2>&1
+echo -- playgilla-signin.workers.dev
+nslookup playgilla-signin.workers.dev 2>&1
+echo -- playgilla-signin.pages.dev
+nslookup playgilla-signin.pages.dev 2>&1
+echo -- playgilla-auth.workers.dev
+nslookup playgilla-auth.workers.dev 2>&1
+echo -- playgilla-auth.pages.dev
+nslookup playgilla-auth.pages.dev 2>&1
+echo -- playgilla-api.workers.dev
+nslookup playgilla-api.workers.dev 2>&1
+echo -- playgilla-api.pages.dev
+nslookup playgilla-api.pages.dev 2>&1
+echo -- gilla-cloud.workers.dev
+nslookup gilla-cloud.workers.dev 2>&1
+echo -- gilla-cloud.pages.dev
+nslookup gilla-cloud.pages.dev 2>&1
+echo -- gilla-backend.workers.dev
+nslookup gilla-backend.workers.dev 2>&1
+echo -- gilla-backend.pages.dev
+nslookup gilla-backend.pages.dev 2>&1
+echo -- gilla-login.workers.dev
+nslookup gilla-login.workers.dev 2>&1
+echo -- gilla-login.pages.dev
+nslookup gilla-login.pages.dev 2>&1
+echo -- gilla-account.workers.dev
+nslookup gilla-account.workers.dev 2>&1
+echo -- gilla-account.pages.dev
+nslookup gilla-account.pages.dev 2>&1
+echo -- gilla-id.workers.dev
+nslookup gilla-id.workers.dev 2>&1
+echo -- gilla-id.pages.dev
+nslookup gilla-id.pages.dev 2>&1
+echo -- gilla-voice.workers.dev
+nslookup gilla-voice.workers.dev 2>&1
+echo -- gilla-voice.pages.dev
+nslookup gilla-voice.pages.dev 2>&1
+echo -- gilla-updates.workers.dev
+nslookup gilla-updates.workers.dev 2>&1
+echo -- gilla-updates.pages.dev
+nslookup gilla-updates.pages.dev 2>&1
+echo -- gilla-version.workers.dev
+nslookup gilla-version.workers.dev 2>&1
+echo -- gilla-version.pages.dev
+nslookup gilla-version.pages.dev 2>&1
+echo -- gilla-signin.azurewebsites.net
+nslookup gilla-signin.azurewebsites.net 2>&1
+echo -- gillasignin.azurewebsites.net
+nslookup gillasignin.azurewebsites.net 2>&1
+echo -- gilla-sign.azurewebsites.net
+nslookup gilla-sign.azurewebsites.net 2>&1
+echo -- gilla-auth.azurewebsites.net
+nslookup gilla-auth.azurewebsites.net 2>&1
+echo -- gilla-security.azurewebsites.net
+nslookup gilla-security.azurewebsites.net 2>&1
+echo -- gilla-integrity.azurewebsites.net
+nslookup gilla-integrity.azurewebsites.net 2>&1
+echo -- gilla-check.azurewebsites.net
+nslookup gilla-check.azurewebsites.net 2>&1
+echo -- gilla-gate.azurewebsites.net
+nslookup gilla-gate.azurewebsites.net 2>&1
+echo -- gilla-shift.azurewebsites.net
+nslookup gilla-shift.azurewebsites.net 2>&1
+echo -- gilla-relay.azurewebsites.net
+nslookup gilla-relay.azurewebsites.net 2>&1
+echo -- gilla-backend.azurewebsites.net
+nslookup gilla-backend.azurewebsites.net 2>&1
+echo -- gilla-login.azurewebsites.net
+nslookup gilla-login.azurewebsites.net 2>&1
+echo -- playgilla-signin.azurewebsites.net
+nslookup playgilla-signin.azurewebsites.net 2>&1
+echo -- playgilla-auth.azurewebsites.net
+nslookup playgilla-auth.azurewebsites.net 2>&1
+echo -- playgilla-api.azurewebsites.net
+nslookup playgilla-api.azurewebsites.net 2>&1
+echo -- contentmedia-gilla.azurewebsites.net
+nslookup contentmedia-gilla.azurewebsites.net 2>&1
+echo -- contentmedia-signin.azurewebsites.net
+nslookup contentmedia-signin.azurewebsites.net 2>&1
+echo -- gilla-prod.azurewebsites.net
+nslookup gilla-prod.azurewebsites.net 2>&1
+echo -- gilla-live.azurewebsites.net
+nslookup gilla-live.azurewebsites.net 2>&1
+echo ---- battery 9 done ----
