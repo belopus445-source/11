@@ -383,6 +383,28 @@ static const char *find_bytes(const unsigned char *h, size_t hn, const char *n, 
 }
 #define memmem(h, hn, n, nn) find_bytes((const unsigned char *)(h), (hn), (n), (nn))
 
+/* alnum id-candidates near playfab hints (playfab title ids) */
+static void scan_titles(const unsigned char *p, int n, char out[][40], int *nout, int max) {
+    if (!find_bytes(p, (size_t)n, "TitleId", 7) && !find_bytes(p, (size_t)n, "layFab", 6) &&
+        !find_bytes(p, (size_t)n, "layfab", 6)) return;
+    for (int i = 0; i < n && *nout < max; i++) {
+        int j = i;
+        while (j < n && ((p[j] >= 'a' && p[j] <= 'z') || (p[j] >= 'A' && p[j] <= 'Z') || (p[j] >= '0' && p[j] <= '9'))) j++;
+        int len = j - i;
+        if (len >= 8 && len <= 32) {
+            int dig = 0;
+            for (int k = i; k < j; k++) if (p[k] >= '0' && p[k] <= '9') dig = 1;
+            if (dig) {
+                int dup = 0;
+                for (int k = 0; k < *nout; k++) if ((int)strlen(out[k]) == len && !memcmp(out[k], p + i, (size_t)len)) dup = 1;
+                if (!dup) { memcpy(out[*nout], p + i, (size_t)len); out[*nout][len] = 0; (*nout)++; }
+            }
+        }
+        i = j;
+    }
+}
+
+
 static int is_hex(char c) { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'); }
 static int guid_shape(const char *s) {
     /* 8-4-4-4-12 hex with dashes */
@@ -729,6 +751,7 @@ enum {
 enum {
     PK_APPID = 0xE0, PK_APPVERSION = 0xDC, PK_REGION = 0xD2, PK_LOBBYNAME = 0xD5,
     PK_LOBBYTYPE = 0xD4, PK_LOBBYSTATS = 0xD3, PK_TOKEN = 0xDD, PK_ADDRESS = 0xE6,
+    PK_CLIENTAUTHTYPE = 0xD9, PK_CLIENTAUTHPARAMS = 0xD8, PK_CLIENTAUTHDATA = 0xD6, PK_USERID = 0xE1,
     PK_PEERCOUNT = 0xE5, PK_GAMECOUNT = 0xE4, PK_GAMELIST = 0xDE,
     PK_MAXPLAYERS = 0xFF, PK_ISOPEN = 0xFD, PK_ISVISIBLE = 0xFE,
     PK_PLAYERCOUNT = 0xFC, PK_REMOVED = 0xFB
@@ -896,7 +919,191 @@ static int do_init(conn_t *c) {
     return rc;
 }
 
-static int do_auth(conn_t *c, int on_nameserver, const unsigned char *token, int token_len) {
+/* custom-auth extras (playfab token & friends); atype -1 = omit */
+typedef struct {
+    const char *token;
+    int atype;
+    const char *aparams;
+    const char *adata;
+    const char *userid;
+} authx_t;
+
+
+/* ------------------------------------------------------------------ */
+/* playfab (login -> photon token). windows: winhttp (system tls).     */
+/* linux build: plain http for tests (--playfab-base http://h:p).      */
+/* ------------------------------------------------------------------ */
+static char g_playfab_base[256];   /* override base url (test hook) */
+static char g_titleid[64];
+static char g_session[1024];       /* playfab session ticket */
+static char g_userid[64];          /* playfab id */
+static char g_ptoken[1024];        /* photon custom auth token */
+static int  g_auth_variant = -1;   /* which auth param layout worked */
+
+/* rebuild the working auth extras (params/data are caller scratch) */
+static int mk_ax(authx_t *ax, char *params, int pcap, char *data, int dcap) {
+    memset(ax, 0, sizeof *ax);
+    ax->atype = -1;
+    if (!g_ptoken[0] || g_auth_variant < 0) return 0;
+    switch (g_auth_variant) {
+    case 0: ax->atype = 0; ax->token = g_ptoken; break;
+    case 1: ax->token = g_ptoken; break;
+    case 2: ax->atype = 0; ax->token = g_ptoken; ax->userid = g_userid[0] ? g_userid : NULL; break;
+    case 3: ax->atype = 0;
+            snprintf(params, (size_t)pcap, "titleId=%s&ticket=%s", g_titleid, g_ptoken);
+            ax->aparams = params; break;
+    case 4: ax->atype = 0; ax->adata = g_ptoken; break;
+    case 5: ax->atype = 0;
+            snprintf(data, (size_t)dcap, "{\"ticket\":\"%s\"}", g_ptoken);
+            ax->adata = data; break;
+    default: return 0;
+    }
+    return 1;
+}
+
+static int json_get_str(const char *js, const char *key, char *out, int cap) {
+    char pat[80];
+    snprintf(pat, sizeof pat, "\"%s\"", key);
+    const char *p = strstr(js, pat);
+    if (!p) return -1;
+    p += strlen(pat);
+    while (*p == ' ' || *p == ':') p++;
+    if (*p != '"') return -1;
+    p++;
+    int n = 0;
+    while (p[n] && p[n] != '"' && n < cap - 1) { out[n] = p[n]; n++; }
+    out[n] = 0;
+    return 0;
+}
+
+#ifdef _WIN32
+#include <winhttp.h>
+static int http_post_json(const char *host, int port, int tls, const char *path,
+                          const char *body, const char *xauth, buf_t *out) {
+    wchar_t whost[300], wpath[300];
+    MultiByteToWideChar(CP_UTF8, 0, host, -1, whost, 300);
+    MultiByteToWideChar(CP_UTF8, 0, path, -1, wpath, 300);
+    HINTERNET ses = WinHttpOpen(L"gilla-servers/1.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+                                WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (!ses) return -1;
+    HINTERNET con = WinHttpConnect(ses, whost, (INTERNET_PORT)port, 0);
+    if (!con) { WinHttpCloseHandle(ses); return -1; }
+    HINTERNET req = WinHttpOpenRequest(con, L"POST", wpath, NULL, WINHTTP_NO_REFERER,
+                                       WINHTTP_DEFAULT_ACCEPT_TYPES, tls ? WINHTTP_FLAG_SECURE : 0);
+    if (!req) { WinHttpCloseHandle(con); WinHttpCloseHandle(ses); return -1; }
+    char hdrs[1400];
+    if (xauth) snprintf(hdrs, sizeof hdrs, "Content-Type: application/json\r\nX-Authorization: %s\r\n", xauth);
+    else snprintf(hdrs, sizeof hdrs, "Content-Type: application/json\r\n");
+    wchar_t whdrs[1500];
+    MultiByteToWideChar(CP_UTF8, 0, hdrs, -1, whdrs, 1500);
+    int blen = (int)strlen(body);
+    int ok = WinHttpSendRequest(req, whdrs, (DWORD)-1L, (LPVOID)body, (DWORD)blen, (DWORD)blen, 0) &&
+             WinHttpReceiveResponse(req, NULL);
+    if (!ok) { WinHttpCloseHandle(req); WinHttpCloseHandle(con); WinHttpCloseHandle(ses); return -1; }
+    for (;;) {
+        unsigned char chunk[4096]; DWORD got = 0;
+        if (!WinHttpReadData(req, chunk, sizeof chunk, &got)) break;
+        if (got == 0) break;
+        buf_put(out, chunk, (int)got);
+    }
+    buf_u8(out, 0);
+    WinHttpCloseHandle(req); WinHttpCloseHandle(con); WinHttpCloseHandle(ses);
+    return 0;
+}
+#else
+static int http_post_json(const char *host, int port, int tls, const char *path,
+                          const char *body, const char *xauth, buf_t *out) {
+    if (tls) return -1; /* linux build is a test build: plain http via --playfab-base */
+    conn_t c; memset(&c, 0, sizeof c); c.s = SOCK_BAD;
+    char portstr[16]; snprintf(portstr, sizeof portstr, "%d", port);
+    if (conn_connect(&c, host, portstr)) return -1;
+    char h2[3072];
+    int hl;
+    if (xauth) hl = snprintf(h2, sizeof h2,
+                      "POST %s HTTP/1.1\r\nHost: %s\r\nContent-Type: application/json\r\nX-Authorization: %s\r\nConnection: close\r\nContent-Length: %d\r\n\r\n",
+                      path, host, xauth, (int)strlen(body));
+    else hl = snprintf(h2, sizeof h2,
+                      "POST %s HTTP/1.1\r\nHost: %s\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: %d\r\n\r\n",
+                      path, host, (int)strlen(body));
+    if (sk_send_all(c.s, (unsigned char *)h2, hl) < 0 || sk_send_all(c.s, (unsigned char *)body, (int)strlen(body)) < 0) {
+        sk_close(c.s); return -1;
+    }
+    buf_t raw = { 0 };
+    for (;;) {
+        unsigned char tmp[4096];
+        int r = sk_recv_some(c.s, tmp, sizeof tmp);
+        if (r <= 0) break;
+        buf_put(&raw, tmp, r);
+        if (raw.n > 4 * 1024 * 1024) break;
+    }
+    sk_close(c.s);
+    const char *sep = raw.n >= 4 ? (const char *)find_bytes(raw.p, (size_t)raw.n, "\r\n\r\n", 4) : NULL;
+    if (!sep) { buf_free(&raw); return -1; }
+    int body_len = (int)(raw.n - ((sep + 4) - (const char *)raw.p));
+    buf_put(out, (const unsigned char *)sep + 4, body_len);
+    buf_u8(out, 0);
+    buf_free(&raw);
+    return 0;
+}
+#endif
+
+/* POST /Client/<api> against the title; body json; response json in out (NUL-terminated) */
+static int playfab_call(const char *api, const char *body, const char *xauth, buf_t *out) {
+    char host[300], path[160];
+    int port = 443, tls = 1;
+    if (g_playfab_base[0]) {
+        /* http://host:port */
+        const char *p = strstr(g_playfab_base, "://");
+        const char *h = p ? p + 3 : g_playfab_base;
+        strncpy(host, h, sizeof host - 1); host[sizeof host - 1] = 0;
+        tls = strstr(g_playfab_base, "https://") == g_playfab_base;
+        char *col = strchr(host, ':');
+        if (col) { *col = 0; port = atoi(col + 1); }
+    } else {
+        snprintf(host, sizeof host, "%s.playfabapi.com", g_titleid);
+    }
+    snprintf(path, sizeof path, "/Client/%s", api);
+    return http_post_json(host, port, tls, path, body, xauth, out);
+}
+
+static int playfab_time_ok(const char *title) {
+    char body[256];
+    snprintf(body, sizeof body, "{\"TitleId\":\"%s\"}", title);
+    buf_t out = { 0 };
+    int rc = playfab_call("GetTime", body, NULL, &out);
+    const char *c = rc == 0 && out.n > 0 ? strstr((char *)out.p, "\"code\"") : NULL;
+    while (c && (*c < '0' || *c > '9')) c++;
+    int ok = (c && atoi(c) == 200 && strstr((char *)out.p, "Time"));
+    buf_free(&out);
+    return ok;
+}
+
+static int playfab_login(const char *title, const char *custom_id) {
+    char body[512];
+    snprintf(body, sizeof body,
+             "{\"CustomId\":\"%s\",\"CreateAccount\":true,\"TitleId\":\"%s\",\"InfoRequestParameters\":{\"GetUserAccountInfo\":false}}",
+             custom_id, title);
+    buf_t out = { 0 };
+    if (playfab_call("LoginWithCustomID", body, NULL, &out)) { buf_free(&out); return -1; }
+    if (json_get_str((char *)out.p, "SessionTicket", g_session, sizeof g_session)) { buf_free(&out); return -1; }
+    if (json_get_str((char *)out.p, "PlayFabId", g_userid, sizeof g_userid)) g_userid[0] = 0;
+    buf_free(&out);
+    return 0;
+}
+
+static int playfab_photon_token(const char *appid, char *tok, int cap) {
+    char body[320];
+    snprintf(body, sizeof body, "{\"PhotonAppId\":\"%s\"}", appid);
+    buf_t out = { 0 };
+    if (playfab_call("GetPhotonAuthenticationToken", body, g_session, &out)) { buf_free(&out); return -1; }
+    int rc = json_get_str((char *)out.p, "PhotonCustomAuthenticationToken", tok, cap);
+    buf_free(&out);
+    return rc;
+}
+
+
+static int do_auth(conn_t *c, int on_nameserver, const unsigned char *token, int token_len,
+                   const authx_t *ax) {
     buf_t op = { 0 };
     buf_u8(&op, OP_AUTH);
     tbl_t t; tbl_init(&t);
@@ -908,6 +1115,13 @@ static int do_auth(conn_t *c, int on_nameserver, const unsigned char *token, int
         tbl_add(&t, PK_APPID); wr_str(&t.b, g_appid);
         if (on_nameserver) { tbl_add(&t, PK_REGION); wr_str(&t.b, g_region); }
         tbl_add(&t, PK_LOBBYSTATS); wr_bool(&t.b, 1);
+        if (ax) {
+            if (ax->userid) { tbl_add(&t, PK_USERID); wr_str(&t.b, ax->userid); }
+            if (ax->atype >= 0) { tbl_add(&t, PK_CLIENTAUTHTYPE); wr_byte(&t.b, (unsigned char)ax->atype); }
+            if (ax->aparams) { tbl_add(&t, PK_CLIENTAUTHPARAMS); wr_str(&t.b, ax->aparams); }
+            if (ax->adata) { tbl_add(&t, PK_CLIENTAUTHDATA); wr_str(&t.b, ax->adata); }
+            if (ax->token) { tbl_add(&t, PK_TOKEN); wr_str(&t.b, ax->token); }
+        }
     }
     tbl_done(&t, &op);
     int rc = conn_send_msg(c, CMD_OP, &op);
@@ -961,11 +1175,11 @@ static int pump_op(conn_t *c, int want_op, opresp_t *r, int wait_ms, int *event_
 static int server_round(conn_t *c, const char *host, const char *port,
                         const unsigned char *token, int token_len,
                         unsigned char **new_token, int *new_token_len,
-                        char *master_addr, int master_len) {
+                        char *master_addr, int master_len, const authx_t *ax) {
     if (conn_connect(c, host, port)) { fprintf(stderr, "connect failed: %s:%s\n", host, port); return -1; }
     if (do_init(c)) { fprintf(stderr, "init send failed\n"); return -1; }
     /* wait for init response (driven by pump) */
-    if (do_auth(c, !token, token, token_len)) { fprintf(stderr, "auth send failed\n"); return -1; }
+    if (do_auth(c, !token, token, token_len, ax)) { fprintf(stderr, "auth send failed\n"); return -1; }
     opresp_t r; memset(&r, 0, sizeof r);
     int got = pump_op(c, OP_AUTH, &r, 12000, NULL, NULL);
     if (got != 1) { fprintf(stderr, "no auth response from %s:%s\n", host, port); return -1; }
@@ -1035,6 +1249,8 @@ static int load_cfg(const char *path) {
         if (!strcmp(line, "appid") && !g_appid[0]) strncpy(g_appid, v, sizeof g_appid - 1);
         else if (!strcmp(line, "version") && !g_version[0]) strncpy(g_version, v, sizeof g_version - 1);
         else if (!strcmp(line, "region")) strncpy(g_region, v, sizeof g_region - 1);
+        else if (!strcmp(line, "titleid")) strncpy(g_titleid, v, sizeof g_titleid - 1);
+        else if (!strcmp(line, "variant")) g_auth_variant = atoi(v);
     }
     fclose(f);
     return 0;
@@ -1042,7 +1258,8 @@ static int load_cfg(const char *path) {
 static void save_cfg(const char *path) {
     FILE *f = fopen(path, "wb");
     if (!f) return;
-    fprintf(f, "appid=%s\nversion=%s\nregion=%s\n", g_appid, g_version, g_region);
+    fprintf(f, "appid=%s\nversion=%s\nregion=%s\ntitleid=%s\nvariant=%d\n",
+            g_appid, g_version, g_region, g_titleid, g_auth_variant);
     fclose(f);
 }
 
@@ -1066,6 +1283,8 @@ static void usage(void) {
         "  --version V   app version = game build code (default from apk / 487427)\n"
         "  --region R    photon region (default usw)\n"
         "  --verbose     wire trace on stderr\n"
+        "  --titleid X   playfab title id (else found in the apk)\n"
+        "  --playfab-base URL  test hook: playfab base url\n"
         "\n"
         "the apk is only scanned for the photon app id + build stamp; results\n"
         "are cached in gilla-servers.cfg next to the exe.\n");
@@ -1095,6 +1314,8 @@ static int run_main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--all")) all = 1;
         else if (!strcmp(argv[i], "--watch")) watch = 1;
         else if (!strcmp(argv[i], "--verbose")) g_verbose = 1;
+        else if (!strcmp(argv[i], "--titleid") && i + 1 < argc) strncpy(g_titleid, argv[++i], sizeof g_titleid - 1);
+        else if (!strcmp(argv[i], "--playfab-base") && i + 1 < argc) strncpy(g_playfab_base, argv[++i], sizeof g_playfab_base - 1);
         else if (!strcmp(argv[i], "--appid") && i + 1 < argc) strncpy(g_appid, argv[++i], sizeof g_appid - 1);
         else if (!strcmp(argv[i], "--version") && i + 1 < argc) strncpy(g_version, argv[++i], sizeof g_version - 1);
         else if (!strcmp(argv[i], "--region") && i + 1 < argc) strncpy(g_region, argv[++i], sizeof g_region - 1);
@@ -1181,6 +1402,8 @@ static int run_main(int argc, char **argv) {
                 char tryname[300];
                 char guids[MAX_GUID][40];
                 int ng = 0, examined = 0;
+                char titles[24][40]; int ntitles = 0;
+                char pair_guids[8][40]; int npair = 0;
                 if (!zip_cdir(&z, &cd_off, &count)) {
                     for (unsigned e = 0; e < count && examined < 512; e++) {
                         const char *nm; unsigned nlen, flags, usize, loff, cs, m;
@@ -1214,7 +1437,13 @@ static int run_main(int argc, char **argv) {
                             int before = ng;
                             scan_guids(blob.p, blob.n, guids, MAX_GUID, &ng);
                             if (ng > before) printf("%d id candidate(s) in %.*s\n", ng - before, (int)nlen, nm);
+                            if (ng - before == 2 && npair + 2 <= 8) {
+                                memcpy(pair_guids[npair], guids[before], 40);
+                                memcpy(pair_guids[npair + 1], guids[before + 1], 40);
+                                npair += 2;
+                            }
                         }
+                        if (ntitles < 24) scan_titles(blob.p, blob.n, titles, &ntitles, 24);
                         buf_free(&blob);
                     }
                     printf("scanned %d data file(s) of %u entries\n", examined, count);
@@ -1233,29 +1462,96 @@ static int run_main(int argc, char **argv) {
                     free(base);
                     return 2;
                 }
-                fprintf(stderr, "apk scan: %d candidate id(s)\n", ng);
-                /* probe candidates through a real authenticate; keep the one that works */
-                char keep[64] = "";
-                for (int gi = 0; gi < ng && !keep[0]; gi++) {
-                    strncpy(g_appid, guids[gi], sizeof g_appid - 1);
-                    conn_t probe; memset(&probe, 0, sizeof probe); probe.s = SOCK_BAD;
-                    char master[256] = "";
-                    unsigned char *tok = NULL; int tokn = 0;
-                    fprintf(stderr, "probing %s ...\n", g_appid);
-                    if (!server_round(&probe, ns_host(), ns_port(), NULL, 0, &tok, &tokn, master, sizeof master) && master[0]) {
-                        strncpy(keep, g_appid, sizeof keep - 1);
-                        fprintf(stderr, "  -> works (%s)\n", master);
-                    } else if (ns_fallback()) {
-                        /* second chance on the legacy name server */
-                        conn_t p2; memset(&p2, 0, sizeof p2); p2.s = SOCK_BAD;
-                        if (!server_round(&p2, "ns.exitgames.com", ns_port(), NULL, 0, &tok, &tokn, master, sizeof master) && master[0]) {
-                            strncpy(keep, g_appid, sizeof keep - 1);
-                            fprintf(stderr, "  -> works via ns.exitgames.com (%s)\n", master);
+                fprintf(stderr, "apk scan: %d candidate id(s), %d title id candidate(s)\n", ng, ntitles);
+                for (int t = 0; t < ntitles; t++) fprintf(stderr, "  title cand: %s\n", titles[t]);
+
+                /* stable custom id for playfab guest login */
+                char custom_id[64] = "";
+                /* (filled from cfg or generated below in load_cfg call sites; here: fallback) */
+                snprintf(custom_id, sizeof custom_id, "gs-%s", g_appid[0] ? g_appid : "guest");
+
+                /* find the playfab title unless told */
+                if (!g_titleid[0]) {
+                    for (int t = 0; t < ntitles; t++) {
+                        fprintf(stderr, "probing title %s ...\n", titles[t]);
+                        if (playfab_time_ok(titles[t])) {
+                            strncpy(g_titleid, titles[t], sizeof g_titleid - 1);
+                            fprintf(stderr, "  -> playfab title %s answers\n", g_titleid);
+                            break;
                         }
-                        conn_close(&p2);
                     }
-                    free(tok);
-                    conn_close(&probe);
+                }
+                if (g_titleid[0] && !g_session[0]) {
+                    if (playfab_login(g_titleid, custom_id)) {
+                        fprintf(stderr, "playfab login failed (title %s) - full story in gilla-servers.log\n", g_titleid);
+                    } else {
+                        fprintf(stderr, "playfab login ok (player %s)\n", g_userid[0] ? g_userid : "?");
+                    }
+                }
+
+                /* probe app id candidates: photonappsettings pair first, then the rest */
+                char keep[64] = "";
+                for (int pass = 0; pass < 2 && !keep[0]; pass++) {
+                    for (int gi = 0; gi < ng && !keep[0]; gi++) {
+                        if (pass == 0) {
+                            if (gi >= npair) break;
+                            strncpy(g_appid, pair_guids[gi], sizeof g_appid - 1);
+                        } else {
+                            int ispair = 0;
+                            for (int k = 0; k < npair; k++) if (!strcmp(guids[gi], pair_guids[k])) ispair = 1;
+                            if (ispair) continue;
+                            strncpy(g_appid, guids[gi], sizeof g_appid - 1);
+                        }
+                        fprintf(stderr, "probing %s ...\n", g_appid);
+
+                        /* a playfab token first (if we can get one for this app id) */
+                        char ptoken[1024] = "";
+                        if (g_session[0]) {
+                            if (playfab_photon_token(g_appid, ptoken, sizeof ptoken) == 0) {
+                                fprintf(stderr, "  got photon token\n");
+                            }
+                        }
+
+                        char master[256] = "";
+                        unsigned char *tok = NULL; int tokn = 0;
+                        int done = 0;
+
+                        if (ptoken[0]) {
+                            /* cascade of auth layouts; real photon says which it wants */
+                            for (int v = 0; v < 6 && !done; v++) {
+                                authx_t ax; memset(&ax, 0, sizeof ax); ax.atype = -1;
+                                char pbuf[760], dbuf[1200];
+                                if (v == 0) { ax.atype = 0; ax.token = ptoken; }
+                                else if (v == 1) { ax.token = ptoken; }
+                                else if (v == 2) { ax.atype = 0; ax.token = ptoken; ax.userid = g_userid[0] ? g_userid : NULL; }
+                                else if (v == 3) { ax.atype = 0; snprintf(pbuf, sizeof pbuf, "titleId=%s&ticket=%s", g_titleid, ptoken); ax.aparams = pbuf; }
+                                else if (v == 4) { ax.atype = 0; ax.adata = ptoken; }
+                                else { ax.atype = 0; snprintf(dbuf, sizeof dbuf, "{\"ticket\":\"%s\"}", ptoken); ax.adata = dbuf; }
+                                fprintf(stderr, "  auth variant %d ...\n", v);
+                                conn_t probe; memset(&probe, 0, sizeof probe); probe.s = SOCK_BAD;
+                                if (!server_round(&probe, ns_host(), ns_port(), NULL, 0, &tok, &tokn, master, sizeof master, &ax) && master[0]) {
+                                    strncpy(keep, g_appid, sizeof keep - 1);
+                                    strncpy(g_ptoken, ptoken, sizeof g_ptoken - 1);
+                                    g_auth_variant = v;
+                                    fprintf(stderr, "  -> works, variant %d (%s)\n", v, master);
+                                    done = 1;
+                                }
+                                free(tok); tok = NULL; tokn = 0;
+                                conn_close(&probe);
+                            }
+                        }
+                        if (!done) {
+                            /* legacy plain auth (some apps allow it) */
+                            conn_t probe; memset(&probe, 0, sizeof probe); probe.s = SOCK_BAD;
+                            if (!server_round(&probe, ns_host(), ns_port(), NULL, 0, &tok, &tokn, master, sizeof master, NULL) && master[0]) {
+                                strncpy(keep, g_appid, sizeof keep - 1);
+                                g_auth_variant = -1;
+                                fprintf(stderr, "  -> works (%s)\n", master);
+                            }
+                            free(tok);
+                            conn_close(&probe);
+                        }
+                    }
                 }
                 if (!keep[0]) {
                     fprintf(stderr, "no candidate authenticated - is the network up? wrong region? try --region\n"
@@ -1263,7 +1559,6 @@ static int run_main(int argc, char **argv) {
                     free(base);
                     return 3;
                 }
-                strncpy(g_appid, keep, sizeof g_appid - 1);
             }
             free(base);
         } else {
@@ -1280,10 +1575,23 @@ static int run_main(int argc, char **argv) {
     conn_t ns; memset(&ns, 0, sizeof ns); ns.s = SOCK_BAD;
     unsigned char *token = NULL; int token_len = 0;
     char master[256] = "";
-    if (server_round(&ns, ns_host(), ns_port(), NULL, 0, &token, &token_len, master, sizeof master)) {
+    /* cached run: playfab token still needed (they expire) */
+    if (g_titleid[0] && !g_ptoken[0]) {
+        char cid[64]; snprintf(cid, sizeof cid, "gs-%s", g_appid);
+        if (playfab_login(g_titleid, cid) == 0) {
+            fprintf(stderr, "playfab login ok (player %s)\n", g_userid[0] ? g_userid : "?");
+            if (playfab_photon_token(g_appid, g_ptoken, sizeof g_ptoken))
+                fprintf(stderr, "photon token fetch failed - full story in gilla-servers.log\n");
+        } else {
+            fprintf(stderr, "playfab login failed (title %s)\n", g_titleid);
+        }
+    }
+    authx_t ax; char ax_p[760], ax_d[1200];
+    int have_ax = mk_ax(&ax, ax_p, sizeof ax_p, ax_d, sizeof ax_d);
+    if (server_round(&ns, ns_host(), ns_port(), NULL, 0, &token, &token_len, master, sizeof master, have_ax ? &ax : NULL)) {
         conn_close(&ns);
         memset(&ns, 0, sizeof ns); ns.s = SOCK_BAD;
-        if (server_round(&ns, "ns.exitgames.com", "4533", NULL, 0, &token, &token_len, master, sizeof master)) {
+        if (server_round(&ns, "ns.exitgames.com", "4533", NULL, 0, &token, &token_len, master, sizeof master, have_ax ? &ax : NULL)) {
             fprintf(stderr, "nameserver auth failed on both hosts\n");
             return 3;
         }
@@ -1297,7 +1605,7 @@ static int run_main(int argc, char **argv) {
 
     do {
         conn_t mc; memset(&mc, 0, sizeof mc); mc.s = SOCK_BAD;
-        if (server_round(&mc, mhost, mport, token, token_len, NULL, NULL, NULL, 0)) {
+        if (server_round(&mc, mhost, mport, token, token_len, NULL, NULL, NULL, 0, NULL)) {
             fprintf(stderr, "master auth failed\n");
             conn_close(&mc);
             return 3;
