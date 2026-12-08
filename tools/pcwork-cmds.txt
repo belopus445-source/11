@@ -1,0 +1,25 @@
+#VER 1
+:: olliE pcwork battery - first contact, no network probing.
+:: lines starting with # or :: are comments. one command per line.
+echo ==== pcwork battery 1 : hello from this pc ====
+ver
+date /t
+time /t
+echo computer: %COMPUTERNAME%
+echo user: %USERNAME%
+echo dir: %~dp0
+echo ---- tools ----
+where curl
+where powershell
+echo ---- token file presence (never print the token) ----
+if exist relay-token.txt (echo token-file: present) else (echo token-file: missing)
+if defined RELAY_TOKEN (echo token-env: present) else (echo token-env: missing)
+echo ---- looking for gilla-mod.apk ----
+if exist "%~dp0gilla-mod.apk" (echo apk: next to relay)
+if exist "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk" (echo apk: desktop platform-tools)
+if exist "%USERPROFILE%\Desktop\platform-tools\gilla-mod-updated.apk" (echo apk-updated: desktop platform-tools)
+if exist "%USERPROFILE%\Downloads\gilla-mod.apk" (echo apk: downloads)
+dir /s /b "%USERPROFILE%\Desktop\gilla-mod.apk" 2>nul
+echo ---- gilla-servers.exe next to relay ----
+if exist "%~dp0gilla-servers.exe" (dir "%~dp0gilla-servers.exe") else (echo exe: not here yet)
+echo ---- battery 1 done ----
