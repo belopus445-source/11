@@ -1,0 +1,68 @@
+==== olliE pcwork output v1 | 08.12.2026 22:05:13,46 ====
+==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 1 : hello from this pc ==== 
+==== pcwork battery 1 : hello from this pc ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ver
+
+Microsoft Windows [Version 10.0.19045.6456]
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>date /t 
+08.12.2026 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>time /t 
+22:05
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo computer: DESKTOP-4J042LV 
+computer: DESKTOP-4J042LV
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo user: Компьютерный Мир 
+user: Компьютерный Мир
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ 
+dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tools ---- 
+---- tools ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>where curl 
+C:\Windows\System32\curl.exe
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>where powershell 
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- token file presence (never print the token) ---- 
+---- token file presence (never print the token) ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist relay-token.txt (echo token-file: present )  else (echo token-file: missing ) 
+token-file: present
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if defined RELAY_TOKEN (echo token-env: present )  else (echo token-env: missing ) 
+token-env: missing
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- looking for gilla-mod.apk ---- 
+---- looking for gilla-mod.apk ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-mod.apk" (echo apk: next to relay ) 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod.apk" (echo apk: desktop platform-tools ) 
+apk: desktop platform-tools
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod-updated.apk" (echo apk-updated: desktop platform-tools ) 
+apk-updated: desktop platform-tools
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Downloads\gilla-mod.apk" (echo apk: downloads ) 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>dir /s /b "C:\Users\Компьютерный Мир\Desktop\gilla-mod.apk"  2>nul 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod.apk
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- gilla-servers.exe next to relay ---- 
+---- gilla-servers.exe next to relay ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.exe" (dir "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.exe" )  else (echo exe: not here yet ) 
+exe: not here yet
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 1 done ---- 
+---- battery 1 done ----
+==== end v1 ====
