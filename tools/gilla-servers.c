@@ -78,6 +78,7 @@ static int xprintf(const char *fmt, ...) {
     va_list ap; va_start(ap, fmt);
     int r = vprintf(fmt, ap);
     va_end(ap);
+    fflush(stdout);
     if (g_log) { va_start(ap, fmt); vfprintf(g_log, fmt, ap); va_end(ap); fflush(g_log); }
     return r;
 }
@@ -249,27 +250,118 @@ static int zinflate(const unsigned char *src, int srclen, buf_t *out) {
 }
 
 /* ------------------------------------------------------------------ */
-/* zip reader (entries: stored or deflated)                            */
+/* zip reader - central directory walk (real APKs can hide sizes in     */
+/* local headers behind data descriptors; the CD always tells the truth)*/
 /* ------------------------------------------------------------------ */
 typedef struct { const unsigned char *base; size_t size; } zip_t;
-static int zip_find(zip_t *z, const char *name, const unsigned char **data, size_t *dlen, int *method) {
-    /* scan local file headers sequentially - good enough for a read-only pass */
-    size_t o = 0;
-    while (o + 30 <= z->size) {
-        const unsigned char *h = z->base + o;
-        if (get_le32(h) != 0x04034b50u) return -1;
-        unsigned flags = get_le16(h + 6), meth = get_le16(h + 8);
-        unsigned csize = get_le32(h + 18), usize = get_le32(h + 22);
-        unsigned nlen = get_le16(h + 26), elen = get_le16(h + 28);
-        if (flags & 0x08) return -1; /* streamed sizes - APKs never do this */
-        const unsigned char *nm = h + 30;
-        if (o + 30 + nlen + elen + csize > z->size) return -1;
-        if ((unsigned)strlen(name) == nlen && memcmp(nm, name, nlen) == 0) {
-            *data = nm + nlen + elen; *dlen = csize; *method = (int)meth;
-            (void)usize;
+
+static int zip_cdir(zip_t *z, size_t *cd_off, unsigned *count) {
+    if (z->size < 22) return -1;
+    size_t lo = z->size > 66000 ? z->size - 66000 : 0;
+    for (size_t i = z->size - 22; i >= lo; i--) {
+        if (get_le32(z->base + i) == 0x06054b50u) {
+            unsigned n = get_le16(z->base + i + 10);
+            unsigned off = get_le32(z->base + i + 16);
+            if (n == 0xFFFF || off == 0xFFFFFFFFu) {
+                /* zip64: locator sits just before the eocd */
+                if (i >= 20 && get_le32(z->base + i - 20) == 0x07064b50u) {
+                    uint64_t o64 = (uint64_t)get_le32(z->base + i - 20 + 8) |
+                                   ((uint64_t)get_le32(z->base + i - 20 + 12) << 32);
+                    if (o64 + 56 <= z->size && get_le32(z->base + o64) == 0x06064b50u) {
+                        uint64_t n64 = (uint64_t)get_le32(z->base + o64 + 32) |
+                                       ((uint64_t)get_le32(z->base + o64 + 36) << 32);
+                        uint64_t c64 = (uint64_t)get_le32(z->base + o64 + 48) |
+                                       ((uint64_t)get_le32(z->base + o64 + 52) << 32);
+                        *cd_off = (size_t)c64;
+                        *count = (unsigned)(n64 > 0xFFFF ? 0xFFFF : n64);
+                        return 0;
+                    }
+                }
+                return -1;
+            }
+            *cd_off = off;
+            *count = n;
             return 0;
         }
-        o += 30 + nlen + elen + csize;
+    }
+    return -1;
+}
+
+/* cd entry i: outputs name + raw fields */
+static int zip_cd_entry(zip_t *z, size_t cd_off, unsigned count, unsigned idx,
+                        const char **name, unsigned *nlen, unsigned *flags,
+                        unsigned *method, unsigned *csize, unsigned *usize, unsigned *local_off) {
+    if (idx >= count) return -1;
+    size_t o = cd_off;
+    for (unsigned i = 0; i <= idx; i++) {
+        if (o + 46 > z->size || get_le32(z->base + o) != 0x02014b50u) return -1;
+        unsigned nl = get_le16(z->base + o + 28);
+        unsigned el = get_le16(z->base + o + 30);
+        unsigned cl = get_le16(z->base + o + 32);
+        if (o + 46 + nl + el + cl > z->size) return -1;
+        if (i == idx) {
+            *name = (const char *)(z->base + o + 46);
+            *nlen = nl;
+            *flags = get_le16(z->base + o + 8);
+            *method = get_le16(z->base + o + 10);
+            *csize = get_le32(z->base + o + 20);
+            *usize = get_le32(z->base + o + 24);
+            *local_off = get_le32(z->base + o + 42);
+            /* zip64 extra: 0x0001 with 8-byte replacements in field order */
+            if (*csize == 0xFFFFFFFFu || *usize == 0xFFFFFFFFu || *local_off == 0xFFFFFFFFu) {
+                size_t e = o + 46 + nl;
+                size_t eend = e + el;
+                while (e + 4 <= eend) {
+                    unsigned id = get_le16(z->base + e), sz = get_le16(z->base + e + 2);
+                    if (e + 4 + sz > eend) break;
+                    if (id == 0x0001) {
+                        size_t p = e + 4;
+                        if (*usize == 0xFFFFFFFFu && p + 8 <= eend) {
+                            *usize = (unsigned)get_le32(z->base + p); p += 8;
+                        }
+                        if (*csize == 0xFFFFFFFFu && p + 8 <= eend) {
+                            *csize = (unsigned)get_le32(z->base + p); p += 8;
+                        }
+                        if (*local_off == 0xFFFFFFFFu && p + 8 <= eend) {
+                            *local_off = (unsigned)get_le32(z->base + p); p += 8;
+                        }
+                    }
+                    e += 4 + sz;
+                }
+            }
+            return 0;
+        }
+        o += 46 + nl + el + cl;
+    }
+    return -1;
+}
+
+/* compressed bytes of entry i (via its local header for the data start) */
+static int zip_cd_data(zip_t *z, size_t cd_off, unsigned count, unsigned idx,
+                       const unsigned char **data, unsigned *csize, unsigned *method) {
+    const char *name; unsigned nlen, flags, usize, loff;
+    if (zip_cd_entry(z, cd_off, count, idx, &name, &nlen, &flags, method, csize, &usize, &loff)) return -1;
+    (void)name; (void)nlen; (void)flags; (void)usize;
+    if ((size_t)loff + 30 > z->size || get_le32(z->base + loff) != 0x04034b50u) return -1;
+    unsigned lnl = get_le16(z->base + loff + 26), lel = get_le16(z->base + loff + 28);
+    size_t d = (size_t)loff + 30 + lnl + lel;
+    if (d + *csize > z->size) return -1;
+    *data = z->base + d;
+    return 0;
+}
+
+static int zip_find(zip_t *z, const char *name, const unsigned char **data, size_t *dlen, int *method) {
+    size_t cd_off; unsigned count, nlen, flags, usize, loff, cs, m;
+    const char *nm;
+    if (zip_cdir(z, &cd_off, &count)) return -1;
+    for (unsigned i = 0; i < count; i++) {
+        if (zip_cd_entry(z, cd_off, count, i, &nm, &nlen, &flags, &m, &cs, &usize, &loff)) return -1;
+        if ((unsigned)strlen(name) == nlen && memcmp(nm, name, nlen) == 0) {
+            const unsigned char *p;
+            if (zip_cd_data(z, cd_off, count, i, &p, &cs, &m)) return -1;
+            *data = p; *dlen = cs; *method = (int)m;
+            return 0;
+        }
     }
     return -1;
 }
@@ -284,6 +376,13 @@ static int zip_read_file(zip_t *z, const char *name, buf_t *out) {
 /* ------------------------------------------------------------------ */
 /* guid scan over resources.assets                                     */
 /* ------------------------------------------------------------------ */
+static const char *find_bytes(const unsigned char *h, size_t hn, const char *n, size_t nn) {
+    if (nn > hn) return NULL;
+    for (size_t i = 0; i + nn <= hn; i++) if (!memcmp(h + i, n, nn)) return (const char *)h + i;
+    return NULL;
+}
+#define memmem(h, hn, n, nn) find_bytes((const unsigned char *)(h), (hn), (n), (nn))
+
 static int is_hex(char c) { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'); }
 static int guid_shape(const char *s) {
     /* 8-4-4-4-12 hex with dashes */
@@ -296,8 +395,9 @@ static int guid_shape(const char *s) {
     return i;
 }
 #define MAX_GUID 48
-static int scan_guids(const unsigned char *p, int n, char out[][40], int max) {
-    int found = 0;
+/* accumulates into out[*found_io], dedup against everything already there */
+static void scan_guids(const unsigned char *p, int n, char out[][40], int max, int *found_io) {
+    int found = *found_io;
     for (int i = 0; i + 36 <= n && found < max; i++) {
         if (is_hex((char)p[i]) && guid_shape((const char *)p + i) == 36) {
             int dup = 0;
@@ -306,7 +406,7 @@ static int scan_guids(const unsigned char *p, int n, char out[][40], int max) {
             i += 35;
         }
     }
-    return found;
+    *found_io = found;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1073,49 +1173,68 @@ static int run_main(int argc, char **argv) {
             fclose(f);
             zip_t z = { base, (size_t)sz };
 
-            if (!g_version[0]) {
-                buf_t stamp = { 0 };
-                if (!apk_extract(&z, "assets/bin/Data/GillaBuildStamp.json", &stamp) && stamp.n > 0) {
-                    char *s = (char *)calloc((size_t)stamp.n + 1, 1);
-                    memcpy(s, stamp.p, stamp.n);
-                    char *code = strstr(s, "\"code\"");
-                    if (code) {
-                        char *colon = strchr(code, ':');
-                        if (colon) {
-                            while (*colon && (*colon < '0' || *colon > '9')) colon++;
-                            int n = 0;
-                            while (colon[n] >= '0' && colon[n] <= '9') n++;
-                            if (n > 0 && n < (int)sizeof g_version) { memcpy(g_version, colon, (size_t)n); g_version[n] = 0; }
-                        }
-                    }
-                    free(s);
-                }
-                buf_free(&stamp);
-            }
-            if (!g_version[0]) { strncpy(g_version, "487427", sizeof g_version - 1); fprintf(stderr, "note: no build stamp in apk, assuming app version %s\n", g_version); }
-
-            if (!g_appid[0]) {
-                static const char *entries[] = {
-                    "assets/bin/Data/resources.assets",
-                    "assets/bin/Data/globalgamemanagers",
-                    "assets/bin/Data/sharedassets0.assets",
-                    NULL
-                };
+            /* walk every assets/bin/Data blob: the build stamp is a TextAsset
+               INSIDE resources.assets (no zip entry of its own) and the
+               PhotonAppSettings strings live in the same kind of blob. */
+            {
+                size_t cd_off; unsigned count;
+                char tryname[300];
                 char guids[MAX_GUID][40];
-                int ng = 0;
-                for (int e = 0; entries[e] && ng < 2; e++) {
-                    buf_t data = { 0 };
-                    if (apk_extract(&z, entries[e], &data)) { buf_free(&data); continue; }
-                    ng = scan_guids(data.p, data.n, guids, MAX_GUID);
-                    buf_free(&data);
-                    if (ng > 0) break;
+                int ng = 0, examined = 0;
+                if (!zip_cdir(&z, &cd_off, &count)) {
+                    for (unsigned e = 0; e < count && examined < 48; e++) {
+                        const char *nm; unsigned nlen, flags, usize, loff, cs, m;
+                        if (zip_cd_entry(&z, cd_off, count, e, &nm, &nlen, &flags, &m, &cs, &usize, &loff)) break;
+                        (void)flags; (void)usize; (void)loff;
+                        if (nlen < 16 || memcmp(nm, "assets/bin/Data/", 16) != 0) continue;
+                        if (cs > 400u * 1024u * 1024u) { printf("data entry: %.*s (%u bytes) - too big, skipped\n", (int)nlen, nm, cs); continue; }
+                        buf_t blob = { 0 };
+                        if (apk_extract(&z, (snprintf(tryname, sizeof tryname, "%.*s", (int)nlen, nm), tryname), &blob)) {
+                            printf("data entry: %.*s - could not extract\n", (int)nlen, nm);
+                            buf_free(&blob);
+                            continue;
+                        }
+                        examined++;
+                        printf("data entry: %.*s (%u bytes)\n", (int)nlen, nm, cs);
+
+                        if (!g_version[0] && blob.n > 0) {
+                            const char *id = (const char *)memmem(blob.p, (size_t)blob.n, "\"identifier\"", 12);
+                            const char *code = id ? (const char *)memmem(id, (size_t)(blob.p + blob.n - (const unsigned char *)id), "\"code\"", 6) : NULL;
+                            if (code) {
+                                const char *p = code + 6;
+                                while (p < (const char *)blob.p + blob.n && (*p == '"' || *p == ':' || *p == ' ')) p++;
+                                int n = 0;
+                                while (p + n < (const char *)blob.p + blob.n && p[n] >= '0' && p[n] <= '9') n++;
+                                if (n > 0 && n < (int)sizeof g_version) {
+                                    memcpy(g_version, p, (size_t)n); g_version[n] = 0;
+                                    printf("build stamp found: %s\n", g_version);
+                                }
+                            }
+                        }
+                        if (!g_appid[0] && blob.n > 36) {
+                            int before = ng;
+                            scan_guids(blob.p, blob.n, guids, MAX_GUID, &ng);
+                            if (ng > before) printf("  %d id candidate(s) here\n", ng - before);
+                        }
+                        buf_free(&blob);
+                        if (g_version[0] && ng > 0 && examined > 2) break;
+                    }
+                } else {
+                    printf("apk has no readable central directory\n");
                 }
+
+                if (!g_version[0]) {
+                    strncpy(g_version, "487427", sizeof g_version - 1);
+                    printf("note: no build stamp in apk, assuming app version %s\n", g_version);
+                }
+
                 if (ng == 0) {
-                    fprintf(stderr, "no photon app id found in %s - pass --appid\n", apk);
+                    fprintf(stderr, "no photon app id found in %s - pass --appid\n"
+                                    "(the data entry list above is in gilla-servers.log)\n", apk);
                     free(base);
                     return 2;
                 }
-                fprintf(stderr, "apk scan: %d candidate id(s) in %s\n", ng, apk);
+                fprintf(stderr, "apk scan: %d candidate id(s)\n", ng);
                 /* probe candidates through a real authenticate; keep the one that works */
                 char keep[64] = "";
                 for (int gi = 0; gi < ng && !keep[0]; gi++) {
@@ -1141,7 +1260,7 @@ static int run_main(int argc, char **argv) {
                 }
                 if (!keep[0]) {
                     fprintf(stderr, "no candidate authenticated - is the network up? wrong region? try --region\n"
-                    "(full story in gilla-servers.log)\n");
+                                    "(full story in gilla-servers.log)\n");
                     free(base);
                     return 3;
                 }
