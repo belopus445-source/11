@@ -384,17 +384,15 @@ static const char *find_bytes(const unsigned char *h, size_t hn, const char *n, 
 #define memmem(h, hn, n, nn) find_bytes((const unsigned char *)(h), (hn), (n), (nn))
 
 /* alnum id-candidates near playfab hints (playfab title ids) */
-static void scan_titles(const unsigned char *p, int n, char out[][40], int *nout, int max) {
-    if (!find_bytes(p, (size_t)n, "TitleId", 7) && !find_bytes(p, (size_t)n, "layFab", 6) &&
-        !find_bytes(p, (size_t)n, "layfab", 6)) return;
+static void scan_titles(const unsigned char *p, int n, char out[][40], int *nout, int max, int need_marker) {
+    if (need_marker && !find_bytes(p, (size_t)n, "TitleId", 7) && !find_bytes(p, (size_t)n, "layFab", 6) &&
+        !find_bytes(p, (size_t)n, "layfab", 6) && !find_bytes(p, (size_t)n, "layfabapi", 9)) return;
     for (int i = 0; i < n && *nout < max; i++) {
         int j = i;
         while (j < n && ((p[j] >= 'a' && p[j] <= 'z') || (p[j] >= 'A' && p[j] <= 'Z') || (p[j] >= '0' && p[j] <= '9'))) j++;
         int len = j - i;
-        if (len >= 8 && len <= 32) {
-            int dig = 0;
-            for (int k = i; k < j; k++) if (p[k] >= '0' && p[k] <= '9') dig = 1;
-            if (dig) {
+        if (len >= 6 && len <= 32) {
+            {
                 int dup = 0;
                 for (int k = 0; k < *nout; k++) if ((int)strlen(out[k]) == len && !memcmp(out[k], p + i, (size_t)len)) dup = 1;
                 if (!dup) { memcpy(out[*nout], p + i, (size_t)len); out[*nout][len] = 0; (*nout)++; }
@@ -978,14 +976,16 @@ static int json_get_str(const char *js, const char *key, char *out, int cap) {
 
 #ifdef _WIN32
 #include <winhttp.h>
-static int http_post_json(const char *host, int port, int tls, const char *path,
+static int http_post_json(const char *host, const char *host_hdr, int port, int tls, const char *path,
                           const char *body, const char *xauth, buf_t *out) {
+    (void)host_hdr;
     wchar_t whost[300], wpath[300];
     MultiByteToWideChar(CP_UTF8, 0, host, -1, whost, 300);
     MultiByteToWideChar(CP_UTF8, 0, path, -1, wpath, 300);
     HINTERNET ses = WinHttpOpen(L"gilla-servers/1.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
                                 WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!ses) return -1;
+    WinHttpSetTimeouts(ses, 5000, 5000, 6000, 6000);
     HINTERNET con = WinHttpConnect(ses, whost, (INTERNET_PORT)port, 0);
     if (!con) { WinHttpCloseHandle(ses); return -1; }
     HINTERNET req = WinHttpOpenRequest(con, L"POST", wpath, NULL, WINHTTP_NO_REFERER,
@@ -1011,7 +1011,7 @@ static int http_post_json(const char *host, int port, int tls, const char *path,
     return 0;
 }
 #else
-static int http_post_json(const char *host, int port, int tls, const char *path,
+static int http_post_json(const char *host, const char *host_hdr, int port, int tls, const char *path,
                           const char *body, const char *xauth, buf_t *out) {
     if (tls) return -1; /* linux build is a test build: plain http via --playfab-base */
     conn_t c; memset(&c, 0, sizeof c); c.s = SOCK_BAD;
@@ -1019,12 +1019,13 @@ static int http_post_json(const char *host, int port, int tls, const char *path,
     if (conn_connect(&c, host, portstr)) return -1;
     char h2[3072];
     int hl;
+    const char *hh = host_hdr ? host_hdr : host;
     if (xauth) hl = snprintf(h2, sizeof h2,
                       "POST %s HTTP/1.1\r\nHost: %s\r\nContent-Type: application/json\r\nX-Authorization: %s\r\nConnection: close\r\nContent-Length: %d\r\n\r\n",
-                      path, host, xauth, (int)strlen(body));
+                      path, hh, xauth, (int)strlen(body));
     else hl = snprintf(h2, sizeof h2,
                       "POST %s HTTP/1.1\r\nHost: %s\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: %d\r\n\r\n",
-                      path, host, (int)strlen(body));
+                      path, hh, (int)strlen(body));
     if (sk_send_all(c.s, (unsigned char *)h2, hl) < 0 || sk_send_all(c.s, (unsigned char *)body, (int)strlen(body)) < 0) {
         sk_close(c.s); return -1;
     }
@@ -1047,12 +1048,12 @@ static int http_post_json(const char *host, int port, int tls, const char *path,
 }
 #endif
 
-/* POST /Client/<api> against the title; body json; response json in out (NUL-terminated) */
-static int playfab_call(const char *api, const char *body, const char *xauth, buf_t *out) {
-    char host[300], path[160];
+/* POST /Client/<api> against the title (subdomain!); response json in out */
+static int playfab_call(const char *title, const char *api, const char *body, const char *xauth, buf_t *out) {
+    char host[300], dhost[320], path[160];
     int port = 443, tls = 1;
+    snprintf(dhost, sizeof dhost, "%s.playfabapi.com", title);
     if (g_playfab_base[0]) {
-        /* http://host:port */
         const char *p = strstr(g_playfab_base, "://");
         const char *h = p ? p + 3 : g_playfab_base;
         strncpy(host, h, sizeof host - 1); host[sizeof host - 1] = 0;
@@ -1060,22 +1061,25 @@ static int playfab_call(const char *api, const char *body, const char *xauth, bu
         char *col = strchr(host, ':');
         if (col) { *col = 0; port = atoi(col + 1); }
     } else {
-        snprintf(host, sizeof host, "%s.playfabapi.com", g_titleid);
+        strncpy(host, dhost, sizeof host - 1); host[sizeof host - 1] = 0;
     }
     snprintf(path, sizeof path, "/Client/%s", api);
-    return http_post_json(host, port, tls, path, body, xauth, out);
+    return http_post_json(host, dhost, port, tls, path, body, xauth, out);
 }
 
 static int playfab_time_ok(const char *title) {
     char body[256];
     snprintf(body, sizeof body, "{\"TitleId\":\"%s\"}", title);
     buf_t out = { 0 };
-    int rc = playfab_call("GetTime", body, NULL, &out);
-    const char *c = rc == 0 && out.n > 0 ? strstr((char *)out.p, "\"code\"") : NULL;
+    int rc = playfab_call(title, "GetTime", body, NULL, &out);
+    if (rc || !out.n) { fprintf(stderr, "  (transport fail)\n"); buf_free(&out); return 0; }
+    const char *c = strstr((char *)out.p, "\"code\"");
     while (c && (*c < '0' || *c > '9')) c++;
-    int ok = (c && atoi(c) == 200 && strstr((char *)out.p, "Time"));
+    int code = c ? atoi(c) : -1;
+    if (code != 200) { fprintf(stderr, "  (playfab code %d)\n", code); buf_free(&out); return 0; }
+    if (!strstr((char *)out.p, "Time")) { fprintf(stderr, "  (no Time in answer)\n"); buf_free(&out); return 0; }
     buf_free(&out);
-    return ok;
+    return 1;
 }
 
 static int playfab_login(const char *title, const char *custom_id) {
@@ -1084,7 +1088,7 @@ static int playfab_login(const char *title, const char *custom_id) {
              "{\"CustomId\":\"%s\",\"CreateAccount\":true,\"TitleId\":\"%s\",\"InfoRequestParameters\":{\"GetUserAccountInfo\":false}}",
              custom_id, title);
     buf_t out = { 0 };
-    if (playfab_call("LoginWithCustomID", body, NULL, &out)) { buf_free(&out); return -1; }
+    if (playfab_call(title, "LoginWithCustomID", body, NULL, &out)) { buf_free(&out); return -1; }
     if (json_get_str((char *)out.p, "SessionTicket", g_session, sizeof g_session)) { buf_free(&out); return -1; }
     if (json_get_str((char *)out.p, "PlayFabId", g_userid, sizeof g_userid)) g_userid[0] = 0;
     buf_free(&out);
@@ -1095,7 +1099,7 @@ static int playfab_photon_token(const char *appid, char *tok, int cap) {
     char body[320];
     snprintf(body, sizeof body, "{\"PhotonAppId\":\"%s\"}", appid);
     buf_t out = { 0 };
-    if (playfab_call("GetPhotonAuthenticationToken", body, g_session, &out)) { buf_free(&out); return -1; }
+    if (playfab_call(g_titleid, "GetPhotonAuthenticationToken", body, g_session, &out)) { buf_free(&out); return -1; }
     int rc = json_get_str((char *)out.p, "PhotonCustomAuthenticationToken", tok, cap);
     buf_free(&out);
     return rc;
@@ -1402,7 +1406,8 @@ static int run_main(int argc, char **argv) {
                 char tryname[300];
                 char guids[MAX_GUID][40];
                 int ng = 0, examined = 0;
-                char titles[24][40]; int ntitles = 0;
+                char titles[64][40]; int ntitles = 0;
+                char titles2[32][40]; int ntitles2 = 0;
                 char pair_guids[8][40]; int npair = 0;
                 if (!zip_cdir(&z, &cd_off, &count)) {
                     for (unsigned e = 0; e < count && examined < 512; e++) {
@@ -1443,7 +1448,8 @@ static int run_main(int argc, char **argv) {
                                 npair += 2;
                             }
                         }
-                        if (ntitles < 24) scan_titles(blob.p, blob.n, titles, &ntitles, 24);
+                        if (ntitles < 64) scan_titles(blob.p, blob.n, titles, &ntitles, 64, 1);
+                        if (blob.n < 65536 && ntitles2 < 32) scan_titles(blob.p, blob.n, titles2, &ntitles2, 32, 0);
                         buf_free(&blob);
                     }
                     printf("scanned %d data file(s) of %u entries\n", examined, count);
@@ -1472,12 +1478,16 @@ static int run_main(int argc, char **argv) {
 
                 /* find the playfab title unless told */
                 if (!g_titleid[0]) {
-                    for (int t = 0; t < ntitles; t++) {
-                        fprintf(stderr, "probing title %s ...\n", titles[t]);
-                        if (playfab_time_ok(titles[t])) {
-                            strncpy(g_titleid, titles[t], sizeof g_titleid - 1);
-                            fprintf(stderr, "  -> playfab title %s answers\n", g_titleid);
-                            break;
+                    for (int pass2 = 0; pass2 < 2 && !g_titleid[0]; pass2++) {
+                        int nt = pass2 == 0 ? ntitles : ntitles2;
+                        for (int t = 0; t < nt && !g_titleid[0]; t++) {
+                            const char *cand = pass2 == 0 ? titles[t] : titles2[t];
+                            fprintf(stderr, "probing title %s ...\n", cand);
+                            if (playfab_time_ok(cand)) {
+                                strncpy(g_titleid, cand, sizeof g_titleid - 1);
+                                fprintf(stderr, "  -> playfab title %s answers\n", g_titleid);
+                                break;
+                            }
                         }
                     }
                 }
