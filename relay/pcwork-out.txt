@@ -1,8 +1,8 @@
-==== olliE pcwork output v4 | 08.12.2026 22:57:22,81 ====
+==== olliE pcwork output v5 | 08.12.2026 23:02:42,73 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 4 : --titleid 1E8B93 ==== 
-==== pcwork battery 4 : --titleid 1E8B93 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 5 : sign-in server hunt ==== 
+==== pcwork battery 5 : sign-in server hunt ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q gilla-servers.exe  2>nul 
 
@@ -20,14 +20,15 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist gill
 
  Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
 
-08.12.2026  22:57           268 800 gilla-servers.exe
-               1 File(s)        268 800 bytes
-               0 Dir(s)  11 418 456 064 bytes free
+08.12.2026  23:02           270 336 gilla-servers.exe
+               1 File(s)        270 336 bytes
+               0 Dir(s)  11 418 189 824 bytes free
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- run with the forced title id ---- 
----- run with the forced title id ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- run (url hunt + guest sign-in + fallback) ---- 
+---- run (url hunt + guest sign-in + fallback) ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>if exist gilla-servers.exe gilla-servers.exe --titleid 1E8B93 "C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod.apk" 
+url found: https://creativecommons.org/licenses/zero/1.0/
 str near PlayFabSharedSettings @240 in assets/bin/Data/698b2db098268c640929a7b8090a31eb:
   str: 6000.5.2f1
   str: globalgamemanagers.assets
@@ -98,6 +99,13 @@ str near playfabapi @8709727 in assets/bin/Data/Managed/Metadata/global-metadata
   str: CreateOrUpdatePSNResponse
   str: .PlayFab.AddonModels
   str: ... (more not shown)
+url found: https://docs.unity3d.com/Packages/{0}@{1}/manual/xhttps://docs.unity3d.com/Packages/{0}@{1}/manual/{2}.html{3}
+url found: https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19
+url found: http://james.newtonking.com/projects/json
+url found: http://www.w3.org/XML/1998/namespace
+url found: https://docs.unity3d.com/Packages/com.unity.probuilder@latest
+url found: http://go.microsoft.com/fwlink/?linkid=14202
+url found: https://docs.unity3d.com/Manual/UIE-Events-Dispatching.html
 2 id candidate(s) in assets/bin/Data/b4f9ad51c9dc6874eaf44427e0994289
 str near PlayFabSharedSettings @107508 in assets/bin/Data/globalgamemanagers.assets.split0:
   str: LckAudioSoftLimiter
@@ -352,6 +360,48 @@ apk scan: 48 candidate id(s), 78+48+24 title id candidate(s)
   title cand: lbWDHj
   title cand: C2dBAm
   title cand: gRf4Lj
+sign-in try: https://creativecommons.org/licenses/zero/1.0/
+  raw: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+</body></html>
+
+sign-in try: https://docs.unity3d.com/Packages/{0}@{1}/manual/xhttps://docs.unity3d.com/Packages/{0}@{1}/manual/{2}.html{3}
+  raw: 
+sign-in try: https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19
+  raw: 
+sign-in try: http://james.newtonking.com/projects/json
+  raw: <html>
+<head><title>405 Not Allowed</title></head>
+<body bgcolor="white">
+<center><h1>405 Not Allowed</h1></center>
+</body>
+</html>
+sign-in try: http://www.w3.org/XML/1998/namespace
+  raw: <?xml version='1.0'?>
+<!DOCTYPE html PUBLIC "-//XML-DEV//DTD XHTML RDDL 1.0//EN" "http://www.w3.org/2001/rddl/rddl-xhtml.dtd" >
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rddl="http://www.rddl.org/" xml:lang="en" xml:base="http://www.w3.org/XML/1998
+sign-in try: https://docs.unity3d.com/Packages/com.unity.probuilder@latest
+  raw: 
+sign-in try: http://go.microsoft.com/fwlink/?linkid=14202
+  raw:  <!DOCTYPE html>
+		<html
+			class="layout layout-holy-grail   show-table-of-contents conceptual show-breadcrumb default-focus"
+			lang="en-us"
+			dir="ltr"
+			data-authenticated="false"
+			data-auth-status-determined="false"
+			data-target="docs"
+			x-ms-format-detection="none"
+		>
+			
+		<head>
+			<
+sign-in try: https://docs.unity3d.com/Manual/UIE-Events-Dispatching.html
+  raw: 
   (playfab code 403 NotAuthorizedByTitle) raw: {"code":403,"status":"Forbidden","error":"NotAuthorizedByTitle","errorCode":1191,"errorMessage":"Action not authorized by title"}
 playfab login failed (title 1E8B93) - full story in gilla-servers.log
 probing 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b ...
@@ -461,6 +511,6 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- cfg
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>type gilla-servers.cfg  2>nul 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 4 done ---- 
----- battery 4 done ----
-==== end v4 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 5 done ---- 
+---- battery 5 done ----
+==== end v5 ====
