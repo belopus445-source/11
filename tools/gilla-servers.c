@@ -1155,13 +1155,22 @@ static int playfab_try_login(const char *title, const char *custom_id) {
     }
     if (rc || !out.n) { fprintf(stderr, "  (transport fail)\n"); buf_free(&out); return 0; }
     if (code != 200) {
+        /* one more try with TitleId inside the body */
+        char body2[640];
+        snprintf(body2, sizeof body2,
+                 "{\"CustomId\":\"%s\",\"CreateAccount\":true,\"TitleId\":\"%s\",\"InfoRequestParameters\":{\"GetUserAccountInfo\":false}}",
+                 custom_id, title);
+        buf_free(&out); memset(&out, 0, sizeof out);
+        if (playfab_call(title, "LoginWithCustomID", body2, NULL, &out) == 0 && out.n) {
+            const char *cc = strstr((char *)out.p, "\"code\"");
+            while (cc && (*cc < '0' || *cc > '9')) cc++;
+            code = cc ? atoi(cc) : -1;
+        }
+    }
+    if (code != 200) {
         char err[80] = "";
         json_get_str((char *)out.p, "error", err, sizeof err);
-        if (code == 404 || code == 400 || strstr(err, "InvalidTitleId") || strstr(err, "TitleNotFound") ||
-            strstr(err, "TitleNotSet") || strstr(err, "TitleDeleted"))
-            fprintf(stderr, "  (no such title)\n");
-        else
-            fprintf(stderr, "  (playfab code %d %s)\n", code, err);
+        fprintf(stderr, "  (playfab code %d %s) raw: %.240s\n", code, err, out.n ? (char *)out.p : "");
         buf_free(&out);
         return 0;
     }

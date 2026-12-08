@@ -1,17 +1,17 @@
-#VER 3
-:: battery 3: the string dump - gilla-servers now logs every string near
-:: playfab/settings anchors so the real title id becomes visible, and
-:: probes the near list first. expect a few minutes + rate-limit waits.
-echo ==== pcwork battery 3 : settings string dump + probe ====
+#VER 4
+:: battery 4: the title id is visible in the apk now (1E8B93 from the
+:: PlayFabSharedSettings object). run with it forced + raw playfab error
+:: if login still refuses. fast: no probing storm.
+echo ==== pcwork battery 4 : --titleid 1E8B93 ====
 del /q gilla-servers.exe 2>nul
 del /q gilla-servers.cfg 2>nul
 del /q gilla-servers.log 2>nul
 curl -sL -o gilla-servers.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe
 if not exist gilla-servers.exe echo DOWNLOAD FAILED
 if exist gilla-servers.exe dir gilla-servers.exe
-echo ---- run (dump + probe, long part) ----
-if exist gilla-servers.exe gilla-servers.exe "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
+echo ---- run with the forced title id ----
+if exist gilla-servers.exe gilla-servers.exe --titleid 1E8B93 "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
 echo ---- exit code: %ERRORLEVEL% ----
 echo ---- cfg ----
 type gilla-servers.cfg 2>nul
-echo ---- battery 3 done ----
+echo ---- battery 4 done ----
