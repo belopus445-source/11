@@ -391,6 +391,37 @@ static int str_ok(int c) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
            c == '-' || c == '_' || c == '.';
 }
+/* dump strings near gilla-specific anchors: SignInUrls/AzureUrl literals cluster there */
+static void dump_near(const unsigned char *p, int n, const char *fname) {
+    static const char *anchors[] = { "Gilla.Cloud", "SignInUrls", "AzureUrl", "playgilla", "gillavr", "AskSignIn", NULL };
+    for (int a = 0; anchors[a]; a++) {
+        const char *hay = (const char *)p;
+        long base = 0;
+        int hits = 0;
+        for (;;) {
+            const char *hit = find_bytes((const unsigned char *)hay + base, (size_t)(n - base), anchors[a], strlen(anchors[a]));
+            if (!hit || hits > 4) break;
+            long aoff = (long)(hit - (const char *)p);
+            base = aoff + 1; hits++;
+            long lo = aoff - 8192 > 0 ? aoff - 8192 : 0;
+            long hi = aoff + 8192 < n ? aoff + 8192 : n;
+            printf("cluster near %s @%ld in %s:\n", anchors[a], aoff, fname ? fname : "?");
+            int shown = 0;
+            for (long i = lo; i < hi && shown < 120; ) {
+                long j = i;
+                while (j < hi && p[j] >= 32 && p[j] < 127) j++;
+                int len = (int)(j - i);
+                if (len >= 6 && len <= 250) {
+                    printf("  lit: %.*s\n", len, (const char *)p + i);
+                    shown++;
+                }
+                i = j + 1;
+            }
+            if (shown >= 120) printf("  lit: ... (more not shown)\n");
+        }
+    }
+}
+
 static void scan_titles_near(const unsigned char *p, int n, const char *fname,
                              char out[][44], int *nout, int max) {
     static const char *anchors[] = { "playfabapi", "TitleId", "PlayFabSharedSettings", "PlayFabId", NULL };
@@ -1567,9 +1598,10 @@ static int run_main(int argc, char **argv) {
                         { int nl2 = (int)nlen < 127 ? (int)nlen : 127; memcpy(nbuf, nm, (size_t)nl2); nbuf[nl2] = 0; }
                         if (ntitles0 < 96) scan_titles_near(blob.p, blob.n, nbuf, titles0, &ntitles0, 96);
                         if (ntitles < 48) scan_titles(blob.p, blob.n, titles, &ntitles, 48, 1);
+                        dump_near(blob.p, blob.n, nbuf);
                         /* collect full urls - gilla sign-in lives in the literal soup */
-                        if (g_nsignin < 8) {
-                            for (int u = 0; u + 8 < blob.n && g_nsignin < 8; u++) {
+                        if (g_nsignin < 64) {
+                            for (int u = 0; u + 8 < blob.n && g_nsignin < 64; u++) {
                                 if (blob.p[u] != 'h' || memcmp(blob.p + u, "http", 4)) continue;
                                 int j = u;
                                 while (j < blob.n && blob.p[j] >= 33 && blob.p[j] <= 126 && blob.p[j] != '"' && blob.p[j] != '\'' && blob.p[j] != '<' && blob.p[j] != '>') j++;
@@ -1577,6 +1609,11 @@ static int run_main(int argc, char **argv) {
                                 if (len >= 12 && len < 250 && memchr(blob.p + u, '/', (size_t)len)) {
                                     char cand[256];
                                     memcpy(cand, blob.p + u, (size_t)len); cand[len] = 0;
+                                    if (strstr(cand, "unity3d.com") || strstr(cand, "microsoft.com") ||
+                                        strstr(cand, "newtonking") || strstr(cand, "w3.org") ||
+                                        strstr(cand, "creativecommons") || strstr(cand, "adobe.com") ||
+                                        strstr(cand, "apple.com") || strstr(cand, "google.com") ||
+                                        strstr(cand, "khronos.org") || strstr(cand, "apache.org")) { u = j; continue; }
                                     int dup = 0;
                                     for (int k = 0; k < g_nsignin; k++) if (!strcmp(g_signin_urls[k], cand)) dup = 1;
                                     if (!dup) {
@@ -1624,7 +1661,11 @@ static int run_main(int argc, char **argv) {
                              "{\"metaId\":\"\",\"nonce\":\"\",\"failed\":\"\",\"attestation\":\"\",\"attestError\":\"\",\"build\":%s}",
                              g_version);
                     for (int u = 0; u < g_nsignin && !g_signin_ticket[0]; u++) {
-                        fprintf(stderr, "sign-in try: %s\n", g_signin_urls[u]);
+                        const char *cu = g_signin_urls[u];
+                        if (!strstr(cu, "gilla") && !strstr(cu, "azure") && !strstr(cu, "sign") &&
+                            !strstr(cu, "api.") && !strstr(cu, "worker") && !strstr(cu, "pages") &&
+                            !strstr(cu, "cloudapp") && !strstr(cu, "windows.net")) continue;
+                        fprintf(stderr, "sign-in try: %s\n", cu);
                         buf_t out = { 0 };
                         if (post_url(g_signin_urls[u], body, &out) || !out.n) {
                             fprintf(stderr, "  (transport fail)\n");
