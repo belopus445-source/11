@@ -383,6 +383,38 @@ static const char *find_bytes(const unsigned char *h, size_t hn, const char *n, 
 }
 #define memmem(h, hn, n, nn) find_bytes((const unsigned char *)(h), (hn), (n), (nn))
 
+/* strings near the settings object anchor: the TitleId value sits right there */
+static void scan_titles_near(const unsigned char *p, int n, char out[][40], int *nout, int max) {
+    static const char *anchors[] = { "PlayFabSharedSettings", "TitleId", "playfabapi", "layfabapi", NULL };
+    long aoff = -1;
+    for (int a = 0; anchors[a]; a++) {
+        const char *hit = find_bytes(p, (size_t)n, anchors[a], strlen(anchors[a]));
+        if (hit) { aoff = (long)(hit - (const char *)p); break; }
+    }
+    if (aoff < 0) return;
+    for (int i = 0; i < n && *nout < max; i++) {
+        int j = i;
+        while (j < n && ((p[j] >= 'a' && p[j] <= 'z') || (p[j] >= 'A' && p[j] <= 'Z') || (p[j] >= '0' && p[j] <= '9'))) j++;
+        int len = j - i;
+        if (len >= 5 && len <= 32 && (long)i >= aoff - 2048 && (long)i <= aoff + 2048) {
+            int dup = 0;
+            for (int k = 0; k < *nout; k++) if ((int)strlen(out[k]) == len && !memcmp(out[k], p + i, (size_t)len)) dup = 1;
+            if (!dup) { memcpy(out[*nout], p + i, (size_t)len); out[*nout][len] = 0; (*nout)++; }
+        }
+        i = j;
+    }
+}
+
+
+static void sleep_ms(int ms) {
+#ifdef _WIN32
+    Sleep((DWORD)ms);
+#else
+    struct timespec ts; ts.tv_sec = ms / 1000; ts.tv_nsec = (long)(ms % 1000) * 1000000L;
+    nanosleep(&ts, NULL);
+#endif
+}
+
 /* alnum id-candidates near playfab hints (playfab title ids) */
 static void scan_titles(const unsigned char *p, int n, char out[][40], int *nout, int max, int need_marker) {
     if (need_marker && !find_bytes(p, (size_t)n, "TitleId", 7) && !find_bytes(p, (size_t)n, "layFab", 6) &&
@@ -1075,16 +1107,23 @@ static int playfab_try_login(const char *title, const char *custom_id) {
              "{\"CustomId\":\"%s\",\"CreateAccount\":true,\"InfoRequestParameters\":{\"GetUserAccountInfo\":false}}",
              custom_id);
     buf_t out = { 0 };
-    int rc = -1;
-    for (int attempt = 0; attempt < 2; attempt++) {
+    int rc = -1, code = -1;
+    for (int attempt = 0; attempt < 3; attempt++) {
         buf_free(&out); memset(&out, 0, sizeof out);
         rc = playfab_call(title, "LoginWithCustomID", body, NULL, &out);
-        if (rc == 0 && out.n) break;
+        if (rc == 0 && out.n) {
+            const char *cc = strstr((char *)out.p, "\"code\"");
+            while (cc && (*cc < '0' || *cc > '9')) cc++;
+            code = cc ? atoi(cc) : -1;
+            if (code == 429) {
+                fprintf(stderr, "  (rate limited, waiting 15s)\n");
+                sleep_ms(15000);
+                continue;
+            }
+            break;
+        }
     }
     if (rc || !out.n) { fprintf(stderr, "  (transport fail)\n"); buf_free(&out); return 0; }
-    const char *c = strstr((char *)out.p, "\"code\"");
-    while (c && (*c < '0' || *c > '9')) c++;
-    int code = c ? atoi(c) : -1;
     if (code != 200) {
         char err[80] = "";
         json_get_str((char *)out.p, "error", err, sizeof err);
@@ -1420,8 +1459,9 @@ static int run_main(int argc, char **argv) {
                 char tryname[300];
                 char guids[MAX_GUID][40];
                 int ng = 0, examined = 0;
-                char titles[64][40]; int ntitles = 0;
-                char titles2[32][40]; int ntitles2 = 0;
+                char titles0[32][40]; int ntitles0 = 0;
+                char titles[48][40]; int ntitles = 0;
+                char titles2[24][40]; int ntitles2 = 0;
                 char pair_guids[8][40]; int npair = 0;
                 if (!zip_cdir(&z, &cd_off, &count)) {
                     for (unsigned e = 0; e < count && examined < 512; e++) {
@@ -1462,8 +1502,9 @@ static int run_main(int argc, char **argv) {
                                 npair += 2;
                             }
                         }
-                        if (ntitles < 64) scan_titles(blob.p, blob.n, titles, &ntitles, 64, 1);
-                        if (blob.n < 65536 && ntitles2 < 32) scan_titles(blob.p, blob.n, titles2, &ntitles2, 32, 0);
+                        if (ntitles0 < 32) scan_titles_near(blob.p, blob.n, titles0, &ntitles0, 32);
+                        if (ntitles < 48) scan_titles(blob.p, blob.n, titles, &ntitles, 48, 1);
+                        if (blob.n < 65536 && ntitles2 < 24) scan_titles(blob.p, blob.n, titles2, &ntitles2, 24, 0);
                         buf_free(&blob);
                     }
                     printf("scanned %d data file(s) of %u entries\n", examined, count);
@@ -1482,7 +1523,8 @@ static int run_main(int argc, char **argv) {
                     free(base);
                     return 2;
                 }
-                fprintf(stderr, "apk scan: %d candidate id(s), %d title id candidate(s)\n", ng, ntitles);
+                fprintf(stderr, "apk scan: %d candidate id(s), %d+%d+%d title id candidate(s)\n", ng, ntitles0, ntitles, ntitles2);
+                for (int t = 0; t < ntitles0; t++) fprintf(stderr, "  title cand (near settings): %s\n", titles0[t]);
                 for (int t = 0; t < ntitles; t++) fprintf(stderr, "  title cand: %s\n", titles[t]);
 
                 /* stable custom id for playfab guest login */
@@ -1492,10 +1534,12 @@ static int run_main(int argc, char **argv) {
 
                 /* find the playfab title unless told */
                 if (!g_titleid[0]) {
-                    for (int pass2 = 0; pass2 < 2 && !g_titleid[0]; pass2++) {
-                        int nt = pass2 == 0 ? ntitles : ntitles2;
+                    /* strings next to the PlayFabSharedSettings anchor first - that is
+                       where the real TitleId lives - then the rest, throttled */
+                    for (int pass2 = 0; pass2 < 3 && !g_titleid[0]; pass2++) {
+                        int nt = pass2 == 0 ? ntitles0 : (pass2 == 1 ? ntitles : ntitles2);
                         for (int t = 0; t < nt && !g_titleid[0]; t++) {
-                            const char *cand = pass2 == 0 ? titles[t] : titles2[t];
+                            const char *cand = pass2 == 0 ? titles0[t] : (pass2 == 1 ? titles[t] : titles2[t]);
                             fprintf(stderr, "probing title %s ...\n", cand);
                             if (playfab_try_login(cand, "gs-guest")) {
                                 strncpy(g_titleid, cand, sizeof g_titleid - 1);
@@ -1503,6 +1547,7 @@ static int run_main(int argc, char **argv) {
                                         g_userid[0] ? g_userid : "?");
                                 break;
                             }
+                            sleep_ms(1200);
                         }
                     }
                 }
