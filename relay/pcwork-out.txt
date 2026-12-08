@@ -1,10 +1,10 @@
-==== olliE pcwork output v7 | 08.12.2026 23:13:04,73 ====
+==== olliE pcwork output v8 | 08.12.2026 23:18:15,68 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 7 : headset network recon ==== 
-==== pcwork battery 7 : headset network recon ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q gilla-servers.exe  2>nul 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 8 : headset recon (adb fixed) ==== 
+==== pcwork battery 8 : headset recon (adb fixed) ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q dns.txt  2>nul 
 
@@ -15,25 +15,26 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q tcp2.t
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q log.txt  2>nul 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb devices 
-'adb' is not recognized as an internal or external command,
-operable program or batch file.
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- is the game running right now ---- 
 ---- is the game running right now ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'pidof com.playgilla.gilla' 
-'adb' is not recognized as an internal or external command,
-operable program or batch file.
+adb.exe: no devices/emulators found
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- dns resolver cache (hostnames the device asked for) ---- 
----- dns resolver cache (hostnames the device asked for) ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- dns resolver cache ---- 
+---- dns resolver cache ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'dumpsys dnsresolver'  1>dns.txt 2>&1 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /i "gilla playfab photon azure windows workers pages cloudapp api graph oculus github" dns.txt 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /i "gilla playfab photon azure windows workers pages cloudapp graph oculus github" dns.txt 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- live tcp connections ---- 
----- live tcp connections ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- live tcp ---- 
+---- live tcp ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'cat /proc/net/tcp'  1>tcp1.txt 2>&1 
 
@@ -45,18 +46,13 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'ca
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'cat /proc/net/tcp6'  1>>tcp2.txt 2>&1 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- recent logcat mentioning gilla/http/url ---- 
----- recent logcat mentioning gilla/http/url ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- logcat tail ---- 
+---- logcat tail ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'logcat -d -t 3000'  1>log.txt 2>&1 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /i "gilla signin sign_in ticket photon playfab" log.txt 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /i "gilla signin ticket photon playfab http" log.txt 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- dns lines with urls ---- 
----- dns lines with urls ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /i "http" dns.txt 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 7 done ---- 
----- battery 7 done ----
-==== end v7 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 8 done ---- 
+---- battery 8 done ----
+==== end v8 ====
