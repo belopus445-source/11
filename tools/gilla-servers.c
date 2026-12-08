@@ -1,0 +1,1198 @@
+/* gilla-servers - list GILLA (com.playgilla.gilla) Photon rooms with N players.
+ *
+ * what it does:
+ *   1. pulls the Photon Fusion app id (and build stamp) out of the game's APK
+ *      (resources.assets holds the PhotonAppSettings strings) - or takes
+ *      --appid / gilla-servers.cfg to skip the scan;
+ *   2. connects to the Photon Name Server (TCP, Photon Realtime Core v6 wire),
+ *      authenticates with the game's app id + app version (build code), hops
+ *      to the region master (default usw);
+ *   3. asks for lobby statistics (op 221) to discover the live lobby names,
+ *      joins each lobby, collects the room list (event 230) and prints the
+ *      rooms that have exactly --count players online (default 1).
+ *
+ * wire crib: pyPhotonRealtime (Michael-K-Stein) + GillaOnline.cs from
+ * Tdiz-1/Gilla-Project-Open-Source. behaviour crib: Gilla's own GillaOnline
+ * counting client (a bare LoadBalancingClient, anonymous, no auth ticket).
+ *
+ * no crypto on the wire (the game runs encryptionMode 0); fail closed on
+ * anything unexpected. risk line: a future server-side enforcement of payload
+ * encryption would make every op fail - the tool says so instead of guessing.
+ */
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <time.h>
+
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#ifdef _MSC_VER
+#pragma comment(lib, "ws2_32.lib")
+#endif
+typedef SOCKET sock_t;
+#define SOCK_BAD INVALID_SOCKET
+static int net_init(void) { WSADATA w; return WSAStartup(MAKEWORD(2,2), &w); }
+static void net_done(void) { WSACleanup(); }
+static int sk_send_all(sock_t s, const unsigned char *p, int n) {
+    while (n > 0) { int r = send(s, (const char *)p, n, 0); if (r <= 0) return -1; p += r; n -= r; } return 0;
+}
+static int sk_recv_some(sock_t s, unsigned char *p, int n) { return recv(s, (char *)p, n, 0); }
+static void sk_close(sock_t s) { closesocket(s); }
+static int sk_timed(sock_t s, int ms) {
+    fd_set r; struct timeval tv; FD_ZERO(&r); FD_SET(s, &r);
+    tv.tv_sec = ms / 1000; tv.tv_usec = (ms % 1000) * 1000;
+    return select(0, &r, NULL, NULL, &tv) > 0;
+}
+#else
+#include <sys/socket.h>
+#include <netdb.h>
+#include <unistd.h>
+#include <sys/select.h>
+#include <sys/time.h>
+#include <errno.h>
+typedef int sock_t;
+#define SOCK_BAD (-1)
+static int net_init(void) { return 0; }
+static void net_done(void) {}
+static int sk_send_all(sock_t s, const unsigned char *p, int n) {
+    while (n > 0) { ssize_t r = send(s, p, n, 0); if (r <= 0) return -1; p += r; n -= r; } return 0;
+}
+static int sk_recv_some(sock_t s, unsigned char *p, int n) { return (int)recv(s, p, n, 0); }
+static void sk_close(sock_t s) { close(s); }
+static int sk_timed(sock_t s, int ms) {
+    fd_set r; struct timeval tv; FD_ZERO(&r); FD_SET(s, &r);
+    tv.tv_sec = ms / 1000; tv.tv_usec = (ms % 1000) * 1000;
+    return select(s + 1, &r, NULL, NULL, &tv) > 0;
+}
+#endif
+
+static uint64_t now_ms(void) {
+#ifdef _WIN32
+    return (uint64_t)GetTickCount64();
+#else
+    struct timeval tv; gettimeofday(&tv, NULL);
+    return (uint64_t)tv.tv_sec * 1000 + tv.tv_usec / 1000;
+#endif
+}
+
+/* ------------------------------------------------------------------ */
+/* byte buffer                                                         */
+/* ------------------------------------------------------------------ */
+typedef struct { unsigned char *p; int n, cap; } buf_t;
+static void buf_put(buf_t *b, const void *p, int n) {
+    if (b->n + n > b->cap) {
+        while (b->cap < b->n + n) b->cap = b->cap ? b->cap * 2 : 256;
+        b->p = (unsigned char *)realloc(b->p, b->cap);
+        if (!b->p) { fprintf(stderr, "oom\n"); exit(2); }
+    }
+    memcpy(b->p + b->n, p, n); b->n += n;
+}
+static void buf_u8(buf_t *b, unsigned v) { unsigned char c = (unsigned char)v; buf_put(b, &c, 1); }
+static void buf_free(buf_t *b) { free(b->p); b->p = NULL; b->n = b->cap = 0; }
+
+/* little-endian put/get (GpBinaryV18 body ints are LE) */
+static unsigned get_le16(const unsigned char *p) { return p[0] | ((unsigned)p[1] << 8); }
+static uint32_t get_le32(const unsigned char *p) { return p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24); }
+static void put_be16(unsigned char *p, unsigned v) { p[0] = (v >> 8) & 0xFF; p[1] = v & 0xFF; }
+static void put_be32(unsigned char *p, uint32_t v) { p[0] = (v >> 24) & 0xFF; p[1] = (v >> 16) & 0xFF; p[2] = (v >> 8) & 0xFF; p[3] = v & 0xFF; }
+static uint32_t get_be32(const unsigned char *p) { return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3]; }
+
+/* ------------------------------------------------------------------ */
+/* inflate (deflate raw/zlib) - tinf-style, bounded, fail closed       */
+/* ------------------------------------------------------------------ */
+typedef struct {
+    const unsigned char *src; int srclen, pos;
+    unsigned bitbuf; int bitcnt;
+} inf_t;
+static int inf_bits(inf_t *f, int n) {
+    while (f->bitcnt < n) {
+        if (f->pos >= f->srclen) return -1;
+        f->bitbuf |= (unsigned)f->src[f->pos++] << f->bitcnt;
+        f->bitcnt += 8;
+    }
+    int v = (int)(f->bitbuf & ((1u << n) - 1));
+    f->bitbuf >>= n; f->bitcnt -= n;
+    return v;
+}
+typedef struct { unsigned char *t; int n; } dist_t; /* flat code->symbol + lengths */
+typedef struct { unsigned short counts[16]; unsigned short symbols[288]; } huf_t;
+static int huf_build(huf_t *h, const unsigned char *lengths, int n) {
+    unsigned short offs[16]; int i, max = 0;
+    memset(h->counts, 0, sizeof h->counts);
+    for (i = 0; i < n; i++) { h->counts[lengths[i]]++; if (lengths[i]) max = lengths[i] > max ? lengths[i] : max; }
+    if (h->counts[0] == n) return 0;
+    offs[1] = 0;
+    for (i = 1; i < 15; i++) offs[i + 1] = offs[i] + h->counts[i];
+    for (i = 0; i < n; i++) if (lengths[i]) h->symbols[offs[lengths[i]]++] = (unsigned short)i;
+    return max;
+}
+static int huf_dec(inf_t *f, huf_t *h) {
+    int code = 0, first = 0, index = 0, i;
+    for (i = 1; i <= 15; i++) {
+        int b = inf_bits(f, 1); if (b < 0) return -1;
+        code |= b;
+        int count = h->counts[i];
+        if (code - first < count) return h->symbols[index + (code - first)];
+        index += count; first = (first + count) << 1; code <<= 1;
+    }
+    return -1;
+}
+static const unsigned short LEN_BASE[29] = { 3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258 };
+static const unsigned char LEN_EXTRA[29] = { 0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0 };
+static const unsigned short DIST_BASE[30] = { 1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577 };
+static const unsigned char DIST_EXTRA[30] = { 0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13 };
+static int inflate_block(inf_t *f, buf_t *out, huf_t *lit, huf_t *dist) {
+    for (;;) {
+        int s = huf_dec(f, lit); if (s < 0) return -1;
+        if (s < 256) { buf_u8(out, s); continue; }
+        if (s == 256) return 0;
+        s -= 257; if (s > 28) return -1;
+        int len = LEN_BASE[s] + (LEN_EXTRA[s] ? inf_bits(f, LEN_EXTRA[s]) : 0);
+        int d = huf_dec(f, dist); if (d < 0 || d > 29) return -1;
+        int distv = DIST_BASE[d] + (DIST_EXTRA[d] ? inf_bits(f, DIST_EXTRA[d]) : 0);
+        if (distv <= 0 || distv > out->n) return -1;
+        while (len--) { unsigned char c = out->p[out->n - distv]; buf_put(out, &c, 1); }
+    }
+}
+static int zinflate(const unsigned char *src, int srclen, buf_t *out) {
+    inf_t f; memset(&f, 0, sizeof f); f.src = src; f.srclen = srclen;
+    for (;;) {
+        int final = inf_bits(&f, 1); if (final < 0) return -1;
+        int type = inf_bits(&f, 2); if (type < 0) return -1;
+        if (type == 0) {
+            f.bitbuf = 0; f.bitcnt = 0;
+            if (f.pos + 4 > f.srclen) return -1;
+            unsigned len = get_le16(f.src + f.pos); f.pos += 4;
+            if (f.pos + (int)len > f.srclen) return -1;
+            buf_put(out, f.src + f.pos, len); f.pos += len;
+        } else if (type == 1) {
+            unsigned char lengths[320]; int i;
+            for (i = 0; i < 144; i++) lengths[i] = 8;
+            for (; i < 256; i++) lengths[i] = 9;
+            for (; i < 280; i++) lengths[i] = 7;
+            for (; i < 288; i++) lengths[i] = 8;
+            for (i = 0; i < 32; i++) lengths[288 + i] = 5;
+            huf_t lit, dist; huf_build(&lit, lengths, 288); huf_build(&dist, lengths + 288, 32);
+            if (inflate_block(&f, out, &lit, &dist)) return -1;
+        } else if (type == 2) {
+            int hlit = inf_bits(&f, 5) + 257, hdist = inf_bits(&f, 5) + 1, hclen = inf_bits(&f, 4) + 4;
+            static const unsigned ord[19] = { 16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15 };
+            unsigned char clen[19], lengths[320];
+            memset(clen, 0, sizeof clen);
+            for (int i = 0; i < hclen; i++) { int v = inf_bits(&f, 3); if (v < 0) return -1; clen[ord[i]] = (unsigned char)v; }
+            huf_t ch; huf_build(&ch, clen, 19);
+            int i = 0;
+            while (i < hlit + hdist) {
+                int s = huf_dec(&f, &ch); if (s < 0) return -1;
+                if (s < 16) lengths[i++] = (unsigned char)s;
+                else {
+                    int rep = 0, val = 0;
+                    if (s == 16) { if (i == 0) return -1; val = lengths[i - 1]; rep = 3 + inf_bits(&f, 2); }
+                    else if (s == 17) rep = 3 + inf_bits(&f, 3);
+                    else rep = 11 + inf_bits(&f, 7);
+                    if (i + rep > hlit + hdist) return -1;
+                    while (rep--) lengths[i++] = (unsigned char)val;
+                }
+            }
+            huf_t lit, dist; huf_build(&lit, lengths, hlit); huf_build(&dist, lengths + hlit, hdist);
+            if (inflate_block(&f, out, &lit, &dist)) return -1;
+        } else return -1;
+        if (final) return 0;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* zip reader (entries: stored or deflated)                            */
+/* ------------------------------------------------------------------ */
+typedef struct { const unsigned char *base; size_t size; } zip_t;
+static int zip_find(zip_t *z, const char *name, const unsigned char **data, size_t *dlen, int *method) {
+    /* scan local file headers sequentially - good enough for a read-only pass */
+    size_t o = 0;
+    while (o + 30 <= z->size) {
+        const unsigned char *h = z->base + o;
+        if (get_le32(h) != 0x04034b50u) return -1;
+        unsigned flags = get_le16(h + 6), meth = get_le16(h + 8);
+        unsigned csize = get_le32(h + 18), usize = get_le32(h + 22);
+        unsigned nlen = get_le16(h + 26), elen = get_le16(h + 28);
+        if (flags & 0x08) return -1; /* streamed sizes - APKs never do this */
+        const unsigned char *nm = h + 30;
+        if (o + 30 + nlen + elen + csize > z->size) return -1;
+        if ((unsigned)strlen(name) == nlen && memcmp(nm, name, nlen) == 0) {
+            *data = nm + nlen + elen; *dlen = csize; *method = (int)meth;
+            (void)usize;
+            return 0;
+        }
+        o += 30 + nlen + elen + csize;
+    }
+    return -1;
+}
+static int zip_read_file(zip_t *z, const char *name, buf_t *out) {
+    const unsigned char *p; size_t n; int meth;
+    if (zip_find(z, name, &p, &n, &meth)) return -1;
+    if (meth == 0) { buf_put(out, p, (int)n); return 0; }
+    if (meth == 8) return zinflate(p, (int)n, out);
+    return -1;
+}
+
+/* ------------------------------------------------------------------ */
+/* guid scan over resources.assets                                     */
+/* ------------------------------------------------------------------ */
+static int is_hex(char c) { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'); }
+static int guid_shape(const char *s) {
+    /* 8-4-4-4-12 hex with dashes */
+    static const int lens[5] = { 8,4,4,4,12 };
+    int i = 0, k;
+    for (k = 0; k < 5; k++) {
+        for (int j = 0; j < lens[k]; j++, i++) if (!is_hex(s[i])) return 0;
+        if (k < 4) { if (s[i] != '-') return 0; i++; }
+    }
+    return i;
+}
+#define MAX_GUID 48
+static int scan_guids(const unsigned char *p, int n, char out[][40], int max) {
+    int found = 0;
+    for (int i = 0; i + 36 <= n && found < max; i++) {
+        if (is_hex((char)p[i]) && guid_shape((const char *)p + i) == 36) {
+            int dup = 0;
+            for (int k = 0; k < found; k++) if (!strncmp(out[k], (const char *)p + i, 36)) { dup = 1; break; }
+            if (!dup) { memcpy(out[found], p + i, 36); out[found][36] = 0; found++; }
+            i += 35;
+        }
+    }
+    return found;
+}
+
+/* ------------------------------------------------------------------ */
+/* GpBinaryV18 values                                                  */
+/* ------------------------------------------------------------------ */
+enum {
+    T_NIL = 0, T_BOOL, T_BYTE, T_SHORT, T_FLOAT, T_DOUBLE, T_STR, T_NULL,
+    T_INT, T_LONG, T_BYTES, T_TABLE, T_OBJARR, T_I32ARR, T_STRARR
+};
+typedef struct val val_t;
+struct val {
+    int t;
+    int i32; long long i64; double f; int b;
+    unsigned char *bytes; int bn;          /* T_STR (utf8) / T_BYTES */
+    val_t *items; int n;                   /* T_TABLE (pairs flat k,v) / arrays */
+};
+static void val_free(val_t *v) {
+    if (!v) return;
+    free(v->bytes);
+    for (int i = 0; i < v->n; i++) val_free(&v->items[i]);
+    free(v->items);
+    memset(v, 0, sizeof *v);
+}
+typedef struct { const unsigned char *p, *end; } rd_t;
+static int rd_u8(rd_t *r, int *o) { if (r->p >= r->end) return -1; *o = *r->p++; return 0; }
+static int rd_raw(rd_t *r, int n, const unsigned char **o) { if (r->end - r->p < n) return -1; *o = r->p; r->p += n; return 0; }
+static uint32_t rd_cuint(rd_t *r) {
+    uint32_t v = 0; int sh = 0, b;
+    while (r->p < r->end) {
+        b = *r->p++; v |= (uint32_t)(b & 0x7F) << sh;
+        if (!(b & 0x80)) return v;
+        sh += 7; if (sh > 28) break;
+    }
+    return 0xFFFFFFFFu; /* caller checks bounds separately via p<=end */
+}
+static long long unzig(unsigned long long z, int bits) { (void)bits; return (long long)(z >> 1) ^ -(long long)(z & 1); }
+
+static int rd_value(rd_t *r, val_t *o);
+static int rd_value_code(rd_t *r, int code, val_t *o);
+
+static int rd_table(rd_t *r, val_t *o) {
+    /* hashtable 21: count + (key value)* with own type codes; dictionary 20:
+       key_code + value_code header + entries. both land in T_TABLE k,v flat. */
+    o->t = T_TABLE; o->n = 0; o->items = NULL;
+    uint32_t count = rd_cuint(r);
+    if (count == 0xFFFFFFFFu || count > 4096) return -1;
+    for (uint32_t i = 0; i < count; i++) {
+        val_t *g = (val_t *)realloc(o->items, (o->n + 2) * sizeof(val_t));
+        if (!g) return -1;
+        o->items = g;
+        memset(&o->items[o->n], 0, 2 * sizeof(val_t));
+        if (rd_value(r, &o->items[o->n])) return -1;
+        if (rd_value(r, &o->items[o->n + 1])) return -1;
+        o->n += 2;
+    }
+    return 0;
+}
+static int rd_dict(rd_t *r, val_t *o) {
+    int key_code, val_code;
+    if (rd_u8(r, &key_code) || rd_u8(r, &val_code)) return -1;
+    if (val_code == 20) { int a, b; if (rd_u8(r, &a) || rd_u8(r, &b)) return -1; }      /* nested dict header */
+    else if (val_code == 23) { int c; do { if (rd_u8(r, &c)) return -1; } while (c == 23); if (c == 20) { int a, b; if (rd_u8(r, &a) || rd_u8(r, &b)) return -1; } }
+    o->t = T_TABLE; o->n = 0; o->items = NULL;
+    uint32_t count = rd_cuint(r);
+    if (count == 0xFFFFFFFFu || count > 4096) return -1;
+    for (uint32_t i = 0; i < count; i++) {
+        val_t *g = (val_t *)realloc(o->items, (o->n + 2) * sizeof(val_t));
+        if (!g) return -1;
+        o->items = g;
+        memset(&o->items[o->n], 0, 2 * sizeof(val_t));
+        /* entries carry their own code only when the header declares
+           Unknown(0)/Array(0x40); otherwise the declared code applies
+           and the body follows bare (C++ SDK repeats arrays though -
+           Array is in the re-read set, so that settles it). */
+        if (key_code == 0 || key_code == 0x40) { if (rd_value(r, &o->items[o->n])) return -1; }
+        else { if (rd_value_code(r, key_code, &o->items[o->n])) return -1; }
+        if (val_code == 0 || val_code == 0x40) { if (rd_value(r, &o->items[o->n + 1])) return -1; }
+        else { if (rd_value_code(r, val_code, &o->items[o->n + 1])) return -1; }
+        o->n += 2;
+    }
+    return 0;
+}
+static int rd_value(rd_t *r, val_t *o) {
+    int code;
+    if (rd_u8(r, &code)) return -1;
+    return rd_value_code(r, code, o);
+}
+static int rd_value_code(rd_t *r, int code, val_t *o) {
+    memset(o, 0, sizeof *o);
+    switch (code) {
+    case 0: case 8: o->t = T_NIL; return 0;
+    case 27: o->t = T_BOOL; o->b = 0; return 0;
+    case 28: o->t = T_BOOL; o->b = 1; return 0;
+    case 2: { int v; if (rd_u8(r, &v)) return -1; o->t = T_BOOL; o->b = v; return 0; }
+    case 3: { int v; if (rd_u8(r, &v)) return -1; o->t = T_BYTE; o->i32 = v; return 0; }
+    case 34: o->t = T_BYTE; o->i32 = 0; return 0;
+    case 4: { const unsigned char *p; if (rd_raw(r, 2, &p)) return -1; o->t = T_SHORT; o->i32 = (int)(short)get_le16(p); return 0; }
+    case 29: o->t = T_SHORT; o->i32 = 0; return 0;
+    case 5: { const unsigned char *p; if (rd_raw(r, 4, &p)) return -1; o->t = T_FLOAT; memcpy(&o->f, p, 4); return 0; }
+    case 32: o->t = T_FLOAT; o->f = 0; return 0;
+    case 6: { const unsigned char *p; if (rd_raw(r, 8, &p)) return -1; o->t = T_DOUBLE; memcpy(&o->f, p, 8); return 0; }
+    case 33: o->t = T_DOUBLE; o->f = 0; return 0;
+    case 7: {
+        uint32_t n = rd_cuint(r); const unsigned char *p;
+        if (n == 0xFFFFFFFFu || rd_raw(r, (int)n, &p)) return -1;
+        o->t = T_STR; o->bn = (int)n; o->bytes = (unsigned char *)malloc(n + 1);
+        if (!o->bytes) return -1;
+        memcpy(o->bytes, p, n); o->bytes[n] = 0; return 0;
+    }
+    case 9: { uint32_t z = rd_cuint(r); o->t = T_INT; o->i32 = (int)unzig(z, 32); return 0; }
+    case 10: { uint32_t z = rd_cuint(r); o->t = T_LONG; o->i64 = unzig(z, 64); return 0; }
+    case 11: { int v; if (rd_u8(r, &v)) return -1; o->t = T_INT; o->i32 = v; return 0; }
+    case 12: { int v; if (rd_u8(r, &v)) return -1; o->t = T_INT; o->i32 = -v; return 0; }
+    case 13: { const unsigned char *p; if (rd_raw(r, 2, &p)) return -1; o->t = T_INT; o->i32 = (int)get_le16(p); return 0; }
+    case 14: { const unsigned char *p; if (rd_raw(r, 2, &p)) return -1; o->t = T_INT; o->i32 = -(int)get_le16(p); return 0; }
+    case 15: { int v; if (rd_u8(r, &v)) return -1; o->t = T_LONG; o->i64 = v; return 0; }
+    case 16: { int v; if (rd_u8(r, &v)) return -1; o->t = T_LONG; o->i64 = -v; return 0; }
+    case 17: { const unsigned char *p; if (rd_raw(r, 2, &p)) return -1; o->t = T_LONG; o->i64 = get_le16(p); return 0; }
+    case 18: { const unsigned char *p; if (rd_raw(r, 2, &p)) return -1; o->t = T_LONG; o->i64 = -(long long)get_le16(p); return 0; }
+    case 30: o->t = T_INT; o->i32 = 0; return 0;
+    case 31: o->t = T_LONG; o->i64 = 0; return 0;
+    case 20: return rd_dict(r, o);
+    case 21: return rd_table(r, o);
+    case 23: {
+        o->t = T_OBJARR; o->n = 0; o->items = NULL;
+        uint32_t count = rd_cuint(r);
+        if (count == 0xFFFFFFFFu || count > 4096) return -1;
+        o->items = (val_t *)calloc(count, sizeof(val_t));
+        if (!o->items) return -1;
+        for (uint32_t i = 0; i < count; i++) { if (rd_value(r, &o->items[i])) return -1; o->n++; }
+        return 0;
+    }
+    case 0x43: { /* byte array */
+        uint32_t n = rd_cuint(r); const unsigned char *p;
+        if (n == 0xFFFFFFFFu || rd_raw(r, (int)n, &p)) return -1;
+        o->t = T_BYTES; o->bn = (int)n; o->bytes = (unsigned char *)malloc(n ? n : 1);
+        if (!o->bytes) return -1;
+        memcpy(o->bytes, p, n); return 0;
+    }
+    case 0x47: { /* string array */
+        o->t = T_STRARR; o->n = 0; o->items = NULL;
+        uint32_t count = rd_cuint(r);
+        if (count == 0xFFFFFFFFu || count > 4096) return -1;
+        o->items = (val_t *)calloc(count, sizeof(val_t));
+        if (!o->items) return -1;
+        for (uint32_t i = 0; i < count; i++) { if (rd_value(r, &o->items[i])) return -1; o->n++; }
+        return 0;
+    }
+    case 0x49: { /* compressed int array */
+        o->t = T_I32ARR; o->n = 0; o->items = NULL;
+        uint32_t count = rd_cuint(r);
+        if (count == 0xFFFFFFFFu || count > 4096) return -1;
+        o->items = (val_t *)calloc(count, sizeof(val_t));
+        if (!o->items) return -1;
+        for (uint32_t i = 0; i < count; i++) {
+            val_t *v = &o->items[i]; memset(v, 0, sizeof *v);
+            uint32_t z = rd_cuint(r); v->t = T_INT; v->i32 = (int)unzig(z, 32); o->n++;
+        }
+        return 0;
+    }
+    default:
+        if (code >= 0x80) { /* custom slim */
+            uint32_t n = rd_cuint(r);
+            if (n == 0xFFFFFFFFu || r->end - r->p < (int)n) return -1;
+            r->p += n; o->t = T_BYTES; return 0;
+        }
+        if (code & 0x40) { /* other typed arrays: skip via per-element read */
+            o->t = T_OBJARR; o->n = 0; o->items = NULL;
+            uint32_t count = rd_cuint(r);
+            if (count == 0xFFFFFFFFu || count > 4096) return -1;
+            o->items = (val_t *)calloc(count, sizeof(val_t));
+            if (!o->items) return -1;
+            for (uint32_t i = 0; i < count; i++) { if (rd_value(r, &o->items[i])) return -1; o->n++; }
+            return 0;
+        }
+        return -1; /* unknown code: fail closed */
+    }
+}
+
+/* write side - only what the ops need */
+enum { W_BYTE = 3, W_SHORT = 4, W_STR = 7, W_INT = 9, W_BOOLF = 27, W_BOOLT = 28, W_INT1 = 11, W_INT1N = 12, W_BYTEN = 34 };
+static void wr_str(buf_t *b, const char *s) {
+    int n = (int)strlen(s);
+    buf_u8(b, W_STR);
+    uint32_t v = (uint32_t)n; while (v >= 0x80) { buf_u8(b, (v & 0x7F) | 0x80); v >>= 7; } buf_u8(b, v);
+    buf_put(b, s, n);
+}
+static void wr_byte(buf_t *b, int v) {
+    if (v == 0) buf_u8(b, W_BYTEN);
+    else { buf_u8(b, W_BYTE); buf_u8(b, v & 0xFF); }
+}
+static void wr_bool(buf_t *b, int v) { buf_u8(b, v ? W_BOOLT : W_BOOLF); }
+/* raw value replay (token): [code][body...] copied verbatim */
+static void wr_raw_value(buf_t *b, const unsigned char *p, int n) { buf_put(b, p, n); }
+
+/* ------------------------------------------------------------------ */
+/* message framing (stream): 0xFB len32 chan rel 0xF3 cmd payload      */
+/* ------------------------------------------------------------------ */
+#define CMD_INIT 0
+#define CMD_INITRESP 1
+#define CMD_OP 2
+#define CMD_OPRESP 3
+#define CMD_EVENT 4
+#define CMD_DISC 5
+
+static void msg_wrap(buf_t *out, int cmd, const buf_t *payload) {
+    int total = 9 + payload->n;
+    buf_u8(out, 0xFB);
+    unsigned char h[8];
+    put_be32(h, (uint32_t)total);
+    h[4] = 0; h[5] = 1;       /* channel 0, reliable */
+    h[6] = 0xF3; h[7] = (unsigned char)cmd;
+    buf_put(out, h, 8);
+    buf_put(out, payload->p, payload->n);
+}
+
+/* ------------------------------------------------------------------ */
+/* realtime client                                                     */
+/* ------------------------------------------------------------------ */
+typedef struct {
+    sock_t s;
+    buf_t in;               /* raw stream bytes */
+    int in_off;
+    int init_done;
+    uint64_t last_send;
+} conn_t;
+
+static int conn_connect(conn_t *c, const char *host, const char *port) {
+    struct addrinfo hints, *res = NULL, *a;
+    memset(&hints, 0, sizeof hints);
+    hints.ai_family = AF_UNSPEC; hints.ai_socktype = SOCK_STREAM;
+    if (getaddrinfo(host, port, &hints, &res)) return -1;
+    c->s = SOCK_BAD;
+    for (a = res; a; a = a->ai_next) {
+        sock_t s = socket(a->ai_family, a->ai_socktype, a->ai_protocol);
+        if (s == SOCK_BAD) continue;
+        struct timeval tv; tv.tv_sec = 8; tv.tv_usec = 0;
+        setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv, sizeof tv);
+        setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, (const char *)&tv, sizeof tv);
+        if (!connect(s, a->ai_addr, (int)a->ai_addrlen)) { c->s = s; break; }
+        sk_close(s);
+    }
+    freeaddrinfo(res);
+    if (c->s == SOCK_BAD) return -1;
+    buf_free(&c->in); c->in_off = 0; c->init_done = 0;
+    return 0;
+}
+static void conn_close(conn_t *c) { if (c->s != SOCK_BAD) sk_close(c->s); c->s = SOCK_BAD; buf_free(&c->in); }
+
+static int conn_send_msg(conn_t *c, int cmd, const buf_t *payload) {
+    buf_t w = { 0 };
+    msg_wrap(&w, cmd, payload);
+    int rc = sk_send_all(c->s, w.p, w.n);
+    buf_free(&w);
+    c->last_send = now_ms();
+    return rc;
+}
+static void conn_keepalive(conn_t *c) {
+    unsigned char k[5];
+    k[0] = 0xF0;
+    put_be32(k + 1, (uint32_t)(now_ms() & 0x7FFFFFFF));
+    sk_send_all(c->s, k, 5);
+    c->last_send = now_ms();
+}
+
+/* returns: 1 = got message (cmd, payload in *out), 0 = timeout, -1 = dead/protocol */
+static int conn_next(conn_t *c, int timeout_ms, int *cmd, buf_t *out, uint64_t deadline) {
+    for (;;) {
+        /* try parse buffered bytes */
+        int avail = c->in.n - c->in_off;
+        if (avail >= 1) {
+            const unsigned char *p = c->in.p + c->in_off;
+            if (p[0] == 0xFB) {
+                if (avail < 9) { /* need more */ }
+                else {
+                    uint32_t total = get_be32(p + 1);
+                    if (total < 9 || total > 16u * 1024 * 1024u) return -1;
+                    if (avail >= (int)total) {
+                        if (p[7] != 0xF3) return -1;
+                        *cmd = p[8];
+                        buf_put(out, p + 9, (int)total - 9);
+                        c->in_off += (int)total;
+                        return 1;
+                    }
+                }
+            } else if (p[0] == 0xF0) {
+                if (avail >= 9) { c->in_off += 9; continue; }
+                if (avail >= 5) { /* keepalive request form - consume what we can prove */
+                    /* ambiguous 5 vs 9: only safe if the stream ends here; wait for more */
+                }
+            } else {
+                /* lost sync: resync to next 0xFB */
+                int i;
+                for (i = 1; i < avail; i++) if (p[i] == 0xFB) break;
+                c->in_off += i;
+                continue;
+            }
+        }
+        if (c->in_off > 0 && c->in_off == c->in.n) { c->in.n = c->in_off = 0; }
+        if (deadline && now_ms() >= deadline) return 0;
+        if (now_ms() - c->last_send > 2000) conn_keepalive(c);
+        int slice = timeout_ms > 200 ? 200 : timeout_ms;
+        if (slice <= 0) return 0;
+        if (!sk_timed(c->s, slice)) { timeout_ms -= slice; continue; }
+        unsigned char tmp[65536];
+        int r = sk_recv_some(c->s, tmp, sizeof tmp);
+        if (r <= 0) return -1;
+        buf_put(&c->in, tmp, r);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* ops                                                                 */
+/* ------------------------------------------------------------------ */
+enum {
+    OP_GETGAMELIST = 0xD9, OP_GETREGIONS = 0xDC, OP_LOBBYSTATS = 0xDD,
+    OP_JOINLOBBY = 0xE5, OP_LEAVELOBBY = 0xE4,
+    OP_AUTH = 0xE6, OP_AUTHONCE = 0xE7
+};
+enum {
+    PK_APPID = 0xE0, PK_APPVERSION = 0xDC, PK_REGION = 0xD2, PK_LOBBYNAME = 0xD5,
+    PK_LOBBYTYPE = 0xD4, PK_LOBBYSTATS = 0xD3, PK_TOKEN = 0xDD, PK_ADDRESS = 0xE6,
+    PK_PEERCOUNT = 0xE5, PK_GAMECOUNT = 0xE4, PK_GAMELIST = 0xDE,
+    PK_MAXPLAYERS = 0xFF, PK_ISOPEN = 0xFD, PK_ISVISIBLE = 0xFE,
+    PK_PLAYERCOUNT = 0xFC, PK_REMOVED = 0xFB
+};
+
+typedef struct {
+    int code, ret;
+    char debug[256];
+    unsigned char *table; int table_n;   /* raw param table bytes for replay */
+} opresp_t;
+
+/* parse an op/event payload into code + raw table + response header */
+static int parse_op_payload(const buf_t *pl, int is_resp, int *code, opresp_t *r) {
+    rd_t rd = { pl->p, pl->p + pl->n };
+    if (rd_u8(&rd, code)) return -1;
+    if (is_resp) {
+        if (rd.end - rd.p < 2) return -1;
+        r->ret = (int)(short)get_le16(rd.p); rd.p += 2;
+        val_t dbg;
+        if (rd_value(&rd, &dbg)) return -1;
+        r->debug[0] = 0;
+        if (dbg.t == T_STR && dbg.bytes) { strncpy(r->debug, (char *)dbg.bytes, sizeof r->debug - 1); }
+        val_free(&dbg);
+    }
+    r->table = (unsigned char *)rd.p;
+    r->table_n = (int)(rd.end - rd.p);
+    return 0;
+}
+
+static int table_get(const unsigned char *table, int n, int key, val_t *o) {
+    rd_t rd = { table, table + n };
+    int count;
+    if (rd_u8(&rd, &count)) return -1;
+    for (int i = 0; i < count; i++) {
+        int k;
+        if (rd_u8(&rd, &k)) return -1;
+        const unsigned char *vstart = rd.p;
+        val_t v;
+        if (rd_value(&rd, &v)) return -1;
+        if (k == key) {
+            *o = v;
+            (void)vstart;
+            return 0;
+        }
+        val_free(&v);
+    }
+    return -1;
+}
+/* raw value bytes of a param (for token replay) */
+static int table_get_raw(const unsigned char *table, int n, int key, unsigned char **out, int *outn) {
+    rd_t rd = { table, table + n };
+    int count;
+    if (rd_u8(&rd, &count)) return -1;
+    for (int i = 0; i < count; i++) {
+        int k;
+        if (rd_u8(&rd, &k)) return -1;
+        const unsigned char *vstart = rd.p;
+        val_t v;
+        if (rd_value(&rd, &v)) return -1;
+        val_free(&v);
+        if (k == key) {
+            *outn = (int)(rd.p - vstart);
+            *out = (unsigned char *)malloc(*outn);
+            if (!*out) return -1;
+            memcpy(*out, vstart, *outn);
+            return 0;
+        }
+    }
+    return -1;
+}
+
+/* param tables are written with the count first; build then patch */
+typedef struct { buf_t b; } tbl_t;
+static void tbl_init(tbl_t *t) { t->b.p = NULL; t->b.n = t->b.cap = 0; buf_u8(&t->b, 0); }
+static void tbl_add(tbl_t *t, int key) { buf_u8(&t->b, key); t->b.p[0]++; }
+static void tbl_done(tbl_t *t, buf_t *op) { buf_put(op, t->b.p, t->b.n); buf_free(&t->b); }
+
+/* ------------------------------------------------------------------ */
+/* rooms + lobbies                                                     */
+/* ------------------------------------------------------------------ */
+typedef struct {
+    char name[128];
+    int players, maxplayers, is_open, is_visible, removed;
+    int li;                 /* owning lobby index */
+    char kind[32];
+} room_t;
+#define MAX_ROOMS 512
+static room_t rooms[MAX_ROOMS];
+static int nrooms;
+
+static room_t *room_get(const char *name) {
+    for (int i = 0; i < nrooms; i++) if (!strcmp(rooms[i].name, name)) return &rooms[i];
+    if (nrooms >= MAX_ROOMS) return NULL;
+    room_t *r = &rooms[nrooms++];
+    memset(r, 0, sizeof *r);
+    strncpy(r->name, name, sizeof r->name - 1);
+    r->is_open = r->is_visible = 1;
+    return r;
+}
+
+/* game list entries: hashtable roomname -> props */
+static void on_game_list(const unsigned char *table, int n, int full, int li) {
+    val_t gl;
+    if (table_get(table, n, PK_GAMELIST, &gl)) return;
+    if (full) {
+        /* full list for one lobby: drop only that lobby's rooms */
+        for (int i = 0; i < nrooms; i++) {
+            while (i < nrooms && rooms[i].li == li) rooms[i] = rooms[--nrooms];
+        }
+    }
+    if (gl.t == T_TABLE) {
+        for (int i = 0; i + 1 < gl.n; i += 2) {
+            val_t *k = &gl.items[i], *v = &gl.items[i + 1];
+            if (k->t != T_STR || !k->bytes) continue;
+            room_t *r = room_get((char *)k->bytes);
+            if (!r) break;
+            r->li = li;
+            if (v->t == T_TABLE) {
+                for (int j = 0; j + 1 < v->n; j += 2) {
+                    val_t *pk = &v->items[j], *pv = &v->items[j + 1];
+                    if (pk->t == T_BYTE || pk->t == T_SHORT || pk->t == T_INT) {
+                        int key = pk->i32;
+                        if (key == PK_MAXPLAYERS) r->maxplayers = pv->i32;
+                        else if (key == PK_PLAYERCOUNT) r->players = pv->i32;
+                        else if (key == PK_ISOPEN) r->is_open = pv->t == T_BOOL ? pv->b : 1;
+                        else if (key == PK_ISVISIBLE) r->is_visible = pv->t == T_BOOL ? pv->b : 1;
+                        else if (key == PK_REMOVED) r->removed = pv->t == T_BOOL ? pv->b : 0;
+                    } else if (pk->t == T_STR && pk->bytes) {
+                        if (!strcmp((char *)pk->bytes, "kind") && pv->t == T_STR && pv->bytes)
+                            strncpy(r->kind, (char *)pv->bytes, sizeof r->kind - 1);
+                    }
+                }
+            }
+            if (r->removed) { /* drop */
+                for (int j = 0; j < nrooms; j++) if (&rooms[j] == r) { rooms[j] = rooms[--nrooms]; break; }
+            }
+        }
+    }
+    val_free(&gl);
+}
+
+/* ------------------------------------------------------------------ */
+/* high-level session: connect/auth/hop                               */
+/* ------------------------------------------------------------------ */
+static char g_appid[64];          /* with dashes */
+static char g_version[32];        /* build code as decimal string */
+static char g_region[16] = "usw";
+static const char *g_ns_override = NULL;
+static int  g_verbose = 0;
+
+static int do_init(conn_t *c) {
+    buf_t pl = { 0 };
+    buf_u8(&pl, 1);        /* ip protocol: tcp */
+    buf_u8(&pl, 8);        /* serialization: GpBinaryV18 */
+    buf_u8(&pl, 17);       /* sdk id */
+    buf_u8(&pl, 0x41);     /* sdk 4.1.x.y */
+    buf_u8(&pl, 11);
+    unsigned char b2[2]; put_be16(b2, 0); buf_put(&pl, b2, 2);
+    char app32[40]; int j = 0;
+    for (const char *p = g_appid; *p && j < 32; p++) if (*p != '-') app32[j++] = *p;
+    app32[j] = 0;
+    buf_put(&pl, app32, j);
+    int rc = conn_send_msg(c, CMD_INIT, &pl);
+    buf_free(&pl);
+    return rc;
+}
+
+static int do_auth(conn_t *c, int on_nameserver, const unsigned char *token, int token_len) {
+    buf_t op = { 0 };
+    buf_u8(&op, OP_AUTH);
+    tbl_t t; tbl_init(&t);
+    if (token && token_len > 0) {
+        tbl_add(&t, PK_TOKEN);
+        wr_raw_value(&t.b, token, token_len);
+    } else {
+        tbl_add(&t, PK_APPVERSION); wr_str(&t.b, g_version);
+        tbl_add(&t, PK_APPID); wr_str(&t.b, g_appid);
+        if (on_nameserver) { tbl_add(&t, PK_REGION); wr_str(&t.b, g_region); }
+        tbl_add(&t, PK_LOBBYSTATS); wr_bool(&t.b, 1);
+    }
+    tbl_done(&t, &op);
+    int rc = conn_send_msg(c, CMD_OP, &op);
+    buf_free(&op);
+    return rc;
+}
+
+/* pump until an op response with matching code (or event), max wait_ms */
+static int pump_op(conn_t *c, int want_op, opresp_t *r, int wait_ms, int *event_code, buf_t *event_table) {
+    uint64_t deadline = now_ms() + wait_ms;
+    for (;;) {
+        int cmd; buf_t pl = { 0 };
+        int rc = conn_next(c, 200, &cmd, &pl, deadline);
+        if (rc == 0) { buf_free(&pl); if (now_ms() >= deadline) return 0; continue; }
+        if (rc < 0) { buf_free(&pl); return -1; }
+        if (cmd == CMD_INITRESP) { buf_free(&pl); c->init_done = 1; continue; }
+        if (cmd == CMD_OPRESP || cmd == CMD_OP || cmd == CMD_EVENT) {
+            int code = 0;
+            opresp_t tmp; memset(&tmp, 0, sizeof tmp);
+            int resp = (cmd == CMD_OPRESP);
+            if (parse_op_payload(&pl, resp, &code, &tmp)) { buf_free(&pl); return -1; }
+            tmp.code = code;
+            if (cmd == CMD_EVENT) {
+                if (event_code && event_table) {
+                    *event_code = code;
+                    buf_put(event_table, tmp.table, tmp.table_n);
+                    buf_free(&pl);
+                    return 2;
+                }
+                buf_free(&pl); continue;
+            }
+            if (resp && (want_op < 0 || code == want_op)) {
+                /* copy the table out: pl dies at return */
+                r->code = tmp.code; r->ret = tmp.ret;
+                memcpy(r->debug, tmp.debug, sizeof r->debug);
+                r->table = (unsigned char *)malloc(tmp.table_n ? (size_t)tmp.table_n : 1);
+                if (!r->table) { buf_free(&pl); return -1; }
+                memcpy(r->table, tmp.table, (size_t)tmp.table_n);
+                r->table_n = tmp.table_n;
+                buf_free(&pl); return 1;
+            }
+            buf_free(&pl);
+            continue;
+        }
+        if (cmd == CMD_DISC) { buf_free(&pl); return -1; }
+        buf_free(&pl);
+    }
+}
+
+/* one full server round: init + auth; returns 0 ok, -1 fail (msg on stderr) */
+static int server_round(conn_t *c, const char *host, const char *port,
+                        const unsigned char *token, int token_len,
+                        unsigned char **new_token, int *new_token_len,
+                        char *master_addr, int master_len) {
+    if (conn_connect(c, host, port)) { fprintf(stderr, "connect failed: %s:%s\n", host, port); return -1; }
+    if (do_init(c)) { fprintf(stderr, "init send failed\n"); return -1; }
+    /* wait for init response (driven by pump) */
+    if (do_auth(c, !token, token, token_len)) { fprintf(stderr, "auth send failed\n"); return -1; }
+    opresp_t r; memset(&r, 0, sizeof r);
+    int got = pump_op(c, OP_AUTH, &r, 12000, NULL, NULL);
+    if (got != 1) { fprintf(stderr, "no auth response from %s:%s\n", host, port); return -1; }
+    if (r.ret != 0) { fprintf(stderr, "auth refused (%d) %s\n", r.ret, r.debug[0] ? r.debug : ""); return -1; }
+    if (new_token) {
+        *new_token = NULL; *new_token_len = 0;
+        table_get_raw(r.table, r.table_n, PK_TOKEN, new_token, new_token_len);
+    }
+    if (master_addr) {
+        val_t a;
+        if (!table_get(r.table, r.table_n, PK_ADDRESS, &a) && a.t == T_STR && a.bytes) {
+            strncpy(master_addr, (char *)a.bytes, master_len - 1);
+            val_free(&a);
+        } else master_addr[0] = 0;
+    }
+    free(r.table);
+    return 0;
+}
+
+
+static const char *ns_host(void) {
+    static char h[256];
+    if (g_ns_override) {
+        strncpy(h, g_ns_override, sizeof h - 1); h[sizeof h - 1] = 0;
+        char *c = strrchr(h, ':');
+        if (c && strspn(c + 1, "0123456789") == strlen(c + 1)) *c = 0;
+        return h;
+    }
+    return "ns.photonengine.io";
+}
+static const char *ns_port(void) {
+    static char p[32];
+    if (g_ns_override) {
+        const char *c = strrchr(g_ns_override, ':');
+        if (c && strspn(c + 1, "0123456789") == strlen(c + 1)) { strncpy(p, c + 1, sizeof p - 1); return p; }
+    }
+    return "4533";
+}
+static int ns_fallback(void) { return !g_ns_override; }
+
+/* split "host:port" (port may be missing -> def) */
+static void split_addr(const char *a, char *host, int hostlen, char *port, int portlen, const char *def) {
+    const char *c = strrchr(a, ':');
+    if (c && c != a && strspn(c + 1, "0123456789") == strlen(c + 1)) {
+        int n = (int)(c - a); if (n >= hostlen) n = hostlen - 1;
+        memcpy(host, a, n); host[n] = 0;
+        strncpy(port, c + 1, portlen - 1);
+    } else {
+        strncpy(host, a, hostlen - 1); host[hostlen - 1] = 0;
+        strncpy(port, def, portlen - 1);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* cfg + apk scan                                                      */
+/* ------------------------------------------------------------------ */
+static int load_cfg(const char *path) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return -1;
+    char line[512];
+    while (fgets(line, sizeof line, f)) {
+        char *eq = strchr(line, '=');
+        if (!eq) continue;
+        *eq = 0;
+        char *v = eq + 1;
+        v[strcspn(v, "\r\n")] = 0;
+        if (!strcmp(line, "appid") && !g_appid[0]) strncpy(g_appid, v, sizeof g_appid - 1);
+        else if (!strcmp(line, "version") && !g_version[0]) strncpy(g_version, v, sizeof g_version - 1);
+        else if (!strcmp(line, "region")) strncpy(g_region, v, sizeof g_region - 1);
+    }
+    fclose(f);
+    return 0;
+}
+static void save_cfg(const char *path) {
+    FILE *f = fopen(path, "wb");
+    if (!f) return;
+    fprintf(f, "appid=%s\nversion=%s\nregion=%s\n", g_appid, g_version, g_region);
+    fclose(f);
+}
+
+static int apk_extract(zip_t *z, const char *name, buf_t *out) {
+    return zip_read_file(z, name, out);
+}
+
+/* ------------------------------------------------------------------ */
+/* main                                                                */
+/* ------------------------------------------------------------------ */
+static void usage(void) {
+    printf(
+        "gilla-servers - GILLA room list (players filter)\n"
+        "\n"
+        "  gilla-servers.exe [options] [path-to-apk]\n"
+        "\n"
+        "  --count N     show rooms with exactly N players (default 1)\n"
+        "  --all         show every room regardless of player count\n"
+        "  --watch       keep polling every 15s and reprint\n"
+        "  --appid ID    photon app id (skips the apk scan)\n"
+        "  --version V   app version = game build code (default from apk / 487427)\n"
+        "  --region R    photon region (default usw)\n"
+        "  --verbose     wire trace on stderr\n"
+        "\n"
+        "the apk is only scanned for the photon app id + build stamp; results\n"
+        "are cached in gilla-servers.cfg next to the exe.\n");
+}
+
+int main(int argc, char **argv) {
+    const char *apk = NULL;
+    int want = 1, all = 0, watch = 0;
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) { usage(); return 0; }
+        else if (!strcmp(argv[i], "--count") && i + 1 < argc) want = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--all")) all = 1;
+        else if (!strcmp(argv[i], "--watch")) watch = 1;
+        else if (!strcmp(argv[i], "--verbose")) g_verbose = 1;
+        else if (!strcmp(argv[i], "--appid") && i + 1 < argc) strncpy(g_appid, argv[++i], sizeof g_appid - 1);
+        else if (!strcmp(argv[i], "--version") && i + 1 < argc) strncpy(g_version, argv[++i], sizeof g_version - 1);
+        else if (!strcmp(argv[i], "--region") && i + 1 < argc) strncpy(g_region, argv[++i], sizeof g_region - 1);
+        else if (!strcmp(argv[i], "--ns") && i + 1 < argc) g_ns_override = argv[++i];
+        else if (argv[i][0] != '-') apk = argv[i];
+        else { fprintf(stderr, "unknown option %s\n", argv[i]); return 2; }
+    }
+    net_init();
+
+    /* cfg first (cheap), then apk scan for anything missing */
+    char cfgpath[1024] = "gilla-servers.cfg";
+#ifdef _WIN32
+    {
+        char mod[1024];
+        if (GetModuleFileNameA(NULL, mod, sizeof mod)) {
+            char *slash = strrchr(mod, '\\');
+            if (slash) { *slash = 0; snprintf(cfgpath, sizeof cfgpath, "%s\\gilla-servers.cfg", mod); }
+        }
+    }
+#endif
+    load_cfg(cfgpath);
+
+    if (!g_appid[0] || !g_version[0]) {
+        if (!apk) {
+            static const char *cands[] = { "gilla-mod.apk", "gilla-mod-updated.apk", NULL };
+            for (int i = 0; cands[i]; i++) {
+                FILE *f = fopen(cands[i], "rb");
+                if (f) { fclose(f); apk = cands[i]; break; }
+            }
+        }
+        if (apk) {
+            FILE *f = fopen(apk, "rb");
+            if (!f) { fprintf(stderr, "cannot open apk %s\n", apk); return 2; }
+            fseek(f, 0, SEEK_END);
+            long long sz = (long long)ftell(f);
+            fseek(f, 0, SEEK_SET);
+            if (sz <= 0 || sz > (long long)2 * 1024 * 1024 * 1024) { fclose(f); fprintf(stderr, "apk size odd\n"); return 2; }
+            unsigned char *base = (unsigned char *)malloc((size_t)sz);
+            if (!base || fread(base, 1, (size_t)sz, f) != (size_t)sz) { fclose(f); fprintf(stderr, "apk read failed\n"); return 2; }
+            fclose(f);
+            zip_t z = { base, (size_t)sz };
+
+            if (!g_version[0]) {
+                buf_t stamp = { 0 };
+                if (!apk_extract(&z, "assets/bin/Data/GillaBuildStamp.json", &stamp) && stamp.n > 0) {
+                    char *s = (char *)calloc((size_t)stamp.n + 1, 1);
+                    memcpy(s, stamp.p, stamp.n);
+                    char *code = strstr(s, "\"code\"");
+                    if (code) {
+                        char *colon = strchr(code, ':');
+                        if (colon) {
+                            while (*colon && (*colon < '0' || *colon > '9')) colon++;
+                            int n = 0;
+                            while (colon[n] >= '0' && colon[n] <= '9') n++;
+                            if (n > 0 && n < (int)sizeof g_version) { memcpy(g_version, colon, (size_t)n); g_version[n] = 0; }
+                        }
+                    }
+                    free(s);
+                }
+                buf_free(&stamp);
+            }
+            if (!g_version[0]) { strncpy(g_version, "487427", sizeof g_version - 1); fprintf(stderr, "note: no build stamp in apk, assuming app version %s\n", g_version); }
+
+            if (!g_appid[0]) {
+                static const char *entries[] = {
+                    "assets/bin/Data/resources.assets",
+                    "assets/bin/Data/globalgamemanagers",
+                    "assets/bin/Data/sharedassets0.assets",
+                    NULL
+                };
+                char guids[MAX_GUID][40];
+                int ng = 0;
+                for (int e = 0; entries[e] && ng < 2; e++) {
+                    buf_t data = { 0 };
+                    if (apk_extract(&z, entries[e], &data)) { buf_free(&data); continue; }
+                    ng = scan_guids(data.p, data.n, guids, MAX_GUID);
+                    buf_free(&data);
+                    if (ng > 0) break;
+                }
+                if (ng == 0) {
+                    fprintf(stderr, "no photon app id found in %s - pass --appid\n", apk);
+                    free(base);
+                    return 2;
+                }
+                fprintf(stderr, "apk scan: %d candidate id(s) in %s\n", ng, apk);
+                /* probe candidates through a real authenticate; keep the one that works */
+                char keep[64] = "";
+                for (int gi = 0; gi < ng && !keep[0]; gi++) {
+                    strncpy(g_appid, guids[gi], sizeof g_appid - 1);
+                    conn_t probe; memset(&probe, 0, sizeof probe); probe.s = SOCK_BAD;
+                    char master[256] = "";
+                    unsigned char *tok = NULL; int tokn = 0;
+                    if (g_verbose) fprintf(stderr, "probing %s ...\n", g_appid);
+                    if (!server_round(&probe, ns_host(), ns_port(), NULL, 0, &tok, &tokn, master, sizeof master) && master[0]) {
+                        strncpy(keep, g_appid, sizeof keep - 1);
+                        fprintf(stderr, "  -> works (%s)\n", master);
+                    } else if (ns_fallback()) {
+                        /* second chance on the legacy name server */
+                        conn_t p2; memset(&p2, 0, sizeof p2); p2.s = SOCK_BAD;
+                        if (!server_round(&p2, "ns.exitgames.com", ns_port(), NULL, 0, &tok, &tokn, master, sizeof master) && master[0]) {
+                            strncpy(keep, g_appid, sizeof keep - 1);
+                            fprintf(stderr, "  -> works via ns.exitgames.com (%s)\n", master);
+                        }
+                        conn_close(&p2);
+                    }
+                    free(tok);
+                    conn_close(&probe);
+                }
+                if (!keep[0]) {
+                    fprintf(stderr, "no candidate authenticated - is the network up? wrong region? try --region\n");
+                    free(base);
+                    return 3;
+                }
+                strncpy(g_appid, keep, sizeof g_appid - 1);
+            }
+            free(base);
+        } else {
+            fprintf(stderr, "no apk given and no gilla-servers.cfg - cannot learn the app id\n");
+            return 2;
+        }
+        save_cfg(cfgpath);
+        fprintf(stderr, "saved %s (appid=%s version=%s region=%s)\n", cfgpath, g_appid, g_version, g_region);
+    }
+
+    /* ---- session: nameserver -> master ---- */
+    conn_t ns; memset(&ns, 0, sizeof ns); ns.s = SOCK_BAD;
+    unsigned char *token = NULL; int token_len = 0;
+    char master[256] = "";
+    if (server_round(&ns, ns_host(), ns_port(), NULL, 0, &token, &token_len, master, sizeof master)) {
+        conn_close(&ns);
+        memset(&ns, 0, sizeof ns); ns.s = SOCK_BAD;
+        if (server_round(&ns, "ns.exitgames.com", "4533", NULL, 0, &token, &token_len, master, sizeof master)) {
+            fprintf(stderr, "nameserver auth failed on both hosts\n");
+            return 3;
+        }
+    }
+    conn_close(&ns);
+    if (!master[0]) { fprintf(stderr, "no master address in auth response\n"); return 3; }
+    fprintf(stderr, "master: %s\n", master);
+
+    char mhost[256], mport[32];
+    split_addr(master, mhost, sizeof mhost, mport, sizeof mport, "4530");
+
+    do {
+        conn_t mc; memset(&mc, 0, sizeof mc); mc.s = SOCK_BAD;
+        if (server_round(&mc, mhost, mport, token, token_len, NULL, NULL, NULL, 0)) {
+            fprintf(stderr, "master auth failed\n");
+            conn_close(&mc);
+            return 3;
+        }
+
+        /* ---- lobby stats: discover live lobby names ---- */
+        char lobbies[16][128];
+        int nlobbies = 0;
+        {
+            buf_t op = { 0 };
+            buf_u8(&op, OP_LOBBYSTATS);
+            buf_u8(&op, 0); /* empty table: all lobbies */
+            conn_send_msg(&mc, CMD_OP, &op);
+            buf_free(&op);
+            opresp_t r; memset(&r, 0, sizeof r);
+            if (pump_op(&mc, OP_LOBBYSTATS, &r, 8000, NULL, NULL) == 1 && r.ret == 0) {
+                val_t names;
+                if (!table_get(r.table, r.table_n, PK_LOBBYNAME, &names)) {
+                    int cnt = names.n;
+                    for (int i = 0; i < cnt && nlobbies < 16; i++) {
+                        if (names.items[i].t == T_STR && names.items[i].bytes) {
+                            strncpy(lobbies[nlobbies], (char *)names.items[i].bytes, 127);
+                            nlobbies++;
+                        }
+                    }
+                    val_free(&names);
+                }
+                free(r.table);
+            }
+        }
+        /* fallback names if stats came back empty: the game's naming scheme */
+        if (nlobbies == 0) {
+            static const char *guess[] = { "Gilla70lobby", "Gilla70MONSTER-lobby", "Gilla70SPLASH-lobby", "Gilla70SANDBOX-lobby", NULL };
+            for (int i = 0; guess[i] && nlobbies < 16; i++) strncpy(lobbies[nlobbies++], guess[i], 127);
+            fprintf(stderr, "lobby stats empty - trying known name shapes\n");
+        }
+
+        /* ---- join each lobby, collect rooms ---- */
+        nrooms = 0;
+        for (int li = 0; li < nlobbies; li++) {
+            if (g_verbose) fprintf(stderr, "lobby %s\n", lobbies[li]);
+            buf_t op = { 0 };
+            buf_u8(&op, OP_JOINLOBBY);
+            tbl_t t; tbl_init(&t);
+            tbl_add(&t, PK_LOBBYNAME); wr_str(&t.b, lobbies[li]);
+            tbl_add(&t, PK_LOBBYTYPE); wr_byte(&t.b, 0);
+            tbl_done(&t, &op);
+            if (conn_send_msg(&mc, CMD_OP, &op)) { buf_free(&op); break; }
+            buf_free(&op);
+
+            uint64_t until = now_ms() + 4000;
+            int got_list = 0;
+            while (now_ms() < until) {
+                int cmd; buf_t pl = { 0 };
+                int rc = conn_next(&mc, 250, &cmd, &pl, until);
+                if (rc < 0) { buf_free(&pl); goto done_round; }
+                if (rc == 0) { buf_free(&pl); continue; }
+                if (cmd == CMD_EVENT) {
+                    int code = 0; opresp_t er; memset(&er, 0, sizeof er);
+                    if (!parse_op_payload(&pl, 0, &code, &er)) {
+                        if (code == 230) { on_game_list(er.table, er.table_n, 1, li); got_list = 1; until = now_ms() + 1500; }
+                        else if (code == 229) { on_game_list(er.table, er.table_n, 0, li); got_list = 1; }
+                    }
+                } else if (cmd == CMD_OPRESP) {
+                    int code = 0; opresp_t rr; memset(&rr, 0, sizeof rr);
+                    if (!parse_op_payload(&pl, 1, &code, &rr) && code == OP_JOINLOBBY && rr.ret != 0 && g_verbose)
+                        fprintf(stderr, "  join refused: %d %s\n", rr.ret, rr.debug);
+                }
+                buf_free(&pl);
+                if (got_list && now_ms() + 500 >= until) break;
+            }
+            /* leave lobby */
+            buf_t lo = { 0 };
+            buf_u8(&lo, OP_LEAVELOBBY); buf_u8(&lo, 0);
+            conn_send_msg(&mc, CMD_OP, &lo);
+            buf_free(&lo);
+            /* drain the leave ack briefly */
+            { uint64_t u2 = now_ms() + 400; int cmd; buf_t pl = { 0 };
+              while (now_ms() < u2) { int rc = conn_next(&mc, 100, &cmd, &pl, u2); buf_free(&pl); if (rc <= 0) break; pl.n = 0; } }
+        }
+done_round:
+        conn_close(&mc);
+
+        /* ---- print ---- */
+        printf("gilla rooms - region %s, build %s - %d room(s) listed\n", g_region, g_version, nrooms);
+        int shown = 0;
+        for (int i = 0; i < nrooms; i++) {
+            room_t *r = &rooms[i];
+            if (!all && r->players != want) continue;
+            printf("  %-24s %2d/%-2d  %s%s%s%s\n", r->name, r->players, r->maxplayers,
+                   r->kind[0] ? r->kind : "-", r->is_open ? "" : " closed", r->is_visible ? "" : " hidden", "");
+            shown++;
+        }
+        if (!shown) {
+            if (all) printf("  (no rooms)\n");
+            else printf("  no rooms with exactly %d player(s) right now\n", want);
+        }
+        fflush(stdout);
+
+        if (watch) {
+            fprintf(stderr, "sleeping 15s...\n");
+#ifdef _WIN32
+            Sleep(15000);
+#else
+            usleep(15000 * 1000);
+#endif
+        }
+    } while (watch);
+
+    free(token);
+    net_done();
+    return 0;
+}
