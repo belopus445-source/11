@@ -969,6 +969,7 @@ static char g_session[1024];       /* playfab session ticket */
 static char g_userid[64];          /* playfab id */
 static char g_ptoken[1024];        /* photon custom auth token */
 static int  g_auth_variant = -1;   /* which auth param layout worked */
+static int  g_pf_429 = 0;          /* last playfab call hit the rate limit */
 
 /* rebuild the working auth extras (params/data are caller scratch) */
 static int mk_ax(authx_t *ax, char *params, int pcap, char *data, int dcap) {
@@ -1118,8 +1119,10 @@ static int playfab_try_login(const char *title, const char *custom_id) {
             if (code == 429) {
                 fprintf(stderr, "  (rate limited, waiting 15s)\n");
                 sleep_ms(15000);
+                g_pf_429 = 1;
                 continue;
             }
+            g_pf_429 = 0;
             break;
         }
     }
@@ -1536,6 +1539,7 @@ static int run_main(int argc, char **argv) {
                 if (!g_titleid[0]) {
                     /* strings next to the PlayFabSharedSettings anchor first - that is
                        where the real TitleId lives - then the rest, throttled */
+                    int streak429 = 0;
                     for (int pass2 = 0; pass2 < 3 && !g_titleid[0]; pass2++) {
                         int nt = pass2 == 0 ? ntitles0 : (pass2 == 1 ? ntitles : ntitles2);
                         for (int t = 0; t < nt && !g_titleid[0]; t++) {
@@ -1547,9 +1551,13 @@ static int run_main(int argc, char **argv) {
                                         g_userid[0] ? g_userid : "?");
                                 break;
                             }
+                            if (g_pf_429) { streak429++; if (streak429 >= 3) { t = nt; pass2 = 3; } }
+                            else streak429 = 0;
                             sleep_ms(1200);
                         }
                     }
+                    if (!g_titleid[0] && streak429 >= 3)
+                        fprintf(stderr, "giving up this run: playfab rate limit - run again later\n");
                 }
                 if (g_titleid[0] && !g_session[0]) {
                     if (playfab_login(g_titleid, custom_id)) {

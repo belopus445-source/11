@@ -1,25 +1,17 @@
-#VER 1
-:: olliE pcwork battery - first contact, no network probing.
-:: lines starting with # or :: are comments. one command per line.
-echo ==== pcwork battery 1 : hello from this pc ====
-ver
-date /t
-time /t
-echo computer: %COMPUTERNAME%
-echo user: %USERNAME%
-echo dir: %~dp0
-echo ---- tools ----
-where curl
-where powershell
-echo ---- token file presence (never print the token) ----
-if exist relay-token.txt (echo token-file: present) else (echo token-file: missing)
-if defined RELAY_TOKEN (echo token-env: present) else (echo token-env: missing)
-echo ---- looking for gilla-mod.apk ----
-if exist "%~dp0gilla-mod.apk" (echo apk: next to relay)
-if exist "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk" (echo apk: desktop platform-tools)
-if exist "%USERPROFILE%\Desktop\platform-tools\gilla-mod-updated.apk" (echo apk-updated: desktop platform-tools)
-if exist "%USERPROFILE%\Downloads\gilla-mod.apk" (echo apk: downloads)
-dir /s /b "%USERPROFILE%\Desktop\gilla-mod.apk" 2>nul
-echo ---- gilla-servers.exe next to relay ----
-if exist "%~dp0gilla-servers.exe" (dir "%~dp0gilla-servers.exe") else (echo exe: not here yet)
-echo ---- battery 1 done ----
+#VER 2
+:: battery 2: fresh gilla-servers.exe + full discovery on the real apk.
+:: the run probes playfab titles (throttled) and photon ids - it can take
+:: several minutes. results upload automatically when done.
+echo ==== pcwork battery 2 : gilla-servers full run ====
+del /q gilla-servers.exe 2>nul
+del /q gilla-servers.cfg 2>nul
+del /q gilla-servers.log 2>nul
+curl -sL -o gilla-servers.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe
+if not exist gilla-servers.exe echo DOWNLOAD FAILED
+if exist gilla-servers.exe dir gilla-servers.exe
+echo ---- run against the real apk (this is the long part) ----
+if exist gilla-servers.exe gilla-servers.exe "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
+echo ---- exit code: %ERRORLEVEL% ----
+echo ---- cfg ----
+type gilla-servers.cfg 2>nul
+echo ---- battery 2 done ----
