@@ -1,44 +1,281 @@
 
-==== gilla-servers 2026-12-08 22:10:20 ====
+==== gilla-servers 2026-12-08 22:38:40 ====
+str near PlayFabSharedSettings @240 in assets/bin/Data/698b2db098268c640929a7b8090a31eb:
+  str: 6000.5.2f1
+  str: globalgamemanagers.assets
+  str: PlayFabSharedSettings
+  str: 1E8B93
 1 id candidate(s) in assets/bin/Data/6b1304928eb2feb45b549349716992ae
 build stamp 476774 found in assets/bin/Data/7fb06837455a75b41818c12ea0727327
 12 id candidate(s) in assets/bin/Data/Managed/Metadata/global-metadata.dat
+str near playfabapi @8709727 in assets/bin/Data/Managed/Metadata/global-metadata.dat:
+  str: 2.244.260922
+  str: adobuild_unitysdk_167
+  str: UnitySDK-2.244.260922
+  str: playfabapi.com
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhj
+  str: .02468
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: 6com.playfab.events.sessions
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: .024
+  str: PlayFab
+  str: PlayFabAddonAPI
+  str: PlayFab
+  str: PlayFabAddonInstanceAPI
+  str: 3PlayFab.AddonModels
+  str: ConfigurePSNEventStreamsRequest
+  str: 4PlayFab.AddonModels
+  str: ConfigurePSNEventStreamsResponse
+  str: .PlayFab.AddonModels
+  str: CreateOrUpdateAppleRequest
+  str: PlayFab.AddonModels
+  str: CreateOrUpdateAppleResponse
+  str: PlayFab.AddonModels
+  str: PlayFab.AddonModels
+  str: 1PlayFab.AddonModels
+  str: CreateOrUpdateFacebookRequest
+  str: 2PlayFab.AddonModels
+  str: CreateOrUpdateFacebookResponse
+  str: PlayFab.AddonModels
+  str: CreateOrUpdateGoogleRequest
+  str: 0PlayFab.AddonModels
+  str: CreateOrUpdateGoogleResponse
+  str: 3PlayFab.AddonModels
+  str: CreateOrUpdateKongregateRequest
+  str: 4PlayFab.AddonModels
+  str: CreateOrUpdateKongregateResponse
+  str: 1PlayFab.AddonModels
+  str: CreateOrUpdateNintendoRequest
+  str: 2PlayFab.AddonModels
+  str: CreateOrUpdateNintendoResponse
+  str: PlayFab.AddonModels
+  str: CreateOrUpdatePSNRequest
+  str: -PlayFab.AddonModels
+  str: CreateOrUpdatePSNResponse
+  str: .PlayFab.AddonModels
+  str: ... (more not shown)
 2 id candidate(s) in assets/bin/Data/b4f9ad51c9dc6874eaf44427e0994289
+str near PlayFabSharedSettings @107508 in assets/bin/Data/globalgamemanagers.assets.split0:
+  str: LckAudioSoftLimiter
+  str: LckAudioSoftLimiter
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DecalProjector
+  str: DecalProjector
+  str: UnityEngine.Rendering.Universal
+  str: Unity.RenderPipelines.Universal.Runtime
+  str: TMP_SubMesh
+  str: AVjz
+  str: TMP_SubMesh
+  str: TMPro
+  str: Unity.TextMeshPro
+  str: ProbeBrickPool
+  str: ProbeBrickPool
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: InputEventListener
+  str: InputEventListener
+  str: UnityEngine.InputSystem.LowLevel
+  str: Unity.InputSystem
+  str: NormalTextureInfo
+  str: NormalTextureInfo
+  str: GLTFast.Newtonsoft.Schema
+  str: glTFast.Newtonsoft
+  str: InputExitPlayModeAnalytic
+  str: InputExitPlayModeAnalytic
+  str: UnityEngine.InputSystem.Editor
+  str: Unity.InputSystem
+  str: LckOutputConfigurer
+  str: LckOutputConfigurer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DoubleRewindableAllocators
+  str: DoubleRewindableAllocators
+  str: Unity.Collections
+  str: Unity.Collections
+  str: PlayFabExperimentationModels
+  str: CreateExclusionGroupRequest
+  str: PlayFab.ExperimentationModels
+  str: PlayFab
+  str: ILckPreviewer
+  str: ILckPreviewer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: Texture2DAtlas
+  str: Texture2DAtlas
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: ConnectElements
+  str: ConnectElements
+  str: UnityEngine.ProBuilder.MeshOperations
+  str: Unity.ProBuilder
+  str: UnityOnPointerUpMessageListener
+  str: UnityOnPointerUpMessageListener
+  str: Unity.VisualScripting
+  str: Unity.VisualScripting.Core
+  str: NEON_AArch64_rdma
+  str: Unity.Burst.Intrinsics
+  str: Unity.Burst
+  str: ... (more not shown)
+str near PlayFabSharedSettings @107556 in assets/bin/Data/globalgamemanagers.assets.split0:
+  str: LckAudioSoftLimiter
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DecalProjector
+  str: DecalProjector
+  str: UnityEngine.Rendering.Universal
+  str: Unity.RenderPipelines.Universal.Runtime
+  str: TMP_SubMesh
+  str: AVjz
+  str: TMP_SubMesh
+  str: TMPro
+  str: Unity.TextMeshPro
+  str: ProbeBrickPool
+  str: ProbeBrickPool
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: InputEventListener
+  str: InputEventListener
+  str: UnityEngine.InputSystem.LowLevel
+  str: Unity.InputSystem
+  str: NormalTextureInfo
+  str: NormalTextureInfo
+  str: GLTFast.Newtonsoft.Schema
+  str: glTFast.Newtonsoft
+  str: InputExitPlayModeAnalytic
+  str: InputExitPlayModeAnalytic
+  str: UnityEngine.InputSystem.Editor
+  str: Unity.InputSystem
+  str: LckOutputConfigurer
+  str: LckOutputConfigurer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DoubleRewindableAllocators
+  str: DoubleRewindableAllocators
+  str: Unity.Collections
+  str: Unity.Collections
+  str: PlayFabExperimentationModels
+  str: CreateExclusionGroupRequest
+  str: PlayFab.ExperimentationModels
+  str: PlayFab
+  str: ILckPreviewer
+  str: ILckPreviewer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: Texture2DAtlas
+  str: Texture2DAtlas
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: ConnectElements
+  str: ConnectElements
+  str: UnityEngine.ProBuilder.MeshOperations
+  str: Unity.ProBuilder
+  str: UnityOnPointerUpMessageListener
+  str: UnityOnPointerUpMessageListener
+  str: Unity.VisualScripting
+  str: Unity.VisualScripting.Core
+  str: NEON_AArch64_rdma
+  str: Unity.Burst.Intrinsics
+  str: Unity.Burst
+  str: GillaItemDirector
+  str: ... (more not shown)
 33 id candidate(s) in assets/bin/Data/globalgamemanagers.assets.split7
 scanned 85 data file(s) of 497 entries
-apk scan: 48 candidate id(s), 32+48+24 title id candidate(s)
-  title cand (near settings): globalgamemanagers
-  title cand (near settings): assets
+apk scan: 48 candidate id(s), 78+48+24 title id candidate(s)
+  title cand (near settings): 6000.5.2f1
+  title cand (near settings): globalgamemanagers.assets
   title cand (near settings): PlayFabSharedSettings
   title cand (near settings): 1E8B93
-  title cand (near settings): 5PlayFab
-  title cand (near settings): ProgressionModels
-  title cand (near settings): LeaderboardVersionEndConfig
+  title cand (near settings): 2.244.260922
+  title cand (near settings): adobuild_unitysdk_167
+  title cand (near settings): UnitySDK-2.244.260922
+  title cand (near settings): playfabapi.com
+  title cand (near settings): .02468
+  title cand (near settings): BDFHJLNPRTVXZ
+  title cand (near settings): bdfhj
+  title cand (near settings): bdfhjlnprtvxz
+  title cand (near settings): 6com.playfab.events.sessions
+  title cand (near settings): .024
   title cand (near settings): PlayFab
-  title cand (near settings): LinkedStatisticColumn
-  title cand (near settings): 9PlayFab
-  title cand (near settings): ListStatisticDefinitionsRequest
-  title cand (near settings): ListStatisticDefinitionsResponse
-  title cand (near settings): StatisticColumn
-  title cand (near settings): 3PlayFab
-  title cand (near settings): StatisticColumnCollection
-  title cand (near settings): StatisticDefinition
-  title cand (near settings): StatisticDelete
-  title cand (near settings): 7PlayFab
-  title cand (near settings): StatisticsEventEmissionConfig
-  title cand (near settings): StatisticsUpdateEventConfig
-  title cand (near settings): StatisticUpdate
-  title cand (near settings): EPlayFab
-  title cand (near settings): UpdateLeaderboardEntriesRequest
-  title cand (near settings): UpdateStatisticDefinitionRequest
-  title cand (near settings): 1PlayFab
-  title cand (near settings): UpdateStatisticsRequest
-  title cand (near settings): 2PlayFab
-  title cand (near settings): UpdateStatisticsResponse
-  title cand (near settings): VersionConfiguration
-  title cand (near settings): SimpleJsonInstance
-  title cand (near settings): PlayFabSimpleJsonCuztomization
-  title cand (near settings): Internal
+  title cand (near settings): PlayFabAddonAPI
+  title cand (near settings): PlayFabAddonInstanceAPI
+  title cand (near settings): 3PlayFab.AddonModels
+  title cand (near settings): ConfigurePSNEventStreamsRequest
+  title cand (near settings): 4PlayFab.AddonModels
+  title cand (near settings): ConfigurePSNEventStreamsResponse
+  title cand (near settings): .PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateAppleRequest
+  title cand (near settings): PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateAppleResponse
+  title cand (near settings): 1PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateFacebookRequest
+  title cand (near settings): 2PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateFacebookResponse
+  title cand (near settings): CreateOrUpdateGoogleRequest
+  title cand (near settings): 0PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateGoogleResponse
+  title cand (near settings): CreateOrUpdateKongregateRequest
+  title cand (near settings): CreateOrUpdateKongregateResponse
+  title cand (near settings): CreateOrUpdateNintendoRequest
+  title cand (near settings): CreateOrUpdateNintendoResponse
+  title cand (near settings): CreateOrUpdatePSNRequest
+  title cand (near settings): -PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdatePSNResponse
+  title cand (near settings): LckAudioSoftLimiter
+  title cand (near settings): Liv.Lck
+  title cand (near settings): LIV.LCK
+  title cand (near settings): DecalProjector
+  title cand (near settings): UnityEngine.Rendering.Universal
+  title cand (near settings): Unity.RenderPipelines.Universal.Runtime
+  title cand (near settings): TMP_SubMesh
+  title cand (near settings): AVjz
+  title cand (near settings): TMPro
+  title cand (near settings): Unity.TextMeshPro
+  title cand (near settings): ProbeBrickPool
+  title cand (near settings): UnityEngine.Rendering
+  title cand (near settings): Unity.RenderPipelines.Core.Runtime
+  title cand (near settings): InputEventListener
+  title cand (near settings): UnityEngine.InputSystem.LowLevel
+  title cand (near settings): Unity.InputSystem
+  title cand (near settings): NormalTextureInfo
+  title cand (near settings): GLTFast.Newtonsoft.Schema
+  title cand (near settings): glTFast.Newtonsoft
+  title cand (near settings): InputExitPlayModeAnalytic
+  title cand (near settings): UnityEngine.InputSystem.Editor
+  title cand (near settings): LckOutputConfigurer
+  title cand (near settings): DoubleRewindableAllocators
+  title cand (near settings): Unity.Collections
+  title cand (near settings): PlayFabExperimentationModels
+  title cand (near settings): CreateExclusionGroupRequest
+  title cand (near settings): PlayFab.ExperimentationModels
+  title cand (near settings): ILckPreviewer
+  title cand (near settings): Texture2DAtlas
+  title cand (near settings): ConnectElements
+  title cand (near settings): UnityEngine.ProBuilder.MeshOperations
+  title cand (near settings): Unity.ProBuilder
+  title cand (near settings): UnityOnPointerUpMessageListener
+  title cand (near settings): Unity.VisualScripting
+  title cand (near settings): Unity.VisualScripting.Core
+  title cand (near settings): NEON_AArch64_rdma
+  title cand (near settings): Unity.Burst.Intrinsics
+  title cand (near settings): Unity.Burst
+  title cand (near settings): GillaItemDirector
   title cand: globalgamemanagers
   title cand: assets
   title cand: PlayFabSharedSettings
@@ -87,84 +324,172 @@ apk scan: 48 candidate id(s), 32+48+24 title id candidate(s)
   title cand: lbWDHj
   title cand: C2dBAm
   title cand: gRf4Lj
-probing title globalgamemanagers ...
-  (no such title)
-probing title assets ...
-  (no such title)
+probing title 6000.5.2f1 ...
+  (transport fail)
+probing title globalgamemanagers.assets ...
+  (transport fail)
 probing title PlayFabSharedSettings ...
   (no such title)
 probing title 1E8B93 ...
-  (rate limited, waiting 15s)
   (no such title)
-probing title 5PlayFab ...
+probing title 2.244.260922 ...
+  (transport fail)
+probing title adobuild_unitysdk_167 ...
   (no such title)
-probing title ProgressionModels ...
+probing title UnitySDK-2.244.260922 ...
+  (transport fail)
+probing title playfabapi.com ...
+  (transport fail)
+probing title .02468 ...
+  (transport fail)
+probing title BDFHJLNPRTVXZ ...
   (no such title)
-probing title LeaderboardVersionEndConfig ...
-  (rate limited, waiting 15s)
+probing title bdfhj ...
   (no such title)
+probing title bdfhjlnprtvxz ...
+  (no such title)
+probing title 6com.playfab.events.sessions ...
+  (transport fail)
+probing title .024 ...
+  (transport fail)
 probing title PlayFab ...
-  (no such title)
-probing title LinkedStatisticColumn ...
-  (no such title)
-probing title 9PlayFab ...
   (rate limited, waiting 15s)
   (no such title)
-probing title ListStatisticDefinitionsRequest ...
+probing title PlayFabAddonAPI ...
   (no such title)
-probing title ListStatisticDefinitionsResponse ...
+probing title PlayFabAddonInstanceAPI ...
   (no such title)
-probing title StatisticColumn ...
+probing title 3PlayFab.AddonModels ...
+  (transport fail)
+probing title ConfigurePSNEventStreamsRequest ...
   (rate limited, waiting 15s)
   (no such title)
-probing title 3PlayFab ...
+probing title 4PlayFab.AddonModels ...
+  (transport fail)
+probing title ConfigurePSNEventStreamsResponse ...
   (no such title)
-probing title StatisticColumnCollection ...
+probing title .PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateAppleRequest ...
   (no such title)
-probing title StatisticDefinition ...
+probing title PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateAppleResponse ...
+  (no such title)
+probing title 1PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateFacebookRequest ...
+  (no such title)
+probing title 2PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateFacebookResponse ...
+  (no such title)
+probing title CreateOrUpdateGoogleRequest ...
+  (no such title)
+probing title 0PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateGoogleResponse ...
+  (no such title)
+probing title CreateOrUpdateKongregateRequest ...
   (rate limited, waiting 15s)
   (no such title)
-probing title StatisticDelete ...
+probing title CreateOrUpdateKongregateResponse ...
   (no such title)
-probing title 7PlayFab ...
+probing title CreateOrUpdateNintendoRequest ...
   (no such title)
-probing title StatisticsEventEmissionConfig ...
+probing title CreateOrUpdateNintendoResponse ...
   (rate limited, waiting 15s)
   (no such title)
-probing title StatisticsUpdateEventConfig ...
+probing title CreateOrUpdatePSNRequest ...
   (no such title)
-probing title StatisticUpdate ...
+probing title -PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdatePSNResponse ...
   (no such title)
-probing title EPlayFab ...
+probing title LckAudioSoftLimiter ...
   (rate limited, waiting 15s)
   (no such title)
-probing title UpdateLeaderboardEntriesRequest ...
+probing title Liv.Lck ...
+  (transport fail)
+probing title LIV.LCK ...
+  (transport fail)
+probing title DecalProjector ...
   (no such title)
-probing title UpdateStatisticDefinitionRequest ...
+probing title UnityEngine.Rendering.Universal ...
+  (transport fail)
+probing title Unity.RenderPipelines.Universal.Runtime ...
+  (transport fail)
+probing title TMP_SubMesh ...
   (no such title)
-probing title 1PlayFab ...
+probing title AVjz ...
+  (no such title)
+probing title TMPro ...
+  (no such title)
+probing title Unity.TextMeshPro ...
+  (transport fail)
+probing title ProbeBrickPool ...
   (rate limited, waiting 15s)
   (no such title)
-probing title UpdateStatisticsRequest ...
+probing title UnityEngine.Rendering ...
+  (transport fail)
+probing title Unity.RenderPipelines.Core.Runtime ...
+  (transport fail)
+probing title InputEventListener ...
   (no such title)
-probing title 2PlayFab ...
+probing title UnityEngine.InputSystem.LowLevel ...
+  (transport fail)
+probing title Unity.InputSystem ...
+  (transport fail)
+probing title NormalTextureInfo ...
   (no such title)
-probing title UpdateStatisticsResponse ...
+probing title GLTFast.Newtonsoft.Schema ...
+  (transport fail)
+probing title glTFast.Newtonsoft ...
+  (transport fail)
+probing title InputExitPlayModeAnalytic ...
+  (no such title)
+probing title UnityEngine.InputSystem.Editor ...
+  (transport fail)
+probing title LckOutputConfigurer ...
+  (no such title)
+probing title DoubleRewindableAllocators ...
+  (no such title)
+probing title Unity.Collections ...
+  (transport fail)
+probing title PlayFabExperimentationModels ...
+  (no such title)
+probing title CreateExclusionGroupRequest ...
   (rate limited, waiting 15s)
   (no such title)
-probing title VersionConfiguration ...
+probing title PlayFab.ExperimentationModels ...
+  (transport fail)
+probing title ILckPreviewer ...
   (no such title)
-probing title SimpleJsonInstance ...
+probing title Texture2DAtlas ...
   (no such title)
-probing title PlayFabSimpleJsonCuztomization ...
-  (rate limited, waiting 15s)
+probing title ConnectElements ...
   (no such title)
-probing title Internal ...
+probing title UnityEngine.ProBuilder.MeshOperations ...
+  (transport fail)
+probing title Unity.ProBuilder ...
+  (transport fail)
+probing title UnityOnPointerUpMessageListener ...
+  (no such title)
+probing title Unity.VisualScripting ...
+  (transport fail)
+probing title Unity.VisualScripting.Core ...
+  (transport fail)
+probing title NEON_AArch64_rdma ...
+  (no such title)
+probing title Unity.Burst.Intrinsics ...
+  (transport fail)
+probing title Unity.Burst ...
+  (transport fail)
+probing title GillaItemDirector ...
   (no such title)
 probing title globalgamemanagers ...
   (no such title)
 probing title assets ...
-  (rate limited, waiting 15s)
   (no such title)
 probing title PlayFabSharedSettings ...
   (no such title)
