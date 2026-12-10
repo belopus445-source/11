@@ -1,25 +1,38 @@
-#VER 39
+#VER 40
 @echo off
 chcp 65001 >nul
-set "PATH=C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
+set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
+set BASEAPK=hi\store-base.apk
+set RELAYDIR=.
+set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 39 : android sdk packages + retry launch ====
-echo ---- licenses ----
-(for /l %%i in (1,1,12) do @echo y) | sdkmanager --licenses >nul 2>&1
-echo ---- install platform + build-tools ----
-sdkmanager "platforms;android-34" "build-tools;34.0.0" > sdk-install.log 2>&1
-echo sdkmanager exitcode %errorlevel%
-echo ---- verify ----
-dir "C:\Users\Компьютерный Мир\re-tools\android-sdk\build-tools\34.0.0" 2>nul | findstr /i "d8 aapt2 apksigner zipalign"
-dir "C:\Users\Компьютерный Мир\re-tools\android-sdk\platforms\android-34" 2>nul | findstr /i "android.jar"
-echo ---- retry pristine launch ----
+echo ==== pcwork battery 40 : gillacap install + capture + game launch ====
+powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/gillacap/gillacap.apk?cb=%RANDOM%%RANDOM%' -OutFile gillacap.apk"
+dir gillacap.apk
+adb install -g gillacap.apk
+echo ---- start gillacap (auto-starts capture) ----
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
+adb shell "am force-stop com.ollfx.gillacap"
+adb shell "am start -n com.ollfx.gillacap/.MainActivity"
+ping -n 6 127.0.0.1 >nul
+echo ---- tap vpn consent ----
+python pipeline\tap_dialog.py
+ping -n 5 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 5 127.0.0.1 >nul
+echo ---- capture state ----
+adb shell "logcat -d -t 3000 | grep -E 'gillacap|Vpn' | tail -8"
+adb shell "pidof com.ollfx.gillacap"
+echo ---- launch gilla (pristine) ----
 adb shell "am force-stop com.playgilla.gilla"
 adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 30 127.0.0.1 >nul
+python pipeline\tap_dialog.py
 ping -n 25 127.0.0.1 >nul
-echo ---- alive after 25s ----
+echo ---- alive ----
 adb shell "pidof com.playgilla.gilla"
-adb shell "logcat -d -t 3000 | grep -E 'blocked because|Fatal signal' | tail -4"
-echo ==== battery 39 done ====
-:end_v39
+echo ---- token? ----
+adb shell "cat /sdcard/Android/data/com.ollfx.gillacap/files/token.txt"
+echo ==== battery 40 done ====
+:end_v40
