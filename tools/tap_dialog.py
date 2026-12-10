@@ -17,15 +17,29 @@ def main() -> None:
               "ок", "понятно", "далее", "без отслеживания", "resume",
               "unofficial", "неофициальн")
     best = None
-    for pat in (r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
-                r'content-desc="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'):
-        for m in re.finditer(pat, xml):
-            t = m.group(1).strip().lower()
-            if t and any(l in t for l in labels):
-                best = (m.group(1), int(m.group(2)), int(m.group(3)),
-                        int(m.group(4)), int(m.group(5)))
-                break
-        if best:
+    btns = re.findall(
+        r'class="android\.widget\.Button"[^>]*?text="([^"]*)"[^>]*?'
+        r'resource-id="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
+        xml)
+    if not btns:
+        btns = re.findall(
+            r'text="([^"]*)"[^>]*?class="android\.widget\.Button"[^>]*?'
+            r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+        btns = [(t, "", a, b, c, d) for (t, a, b, c, d) in btns]
+    print("buttons:", [(b[0][:40], b[1], b[2], b[3], b[4], b[5]) for b in btns])
+    pos_words = ("continue", "open", "ok", "launch", "run", "start", "proceed",
+                 "resume", "запустить", "продолжить", "открыть", "ок",
+                 "понятно", "далее", "без отслеживания", "играть")
+    for t, rid, x1, y1, x2, y2 in btns:
+        if any(w in t.strip().lower() for w in pos_words):
+            best = (t, int(x1), int(y1), int(x2), int(y2))
+            break
+    if not best and btns:
+        # prefer resource-id button1, else rightmost button
+        b1 = [b for b in btns if b[1].endswith("button1")]
+        pick = b1[0] if b1 else sorted(btns, key=lambda b: int(b[4]))[-1]
+        best = (pick[0], int(pick[2]), int(pick[3]), int(pick[4]), int(pick[5]))
+    if best:
             break
     if not best:
         # AlertDialog positive button: resource-id android:id/button1
