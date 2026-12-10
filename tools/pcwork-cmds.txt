@@ -1,30 +1,37 @@
-#VER 29
+#VER 30
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 29 : launch + tap dialog button1 ====
+echo ==== pcwork battery 30 : am start direct + smart taps ====
 powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\tap_dialog.py"
-findstr /c:"button1" pipeline\tap_dialog.py >nul || (echo STALE tap_dialog && goto done)
+findstr /c:"resume" pipeline\tap_dialog.py >nul || (echo STALE tap_dialog && goto done)
+echo ---- wake ----
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
-adb shell "am force-stop com.oculus.vrlockscreen"
+adb shell "input keyevent 82"
+ping -n 3 127.0.0.1 >nul
+adb shell "input swipe 640 600 640 200 300"
+ping -n 3 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+echo ---- am start direct ----
 adb shell "am force-stop com.playgilla.gilla"
-adb shell "input tap 240 315"
-ping -n 5 127.0.0.1 >nul
-adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
-ping -n 8 127.0.0.1 >nul
-echo ---- tap the dialog ----
+adb shell "am start -n com.playgilla.gilla/com.gilla.guard.GillaGameActivity"
+ping -n 10 127.0.0.1 >nul
 python pipeline\tap_dialog.py
 ping -n 20 127.0.0.1 >nul
-echo ---- tap again if it reappeared ----
 python pipeline\tap_dialog.py
-ping -n 100 127.0.0.1 >nul
+echo ---- alive after 20s? ----
+adb shell "pidof com.playgilla.gilla"
+echo ---- wait 60 more ----
+ping -n 60 127.0.0.1 >nul
 echo ---- alive? ----
 adb shell "pidof com.playgilla.gilla"
 echo ---- crash count ----
-adb shell "logcat -d -t 3000 | grep -c 'Fatal signal'"
+adb shell "logcat -d -t 4000 | grep -c 'Fatal signal'"
+echo ---- gilla lines ----
+adb shell "logcat -d -t 4000 | grep -i 'playgilla\|gilla' | tail -12"
 echo ---- top activity ----
 adb shell "dumpsys activity activities | grep -i topResumedActivity"
 echo ---- files ----
 adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/"
-echo ==== battery 29 done ====
+echo ==== battery 30 done ====
 :done
