@@ -1,21 +1,23 @@
-#VER 19
+#VER 20
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 19 : toolchain + env check ----
-echo ---- python ----
-python --version
-py --version
-python3 --version
-echo ---- java ----
-java -version
-echo ---- keys in work dirs ----
-dir /b "%USERPROFILE%\Desktop\platform-tools\*.pem"
-dir /b "%USERPROFILE%\Desktop\platform-tools\*.der"
-dir /b "%USERPROFILE%\Desktop\platform-tools\*.pk8"
-dir /b "%USERPROFILE%\Desktop\platform-tools\hi\*.pem"
-dir /b "%USERPROFILE%\Desktop\platform-tools\hi\*.der"
-echo ---- store-base size ----
-dir store-base.apk
-echo ---- python zipfile smoke on store-base ----
-python -c "import zipfile; z=zipfile.ZipFile('store-base.apk'); n=z.namelist(); print('entries', len(n)); print('has libmain', 'lib/arm64-v8a/libmain.so' in n); print('has classes', 'classes.dex' in n); print('manifest', 'AndroidManifest.xml' in n)"
-echo ==== battery 19 done ====
+echo ==== pcwork battery 20 : build modded game 487427 ====
+echo ---- openssl check ----
+openssl version
+where openssl
+echo ---- stage pipeline ----
+mkdir pipeline 2>nul
+curl -s -L -m 120 -o pipeline\patch_apk.py "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=%RANDOM%%RANDOM%"
+curl -s -L -m 120 -o pipeline\modmenu.pk8 "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/modmenu/keys/modmenu.pk8?cb=%RANDOM%%RANDOM%"
+curl -s -L -m 120 -o pipeline\modmenu.x509.der "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/modmenu/keys/modmenu.x509.der?cb=%RANDOM%%RANDOM%"
+curl -s -L -m 300 -o pipeline\libmodmenu.so "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/modmenu/dist/libmodmenu.so?cb=%RANDOM%%RANDOM%"
+curl -s -L -m 120 -o pipeline\classes2.dex "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/modmenu/dist/classes2.dex?cb=%RANDOM%%RANDOM%"
+dir pipeline
+echo ---- patch apk, please wait ----
+python pipeline\patch_apk.py --apk store-base.apk --libmod pipeline\libmodmenu.so --classes2 pipeline\classes2.dex --key pipeline\modmenu.pk8 --cert pipeline\modmenu.x509.der -o gilla-mod-487427.apk
+echo ---- install ----
+adb uninstall com.playgilla.gilla
+adb install -g gilla-mod-487427.apk
+echo ---- verify installed ----
+adb shell dumpsys package com.playgilla.gilla | findstr /i "versionCode versionName"
+echo ==== battery 20 done ====
