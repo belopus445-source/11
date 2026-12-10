@@ -1,12 +1,18 @@
-==== olliE pcwork output v33 | 10.12.2026 18:07:14,86 ====
+==== olliE pcwork output v32 | 10.12.2026 18:08:23,59 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 33 : guard-clear crash details ==== 
-==== pcwork battery 33 : guard-clear crash details ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 32 : buttons + escape tap (fixed) ==== 
+==== pcwork battery 32 : buttons + escape tap (fixed) ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=1620618872' -OutFile pipeline\tap_dialog.py" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"rightmost" pipeline\tap_dialog.py   1>nul  || (echo STALE tap_dialog   && goto done ) 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"interactive nodes" pipeline\tap_dialog.py   1>nul  || (echo STALE v2   && goto done ) 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input keyevent KEYCODE_WAKEUP" 
 
@@ -19,302 +25,55 @@ Starting: Intent { cmp=com.playgilla.gilla/com.gilla.guard.GillaGameActivity }
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 8 127.0.0.1  1>nul 
 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tap pass 1 ---- 
+---- tap pass 1 ----
+
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
 ui bytes 1389
 buttons: []
 no buttons found; interactive nodes:
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 35 127.0.0.1  1>nul 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 8 127.0.0.1  1>nul 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- crash buffer ---- 
----- crash buffer ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tap pass 2 ---- 
+---- tap pass 2 ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -b crash -t 300" 
---------- beginning of crash
-12-10 15:33:17.763 10638 10689 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x135 in tid 10689 (Unity Main Thre), pid 10638 (playgilla.gilla)
-12-10 15:33:18.009 10738 10738 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-12-10 15:33:18.009 10738 10738 F DEBUG   : Build fingerprint: 'oculus/panther/panther:14/UP1A.231005.007.A1/4183210021300610:user/abl_signing_keys:release,amss_signing_keys:release,release-keys'
-12-10 15:33:18.009 10738 10738 F DEBUG   : Revision: '0'
-12-10 15:33:18.009 10738 10738 F DEBUG   : ABI: 'arm64'
-12-10 15:33:18.009 10738 10738 F DEBUG   : Timestamp: 2026-12-10 15:33:17.833789278+0500
-12-10 15:33:18.009 10738 10738 F DEBUG   : Process uptime: 3445s
-12-10 15:33:18.009 10738 10738 F DEBUG   : Diagnostic-Collection-Type: Tombstone Proto
-12-10 15:33:18.009 10738 10738 F DEBUG   : Has-Diagnostic-Summary: Yes
-12-10 15:33:18.009 10738 10738 F DEBUG   : Vm-Swap-Kb: 0
-12-10 15:33:18.009 10738 10738 F DEBUG   : Rss-Shmem-Kb: 908
-12-10 15:33:18.009 10738 10738 F DEBUG   : Rss-Anon-Kb: 67472
-12-10 15:33:18.009 10738 10738 F DEBUG   : Rss-Hwm-Kb: 182840
-12-10 15:33:18.009 10738 10738 F DEBUG   : APK-Location: /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/base.apk
-12-10 15:33:18.009 10738 10738 F DEBUG   : Debugging: No
-12-10 15:33:18.009 10738 10738 F DEBUG   : Rss-Kb: 173412
-12-10 15:33:18.009 10738 10738 F DEBUG   : Has-Waited-For-Debugger: No
-12-10 15:33:18.009 10738 10738 F DEBUG   : Last-Activity-Time: 3457038
-12-10 15:33:18.009 10738 10738 F DEBUG   : Process-Runtime: 1074
-12-10 15:33:18.009 10738 10738 F DEBUG   : Waiting-To-Kill: 
-12-10 15:33:18.009 10738 10738 F DEBUG   : Killed-By-AM: No
-12-10 15:33:18.009 10738 10738 F DEBUG   : Removed: No
-12-10 15:33:18.009 10738 10738 F DEBUG   : Wanted-ANR-Ui: No
-12-10 15:33:18.009 10738 10738 F DEBUG   : Killed: No
-12-10 15:33:18.009 10738 10738 F DEBUG   : OOM-Score-Adj: 0
-12-10 15:33:18.009 10738 10738 F DEBUG   : Wanted-Error-Ui: No
-12-10 15:33:18.009 10738 10738 F DEBUG   : Kill-Time: 0
-12-10 15:33:18.009 10738 10738 F DEBUG   : State: TOP 
-12-10 15:33:18.009 10738 10738 F DEBUG   : Foreground: Yes
-12-10 15:33:18.009 10738 10738 F DEBUG   : Executable: /system/bin/app_process64
-12-10 15:33:18.009 10738 10738 F DEBUG   : Cmdline: com.playgilla.gilla
-12-10 15:33:18.009 10738 10738 F DEBUG   : pid: 10638, tid: 10689, name: Unity Main Thre  >>> com.playgilla.gilla <<<
-12-10 15:33:18.009 10738 10738 F DEBUG   : uid: 10209
-12-10 15:33:18.009 10738 10738 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-12-10 15:33:18.009 10738 10738 F DEBUG   : syscall: running
-12-10 15:33:18.009 10738 10738 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000135
-12-10 15:33:18.009 10738 10738 F DEBUG   : Cause: null pointer dereference
-12-10 15:33:18.009 10738 10738 F DEBUG   :     x0  0000000000000000  x1  0000000000000000  x2  0000000000000000  x3  00000074f9a1df80
-12-10 15:33:18.009 10738 10738 F DEBUG   :     x4  00000074f9a1e000  x5  0000000000000004  x6  000000000a352d30  x7  7f7f7f7f7f7f7f7f
-12-10 15:33:18.009 10738 10738 F DEBUG   :     x8  00000073e8197d78  x9  0000000000000040  x10 0000000000000040  x11 00000074f9a1dfc0
-12-10 15:33:18.009 10738 10738 F DEBUG   :     x12 00000074f9a1e000  x13 0000000000000000  x14 00000000ffffffec  x15 00000073e2431772
-12-10 15:33:18.010 10738 10738 F DEBUG   :     x16 00000073e7e05d20  x17 0000007505ce5b80  x18 00000073cdcce000  x19 0000000000000000
-12-10 15:33:18.010 10738 10738 F DEBUG   :     x20 0000000000000000  x21 0000000000000135  x22 00000073eac379dd  x23 00000073eac3056d
-12-10 15:33:18.010 10738 10738 F DEBUG   :     x24 0000007445a67788  x25 0000007445a677c0  x26 000000000000004b  x27 000000000000001f
-12-10 15:33:18.010 10738 10738 F DEBUG   :     x28 00000073ea70bd40  x29 00000073ea70b7d0
-12-10 15:33:18.010 10738 10738 F DEBUG   :     lr  00000073e418cbf4  sp  00000073ea70a3b0  pc  00000073e419a7f0  pst 0000000020001000
-12-10 15:33:18.010 10738 10738 F DEBUG   : 12 total frames
-12-10 15:33:18.010 10738 10738 F DEBUG   : backtrace:
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #00 pc 0000000002ec97f0  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #01 pc 0000000002ebbbf0  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #02 pc 0000000001122e00  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libunity.so (BuildId: e54f067c898952d8)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #03 pc 000000000112f784  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libunity.so (BuildId: e54f067c898952d8)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #04 pc 0000000000012b00  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (Unity::UnityApplication::OnApplicationCommand(android_app*, int)+852) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #05 pc 000000000001da28  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #06 pc 0000000000013184  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (Unity::UnityApplication::Loop()+240) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #07 pc 0000000000015678  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (MainLoop(android_app*)+60) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #08 pc 0000000000015724  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (android_main+116) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #09 pc 000000000001d8fc  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #10 pc 000000000013846c  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+204) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #11 pc 00000000000d0330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
-12-10 17:01:10.551 15369 15410 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x135 in tid 15410 (Unity Main Thre), pid 15369 (playgilla.gilla)
-12-10 17:01:10.754 15426 15426 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-12-10 17:01:10.754 15426 15426 F DEBUG   : Build fingerprint: 'oculus/panther/panther:14/UP1A.231005.007.A1/4183210021300610:user/abl_signing_keys:release,amss_signing_keys:release,release-keys'
-12-10 17:01:10.754 15426 15426 F DEBUG   : Revision: '0'
-12-10 17:01:10.754 15426 15426 F DEBUG   : ABI: 'arm64'
-12-10 17:01:10.754 15426 15426 F DEBUG   : Timestamp: 2026-12-10 17:01:10.606271279+0500
-12-10 17:01:10.754 15426 15426 F DEBUG   : Process uptime: 8718s
-12-10 17:01:10.754 15426 15426 F DEBUG   : Diagnostic-Collection-Type: Tombstone Proto
-12-10 17:01:10.754 15426 15426 F DEBUG   : Has-Diagnostic-Summary: Yes
-12-10 17:01:10.754 15426 15426 F DEBUG   : Vm-Swap-Kb: 0
-12-10 17:01:10.754 15426 15426 F DEBUG   : Rss-Shmem-Kb: 900
-12-10 17:01:10.754 15426 15426 F DEBUG   : Rss-Anon-Kb: 67384
-12-10 17:01:10.754 15426 15426 F DEBUG   : Rss-Hwm-Kb: 180036
-12-10 17:01:10.754 15426 15426 F DEBUG   : APK-Location: /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/base.apk
-12-10 17:01:10.754 15426 15426 F DEBUG   : Debugging: No
-12-10 17:01:10.754 15426 15426 F DEBUG   : Rss-Kb: 169828
-12-10 17:01:10.754 15426 15426 F DEBUG   : Has-Waited-For-Debugger: No
-12-10 17:01:10.754 15426 15426 F DEBUG   : Last-Activity-Time: 8730190
-12-10 17:01:10.754 15426 15426 F DEBUG   : Process-Runtime: 625
-12-10 17:01:10.754 15426 15426 F DEBUG   : Waiting-To-Kill: 
-12-10 17:01:10.754 15426 15426 F DEBUG   : Killed-By-AM: No
-12-10 17:01:10.754 15426 15426 F DEBUG   : Removed: No
-12-10 17:01:10.754 15426 15426 F DEBUG   : Wanted-ANR-Ui: No
-12-10 17:01:10.754 15426 15426 F DEBUG   : Killed: No
-12-10 17:01:10.754 15426 15426 F DEBUG   : OOM-Score-Adj: 0
-12-10 17:01:10.754 15426 15426 F DEBUG   : Wanted-Error-Ui: No
-12-10 17:01:10.754 15426 15426 F DEBUG   : Kill-Time: 0
-12-10 17:01:10.754 15426 15426 F DEBUG   : State: TOP 
-12-10 17:01:10.754 15426 15426 F DEBUG   : Foreground: Yes
-12-10 17:01:10.754 15426 15426 F DEBUG   : Executable: /system/bin/app_process64
-12-10 17:01:10.754 15426 15426 F DEBUG   : Cmdline: com.playgilla.gilla
-12-10 17:01:10.754 15426 15426 F DEBUG   : pid: 15369, tid: 15410, name: Unity Main Thre  >>> com.playgilla.gilla <<<
-12-10 17:01:10.754 15426 15426 F DEBUG   : uid: 10209
-12-10 17:01:10.754 15426 15426 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-12-10 17:01:10.754 15426 15426 F DEBUG   : syscall: running
-12-10 17:01:10.754 15426 15426 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000135
-12-10 17:01:10.754 15426 15426 F DEBUG   : Cause: null pointer dereference
-12-10 17:01:10.754 15426 15426 F DEBUG   :     x0  0000000000000000  x1  0000000000000000  x2  0000000000000000  x3  00000074f9a1df80
-12-10 17:01:10.754 15426 15426 F DEBUG   :     x4  00000074f9a1e000  x5  0000000000000004  x6  000000000a352d30  x7  7f7f7f7f7f7f7f7f
-12-10 17:01:10.754 15426 15426 F DEBUG   :     x8  00000073ee9add78  x9  0000000000000040  x10 0000000000000040  x11 00000074f9a1dfc0
-12-10 17:01:10.754 15426 15426 F DEBUG   :     x12 00000074f9a1e000  x13 0000000000000000  x14 00000000ffffffec  x15 00000073e8c47772
-12-10 17:01:10.754 15426 15426 F DEBUG   :     x16 00000073ee61bd20  x17 0000007505ce5b80  x18 00000073e6924000  x19 0000000000000000
-12-10 17:01:10.754 15426 15426 F DEBUG   :     x20 0000000000000000  x21 0000000000000135  x22 00000073efb9e6e8  x23 00000073efcbf56d
-12-10 17:01:10.754 15426 15426 F DEBUG   :     x24 00000073efb9e314  x25 0000000000000007  x26 0000000000000007  x27 0000000000000448
-12-10 17:01:10.754 15426 15426 F DEBUG   :     x28 00000073efb9ed40  x29 0000000000000000
-12-10 17:01:10.754 15426 15426 F DEBUG   :     lr  00000073ea9a2bf4  sp  00000073efb9d3b0  pc  00000073ea9b07f0  pst 0000000020001000
-12-10 17:01:10.754 15426 15426 F DEBUG   : 12 total frames
-12-10 17:01:10.754 15426 15426 F DEBUG   : backtrace:
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #00 pc 0000000002ec97f0  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #01 pc 0000000002ebbbf0  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #02 pc 0000000001122e00  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libunity.so (BuildId: e54f067c898952d8)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #03 pc 000000000112f784  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libunity.so (BuildId: e54f067c898952d8)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #04 pc 0000000000012b00  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (Unity::UnityApplication::OnApplicationCommand(android_app*, int)+852) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #05 pc 000000000001da28  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #06 pc 0000000000013184  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (Unity::UnityApplication::Loop()+240) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #07 pc 0000000000015678  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (MainLoop(android_app*)+60) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #08 pc 0000000000015724  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (android_main+116) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #09 pc 000000000001d8fc  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #10 pc 000000000013846c  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+204) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
-12-10 17:01:10.754 15426 15426 F DEBUG   :       #11 pc 00000000000d0330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
-12-10 17:11:29.802 16283 16317 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x135 in tid 16317 (Unity Main Thre), pid 16283 (playgilla.gilla)
-12-10 17:11:29.947 16340 16340 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-12-10 17:11:29.947 16340 16340 F DEBUG   : Build fingerprint: 'oculus/panther/panther:14/UP1A.231005.007.A1/4183210021300610:user/abl_signing_keys:release,amss_signing_keys:release,release-keys'
-12-10 17:11:29.947 16340 16340 F DEBUG   : Revision: '0'
-12-10 17:11:29.947 16340 16340 F DEBUG   : ABI: 'arm64'
-12-10 17:11:29.947 16340 16340 F DEBUG   : Timestamp: 2026-12-10 17:11:29.834643230+0500
-12-10 17:11:29.947 16340 16340 F DEBUG   : Process uptime: 9337s
-12-10 17:11:29.947 16340 16340 F DEBUG   : Diagnostic-Collection-Type: Tombstone Proto
-12-10 17:11:29.947 16340 16340 F DEBUG   : Has-Diagnostic-Summary: Yes
-12-10 17:11:29.947 16340 16340 F DEBUG   : Vm-Swap-Kb: 0
-12-10 17:11:29.947 16340 16340 F DEBUG   : Rss-Shmem-Kb: 900
-12-10 17:11:29.947 16340 16340 F DEBUG   : Rss-Anon-Kb: 67580
-12-10 17:11:29.947 16340 16340 F DEBUG   : Rss-Hwm-Kb: 180120
-12-10 17:11:29.947 16340 16340 F DEBUG   : APK-Location: /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/base.apk
-12-10 17:11:29.947 16340 16340 F DEBUG   : Debugging: No
-12-10 17:11:29.947 16340 16340 F DEBUG   : Rss-Kb: 169364
-12-10 17:11:29.947 16340 16340 F DEBUG   : Has-Waited-For-Debugger: No
-12-10 17:11:29.947 16340 16340 F DEBUG   : Last-Activity-Time: 9349539
-12-10 17:11:29.947 16340 16340 F DEBUG   : Process-Runtime: 455
-12-10 17:11:29.947 16340 16340 F DEBUG   : Waiting-To-Kill: 
-12-10 17:11:29.947 16340 16340 F DEBUG   : Killed-By-AM: No
-12-10 17:11:29.947 16340 16340 F DEBUG   : Removed: No
-12-10 17:11:29.947 16340 16340 F DEBUG   : Wanted-ANR-Ui: No
-12-10 17:11:29.947 16340 16340 F DEBUG   : Killed: No
-12-10 17:11:29.947 16340 16340 F DEBUG   : OOM-Score-Adj: 1
-12-10 17:11:29.947 16340 16340 F DEBUG   : Wanted-Error-Ui: No
-12-10 17:11:29.947 16340 16340 F DEBUG   : Kill-Time: 0
-12-10 17:11:29.947 16340 16340 F DEBUG   : State: TOP 
-12-10 17:11:29.947 16340 16340 F DEBUG   : Foreground: Yes
-12-10 17:11:29.947 16340 16340 F DEBUG   : Executable: /system/bin/app_process64
-12-10 17:11:29.947 16340 16340 F DEBUG   : Cmdline: com.playgilla.gilla
-12-10 17:11:29.947 16340 16340 F DEBUG   : pid: 16283, tid: 16317, name: Unity Main Thre  >>> com.playgilla.gilla <<<
-12-10 17:11:29.947 16340 16340 F DEBUG   : uid: 10209
-12-10 17:11:29.947 16340 16340 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
-12-10 17:11:29.947 16340 16340 F DEBUG   : syscall: running
-12-10 17:11:29.947 16340 16340 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000135
-12-10 17:11:29.947 16340 16340 F DEBUG   : Cause: null pointer dereference
-12-10 17:11:29.947 16340 16340 F DEBUG   :     x0  0000000000000000  x1  0000000000000000  x2  0000000000000000  x3  00000074f9a1df80
-12-10 17:11:29.947 16340 16340 F DEBUG   :     x4  00000074f9a1e000  x5  0000000000000004  x6  000000000a352d30  x7  00000073eea0cce8
-12-10 17:11:29.947 16340 16340 F DEBUG   :     x8  00000073ebf44d78  x9  0000000000000040  x10 0000000000000040  x11 00000074f9a1dfc0
-12-10 17:11:29.947 16340 16340 F DEBUG   :     x12 00000074f9a1e000  x13 0000000000000000  x14 00000000ffffffec  x15 00000073e61de772
-12-10 17:11:29.947 16340 16340 F DEBUG   :     x16 00000073ebbb2d20  x17 0000007505ce5b80  x18 00000073e31a6000  x19 0000000000000000
-12-10 17:11:29.947 16340 16340 F DEBUG   :     x20 0000000000000000  x21 0000000000000135  x22 00000073eea0e6e8  x23 00000073eec3956d
-12-10 17:11:29.947 16340 16340 F DEBUG   :     x24 00000073eea0e314  x25 0000000000000007  x26 0000000000000007  x27 0000000000000448
-12-10 17:11:29.947 16340 16340 F DEBUG   :     x28 00000073eea0ed40  x29 0000000000000000
-12-10 17:11:29.947 16340 16340 F DEBUG   :     lr  00000073e7f39bf4  sp  00000073eea0d3b0  pc  00000073e7f477f0  pst 0000000020001000
-12-10 17:11:29.947 16340 16340 F DEBUG   : 12 total frames
-12-10 17:11:29.947 16340 16340 F DEBUG   : backtrace:
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #00 pc 0000000002ec97f0  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #01 pc 0000000002ebbbf0  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #02 pc 0000000001122e00  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libunity.so (BuildId: e54f067c898952d8)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #03 pc 000000000112f784  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libunity.so (BuildId: e54f067c898952d8)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #04 pc 0000000000012b00  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (Unity::UnityApplication::OnApplicationCommand(android_app*, int)+852) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #05 pc 000000000001da28  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #06 pc 0000000000013184  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (Unity::UnityApplication::Loop()+240) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #07 pc 0000000000015678  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (MainLoop(android_app*)+60) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #08 pc 0000000000015724  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (android_main+116) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #09 pc 000000000001d8fc  /data/app/~~x-LvMOPFvpHGqJEKJalOEw==/com.playgilla.gilla-ub2r5TnZwvqwPZgFHXNAkA==/lib/arm64/libgame.so (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #10 pc 000000000013846c  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+204) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
-12-10 17:11:29.947 16340 16340 F DEBUG   :       #11 pc 00000000000d0330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: FATAL EXCEPTION: main
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: Process: com.playgilla.gilla, PID: 22599
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: java.lang.RuntimeException: Unable to get provider com.gilla.guard.GillaObbGuard: java.lang.ClassNotFoundException: Didn't find class "com.gilla.guard.GillaObbGuard" on path: DexPathList[[zip file "/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/lib/arm64, /data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk!/lib/arm64-v8a, /system_ext/app/HzPSDKHzOSClientLibApk/HzPSDKHzOSClientLibApk.apk!/lib/arm64-v8a, /apex/com.meta.xr/priv-app/VrDriver/VrDriver.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:7889)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:7395)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7084)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2278)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:218)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:310)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8297)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:978)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.gilla.guard.GillaObbGuard" on path: DexPathList[[zip file "/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/lib/arm64, /data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk!/lib/arm64-v8a, /system_ext/app/HzPSDKHzOSClientLibApk/HzPSDKHzOSClientLibApk.apk!/lib/arm64-v8a, /apex/com.meta.xr/priv-app/VrDriver/VrDriver.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateProvider(AppComponentFactory.java:147)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:7873)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	... 11 more
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 	Suppressed: java.io.IOException: Failed to open dex files from /data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk because: Failure to verify dex file '/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk': List too large for insns size: 245990+68305446*2 > 62eb04
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.DexFile.openDexFileNative(Native Method)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.DexFile.openDexFile(DexFile.java:406)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.DexFile.<init>(DexFile.java:128)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.DexFile.<init>(DexFile.java:101)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.DexPathList.loadDexFile(DexPathList.java:438)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.DexPathList.makeDexElements(DexPathList.java:397)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.DexPathList.<init>(DexPathList.java:166)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:130)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:146)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at com.android.internal.os.ClassLoaderFactory.createClassLoader(ClassLoaderFactory.java:93)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at com.android.internal.os.ClassLoaderFactory.createClassLoader(ClassLoaderFactory.java:134)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at android.app.ApplicationLoaders.getClassLoader(ApplicationLoaders.java:126)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at android.app.ApplicationLoaders.getClassLoaderWithSharedLibraries(ApplicationLoaders.java:61)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1089)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at android.app.LoadedApk.getClassLoader(LoadedApk.java:1186)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at android.app.LoadedApk.getResources(LoadedApk.java:1419)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at android.app.ContextImpl.createAppContext(ContextImpl.java:3324)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at android.app.ContextImpl.createAppContext(ContextImpl.java:3316)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6948)
-12-10 17:53:27.481 22599 22599 E AndroidRuntime: 		... 9 more
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: FATAL EXCEPTION: main
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: Process: com.playgilla.gilla, PID: 23501
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: java.lang.RuntimeException: Unable to get provider com.gilla.guard.GillaObbGuard: java.lang.ClassNotFoundException: Didn't find class "com.gilla.guard.GillaObbGuard" on path: DexPathList[[zip file "/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/lib/arm64, /data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk!/lib/arm64-v8a, /system_ext/app/HzPSDKHzOSClientLibApk/HzPSDKHzOSClientLibApk.apk!/lib/arm64-v8a, /apex/com.meta.xr/priv-app/VrDriver/VrDriver.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:7889)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:7395)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7084)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2278)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:218)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:310)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8297)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:978)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.gilla.guard.GillaObbGuard" on path: DexPathList[[zip file "/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/lib/arm64, /data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk!/lib/arm64-v8a, /system_ext/app/HzPSDKHzOSClientLibApk/HzPSDKHzOSClientLibApk.apk!/lib/arm64-v8a, /apex/com.meta.xr/priv-app/VrDriver/VrDriver.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateProvider(AppComponentFactory.java:147)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:7873)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	... 11 more
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 	Suppressed: java.io.IOException: Failed to open dex files from /data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk because: Failure to verify dex file '/data/app/~~w_gsg7EmmC1gELbdrk7pAw==/com.playgilla.gilla-o5IguahRAcndq3Z-jrLS7g==/base.apk': List too large for insns size: 245990+68305446*2 > 62eb04
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.DexFile.openDexFileNative(Native Method)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.DexFile.openDexFile(DexFile.java:406)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.DexFile.<init>(DexFile.java:128)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.DexFile.<init>(DexFile.java:101)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.DexPathList.loadDexFile(DexPathList.java:438)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.DexPathList.makeDexElements(DexPathList.java:397)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.DexPathList.<init>(DexPathList.java:166)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:130)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:146)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at com.android.internal.os.ClassLoaderFactory.createClassLoader(ClassLoaderFactory.java:93)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at com.android.internal.os.ClassLoaderFactory.createClassLoader(ClassLoaderFactory.java:134)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at android.app.ApplicationLoaders.getClassLoader(ApplicationLoaders.java:126)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at android.app.ApplicationLoaders.getClassLoaderWithSharedLibraries(ApplicationLoaders.java:61)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1089)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at android.app.LoadedApk.getClassLoader(LoadedApk.java:1186)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at android.app.LoadedApk.getResources(LoadedApk.java:1419)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at android.app.ContextImpl.createAppContext(ContextImpl.java:3324)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at android.app.ContextImpl.createAppContext(ContextImpl.java:3316)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6948)
-12-10 18:03:51.722 23501 23501 E AndroidRuntime: 		... 9 more
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
+ui bytes 1389
+buttons: []
+no buttons found; interactive nodes:
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- fatal context ---- 
----- fatal context ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 8000 | grep -B 8 'Fatal signal' | tail -40" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- am crash ---- 
----- am crash ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 8000 | grep -i 'am_crash\|aerr\|Force finishing' | tail -10" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 25 127.0.0.1  1>nul 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- alive? ---- 
 ---- alive? ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "pidof com.playgilla.gilla" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 33 done ==== 
-==== battery 33 done ====
-==== end v33 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- crash count ---- 
+---- crash count ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 4000 | grep -c 'Fatal signal'" 
+0
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- top activity ---- 
+---- top activity ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "dumpsys activity activities | grep -i topResumedActivity" 
+      topResumedActivity=ActivityRecord{448821f u0 com.oculus.vrshell/.FocusPlaceholderActivity t5842}
+      topResumedActivity=ActivityRecord{1503c1a u0 com.oculus.vrshell/.HomeActivity t5738}
+      topResumedActivity=ActivityRecord{3d80fdd u0 com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity t5840}
+      topResumedActivity=ActivityRecord{45245a8 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t5756}
+      topResumedActivity=ActivityRecord{5fb650e u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity t5750}
+      topResumedActivity=ActivityRecord{74021f6 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t5748}
+      topResumedActivity=ActivityRecord{dbdf4f3 u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t5740}
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- files ---- 
+---- files ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/" 
+ls: /sdcard/Android/data/com.playgilla.gilla/files/: No such file or directory
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 32 done ==== 
+==== battery 32 done ====
+==== end v32 ====
