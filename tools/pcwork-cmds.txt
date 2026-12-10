@@ -1,14 +1,17 @@
-#VER 26
+#VER 27
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 26 : guard-clear build + install + self-launch ====
+echo ==== pcwork battery 27 : guard-clear rebuild + install + self-launch ====
 powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\patch_apk.py"
-powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/mk_guardclear.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\mk_guardclear.py"
 findstr /c:"return-object v0" pipeline\patch_apk.py >nul || (echo STALE patch_apk && goto done)
-findstr /c:"guard-clear test apk" pipeline\mk_guardclear.py >nul || (echo STALE helper && goto done)
+echo ---- package state ----
+adb shell "pm list packages | grep gilla"
+adb shell "dumpsys package com.playgilla.gilla | grep -i -m 4 'versionCode\|signatures\|primaryCpuAbi'"
+echo ---- build guard-clear ----
 python pipeline\mk_guardclear.py store-base.apk gilla-guardclear.apk pipeline\modmenu.pk8 pipeline\modmenu.x509.der
+dir gilla-guardclear.apk
 adb install -g gilla-guardclear.apk
-adb shell dumpsys package com.playgilla.gilla | findstr /i "versionCode"
+adb shell "pm list packages | grep gilla"
 echo ---- self-launch ----
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
@@ -20,11 +23,11 @@ adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
 ping -n 120 127.0.0.1 >nul
 echo ---- alive? ----
 adb shell "pidof com.playgilla.gilla"
-echo ---- crash count in last 3000 lines ----
+echo ---- crash count last 3000 ----
 adb shell "logcat -d -t 3000 | grep -c 'Fatal signal'"
-echo ---- last crash context ----
+echo ---- last crash ----
 adb shell "logcat -d -t 3000 | grep -B 4 'Fatal signal' | tail -12"
 echo ---- top activity ----
 adb shell "dumpsys activity activities | grep -i topResumedActivity"
-echo ==== battery 26 done ====
+echo ==== battery 27 done ====
 :done
