@@ -1,13 +1,15 @@
-#VER 60
+#VER 61
 @echo off
 chcp 65001 >nul
+set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 60 : token frame context ====
+echo ==== pcwork battery 61 : token frame context (retry) ====
 adb shell "cat /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin" > frames.bin
-powershell -Command "$b=[IO.File]::ReadAllBytes('frames.bin'); $s=[Text.Encoding]::ASCII.GetString($b); $i=$s.IndexOf('AtM9YlO2'); Write-Output ('idx=' + $i); $st=[Math]::Max(0,$i-140); Write-Output '--- hex before token ---'; (($b[$st..($i-1)] | ForEach-Object { $_.ToString('x2') }) -join ' '); Write-Output '--- ascii before token ---'; ($s.Substring($st, [Math]::Min(140, $i-$st)) -replace '[^ -~]', '.')"
-echo ---- also search photon markers ----
-powershell -Command "$b=[IO.File]::ReadAllBytes('frames.bin'); $s=[Text.Encoding]::ASCII.GetString($b); foreach ($m in @('ns.photonengine','1E8B93','PlayFab')) { Write-Output ($m + ' idx=' + $s.IndexOf($m)) }"
-echo ==== battery 60 done ====
-:end_v60
+dir frames.bin
+powershell -Command "$b=[IO.File]::ReadAllBytes('frames.bin'); $s=[Text.Encoding]::ASCII.GetString($b); $i=$s.IndexOf('AtM9YlO2'); Write-Output ('idx=' + $i); if ($i -ge 140) { $st=$i-140; Write-Output '--- hex before token ---'; (($b[$st..($i-1)] | ForEach-Object { $_.ToString('x2') }) -join ' '); Write-Output '--- ascii before token ---'; ($s.Substring($st, 140) -replace '[^ -~]', '.') }"
+echo ---- markers ----
+powershell -Command "$b=[IO.File]::ReadAllBytes('frames.bin'); $s=[Text.Encoding]::ASCII.GetString($b); foreach ($m in @('ns.photonengine','1E8B93','PlayFab','86.105.169')) { Write-Output ($m + ' idx=' + $s.IndexOf($m)) }"
+echo ==== battery 61 done ====
+:end_v61
