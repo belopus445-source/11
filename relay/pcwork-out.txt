@@ -1,53 +1,14 @@
-==== olliE pcwork output v20 | 10.12.2026 15:22:06,73 ====
+==== olliE pcwork output v21 | 10.12.2026 15:27:18,75 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 20 : build modded game 487427 ==== 
-==== pcwork battery 20 : build modded game 487427 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 21 : build + install modded game 487427 ==== 
+==== pcwork battery 21 : build + install modded game 487427 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- openssl check ---- 
----- openssl check ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>openssl version 
-'openssl' is not recognized as an internal or external command,
-operable program or batch file.
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>where openssl 
-INFO: Could not find files for the given pattern(s).
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- stage pipeline ---- 
----- stage pipeline ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>mkdir pipeline  2>nul 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -L -m 120 -o pipeline\patch_apk.py "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=1639331685" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -L -m 120 -o pipeline\modmenu.pk8 "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/modmenu/keys/modmenu.pk8?cb=3267623233" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -L -m 120 -o pipeline\modmenu.x509.der "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/modmenu/keys/modmenu.x509.der?cb=1265524776" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -L -m 300 -o pipeline\libmodmenu.so "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/modmenu/dist/libmodmenu.so?cb=1389021043" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -L -m 120 -o pipeline\classes2.dex "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/modmenu/dist/classes2.dex?cb=52292569" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>dir pipeline 
- Volume in drive C has no label.
- Volume Serial Number is 7076-0FCB
-
- Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline
-
-10.12.2026  15:22    <DIR>          .
-10.12.2026  15:22    <DIR>          ..
-10.12.2026  15:22             2 832 classes2.dex
-10.12.2026  15:22           145 328 libmodmenu.so
-10.12.2026  15:22             1 215 modmenu.pk8
-10.12.2026  15:22               825 modmenu.x509.der
-10.12.2026  15:22            42 982 patch_apk.py
-               5 File(s)        193 182 bytes
-               2 Dir(s)  11 356 413 952 bytes free
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -L -m 120 -o pipeline\patch_apk.py "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=1741210084" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- patch apk, please wait ---- 
 ---- patch apk, please wait ----
@@ -60,41 +21,27 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeli
 [patch]   Lcom/gilla/guard/GillaGameActivity;: FINAL cleared (0x11 -> 0x1)
 [patch] manifest activity -> com.modmenu.ModActivity
 [patch] repacked: 825857272
-Traceback (most recent call last):
-  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\patch_apk.py", line 996, in <module>
-    raise SystemExit(main())
-                     ^^^^^^
-  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\patch_apk.py", line 976, in main
-    digest = sign_v2_unsigned(unsigned, args.out, args.key,
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\patch_apk.py", line 777, in sign_v2_unsigned
-    sig = subprocess.run(["openssl", "dgst", "-sha256", "-sign", str(key), tfp],
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1538, in _execute_child
-    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [WinError 2] Не удается найти указанный файл
+[patch] signed v2 -> gilla-mod-487427.apk
+[patch] verify: content digest + RSA signature OK (apksig-faithful)
+[patch] structural checks OK (content digest 0x5a082bcdfe7dd19f)
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- install ---- 
 ---- install ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb uninstall com.playgilla.gilla 
-Success
+Failure [DELETE_FAILED_INTERNAL_ERROR]
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb install -g gilla-mod-487427.apk 
 Performing Streamed Install
-adb.exe: failed to stat gilla-mod-487427.apk: No such file or directory
+Success
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- verify installed ---- 
 ---- verify installed ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell dumpsys package com.playgilla.gilla   | findstr /i "versionCode versionName" 
+    versionCode=487427 minSdk=29 targetSdk=34
+    versionName=0.1.0
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 20 done ==== 
-==== battery 20 done ====
-==== end v20 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 21 done ==== 
+==== battery 21 done ====
+==== end v21 ====
