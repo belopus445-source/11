@@ -1,58 +1,1294 @@
-==== olliE pcwork output v8 | 08.12.2026 23:18:15,68 ====
+==== olliE pcwork output v9 | 10.12.2026 13:06:54,49 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 8 : headset recon (adb fixed) ==== 
-==== pcwork battery 8 : headset recon (adb fixed) ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 9 : sign-in host hunt ==== 
+==== pcwork battery 9 : sign-in host hunt ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q dns.txt  2>nul 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gillavr.com 
+Server:  UnKnown
+Address:  172.19.0.2
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q tcp1.txt  2>nul 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q tcp2.txt  2>nul 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>del /q log.txt  2>nul 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb devices 
-* daemon not running; starting now at tcp:5037
-* daemon started successfully
-List of devices attached
+Name:    gillavr.com
+Addresses:  188.114.97.3
+	  188.114.96.3
 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- is the game running right now ---- 
----- is the game running right now ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playfabapi.com 
+*** No internal type for both IPv4 and IPv6 Addresses (A+AAAA) records available for playfabapi.com
+Server:  UnKnown
+Address:  172.19.0.2
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'pidof com.playgilla.gilla' 
-adb.exe: no devices/emulators found
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- dns resolver cache ---- 
----- dns resolver cache ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- signin.gillavr.com 
+-- signin.gillavr.com
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'dumpsys dnsresolver'  1>dns.txt 2>&1 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup signin.gillavr.com  2>&1 
+Server:  UnKnown
+Address:  172.19.0.2
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /i "gilla playfab photon azure windows workers pages cloudapp graph oculus github" dns.txt 
+Name:    signin.gillavr.com
+Addresses:  188.114.97.3
+	  188.114.96.3
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- live tcp ---- 
----- live tcp ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'cat /proc/net/tcp'  1>tcp1.txt 2>&1 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- sign.gillavr.com 
+-- sign.gillavr.com
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'cat /proc/net/tcp6'  1>>tcp1.txt 2>&1 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup sign.gillavr.com  2>&1 
+*** Request to UnKnown timed-out
+Server:  UnKnown
+Address:  172.19.0.2
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>timeout /t 10 /nobreak  1>nul 
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'cat /proc/net/tcp'  1>tcp2.txt 2>&1 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- auth.gillavr.com 
+-- auth.gillavr.com
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'cat /proc/net/tcp6'  1>>tcp2.txt 2>&1 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup auth.gillavr.com  2>&1 
+Server:  UnKnown
+Address:  172.19.0.2
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- logcat tail ---- 
----- logcat tail ----
+Name:    auth.gillavr.com
+Addresses:  188.114.96.3
+	  188.114.97.3
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell 'logcat -d -t 3000'  1>log.txt 2>&1 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /i "gilla signin ticket photon playfab http" log.txt 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- security.gillavr.com 
+-- security.gillavr.com
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 8 done ---- 
----- battery 8 done ----
-==== end v8 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup security.gillavr.com  2>&1 
+*** UnKnown can't find security.gillavr.com: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- secure.gillavr.com 
+-- secure.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup secure.gillavr.com  2>&1 
+*** UnKnown can't find secure.gillavr.com: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- check.gillavr.com 
+-- check.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup check.gillavr.com  2>&1 
+*** UnKnown can't find check.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gate.gillavr.com 
+-- gate.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gate.gillavr.com  2>&1 
+*** UnKnown can't find gate.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- api.gillavr.com 
+-- api.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup api.gillavr.com  2>&1 
+*** UnKnown can't find api.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- play.gillavr.com 
+-- play.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup play.gillavr.com  2>&1 
+*** UnKnown can't find play.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- voice.gillavr.com 
+-- voice.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup voice.gillavr.com  2>&1 
+*** UnKnown can't find voice.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- relay.gillavr.com 
+-- relay.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup relay.gillavr.com  2>&1 
+*** UnKnown can't find relay.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- integrity.gillavr.com 
+-- integrity.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup integrity.gillavr.com  2>&1 
+*** UnKnown can't find integrity.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- attest.gillavr.com 
+-- attest.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup attest.gillavr.com  2>&1 
+*** UnKnown can't find attest.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- shift.gillavr.com 
+-- shift.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup shift.gillavr.com  2>&1 
+*** UnKnown can't find shift.gillavr.com: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- login.gillavr.com 
+-- login.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup login.gillavr.com  2>&1 
+Server:  UnKnown
+Address:  172.19.0.2
+
+Name:    login.gillavr.com
+Addresses:  188.114.96.3
+	  188.114.97.3
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- account.gillavr.com 
+-- account.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup account.gillavr.com  2>&1 
+*** UnKnown can't find account.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- id.gillavr.com 
+-- id.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup id.gillavr.com  2>&1 
+*** UnKnown can't find id.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- sso.gillavr.com 
+-- sso.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup sso.gillavr.com  2>&1 
+*** UnKnown can't find sso.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gateway.gillavr.com 
+-- gateway.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gateway.gillavr.com  2>&1 
+*** UnKnown can't find gateway.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- backend.gillavr.com 
+-- backend.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup backend.gillavr.com  2>&1 
+*** UnKnown can't find backend.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- server.gillavr.com 
+-- server.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup server.gillavr.com  2>&1 
+*** UnKnown can't find server.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- cloud.gillavr.com 
+-- cloud.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup cloud.gillavr.com  2>&1 
+*** UnKnown can't find cloud.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- worker.gillavr.com 
+-- worker.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup worker.gillavr.com  2>&1 
+*** UnKnown can't find worker.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- workers.gillavr.com 
+-- workers.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup workers.gillavr.com  2>&1 
+*** UnKnown can't find workers.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- pages.gillavr.com 
+-- pages.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup pages.gillavr.com  2>&1 
+*** UnKnown can't find pages.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- app.gillavr.com 
+-- app.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup app.gillavr.com  2>&1 
+*** UnKnown can't find app.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- www.gillavr.com 
+-- www.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup www.gillavr.com  2>&1 
+Server:  UnKnown
+Address:  172.19.0.2
+
+Name:    www.gillavr.com
+Addresses:  188.114.96.3
+	  188.114.97.3
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- api-signin.gillavr.com 
+-- api-signin.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup api-signin.gillavr.com  2>&1 
+*** UnKnown can't find api-signin.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- api-auth.gillavr.com 
+-- api-auth.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup api-auth.gillavr.com  2>&1 
+*** UnKnown can't find api-auth.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- api-play.gillavr.com 
+-- api-play.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup api-play.gillavr.com  2>&1 
+*** UnKnown can't find api-play.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- signin-api.gillavr.com 
+-- signin-api.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup signin-api.gillavr.com  2>&1 
+*** UnKnown can't find signin-api.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-signin.gillavr.com 
+-- gilla-signin.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-signin.gillavr.com  2>&1 
+*** UnKnown can't find gilla-signin.gillavr.com: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-auth.gillavr.com 
+-- gilla-auth.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-auth.gillavr.com  2>&1 
+*** UnKnown can't find gilla-auth.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-security.gillavr.com 
+-- gilla-security.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-security.gillavr.com  2>&1 
+*** UnKnown can't find gilla-security.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-check.gillavr.com 
+-- gilla-check.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-check.gillavr.com  2>&1 
+*** UnKnown can't find gilla-check.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-api.gillavr.com 
+-- gilla-api.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-api.gillavr.com  2>&1 
+*** UnKnown can't find gilla-api.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- play-api.gillavr.com 
+-- play-api.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup play-api.gillavr.com  2>&1 
+*** UnKnown can't find play-api.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playfab.gillavr.com 
+-- playfab.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playfab.gillavr.com  2>&1 
+*** UnKnown can't find playfab.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- photon.gillavr.com 
+-- photon.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup photon.gillavr.com  2>&1 
+*** UnKnown can't find photon.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- updates.gillavr.com 
+-- updates.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup updates.gillavr.com  2>&1 
+*** UnKnown can't find updates.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- version.gillavr.com 
+-- version.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup version.gillavr.com  2>&1 
+*** UnKnown can't find version.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- build.gillavr.com 
+-- build.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup build.gillavr.com  2>&1 
+*** UnKnown can't find build.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- download.gillavr.com 
+-- download.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup download.gillavr.com  2>&1 
+*** UnKnown can't find download.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- files.gillavr.com 
+-- files.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup files.gillavr.com  2>&1 
+*** UnKnown can't find files.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- static.gillavr.com 
+-- static.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup static.gillavr.com  2>&1 
+*** UnKnown can't find static.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- cdn.gillavr.com 
+-- cdn.gillavr.com
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup cdn.gillavr.com  2>&1 
+*** UnKnown can't find cdn.gillavr.com: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- signin.gilla.org 
+-- signin.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup signin.gilla.org  2>&1 
+*** UnKnown can't find signin.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- sign.gilla.org 
+-- sign.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup sign.gilla.org  2>&1 
+*** UnKnown can't find sign.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- auth.gilla.org 
+-- auth.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup auth.gilla.org  2>&1 
+*** UnKnown can't find auth.gilla.org: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- security.gilla.org 
+-- security.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup security.gilla.org  2>&1 
+*** UnKnown can't find security.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- api.gilla.org 
+-- api.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup api.gilla.org  2>&1 
+*** UnKnown can't find api.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- check.gilla.org 
+-- check.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup check.gilla.org  2>&1 
+*** UnKnown can't find check.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gate.gilla.org 
+-- gate.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gate.gilla.org  2>&1 
+*** UnKnown can't find gate.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- login.gilla.org 
+-- login.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup login.gilla.org  2>&1 
+*** UnKnown can't find login.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- integrity.gilla.org 
+-- integrity.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup integrity.gilla.org  2>&1 
+*** UnKnown can't find integrity.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- attest.gilla.org 
+-- attest.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup attest.gilla.org  2>&1 
+*** UnKnown can't find attest.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- shift.gilla.org 
+-- shift.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup shift.gilla.org  2>&1 
+*** UnKnown can't find shift.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- relay.gilla.org 
+-- relay.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup relay.gilla.org  2>&1 
+*** UnKnown can't find relay.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- voice.gilla.org 
+-- voice.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup voice.gilla.org  2>&1 
+*** UnKnown can't find voice.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- play.gilla.org 
+-- play.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup play.gilla.org  2>&1 
+*** UnKnown can't find play.gilla.org: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- www.gilla.org 
+-- www.gilla.org
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup www.gilla.org  2>&1 
+Server:  UnKnown
+Address:  172.19.0.2
+
+Name:    www.gilla.org
+Addresses:  188.114.96.3
+	  188.114.97.3
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla.workers.dev 
+-- gilla.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla.workers.dev  2>&1 
+*** No internal type for both IPv4 and IPv6 Addresses (A+AAAA) records available for gilla.workers.dev
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla.pages.dev 
+-- gilla.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla.pages.dev  2>&1 
+Server:  UnKnown
+Address:  172.19.0.2
+
+Name:    gilla.pages.dev
+Addresses:  172.66.44.185
+	  172.66.47.71
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-signin.workers.dev 
+-- gilla-signin.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-signin.workers.dev  2>&1 
+*** UnKnown can't find gilla-signin.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-signin.pages.dev 
+-- gilla-signin.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-signin.pages.dev  2>&1 
+*** UnKnown can't find gilla-signin.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gillasignin.workers.dev 
+-- gillasignin.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gillasignin.workers.dev  2>&1 
+*** UnKnown can't find gillasignin.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gillasignin.pages.dev 
+-- gillasignin.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gillasignin.pages.dev  2>&1 
+*** UnKnown can't find gillasignin.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-sign.workers.dev 
+-- gilla-sign.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-sign.workers.dev  2>&1 
+*** UnKnown can't find gilla-sign.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-sign.pages.dev 
+-- gilla-sign.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-sign.pages.dev  2>&1 
+*** UnKnown can't find gilla-sign.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-auth.workers.dev 
+-- gilla-auth.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-auth.workers.dev  2>&1 
+*** UnKnown can't find gilla-auth.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-auth.pages.dev 
+-- gilla-auth.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-auth.pages.dev  2>&1 
+*** UnKnown can't find gilla-auth.pages.dev: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-security.workers.dev 
+-- gilla-security.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-security.workers.dev  2>&1 
+*** UnKnown can't find gilla-security.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-security.pages.dev 
+-- gilla-security.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-security.pages.dev  2>&1 
+*** UnKnown can't find gilla-security.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-check.workers.dev 
+-- gilla-check.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-check.workers.dev  2>&1 
+*** UnKnown can't find gilla-check.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-check.pages.dev 
+-- gilla-check.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-check.pages.dev  2>&1 
+*** UnKnown can't find gilla-check.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-gate.workers.dev 
+-- gilla-gate.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-gate.workers.dev  2>&1 
+*** UnKnown can't find gilla-gate.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-gate.pages.dev 
+-- gilla-gate.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-gate.pages.dev  2>&1 
+*** UnKnown can't find gilla-gate.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-integrity.workers.dev 
+-- gilla-integrity.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-integrity.workers.dev  2>&1 
+*** UnKnown can't find gilla-integrity.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-integrity.pages.dev 
+-- gilla-integrity.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-integrity.pages.dev  2>&1 
+*** UnKnown can't find gilla-integrity.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-attest.workers.dev 
+-- gilla-attest.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-attest.workers.dev  2>&1 
+*** UnKnown can't find gilla-attest.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-attest.pages.dev 
+-- gilla-attest.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-attest.pages.dev  2>&1 
+*** UnKnown can't find gilla-attest.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-shift.workers.dev 
+-- gilla-shift.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-shift.workers.dev  2>&1 
+*** UnKnown can't find gilla-shift.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-shift.pages.dev 
+-- gilla-shift.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-shift.pages.dev  2>&1 
+*** UnKnown can't find gilla-shift.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-relay.workers.dev 
+-- gilla-relay.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-relay.workers.dev  2>&1 
+*** UnKnown can't find gilla-relay.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-relay.pages.dev 
+-- gilla-relay.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-relay.pages.dev  2>&1 
+*** UnKnown can't find gilla-relay.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-worker.workers.dev 
+-- gilla-worker.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-worker.workers.dev  2>&1 
+*** UnKnown can't find gilla-worker.workers.dev: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-worker.pages.dev 
+-- gilla-worker.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-worker.pages.dev  2>&1 
+*** UnKnown can't find gilla-worker.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-pages.workers.dev 
+-- gilla-pages.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-pages.workers.dev  2>&1 
+*** UnKnown can't find gilla-pages.workers.dev: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-pages.pages.dev 
+-- gilla-pages.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-pages.pages.dev  2>&1 
+*** UnKnown can't find gilla-pages.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-api.workers.dev 
+-- gilla-api.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-api.workers.dev  2>&1 
+*** UnKnown can't find gilla-api.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-api.pages.dev 
+-- gilla-api.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-api.pages.dev  2>&1 
+*** UnKnown can't find gilla-api.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-play.workers.dev 
+-- gilla-play.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-play.workers.dev  2>&1 
+*** UnKnown can't find gilla-play.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-play.pages.dev 
+-- gilla-play.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-play.pages.dev  2>&1 
+*** UnKnown can't find gilla-play.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla.workers.dev 
+-- playgilla.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla.workers.dev  2>&1 
+*** UnKnown can't find playgilla.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla.pages.dev 
+-- playgilla.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla.pages.dev  2>&1 
+*** UnKnown can't find playgilla.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-signin.workers.dev 
+-- playgilla-signin.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-signin.workers.dev  2>&1 
+*** UnKnown can't find playgilla-signin.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-signin.pages.dev 
+-- playgilla-signin.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-signin.pages.dev  2>&1 
+*** UnKnown can't find playgilla-signin.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-auth.workers.dev 
+-- playgilla-auth.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-auth.workers.dev  2>&1 
+*** UnKnown can't find playgilla-auth.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-auth.pages.dev 
+-- playgilla-auth.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-auth.pages.dev  2>&1 
+*** UnKnown can't find playgilla-auth.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-api.workers.dev 
+-- playgilla-api.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-api.workers.dev  2>&1 
+*** UnKnown can't find playgilla-api.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-api.pages.dev 
+-- playgilla-api.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-api.pages.dev  2>&1 
+*** UnKnown can't find playgilla-api.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-cloud.workers.dev 
+-- gilla-cloud.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-cloud.workers.dev  2>&1 
+*** UnKnown can't find gilla-cloud.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-cloud.pages.dev 
+-- gilla-cloud.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-cloud.pages.dev  2>&1 
+*** UnKnown can't find gilla-cloud.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-backend.workers.dev 
+-- gilla-backend.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-backend.workers.dev  2>&1 
+*** UnKnown can't find gilla-backend.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-backend.pages.dev 
+-- gilla-backend.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-backend.pages.dev  2>&1 
+*** UnKnown can't find gilla-backend.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-login.workers.dev 
+-- gilla-login.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-login.workers.dev  2>&1 
+*** UnKnown can't find gilla-login.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-login.pages.dev 
+-- gilla-login.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-login.pages.dev  2>&1 
+*** UnKnown can't find gilla-login.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-account.workers.dev 
+-- gilla-account.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-account.workers.dev  2>&1 
+*** UnKnown can't find gilla-account.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-account.pages.dev 
+-- gilla-account.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-account.pages.dev  2>&1 
+*** UnKnown can't find gilla-account.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-id.workers.dev 
+-- gilla-id.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-id.workers.dev  2>&1 
+*** UnKnown can't find gilla-id.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-id.pages.dev 
+-- gilla-id.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-id.pages.dev  2>&1 
+*** UnKnown can't find gilla-id.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-voice.workers.dev 
+-- gilla-voice.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-voice.workers.dev  2>&1 
+*** Request to UnKnown timed-out
+Server:  UnKnown
+Address:  172.19.0.2
+
+DNS request timed out.
+    timeout was 2 seconds.
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-voice.pages.dev 
+-- gilla-voice.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-voice.pages.dev  2>&1 
+*** UnKnown can't find gilla-voice.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-updates.workers.dev 
+-- gilla-updates.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-updates.workers.dev  2>&1 
+*** UnKnown can't find gilla-updates.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-updates.pages.dev 
+-- gilla-updates.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-updates.pages.dev  2>&1 
+*** UnKnown can't find gilla-updates.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-version.workers.dev 
+-- gilla-version.workers.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-version.workers.dev  2>&1 
+*** UnKnown can't find gilla-version.workers.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-version.pages.dev 
+-- gilla-version.pages.dev
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-version.pages.dev  2>&1 
+*** UnKnown can't find gilla-version.pages.dev: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-signin.azurewebsites.net 
+-- gilla-signin.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-signin.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-signin.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gillasignin.azurewebsites.net 
+-- gillasignin.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gillasignin.azurewebsites.net  2>&1 
+*** UnKnown can't find gillasignin.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-sign.azurewebsites.net 
+-- gilla-sign.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-sign.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-sign.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-auth.azurewebsites.net 
+-- gilla-auth.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-auth.azurewebsites.net  2>&1 
+Server:  UnKnown
+Address:  172.19.0.2
+
+Name:    gilla-auth.azurewebsites.net
+Address:  20.118.138.137
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-security.azurewebsites.net 
+-- gilla-security.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-security.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-security.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-integrity.azurewebsites.net 
+-- gilla-integrity.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-integrity.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-integrity.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-check.azurewebsites.net 
+-- gilla-check.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-check.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-check.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-gate.azurewebsites.net 
+-- gilla-gate.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-gate.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-gate.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-shift.azurewebsites.net 
+-- gilla-shift.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-shift.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-shift.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-relay.azurewebsites.net 
+-- gilla-relay.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-relay.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-relay.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-backend.azurewebsites.net 
+-- gilla-backend.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-backend.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-backend.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-login.azurewebsites.net 
+-- gilla-login.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-login.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-login.azurewebsites.net: Non-existent domain
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-signin.azurewebsites.net 
+-- playgilla-signin.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-signin.azurewebsites.net  2>&1 
+*** UnKnown can't find playgilla-signin.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-auth.azurewebsites.net 
+-- playgilla-auth.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-auth.azurewebsites.net  2>&1 
+*** UnKnown can't find playgilla-auth.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- playgilla-api.azurewebsites.net 
+-- playgilla-api.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup playgilla-api.azurewebsites.net  2>&1 
+*** UnKnown can't find playgilla-api.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- contentmedia-gilla.azurewebsites.net 
+-- contentmedia-gilla.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup contentmedia-gilla.azurewebsites.net  2>&1 
+*** UnKnown can't find contentmedia-gilla.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- contentmedia-signin.azurewebsites.net 
+-- contentmedia-signin.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup contentmedia-signin.azurewebsites.net  2>&1 
+*** UnKnown can't find contentmedia-signin.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-prod.azurewebsites.net 
+-- gilla-prod.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-prod.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-prod.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo -- gilla-live.azurewebsites.net 
+-- gilla-live.azurewebsites.net
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>nslookup gilla-live.azurewebsites.net  2>&1 
+*** UnKnown can't find gilla-live.azurewebsites.net: Non-existent domain
+Server:  UnKnown
+Address:  172.19.0.2
+
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 9 done ---- 
+---- battery 9 done ----
+==== end v9 ====
