@@ -1,19 +1,23 @@
-==== olliE pcwork output v61 | 10.12.2026 22:10:30,47 ====
+==== olliE pcwork output v60 | 10.12.2026 22:11:42,18 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 61 : token frame context (retry) ====
- Volume in drive C has no label.
- Volume Serial Number is 7076-0FCB
-
- Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-
-10.12.2026  22:10           409 730 frames.bin
-               1 File(s)        409 730 bytes
-               0 Dir(s)   7 327 584 256 bytes free
+==== pcwork battery 60 : token frame context ====
+'adb' is not recognized as an internal or external command,
+operable program or batch file.
 idx=-1
----- markers ----
+--- hex before token ---
+
+--- ascii before token ---
+Exception calling "Substring" with "2" argument(s): "Length cannot be less than zero.
+Parameter name: length"
+At line:1 char:320
++ ... token ---'; ($s.Substring($st, [Math]::Min(140, $i-$st)) -replace '[^ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentOutOfRangeException
+ 
+---- also search photon markers ----
 ns.photonengine idx=-1
 1E8B93 idx=-1
 PlayFab idx=-1
-86.105.169 idx=73605
-==== battery 61 done ====
-==== end v61 ====
+==== battery 60 done ====
+==== end v60 ====
