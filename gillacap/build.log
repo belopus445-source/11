@@ -8,31 +8,31 @@
 + BT=/usr/local/lib/android/sdk/build-tools/37.0.0
 ++ sort -V
 ++ tail -1
-++ ls -d /usr/local/lib/android/sdk/platforms/android-34 /usr/local/lib/android/sdk/platforms/android-34-ext10 /usr/local/lib/android/sdk/platforms/android-34-ext11 /usr/local/lib/android/sdk/platforms/android-34-ext12 /usr/local/lib/android/sdk/platforms/android-34-ext8 /usr/local/lib/android/sdk/platforms/android-35 /usr/local/lib/android/sdk/platforms/android-35-ext14 /usr/local/lib/android/sdk/platforms/android-35-ext15 /usr/local/lib/android/sdk/platforms/android-36 /usr/local/lib/android/sdk/platforms/android-36-ext18 /usr/local/lib/android/sdk/platforms/android-36-ext19 /usr/local/lib/android/sdk/platforms/android-36.1 /usr/local/lib/android/sdk/platforms/android-37.0 /usr/local/lib/android/sdk/platforms/android-37.1 /usr/local/lib/android/sdk/platforms/android-37.2 /usr/local/lib/android/sdk/platforms/android-37.2-beta1 /usr/local/lib/android/sdk/platforms/android-37.2-beta2 /usr/local/lib/android/sdk/platforms/android-37.2-beta3
-+ PLAT=/usr/local/lib/android/sdk/platforms/android-37.2-beta3
+++ ls -d /usr/local/lib/android/sdk/platforms/android-34 /usr/local/lib/android/sdk/platforms/android-34-ext10 /usr/local/lib/android/sdk/platforms/android-34-ext11 /usr/local/lib/android/sdk/platforms/android-34-ext12 /usr/local/lib/android/sdk/platforms/android-34-ext8 /usr/local/lib/android/sdk/platforms/android-35 /usr/local/lib/android/sdk/platforms/android-35-ext14 /usr/local/lib/android/sdk/platforms/android-35-ext15 /usr/local/lib/android/sdk/platforms/android-36 /usr/local/lib/android/sdk/platforms/android-36-ext18 /usr/local/lib/android/sdk/platforms/android-36-ext19 /usr/local/lib/android/sdk/platforms/android-36.1 /usr/local/lib/android/sdk/platforms/android-37.0 /usr/local/lib/android/sdk/platforms/android-37.1 /usr/local/lib/android/sdk/platforms/android-37.2 /usr/local/lib/android/sdk/platforms/android-37.2-beta1 /usr/local/lib/android/sdk/platforms/android-37.2-beta2 /usr/local/lib/android/sdk/platforms/android-37.2-beta3 /usr/local/lib/android/sdk/platforms/android-38.0-beta1
++ PLAT=/usr/local/lib/android/sdk/platforms/android-38.0-beta1
 + echo 'build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0'
 build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
-+ echo 'platform:    /usr/local/lib/android/sdk/platforms/android-37.2-beta3'
-platform:    /usr/local/lib/android/sdk/platforms/android-37.2-beta3
++ echo 'platform:    /usr/local/lib/android/sdk/platforms/android-38.0-beta1'
+platform:    /usr/local/lib/android/sdk/platforms/android-38.0-beta1
 + test -x /usr/local/lib/android/sdk/build-tools/37.0.0/d8
-+ test -f /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar
++ test -f /usr/local/lib/android/sdk/platforms/android-38.0-beta1/android.jar
 + rm -rf out
 + mkdir -p out/obj
 + echo '[1/5] javac'
 [1/5] javac
 + find src -name '*.java'
-+ javac --release 8 -encoding UTF-8 -cp /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar -d out/obj @out/sources.txt
++ javac --release 8 -encoding UTF-8 -cp /usr/local/lib/android/sdk/platforms/android-38.0-beta1/android.jar -d out/obj @out/sources.txt
 warning: [options] source value 8 is obsolete and will be removed in a future release
 warning: [options] target value 8 is obsolete and will be removed in a future release
 warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
 3 warnings
 + echo '[2/5] d8'
 [2/5] d8
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/d8 --min-api 29 --lib /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar --output out 'out/obj/com/ollfx/gillacap/CapService$1.class' 'out/obj/com/ollfx/gillacap/CapService$2.class' 'out/obj/com/ollfx/gillacap/CapService$3.class' 'out/obj/com/ollfx/gillacap/CapService$Flow.class' out/obj/com/ollfx/gillacap/CapService.class 'out/obj/com/ollfx/gillacap/MainActivity$1.class' out/obj/com/ollfx/gillacap/MainActivity.class
++ /usr/local/lib/android/sdk/build-tools/37.0.0/d8 --min-api 29 --lib /usr/local/lib/android/sdk/platforms/android-38.0-beta1/android.jar --output out 'out/obj/com/ollfx/gillacap/CapService$1.class' 'out/obj/com/ollfx/gillacap/CapService$2.class' 'out/obj/com/ollfx/gillacap/CapService$3.class' 'out/obj/com/ollfx/gillacap/CapService$Flow.class' out/obj/com/ollfx/gillacap/CapService.class 'out/obj/com/ollfx/gillacap/MainActivity$1.class' out/obj/com/ollfx/gillacap/MainActivity.class
 + test -f out/classes.dex
 + echo '[3/5] aapt2 link'
 [3/5] aapt2 link
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 link -o out/base.apk -I /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar --manifest AndroidManifest.xml
++ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 link -o out/base.apk -I /usr/local/lib/android/sdk/platforms/android-38.0-beta1/android.jar --manifest AndroidManifest.xml
 + echo '[4/5] add dex + align'
 [4/5] add dex + align
 + cp out/base.apk out/aligned.apk
@@ -54,6 +54,6 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 + ls -la out/gillacap.apk
--rw-r--r-- 1 runner runner 20905 Dec 10 16:11 out/gillacap.apk
+-rw-r--r-- 1 runner runner 20905 Dec 10 16:35 out/gillacap.apk
 + echo 'OK out/gillacap.apk'
 OK out/gillacap.apk
