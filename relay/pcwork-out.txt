@@ -1,16 +1,16 @@
-==== olliE pcwork output v28 | 10.12.2026 17:37:32,71 ====
+==== olliE pcwork output v29 | 10.12.2026 17:42:52,65 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 28 : launch + tap through unofficial dialog ==== 
-==== pcwork battery 28 : launch + tap through unofficial dialog ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 29 : launch + tap dialog button1 ==== 
+==== pcwork battery 29 : launch + tap dialog button1 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=1016113747' -OutFile pipeline\tap_dialog.py" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=1120612597' -OutFile pipeline\tap_dialog.py" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"Tap through Meta" pipeline\tap_dialog.py   1>nul  || (echo STALE tap_dialog   && goto done ) 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"button1" pipeline\tap_dialog.py   1>nul  || (echo STALE tap_dialog   && goto done ) 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input keyevent KEYCODE_WAKEUP" 
 
@@ -39,7 +39,7 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=10ms (0ms mobile, 0ms wifi, 10ms not connected)
+## Network stats: elapsed time=9ms (0ms mobile, 0ms wifi, 9ms not connected)
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 8 127.0.0.1  1>nul 
 
@@ -47,11 +47,20 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tap
 ---- tap the dialog ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
-ui bytes 3385
+ui bytes 1389
 no known button; dump:
-<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.oculus.os.vrlockscreen" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.oculus.os.vrlockscreen" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.oculus.os.vrlockscreen" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="android:id/parentPanel" class="android.widget.LinearLayout" package="com.ocul
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.oculus.vrshell" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1,1]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.oculus.vrshell" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1,1]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.oculus.vrshell" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1,1]"><node index="0" text="" resource-id="" class="android.view.View" package="com.oculus.vrshell" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1,1]" /></node></node></node></hierarchy>
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 120 127.0.0.1  1>nul 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 20 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tap again if it reappeared ---- 
+---- tap again if it reappeared ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
+ui bytes 4825
+tap button 'Произошла ошибка, в результате которой ваше устройство не может отслеживать перемещение или положение в вашей игровой зоне. Закройте приложение, чтобы продолжить без отслеживания.&#10;&#10;Пока отслеживание отключено, граница также будет отключена, а вы не будете получать уведомления о приближении к ней. Рекомендуем играть сидя или стоя без перемещений, чтобы избежать травм или повреждений.' at 240 259
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 100 127.0.0.1  1>nul 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- alive? ---- 
 ---- alive? ----
@@ -68,6 +77,14 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- top
 ---- top activity ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "dumpsys activity activities | grep -i topResumedActivity" 
+      topResumedActivity=ActivityRecord{9df628c u0 com.oculus.browser/.WebtaskBrowserActivity t5830}
+      topResumedActivity=ActivityRecord{b51fd5f u0 com.oculus.vrshell/.FocusPlaceholderActivity t5822}
+      topResumedActivity=ActivityRecord{1503c1a u0 com.oculus.vrshell/.HomeActivity t5738}
+      topResumedActivity=ActivityRecord{45245a8 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t5756}
+      topResumedActivity=ActivityRecord{5fb650e u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity t5750}
+      topResumedActivity=ActivityRecord{74021f6 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t5748}
+      topResumedActivity=ActivityRecord{dbdf4f3 u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t5740}
+      topResumedActivity=ActivityRecord{159ad9d u0 com.oculus.store/.StoreActivity t5754}
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- files ---- 
 ---- files ----
@@ -75,6 +92,6 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- fil
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/" 
 ls: /sdcard/Android/data/com.playgilla.gilla/files/: No such file or directory
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 28 done ==== 
-==== battery 28 done ====
-==== end v28 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 29 done ==== 
+==== battery 29 done ====
+==== end v29 ====
