@@ -1,18 +1,13 @@
-#VER 58
+#VER 59
 @echo off
 chcp 65001 >nul
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 58 : gilla-servers --ticket ====
-set EXE=
-if exist tools\gilla-servers.exe set "EXE=tools\gilla-servers.exe"
-if exist gilla-servers.exe set "EXE=gilla-servers.exe"
-if not defined EXE for /r %%f in (gilla-servers.exe) do set "EXE=%%f"
-echo EXE=%EXE%
-if not defined EXE (echo NO EXE FOUND & goto end_v58)
-"%EXE%" --ticket "AtM9YlO2vlzWytWxgJNTM5EjoQAIC8cZdIS0USY8usT1IKUNUuXIg85Yvlkw8rLj3AdAVmcJaUwLt9jyN8353uzIpPfqk5Eowpm8kubXGM8DE6buOf71QGHVr0DHNdRL1dzNOoLpsTuygokv+1e9bXheFdLUaMHaX6oo/0AqlK0h1xOtvVpaARLwe9/Y2348pb0kRYxY57RcwYuEO531M31bUMkqZjVnx77oL2G3GQmjmFRz7Vc2P+yOF6RTAoJF5QBS3qHe3FK0yzjs3R4zQWrEQr1eIhJcZpNTlPXbt4U9DVdaqzMCKMXeqmgDf69Ng32S3veS/arvuTTp+x16Ztd1vk8Tu+pwMFu4g6uFTpaC/62LBphZfseNLnJMehGM8V3vsOWtO3+KmluXudBwCE+LGxTqJ/0GOzo+25kncTV212Y9veL2kifoiDay0qFgE8KE4+1PO/y5w4EoOX3CbxcbOv926SVlWRBmVk105f2CXMwiOtrlrEPtTsB+hl5G31RndQBY1x5gGsqHSa+HayW9W6XNa2CNUnD0Q9dGPxNl35gIg3qgTr3kZD9yihphMw==" --all --nopause
+echo ==== pcwork battery 59 : gilla-servers apk+ticket ====
+del gilla-servers.cfg
+gilla-servers.exe store-base.apk --ticket "AtM9YlO2vlzWytWxgJNTM5EjoQAIC8cZdIS0USY8usT1IKUNUuXIg85Yvlkw8rLj3AdAVmcJaUwLt9jyN8353uzIpPfqk5Eowpm8kubXGM8DE6buOf71QGHVr0DHNdRL1dzNOoLpsTuygokv+1e9bXheFdLUaMHaX6oo/0AqlK0h1xOtvVpaARLwe9/Y2348pb0kRYxY57RcwYuEO531M31bUMkqZjVnx77oL2G3GQmjmFRz7Vc2P+yOF6RTAoJF5QBS3qHe3FK0yzjs3R4zQWrEQr1eIhJcZpNTlPXbt4U9DVdaqzMCKMXeqmgDf69Ng32S3veS/arvuTTp+x16Ztd1vk8Tu+pwMFu4g6uFTpaC/62LBphZfseNLnJMehGM8V3vsOWtO3+KmluXudBwCE+LGxTqJ/0GOzo+25kncTV212Y9veL2kifoiDay0qFgE8KE4+1PO/y5w4EoOX3CbxcbOv926SVlWRBmVk105f2CXMwiOtrlrEPtTsB+hl5G31RndQBY1x5gGsqHSa+HayW9W6XNa2CNUnD0Q9dGPxNl35gIg3qgTr3kZD9yihphMw==" --all --nopause
 echo ---- log tail ----
-if exist gilla-servers.log powershell -Command "Get-Content gilla-servers.log -Tail 30"
-echo ==== battery 58 done ====
-:end_v58
+powershell -Command "Get-Content gilla-servers.log -Tail 35"
+echo ==== battery 59 done ====
+:end_v59
