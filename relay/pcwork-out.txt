@@ -1,6 +1,14 @@
-==== olliE pcwork output v56 | 10.12.2026 21:43:25,18 ====
+==== olliE pcwork output v55 | 10.12.2026 21:45:48,79 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 56 : gillacap v6 + game (udp scan) ====
+==== pcwork battery 55 : gillacap v5 (via proxy) + game ====
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+10.12.2026  21:45            20 905 gillacap.apk
+               1 File(s)         20 905 bytes
+               0 Dir(s)   7 327 199 232 bytes free
 Performing Streamed Install
 Success
     versionName=6.0
@@ -11,6 +19,8 @@ no buttons found; interactive nodes:
 ui bytes 3385
 buttons: []
 no buttons found; interactive nodes:
+---- capture state ----
+---- launch game ----
   bash arg: -p
   bash arg: com.playgilla.gilla
   bash arg: -c
@@ -25,19 +35,10 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=16ms (0ms mobile, 0ms wifi, 16ms not connected)
+## Network stats: elapsed time=13ms (0ms mobile, 0ms wifi, 13ms not connected)
 ui bytes 3385
 buttons: []
 no buttons found; interactive nodes:
-ui bytes 3385
-buttons: []
-no buttons found; interactive nodes:
----- state + logs ----
----- token check ----
-cat: /sdcard/Android/data/com.ollfx.gillacap/files/token.txt: No such file or directory
-total 20
-drwxrws--- 2 u0_a213 ext_data_rw 4096 2026-12-10 21:13 .
-drwxrws--- 3 u0_a213 ext_data_rw 4096 2026-12-10 21:13 ..
--rw-rw---- 1 u0_a213 ext_data_rw 9586 2026-12-10 21:15 auth-frames.bin
-==== battery 56 done ====
-==== end v56 ====
+---- state ----
+==== battery 55 done ====
+==== end v55 ====
