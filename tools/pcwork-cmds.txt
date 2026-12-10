@@ -1,117 +1,87 @@
-#VER 10
-:: battery 10: probe the sign-in api shape on the discovered hosts.
-:: guest SignInBody posted to each host x path, answers logged raw.
-echo ==== pcwork battery 10 : sign-in api probe ====
-echo {"metaId":"","nonce":"","failed":"","attestation":"","attestError":"","build":476774} > body.json
-type body.json
-echo ==== GET signin.gillavr.com/ ====
-curl -s -m 10 -i https://signin.gillavr.com/
-echo ==== POST signin.gillavr.com/ ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/
-echo ==== POST signin.gillavr.com/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/signin
-echo ==== POST signin.gillavr.com/api/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/api/signin
-echo ==== POST signin.gillavr.com/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/sign
-echo ==== POST signin.gillavr.com/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/login
-echo ==== POST signin.gillavr.com/api/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/api/login
-echo ==== POST signin.gillavr.com/api/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/api/sign
-echo ==== POST signin.gillavr.com/AskSignIn ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/AskSignIn
-echo ==== POST signin.gillavr.com/ask ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/ask
-echo ==== POST signin.gillavr.com/v1/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://signin.gillavr.com/v1/signin
-echo ==== GET gilla-auth.azurewebsites.net/ ====
-curl -s -m 10 -i https://gilla-auth.azurewebsites.net/
-echo ==== POST gilla-auth.azurewebsites.net/ ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/
-echo ==== POST gilla-auth.azurewebsites.net/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/signin
-echo ==== POST gilla-auth.azurewebsites.net/api/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/api/signin
-echo ==== POST gilla-auth.azurewebsites.net/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/sign
-echo ==== POST gilla-auth.azurewebsites.net/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/login
-echo ==== POST gilla-auth.azurewebsites.net/api/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/api/login
-echo ==== POST gilla-auth.azurewebsites.net/api/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/api/sign
-echo ==== POST gilla-auth.azurewebsites.net/AskSignIn ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/AskSignIn
-echo ==== POST gilla-auth.azurewebsites.net/ask ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/ask
-echo ==== POST gilla-auth.azurewebsites.net/v1/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla-auth.azurewebsites.net/v1/signin
-echo ==== GET gilla.pages.dev/ ====
-curl -s -m 10 -i https://gilla.pages.dev/
-echo ==== POST gilla.pages.dev/ ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/
-echo ==== POST gilla.pages.dev/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/signin
-echo ==== POST gilla.pages.dev/api/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/api/signin
-echo ==== POST gilla.pages.dev/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/sign
-echo ==== POST gilla.pages.dev/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/login
-echo ==== POST gilla.pages.dev/api/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/api/login
-echo ==== POST gilla.pages.dev/api/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/api/sign
-echo ==== POST gilla.pages.dev/AskSignIn ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/AskSignIn
-echo ==== POST gilla.pages.dev/ask ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/ask
-echo ==== POST gilla.pages.dev/v1/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://gilla.pages.dev/v1/signin
-echo ==== GET auth.gillavr.com/ ====
-curl -s -m 10 -i https://auth.gillavr.com/
-echo ==== POST auth.gillavr.com/ ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/
-echo ==== POST auth.gillavr.com/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/signin
-echo ==== POST auth.gillavr.com/api/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/api/signin
-echo ==== POST auth.gillavr.com/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/sign
-echo ==== POST auth.gillavr.com/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/login
-echo ==== POST auth.gillavr.com/api/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/api/login
-echo ==== POST auth.gillavr.com/api/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/api/sign
-echo ==== POST auth.gillavr.com/AskSignIn ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/AskSignIn
-echo ==== POST auth.gillavr.com/ask ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/ask
-echo ==== POST auth.gillavr.com/v1/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://auth.gillavr.com/v1/signin
-echo ==== GET login.gillavr.com/ ====
-curl -s -m 10 -i https://login.gillavr.com/
-echo ==== POST login.gillavr.com/ ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/
-echo ==== POST login.gillavr.com/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/signin
-echo ==== POST login.gillavr.com/api/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/api/signin
-echo ==== POST login.gillavr.com/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/sign
-echo ==== POST login.gillavr.com/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/login
-echo ==== POST login.gillavr.com/api/login ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/api/login
-echo ==== POST login.gillavr.com/api/sign ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/api/sign
-echo ==== POST login.gillavr.com/AskSignIn ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/AskSignIn
-echo ==== POST login.gillavr.com/ask ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/ask
-echo ==== POST login.gillavr.com/v1/signin ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @body.json https://login.gillavr.com/v1/signin
-echo ---- battery 10 done ----
+#VER 11
+:: battery 11: request ladder on signin.gillavr.com/signin + endpoint sweep.
+echo ==== pcwork battery 11 : sign-in ladder ====
+echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":476774} > b1.json
+echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"y","attestError":"","build":476774} > b2.json
+echo {"build":476774} > b3.json
+echo {"metaId":"1000000000000001","nonce":"","failed":"","attestation":"","attestError":"","build":476774} > b4.json
+echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":"476774"} > b5.json
+echo {"metaId":"guest","nonce":"","failed":"","attestation":"","attestError":"","build":476774,"version":"0.1.0","device":"quest3","platform":"android"} > b6.json
+echo {"metaId":"","nonce":"x","failed":"","attestation":"","attestError":"","build":476774} > b7.json
+echo ==== POST /signin body1 ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/signin
+echo ==== POST /signin body2 ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b2.json https://signin.gillavr.com/signin
+echo ==== POST /signin body3 ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b3.json https://signin.gillavr.com/signin
+echo ==== POST /signin body4 ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b4.json https://signin.gillavr.com/signin
+echo ==== POST /signin body5 ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b5.json https://signin.gillavr.com/signin
+echo ==== POST /signin body6 ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b6.json https://signin.gillavr.com/signin
+echo ==== POST /signin body7 ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b7.json https://signin.gillavr.com/signin
+echo ==== GET /signin ====
+curl -s -m 10 -i https://signin.gillavr.com/signin
+echo ==== POST signin.gillavr.com/rooms ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/rooms
+echo ==== POST signin.gillavr.com/status ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/status
+echo ==== POST signin.gillavr.com/health ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/health
+echo ==== POST signin.gillavr.com/list ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/list
+echo ==== POST signin.gillavr.com/api/rooms ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/api/rooms
+echo ==== POST signin.gillavr.com/api/status ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/api/status
+echo ==== POST signin.gillavr.com/note ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/note
+echo ==== POST signin.gillavr.com/report ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/report
+echo ==== POST signin.gillavr.com/version ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/version
+echo ==== POST signin.gillavr.com/info ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/info
+echo ==== POST login.gillavr.com/rooms ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/rooms
+echo ==== POST login.gillavr.com/status ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/status
+echo ==== POST login.gillavr.com/health ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/health
+echo ==== POST login.gillavr.com/list ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/list
+echo ==== POST login.gillavr.com/api/rooms ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/api/rooms
+echo ==== POST login.gillavr.com/api/status ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/api/status
+echo ==== POST login.gillavr.com/note ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/note
+echo ==== POST login.gillavr.com/report ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/report
+echo ==== POST login.gillavr.com/version ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/version
+echo ==== POST login.gillavr.com/info ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/info
+echo ==== POST auth.gillavr.com/rooms ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/rooms
+echo ==== POST auth.gillavr.com/status ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/status
+echo ==== POST auth.gillavr.com/health ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/health
+echo ==== POST auth.gillavr.com/list ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/list
+echo ==== POST auth.gillavr.com/api/rooms ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/api/rooms
+echo ==== POST auth.gillavr.com/api/status ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/api/status
+echo ==== POST auth.gillavr.com/note ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/note
+echo ==== POST auth.gillavr.com/report ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/report
+echo ==== POST auth.gillavr.com/version ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/version
+echo ==== POST auth.gillavr.com/info ====
+curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/info
+echo ---- battery 11 done ----
