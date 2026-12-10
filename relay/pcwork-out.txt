@@ -1,55 +1,36 @@
-==== olliE pcwork output v40 | 10.12.2026 20:03:28,47 ====
+==== olliE pcwork output v41 | 10.12.2026 20:08:32,98 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 40 : gillacap install + capture + game launch ====
- Volume in drive C has no label.
- Volume Serial Number is 7076-0FCB
-
- Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-
-10.12.2026  20:03            16 809 gillacap.apk
-               1 File(s)         16 809 bytes
-               0 Dir(s)   7 326 617 600 bytes free
-Performing Streamed Install
-Success
----- start gillacap (auto-starts capture) ----
+==== pcwork battery 41 : identify + dismiss blocking dialog ====
+---- focused window ----
+  mCurrentFocus=null
+  mFocusedApp=null
+  mCurrentFocus=null
+  mFocusedApp=ActivityRecord{8b72c1c u0 com.oculus.os.vrlockscreen/.SensorLockActivity t5890}
+---- all visible windows ----
+  Window #0 Window{c9a4706 u0 InputMethod}:
+  Window #1 Window{77bcd49 u0 com.oculus.os.vrlockscreen/com.oculus.os.vrlockscreen.SensorLockActivity}:
+  Window #2 Window{e0da3b6 u0 com.oculus.vrshell/com.oculus.vrshell.HomeActivity}:
+  Window #3 Window{7ad0ef9 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity}:
+  Window #4 Window{4f0ae8c u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity}:
+  Window #5 Window{27dfbcb u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity}:
+  Window #6 Window{272d189 u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity}:
+  Window #7 Window{880c205 u0 com.oculus.panelapp.library/com.oculus.navigator.library.app.NavigatorLibraryActivity}:
+  Window #8 Window{69f6369 u0 com.oculus.panelapp.library/com.oculus.navigator.systembar.app.SystemBarActivity}:
+  Window #9 Window{bcbce3b u0 com.oculus.store/com.oculus.store.StoreActivity}:
+  Window #10 Window{4ffc969 u0 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_wayfinder_menu}:
+  Window #11 Window{49b06a7 u0 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.vrshell-guiding_toast}:
+  Window #12 Window{578077f u0 com.oculus.android_panel_app.AndroidPanelLayer-com.oculus.panelapp.library-system_bar_status}:
+---- dismiss attempts ----
+---- focused window after dismiss ----
+  mCurrentFocus=null
+  mCurrentFocus=null
+---- retry gillacap ----
 Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
----- tap vpn consent ----
-ui bytes 3385
-buttons: []
-no buttons found; interactive nodes:
-ui bytes 3385
-buttons: []
-no buttons found; interactive nodes:
----- capture state ----
-12-10 20:03:37.194  1570  2272 I AppsFilter: interaction: PackageSetting{e189f83 com.mydearest.devils_roulette/10159} -> PackageSetting{646d632 com.ollfx.gillacap/10213} BLOCKED
-12-10 20:03:37.194  1570  2272 I AppsFilter: interaction: PackageSetting{3680500 mr.com.CyDream.BattleTalent/10158} -> PackageSetting{646d632 com.ollfx.gillacap/10213} BLOCKED
-12-10 20:03:37.245  1570  2272 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ollfx.gillacap/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-10 20:03:37.247  3176  3176 D [SEO] ShellSpatialWindowManagerService: Requesting placement of new volumetric window for ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@462fed6, persistableToken = fd57d9cd-9255-4fb9-b452-5f2b95b2a7f1 } from null null
-12-10 20:03:37.248  3176  3176 D [SEO] ShellSpatialWindowManagerService: Setup Activity Launch Environment for com.ollfx.gillacap/com.ollfx.gillacap.MainActivity
-12-10 20:03:37.266  3176  3489 I [SEO] ShellAppMessageQueue: Handling Pending Launch from Intent - target=com.ollfx.gillacap/com.ollfx.gillacap.MainActivity, launch source=(unknown)
-12-10 20:03:37.267  3176  3489 W [SEO] SystemUXController: Launch is blocked because: a Reprojected OS dialog is currently showing. Caching launch  for component com.ollfx.gillacap/com.ollfx.gillacap.MainActivity
-12-10 20:03:47.246  1570  1662 W VolumetricWindowManagerServiceImpl: Timeout while requesting window placement. Request=VolumetricWindowPlacementRequest { volumetricWindowToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@aba38ad, persistableToken = fd57d9cd-9255-4fb9-b452-5f2b95b2a7f1 }, volumetricWindowInfo = null, intent = Intent { flg=0x10000000 cmp=com.ollfx.gillacap/.MainActivity }, intentSender = IntentSender{15d07e2: PendingIntentRecord{7cf6773 com.android.shell startActivity}}, launchIntent = Intent { flg=0x10000000 cmp=com.ollfx.gillacap/.MainActivity }, targetActivity = ActivityInfo{ac64630 com.ollfx.gillacap.MainActivity}, launchTargetActivity = ActivityInfo{ac64630 com.ollfx.gillacap.MainActivity}, sourceActivity = null, sourceVolumetricWindowToken = null, activityOptions = ActivityOptions(149861033), mPackageName=null, mAnimationType=-1, mStartX=0, mStartY=0, mWidth=0, mHeight=0, mLaunchDisplayId=-1, launchActivityOptions = ActivityOptions(149861033), mPackageName=null, mAnimationType=-1, mStartX=0, mStartY=0, mWidth=0, mHeight=0, mLaunchDisplayId=-1, placementParams = VolumetricWindowPlacementParams { volumetricWindowType = 1, parentWindowToken = null, inParentPixels = false, requestedPose = null, requestedBounds = Extent3f { width = 0.625, height = 1.0, depth = 0.0 }, requestedSurfaceSize = 500x800, layoutParams = null, pendingIntent = null, surfacePackage = null, visible = true, name = null, hints = 0, cornerShape = DEFAULT, relativeLayerOrder = 0 } }
----- launch gilla (pristine) ----
-  bash arg: -p
-  bash arg: com.playgilla.gilla
-  bash arg: -c
-  bash arg: android.intent.category.LAUNCHER
-  bash arg: 1
-args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
- arg: "-p"
- arg: "com.playgilla.gilla"
- arg: "-c"
- arg: "android.intent.category.LAUNCHER"
- arg: "1"
-data="com.playgilla.gilla"
-data="android.intent.category.LAUNCHER"
-Events injected: 1
-## Network stats: elapsed time=12ms (0ms mobile, 0ms wifi, 12ms not connected)
-ui bytes 3385
-buttons: []
-no buttons found; interactive nodes:
----- alive ----
----- token? ----
-cat: /sdcard/Android/data/com.ollfx.gillacap/files/token.txt: No such file or directory
-==== battery 40 done ====
-==== end v40 ====
+12-10 20:08:58.085  1570  3539 I AppsFilter: interaction: PackageSetting{3680500 mr.com.CyDream.BattleTalent/10158} -> PackageSetting{646d632 com.ollfx.gillacap/10213} BLOCKED
+12-10 20:08:58.141  1570  3539 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ollfx.gillacap/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 20:08:58.143  3176  3176 D [SEO] ShellSpatialWindowManagerService: Requesting placement of new volumetric window for ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} VolumetricWindowToken { scope = 1, token = android.os.BinderProxy@c60a021, persistableToken = 50579727-1bd5-4941-a385-7070a49edc51 } from null null
+12-10 20:08:58.144  3176  3176 D [SEO] ShellSpatialWindowManagerService: Setup Activity Launch Environment for com.ollfx.gillacap/com.ollfx.gillacap.MainActivity
+12-10 20:08:58.160  3176  3489 I [SEO] ShellAppMessageQueue: Handling Pending Launch from Intent - target=com.ollfx.gillacap/com.ollfx.gillacap.MainActivity, launch source=(unknown)
+12-10 20:08:58.160  3176  3489 W [SEO] SystemUXController: Launch is blocked because: a Reprojected OS dialog is currently showing. Caching launch  for component com.ollfx.gillacap/com.ollfx.gillacap.MainActivity
+==== battery 41 done ====
+==== end v41 ====
