@@ -1,43 +1,72 @@
-==== olliE pcwork output v54 | 10.12.2026 21:30:46,25 ====
+==== olliE pcwork output v55 | 10.12.2026 21:36:03,87 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 54 : game sockets + state ====
----- alive ----
----- established v4 ----
-   1: 0100007F:2A38 0100007F:DC0E 01 00000000:00000000 00:00000000 00000000 10130        0 1214708 1 0000000000000000 21 0 0 10 -1                   
-   2: 7144A8C0:AFBA FA12F968:20FB 01 00000000:00000000 02:00000AC2 00000000 10130        0 1106952 2 0000000000000000 24 3 19 10 21                  
-   3: 0100007F:2A38 0100007F:D294 01 00000000:00000000 00:00000000 00000000 10130        0 1125019 1 0000000000000000 20 3 28 10 -1                  
-   4: 7144A8C0:AFB0 FA12F968:20FB 01 00000000:00000000 02:00000C1C 00000000 10130        0 1103867 3 0000000000000000 24 3 19 29 48                  
-   6: 0100007F:2A38 0100007F:8F7C 01 00000000:00000000 00:00000000 00000000 10130        0 1139103 1 0000000000000000 20 3 30 10 -1                  
-   7: 0100007F:2A38 0100007F:BA78 01 00000000:00000000 00:00000000 00000000 10130        0 1107258 1 0000000000000000 20 3 30 10 -1                  
-   8: 0100007F:2A38 0100007F:C096 01 00000000:00000000 00:00000000 00000000 10130        0 1101742 1 0000000000000000 21 3 28 10 -1                  
-   9: 0100007F:2A38 0100007F:C0A2 01 00000000:00000000 00:00000000 00000000 10130        0 1109926 1 0000000000000000 20 3 30 10 -1                  
-  10: 011A1A1A:85BE 91109039:01BB 01 00000000:00000000 00:00000000 00000000 10025        0 1104322 1 0000000000000000 29 3 28 10 -1                  
-  11: 7144A8C0:AFBE FA12F968:20FB 01 00000000:00000000 02:0000049A 00000000 10130        0 1106967 2 0000000000000000 24 3 26 10 82                  
-  12: 0100007F:2A38 0100007F:8BA8 01 00000000:00000000 00:00000000 00000000 10130        0 1209391 1 0000000000000000 20 3 28 10 -1                  
-  13: 0100007F:2A38 0100007F:BA90 01 00000000:00000000 00:00000000 00000000 10130        0 1101492 1 0000000000000000 20 3 28 10 -1                  
-  14: 0100007F:2A38 0100007F:DBFC 01 00000000:00000000 00:00000000 00000000 10130        0 1214684 1 0000000000000000 20 3 29 10 -1                  
-  15: 011A1A1A:85B8 91109039:01BB 01 00000000:00000000 00:00000000 00000000 10025        0 1104316 1 0000000000000000 31 3 30 10 -1                  
-  16: 011A1A1A:85BC 91109039:01BB 01 00000000:00000000 00:00000000 00000000 10025        0 1101487 1 0000000000000000 38 3 29 10 -1                  
-  17: 0100007F:2A38 0100007F:BAFA 01 00000000:00000000 00:00000000 00000000 10130        0 1106963 1 0000000000000000 20 3 29 10 -1                  
-  18: 0100007F:2A38 0100007F:BA96 01 00000000:00000000 00:00000000 00000000 10130        0 1101494 1 0000000000000000 21 3 28 10 -1                  
-  19: 011A1A1A:88BE 8DF49039:01BB 01 00000205:00000000 01:0000000B 00000000  1000        0 1216595 2 0000000000000000 19 0 0 10 -1                   
-  21: 011A1A1A:BE72 91F49039:01BB 01 00000000:00000000 00:00000000 00000000 10025        0 1128667 1 0000000000000000 35 3 31 10 -1                  
----- established v6 ----
-  10: 0000000000000000FFFF00000100007F:8BA8 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1209388 1 0000000000000000 20 3 26 10 -1
-  11: 0000000000000000FFFF00000100007F:DC0E 0000000000000000FFFF00000100007F:2A38 01 00000003:00000000 04:00000008 00000000 10130        0 1215913 2 0000000000000000 21 0 0 10 -1
-  14: 0000000000000000FFFF00000100007F:BAFA 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1101324 1 0000000000000000 20 3 28 10 -1
-  18: 0000000000000000FFFF0000011A1A1A:ED10 0000000000000000FFFF00008DF59039:01BB 01 00000000:00000000 00:00000000 00000000 10112        0 1139096 1 0000000000000000 28 3 30 10 -1
-  24: 0000000000000000FFFF00000100007F:D294 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1125965 1 0000000000000000 20 3 31 10 -1
-  25: 0000000000000000FFFF00000100007F:8F7C 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1139099 1 0000000000000000 20 3 30 10 -1
-  26: 0000000000000000FFFF00000100007F:BA90 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1105401 1 0000000000000000 20 3 29 10 -1
-  29: 0000000000000000FFFF00000100007F:C096 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1101739 1 0000000000000000 20 3 26 10 -1
-  31: 0000000000000000FFFF00000100007F:BA96 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1105405 1 0000000000000000 20 3 28 10 -1
-  32: 0000000000000000FFFF00000100007F:C0A2 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1108495 1 0000000000000000 20 3 30 10 -1
-  33: 0000000000000000FFFF0000011A1A1A:CA94 0000000000000000FFFF00008D119039:01BB 01 00000000:00000000 00:00000000 00000000 10102        0 1108470 1 0000000000000000 27 3 24 2 7
-  44: 0000000000000000FFFF0000011A1A1A:8ADA 0000000000000000FFFF00008DF49039:01BB 01 00000000:00000000 00:00000000 00000000 10105        0 1109920 1 0000000000000000 27 3 30 2 7
-  47: 0000000000000000FFFF00000100007F:BA78 0000000000000000FFFF00000100007F:2A38 01 00000000:00000000 00:00000000 00000000 10130        0 1107255 1 0000000000000000 20 3 30 10 -1
-  50: 0000000000000000FFFF0000011A1A1A:9FB8 0000000000000000FFFF000009F49039:01BB 01 00000000:00000000 00:00000000 00000000 10102        0 1188462 1 0000000000000000 21 3 22 4 7
----- gilla log tail ----
----- capture log tail ----
-==== battery 54 done ====
-==== end v54 ====
+==== pcwork battery 55 : gillacap v5 (via proxy) + game ====
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+10.12.2026  21:36            20 905 gillacap.apk
+               1 File(s)         20 905 bytes
+               0 Dir(s)   7 328 223 232 bytes free
+Performing Streamed Install
+Success
+    versionName=5.0
+Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
+ui bytes 5624
+buttons: [('', '', '40', '288', '440', '343'), ('', '', '40', '353', '440', '408')]
+tap button '' at 240 380
+ui bytes 5624
+buttons: [('', '', '40', '288', '440', '343'), ('', '', '40', '353', '440', '408')]
+tap button '' at 240 380
+---- capture state ----
+32754
+12-10 21:36:33.045 32754   392 E gillacap: upstream connect failed t10.77.0.2:38822>157.240.205.21:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 60549) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:33.046 32754   392 E gillacap: upstream connect failed t10.77.0.2:36866>8.8.8.8:853 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 47897) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:33.047 32754   392 E gillacap: upstream connect failed t192.168.68.113:53586>57.144.16.9:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 46111) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:33.048 32754   392 E gillacap: upstream connect failed t10.77.0.2:38828>157.240.205.21:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 35113) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:33.049 32754   392 E gillacap: upstream connect failed t10.77.0.2:38376>8.8.4.4:853 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 39281) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:33.050 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:57892>2001:4860:4860:0:0:0:0:8888:853 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 44589) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:34.966 32754   392 E gillacap: upstream connect failed t10.77.0.2:51490>157.240.205.35:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 60063) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:35.818 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:36864>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 42805) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:36.031 32754   392 E gillacap: upstream connect failed t10.77.0.2:55496>157.240.205.1:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 54233) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:36:36.032 32754   392 E gillacap: upstream connect failed t10.77.0.2:37518>157.240.205.1:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 59929) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+---- launch game ----
+  bash arg: -p
+  bash arg: com.playgilla.gilla
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.playgilla.gilla"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.playgilla.gilla"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=10ms (0ms mobile, 0ms wifi, 10ms not connected)
+ui bytes 5624
+buttons: [('', '', '40', '288', '440', '343'), ('', '', '40', '353', '440', '408')]
+tap button '' at 240 380
+---- state ----
+723
+32754
+12-10 21:37:24.458 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:52996>2600:1901:0:5e8a:0:0:0:0:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 39419) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.097 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:34490>2a03:2880:f113:81:face:b00c:0:25de:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 51563) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.097 32754   392 E gillacap: upstream connect failed t10.77.0.2:60568>157.240.205.21:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 47157) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.098 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:58172>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 53267) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.099 32754   392 E gillacap: upstream connect failed t10.77.0.2:60566>157.240.205.21:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 46279) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.310 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:58202>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 38959) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.311 32754   392 E gillacap: upstream connect failed t10.77.0.2:60572>157.240.205.21:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 59443) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.312 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:58188>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 55491) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.557 32754   392 E gillacap: upstream connect failed t10.77.0.2:35348>157.240.205.54:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 40513) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:25.950 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:38546>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 60889) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:26.563 32754   392 E gillacap: upstream connect failed t10.77.0.2:35348>157.240.205.54:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 53589) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:26.591 32754   392 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:40044>2600:1901:0:5e8a:0:0:0:0:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 37549) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:27.711 32754   392 E gillacap: upstream connect failed t10.77.0.2:33566>157.240.205.34:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 34617) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:27.806 32754   392 E gillacap: upstream connect failed t10.77.0.2:35950>157.240.205.15:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 51245) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+12-10 21:37:27.810 32754   392 E gillacap: upstream connect failed t10.77.0.2:35966>157.240.205.15:443 java.net.ConnectException: failed to connect to /127.0.0.1 (port 10808) from /127.0.0.1 (port 39409) after 4000ms: isConnected failed: ECONNREFUSED (Connection refused)
+==== battery 55 done ====
+==== end v55 ====
