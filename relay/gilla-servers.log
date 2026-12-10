@@ -12048,3 +12048,9 @@ apk scan: 48 candidate id(s), 44+48+24 title id candidate(s)
   title cand: FreshTurns
   title cand: GillaDarkness
 scan-only: apk scan done, no network
+
+==== gilla-servers 2026-12-10 21:58:46 ====
+using --ticket (len 580)
+no apk given and no gilla-servers.cfg - cannot learn the app id
+put gilla-mod.apk next to the exe or run: gilla-servers.exe C:\path\to\gilla-mod.apk
+(full story in gilla-servers.log)
