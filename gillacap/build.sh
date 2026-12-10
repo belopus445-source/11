@@ -28,9 +28,8 @@ echo "[3/5] aapt2 link"
 "$BT/aapt2" link -o out/base.apk -I "$PLAT/android.jar" --manifest AndroidManifest.xml
 
 echo "[4/5] add dex + align"
-cp out/classes.dex out/base-work.apk.tmp 2>/dev/null || true
 cp out/base.apk out/aligned.apk
-(cd out && cp classes.dex . && zip -q aligned.apk classes.dex)
+(cd out && zip -q aligned.apk classes.dex)
 "$BT/zipalign" -f 4 out/aligned.apk out/aligned2.apk
 
 echo "[5/5] sign"
