@@ -149,6 +149,12 @@ public class CapService extends VpnService {
         String key = "t" + ipStr(srcIp) + ":" + sport + ">" + ipStr(dstIp) + ":" + dport;
 
         if ((flags & 0x02) != 0) { // SYN
+            Flow ex;
+            synchronized (flows) { ex = flows.get(key); }
+            if (ex != null && !ex.udp) { // retransmitted SYN: just re-ack
+                writePkt(tcpPkt(dstIp, srcIp, dport, sport, ex.ourIsn, ex.gameSeq, 0x12, null, v6));
+                return;
+            }
             final Flow f = new Flow();
             f.udp = false;
             f.ourIsn = 0x4F4F4C49L;
@@ -159,21 +165,9 @@ public class CapService extends VpnService {
                 Socket s = new Socket();
                 s.bind(new InetSocketAddress(0)); // force fd creation before protect
                 if (!protect(s)) Log.e(TAG, "PROTECT FAILED tcp " + key);
-                s.connect(new InetSocketAddress("127.0.0.1", 10808), 4000);
+                s.connect(new InetSocketAddress(InetAddress.getByAddress(dstIp), dport), 8000);
                 s.setTcpNoDelay(true);
-                if (socks5Connect(s, dstIp, dport)) {
-                    f.tcp = s;
-                    Log.i(TAG, "PROXY OK " + key);
-                } else {
-                    s.close();
-                    Socket s2 = new Socket();
-                    s2.bind(new InetSocketAddress(0));
-                    if (!protect(s2)) Log.e(TAG, "PROTECT FAILED tcp2 " + key);
-                    s2.connect(new InetSocketAddress(InetAddress.getByAddress(dstIp), dport), 8000);
-                    s2.setTcpNoDelay(true);
-                    f.tcp = s2;
-                    Log.i(TAG, "DIRECT " + key);
-                }
+                f.tcp = s;
             } catch (Exception e) {
                 Log.e(TAG, "upstream connect failed " + key + " " + e);
                 writePkt(tcpPkt(dstIp, srcIp, dport, sport, 0, seq + 1, 0x04, null, v6));
@@ -300,6 +294,10 @@ public class CapService extends VpnService {
             DatagramPacket p = new DatagramPacket(payload, payload.length,
                     InetAddress.getByAddress(dstIp), dport);
             f.udpSock.send(p);
+            // scan UDP payloads too: Photon realtime often rides UDP
+            String tok = findToken(payload);
+            if (tok != null) saveToken(tok);
+            if (contains(payload, (byte) 0xE6) || contains(payload, (byte) 0xDD)) dumpChunk(key, payload);
         } catch (Exception e) {
             closeFlow(key, f);
         }
