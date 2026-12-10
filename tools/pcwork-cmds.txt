@@ -1,20 +1,33 @@
-#VER 45
+#VER 46
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 45 : gillacap diagnostics ====
-echo ---- gillacap alive ----
+echo ==== pcwork battery 46 : gillacap v2 + capture + game ====
+powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/gillacap/gillacap.apk?cb=%RANDOM%%RANDOM%' -OutFile gillacap.apk"
+dir gillacap.apk
+adb install -g gillacap.apk
+adb shell "input keyevent KEYCODE_WAKEUP"
+adb shell "svc power stayon true"
+adb shell "am force-stop com.ollfx.gillacap"
+adb shell "am start -n com.ollfx.gillacap/.MainActivity"
+ping -n 6 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 5 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 5 127.0.0.1 >nul
+echo ---- capture alive ----
 adb shell "pidof com.ollfx.gillacap"
+echo ---- launch game ----
+adb shell "am force-stop com.playgilla.gilla"
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 30 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 20 127.0.0.1 >nul
+echo ---- state ----
 adb shell "pidof com.playgilla.gilla"
-echo ---- vpn liveness (ping fails = vpn up and blackholing icmp) ----
-adb shell "ping -c 2 -W 2 1.1.1.1"
-echo ---- gillacap logcat ----
-adb shell "logcat -d | grep -E 'gillacap|FATAL|AndroidRuntime' | tail -30"
-echo ---- dirs ----
-adb shell "ls -la /sdcard/Android/data/com.ollfx.gillacap/ 2>/dev/null"
-adb shell "ls -la /storage/emulated/0/Android/data/com.ollfx.gillacap/ 2>/dev/null"
-echo ==== battery 45 done ====
-:end_v45
+adb shell "pidof com.ollfx.gillacap"
+echo ==== battery 46 done ====
+:end_v46
