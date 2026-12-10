@@ -1490,12 +1490,14 @@ static void usage(void) {
         "  --build N     build code sent to the sign-in (default 487427)\n"
         "  --nopause     never wait for Enter at the end (for the relay)\n"
         "  --ticket T    use this sign-in ticket as the photon token (skips sign-in)\n"
+        "  --scan-only   only scan the apk (stamps/ids/urls), no network\n"
         "\n"
         "the apk is only scanned for the photon app id + build stamp; results\n"
         "are cached in gilla-servers.cfg next to the exe.\n");
 }
 
 static int g_nopause = 0;
+static int g_scan_only = 0;
 #ifdef _WIN32
 static void maybe_pause(void) {
     /* double-clicked from explorer: the console would vanish with the
@@ -1531,6 +1533,7 @@ static int run_main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--nonce") && i + 1 < argc) strncpy(g_nonce, argv[++i], sizeof g_nonce - 1);
         else if (!strcmp(argv[i], "--build") && i + 1 < argc) g_signin_build = atol(argv[++i]);
         else if (!strcmp(argv[i], "--nopause")) g_nopause = 1;
+        else if (!strcmp(argv[i], "--scan-only")) g_scan_only = 1;
         else if (!strcmp(argv[i], "--ticket") && i + 1 < argc) {
             strncpy(g_signin_ticket, argv[++i], sizeof g_signin_ticket - 1);
             fprintf(stderr, "using --ticket (len %d)\n", (int)strlen(g_signin_ticket));
@@ -1719,6 +1722,12 @@ static int run_main(int argc, char **argv) {
                 char custom_id[64] = "";
                 /* (filled from cfg or generated below in load_cfg call sites; here: fallback) */
                 snprintf(custom_id, sizeof custom_id, "gs-%s", g_appid[0] ? g_appid : "guest");
+
+                if (g_scan_only) {
+                    fprintf(stderr, "scan-only: apk scan done, no network\n");
+                    maybe_pause();
+                    return 0;
+                }
 
                 /* gilla sign-in server (signin.gillavr.com/signin):
                    SignInBody{metaId,nonce,failed,attestation,attestError,build:int}.
