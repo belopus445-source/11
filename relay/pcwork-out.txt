@@ -1,37 +1,44 @@
-==== olliE pcwork output v52 | 10.12.2026 21:22:26,52 ====
+==== olliE pcwork output v51 | 10.12.2026 21:23:30,97 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 52 : token + room list ====
----- files ----
-total 20
-drwxrws--- 2 u0_a213 ext_data_rw 4096 2026-12-10 21:13 .
-drwxrws--- 3 u0_a213 ext_data_rw 4096 2026-12-10 21:13 ..
--rw-rw---- 1 u0_a213 ext_data_rw 9586 2026-12-10 21:15 auth-frames.bin
-ls: files/: No such file or directory
----- logcat token lines ----
----- pick token ----
-You cannot call a method on a null-valued expression.
-At line:1 char:35
-+ ... Test-Path token.txt) { $t=(Get-Content token.txt -Raw).Trim() }; if ( ...
-+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
-    + FullyQualifiedErrorId : InvokeMethodOnNull
- 
-You cannot call a method on a null-valued expression.
-At line:1 char:101
-+ ... $t.Length -lt 10) { $l=(Get-Content token-lc.txt -Raw).Trim(); if ($l ...
-+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
-    + FullyQualifiedErrorId : InvokeMethodOnNull
- 
-token len=0
----- room list ----
-You cannot call a method on a null-valued expression.
-At line:1 char:1
-+ $t=(Get-Content token-use.txt -Raw).Trim(); if ($t.Length -gt 10) { & ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
-    + FullyQualifiedErrorId : InvokeMethodOnNull
- 
-NO TOKEN YET
-==== battery 52 done ====
-==== end v52 ====
+==== pcwork battery 51 : gillacap v4 + capture + game ====
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+10.12.2026  21:23            20 905 gillacap.apk
+               1 File(s)         20 905 bytes
+               0 Dir(s)   7 333 539 840 bytes free
+Performing Streamed Install
+Success
+    versionName=4.0
+Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
+ui bytes 3385
+buttons: []
+no buttons found; interactive nodes:
+ui bytes 3385
+buttons: []
+no buttons found; interactive nodes:
+---- capture state ----
+---- launch game ----
+  bash arg: -p
+  bash arg: com.playgilla.gilla
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.playgilla.gilla"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.playgilla.gilla"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=13ms (0ms mobile, 0ms wifi, 13ms not connected)
+ui bytes 5624
+buttons: [('', '', '40', '288', '440', '343'), ('', '', '40', '353', '440', '408')]
+tap button '' at 240 380
+---- state ----
+==== battery 51 done ====
+==== end v51 ====
