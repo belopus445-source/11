@@ -1,30 +1,35 @@
-#VER 41
+#VER 42
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 41 : identify + dismiss blocking dialog ====
-echo ---- focused window ----
-adb shell "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tail -4"
-echo ---- all visible windows ----
-adb shell "dumpsys window windows | grep -E 'Window #|mShownPosition' | tail -20"
-echo ---- dismiss attempts ----
-adb shell "am force-stop com.oculus.vrlockscreen"
-adb shell "input keyevent KEYCODE_BACK"
-ping -n 2 127.0.0.1 >nul
-adb shell "input keyevent KEYCODE_BACK"
-ping -n 2 127.0.0.1 >nul
-adb shell "input keyevent KEYCODE_HOME"
+echo ==== pcwork battery 42 : after unlock - gillacap + game ====
+adb shell "input keyevent KEYCODE_WAKEUP"
+adb shell "svc power stayon true"
 ping -n 3 127.0.0.1 >nul
-echo ---- focused window after dismiss ----
-adb shell "dumpsys window | grep -E 'mCurrentFocus' | tail -2"
-echo ---- retry gillacap ----
+echo ---- focused now ----
+adb shell "dumpsys window | grep -E 'mFocusedApp' | tail -2"
+echo ---- start gillacap ----
 adb shell "am force-stop com.ollfx.gillacap"
 adb shell "am start -n com.ollfx.gillacap/.MainActivity"
-ping -n 6 127.0.0.1 >nul
+ping -n 8 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 5 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 5 127.0.0.1 >nul
+echo ---- capture state ----
 adb shell "pidof com.ollfx.gillacap"
-adb shell "logcat -d -t 1500 | grep -E 'gillacap|blocked because' | tail -6"
-echo ==== battery 41 done ====
-:end_v41
+adb shell "logcat -d -t 2500 | grep -E 'gillacap' | tail -8"
+echo ---- launch gilla ----
+adb shell "am force-stop com.playgilla.gilla"
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 30 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 20 127.0.0.1 >nul
+echo ---- alive ----
+adb shell "pidof com.playgilla.gilla"
+adb shell "dumpsys window | grep -E 'mFocusedApp' | tail -2"
+echo ==== battery 42 done ====
+:end_v42
