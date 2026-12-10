@@ -1,11 +1,11 @@
-#VER 49
+#VER 50
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 49 : v3 capture + game (headset awake) ====
+echo ==== pcwork battery 50 : v3 capture + game ====
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
 adb shell "am force-stop com.ollfx.gillacap"
@@ -17,7 +17,7 @@ python pipeline\tap_dialog.py
 ping -n 5 127.0.0.1 >nul
 echo ---- capture alive ----
 adb shell "pidof com.ollfx.gillacap"
-adb shell "logcat -d | grep gillacap | tail -6"
+adb shell "logcat -d | grep gillacap | tail -8"
 echo ---- launch game ----
 adb shell "am force-stop com.playgilla.gilla"
 adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
@@ -28,5 +28,5 @@ echo ---- state + flows ----
 adb shell "pidof com.playgilla.gilla"
 adb shell "pidof com.ollfx.gillacap"
 adb shell "logcat -d | grep gillacap | tail -15"
-echo ==== battery 49 done ====
-:end_v49
+echo ==== battery 50 done ====
+:end_v50
