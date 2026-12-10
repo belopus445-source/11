@@ -1,35 +1,11 @@
-#VER 12
-:: battery 12: the update gate - retry /signin with build 487427 + ladder.
-echo ==== pcwork battery 12 : build 487427 ladder ====
-echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":487427} > c1.json
-echo {"metaId":"1000000000000001","nonce":"","failed":"","attestation":"","attestError":"","build":487427} > c2.json
-echo {"metaId":"","nonce":"x","failed":"","attestation":"","attestError":"","build":487427} > c3.json
-echo {"metaId":"guest","nonce":"guest","failed":"","attestation":"","attestError":"","build":487427} > c4.json
-echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"y","attestError":"","build":487427} > c5.json
-echo {"metaId":"1000000000000001","nonce":"x","failed":"z","attestation":"","attestError":"e","build":487427} > c6.json
-echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":487428} > c7.json
-echo ==== POST /signin c1 ====
-curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://signin.gillavr.com/signin
-echo ==== POST /signin c2 ====
-curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c2.json https://signin.gillavr.com/signin
-echo ==== POST /signin c3 ====
-curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c3.json https://signin.gillavr.com/signin
-echo ==== POST /signin c4 ====
-curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c4.json https://signin.gillavr.com/signin
-echo ==== POST /signin c5 ====
-curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c5.json https://signin.gillavr.com/signin
-echo ==== POST /signin c6 ====
-curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c6.json https://signin.gillavr.com/signin
-echo ==== POST /signin c7 ====
-curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c7.json https://signin.gillavr.com/signin
-echo ==== GET signin /version ====
-curl -s -m 10 -i https://signin.gillavr.com/version
-echo ==== POST signin /version ====
-curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://signin.gillavr.com/version
-echo ==== GET auth /version ====
-curl -s -m 10 https://auth.gillavr.com/version
-echo ==== GET signin /health ====
-curl -s -m 10 -i https://signin.gillavr.com/health
-echo ==== POST login /signin ====
-curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://login.gillavr.com/signin
-echo ---- battery 12 done ----
+#VER 13
+set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
+cd /d "%~dp0"
+echo ==== pcwork battery 13 : gilla-servers.exe live run ====
+curl -s -L -m 120 -o gilla-servers.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe
+dir gilla-servers.exe
+echo ==== exe run: count 1, verbose, junk meta pair ====
+gilla-servers.exe --count 1 --verbose --metaid 1000000000000001 --nonce x "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
+echo ==== gilla-servers.log tail ====
+powershell -NoProfile -Command "if (Test-Path gilla-servers.log) { Get-Content gilla-servers.log -Tail 40 }"
+echo ==== exe exit ok ====
