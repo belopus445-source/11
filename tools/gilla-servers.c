@@ -1733,7 +1733,7 @@ static int run_main(int argc, char **argv) {
                     strncpy(try_urls[ntry++], "https://signin.gillavr.com/signin", 255);
                     for (int u = 0; u < g_nsignin && ntry < 68; u++) {
                         const char *cu = g_signin_urls[u];
-                        if (!strstr(cu, "gilla") && !strstr(cu, "azure") && !strstr(cu, "sign") &&
+                        if (!strstr(cu, "gilla") && !strstr(cu, "azure") && !strstr(cu, "signin") &&
                             !strstr(cu, "api.") && !strstr(cu, "worker") && !strstr(cu, "pages") &&
                             !strstr(cu, "cloudapp") && !strstr(cu, "windows.net")) continue;
                         int dup = 0;
