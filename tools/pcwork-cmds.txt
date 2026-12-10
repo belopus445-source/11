@@ -5,7 +5,7 @@ set BASEAPK=hi\store-base.apk
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 35 : pristine store build control + root check ====
+echo ==== pcwork battery 36 : pristine store build control + root check ====
 adb root
 ping -n 3 127.0.0.1 >nul
 adb wait-for-device
@@ -31,5 +31,5 @@ echo ---- alive after +35s ----
 adb shell "pidof com.playgilla.gilla"
 echo ---- crash tail ----
 adb shell "logcat -d -b crash -t 40 | grep -E signal|name:|Cmdline"
-echo ==== battery 35 done ====
-:end_v35
+echo ==== battery 36 done ====
+:end_v36
