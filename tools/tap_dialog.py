@@ -26,6 +26,20 @@ def main() -> None:
                 break
         if best:
             break
+    if not best:
+        # AlertDialog positive button: resource-id android:id/button1
+        m = re.search(r'resource-id="android:id/button1"[^>]*'
+                      r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+        if m:
+            best = ("button1", int(m.group(1)), int(m.group(2)),
+                    int(m.group(3)), int(m.group(4)))
+    if not best:
+        # any clickable node with a non-empty text (last resort: lowest one)
+        cands = re.findall(r'text="([^"]+)"[^>]*clickable="true"[^>]*'
+                           r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+        if cands:
+            name, x1, y1, x2, y2 = cands[-1]
+            best = (name, int(x1), int(y1), int(x2), int(y2))
     if best:
         name, x1, y1, x2, y2 = best
         x, y = (x1 + x2) // 2, (y1 + y2) // 2
@@ -33,7 +47,7 @@ def main() -> None:
         sh("input", "tap", str(x), str(y))
     else:
         print("no known button; dump:")
-        print(xml[:1200])
+        print(xml[:3500])
 
 
 if __name__ == "__main__":
