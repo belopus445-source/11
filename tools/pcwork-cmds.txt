@@ -1,9 +1,10 @@
-#VER 31
+#VER 32
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 31 : buttons dump + escape tap ====
+echo ==== pcwork battery 32 : buttons + escape tap (fixed) ====
 powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\tap_dialog.py"
 findstr /c:"rightmost" pipeline\tap_dialog.py >nul || (echo STALE tap_dialog && goto done)
+findstr /c:"interactive nodes" pipeline\tap_dialog.py >nul || (echo STALE v2 && goto done)
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
 adb shell "am force-stop com.playgilla.gilla"
@@ -23,5 +24,5 @@ echo ---- top activity ----
 adb shell "dumpsys activity activities | grep -i topResumedActivity"
 echo ---- files ----
 adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/"
-echo ==== battery 31 done ====
+echo ==== battery 32 done ====
 :done
