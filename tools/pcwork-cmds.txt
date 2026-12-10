@@ -1,19 +1,21 @@
-#VER 53
+#VER 54
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 53 : dump auth frames ====
-adb shell "ls -la /sdcard/Android/data/com.ollfx.gillacap/files/"
-adb pull /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin auth-frames.bin
-dir auth-frames.bin
-powershell -Command "$b=[IO.File]::ReadAllBytes('auth-frames.bin'); [IO.File]::WriteAllText('auth-frames.b64', [Convert]::ToBase64String($b)); Write-Host ('bytes=' + $b.Length)"
-echo ---- BEGIN B64 ----
-type auth-frames.b64
-echo ---- END B64 ----
-echo ---- authframe logcat ----
-adb shell "logcat -d | grep -E '[EWI] gillacap:' | grep -E 'AUTHFRAME|FLOW' | tail -20"
-echo ==== battery 53 done ====
-:end_v53
+echo ==== pcwork battery 54 : game sockets + state ====
+echo ---- alive ----
+adb shell "pidof com.playgilla.gilla"
+adb shell "pidof com.ollfx.gillacap"
+echo ---- established v4 ----
+adb shell "cat /proc/net/tcp | grep ' 01 '"
+echo ---- established v6 ----
+adb shell "cat /proc/net/tcp6 | grep ' 01 '"
+echo ---- gilla log tail ----
+adb shell "logcat -d -t 6000 | grep -E 'playgilla|UnityMain|il2cpp' | grep -viE 'chatty|AppsFilter' | tail -12"
+echo ---- capture log tail ----
+adb shell "logcat -d | grep -E '[EWI] gillacap:' | tail -8"
+echo ==== battery 54 done ====
+:end_v54
