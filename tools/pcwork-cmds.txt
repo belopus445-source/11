@@ -1,15 +1,13 @@
-#VER 61
+#VER 62
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 61 : token frame context (retry) ====
-adb shell "cat /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin" > frames.bin
-dir frames.bin
-powershell -Command "$b=[IO.File]::ReadAllBytes('frames.bin'); $s=[Text.Encoding]::ASCII.GetString($b); $i=$s.IndexOf('AtM9YlO2'); Write-Output ('idx=' + $i); if ($i -ge 140) { $st=$i-140; Write-Output '--- hex before token ---'; (($b[$st..($i-1)] | ForEach-Object { $_.ToString('x2') }) -join ' '); Write-Output '--- ascii before token ---'; ($s.Substring($st, 140) -replace '[^ -~]', '.') }"
-echo ---- markers ----
-powershell -Command "$b=[IO.File]::ReadAllBytes('frames.bin'); $s=[Text.Encoding]::ASCII.GetString($b); foreach ($m in @('ns.photonengine','1E8B93','PlayFab','86.105.169')) { Write-Output ($m + ' idx=' + $s.IndexOf($m)) }"
-echo ==== battery 61 done ====
-:end_v61
+echo ==== pcwork battery 62 : frame walker ====
+adb pull /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin frames2.bin
+dir frames2.bin
+powershell -Command "$b=[IO.File]::ReadAllBytes('frames2.bin'); $i=0; $cnt=0; while ($i+8 -le $b.Length) { $kl=$b[$i]*16777216+$b[$i+1]*65536+$b[$i+2]*256+$b[$i+3]; $dl=$b[$i+4]*16777216+$b[$i+5]*65536+$b[$i+6]*256+$b[$i+7]; if (($kl -gt 4000) -or ($i+8+$kl+$dl -gt $b.Length)) { Write-Output ('BAD at '+$i+' kl='+$kl+' dl='+$dl); break }; $k=[Text.Encoding]::ASCII.GetString($b[($i+8)..($i+7+$kl)]); $pay=$b[($i+8+$kl)..($i+7+$kl+$dl)]; $txt=[Text.Encoding]::ASCII.GetString($pay); if ($txt.Contains('AtM9YlO2')) { $p=$txt.IndexOf('AtM9YlO2'); Write-Output ('TOKEN IN '+$k+' n='+$dl+' at '+$p); Write-Output 'hex-before:'; Write-Output (($pay[[Math]::Max(0,$p-70)..($p-1)] | ForEach-Object { $_.ToString('x2') }) -join ' ') }; $cnt=$cnt+1; $i=$i+8+$kl+$dl }; Write-Output ('walk end records='+$cnt+' pos='+$i+'/'+$b.Length)"
+echo ==== battery 62 done ====
+:end_v62
