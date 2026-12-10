@@ -1142,6 +1142,9 @@ static int http_post_json(const char *host, const char *host_hdr, int port, int 
 static char g_signin_urls[8][256]; int g_nsignin = 0;
 static char g_signin_ticket[1024];
 static char g_signin_player[80];
+static char g_metaid[80];
+static char g_nonce[512];
+static long g_signin_build = 487427;
 
 /* POST JSON to a full URL (https on windows via winhttp) */
 static int post_url(const char *url, const char *body, buf_t *out) {
@@ -1434,6 +1437,9 @@ static void usage(void) {
         "  --verbose     wire trace on stderr\n"
         "  --titleid X   playfab title id (else found in the apk)\n"
         "  --playfab-base URL  test hook: playfab base url\n"
+        "  --metaid ID   meta user id for the gilla sign-in\n"
+        "  --nonce P     one-time meta proof (nonce) for the sign-in\n"
+        "  --build N     build code sent to the sign-in (default 487427)\n"
         "\n"
         "the apk is only scanned for the photon app id + build stamp; results\n"
         "are cached in gilla-servers.cfg next to the exe.\n");
@@ -1469,6 +1475,9 @@ static int run_main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--version") && i + 1 < argc) strncpy(g_version, argv[++i], sizeof g_version - 1);
         else if (!strcmp(argv[i], "--region") && i + 1 < argc) strncpy(g_region, argv[++i], sizeof g_region - 1);
         else if (!strcmp(argv[i], "--ns") && i + 1 < argc) g_ns_override = argv[++i];
+        else if (!strcmp(argv[i], "--metaid") && i + 1 < argc) strncpy(g_metaid, argv[++i], sizeof g_metaid - 1);
+        else if (!strcmp(argv[i], "--nonce") && i + 1 < argc) strncpy(g_nonce, argv[++i], sizeof g_nonce - 1);
+        else if (!strcmp(argv[i], "--build") && i + 1 < argc) g_signin_build = atol(argv[++i]);
         else if (argv[i][0] != '-') apk = argv[i];
         else { fprintf(stderr, "unknown option %s\n", argv[i]); return 2; }
     }
@@ -1654,25 +1663,61 @@ static int run_main(int argc, char **argv) {
                 /* (filled from cfg or generated below in load_cfg call sites; here: fallback) */
                 snprintf(custom_id, sizeof custom_id, "gs-%s", g_appid[0] ? g_appid : "guest");
 
-                /* gilla sign-in server: guest body, ticket comes back in the reply */
-                if (!g_signin_ticket[0] && g_nsignin > 0) {
-                    char body[512];
-                    snprintf(body, sizeof body,
-                             "{\"metaId\":\"\",\"nonce\":\"\",\"failed\":\"\",\"attestation\":\"\",\"attestError\":\"\",\"build\":%s}",
-                             g_version);
-                    for (int u = 0; u < g_nsignin && !g_signin_ticket[0]; u++) {
+                /* gilla sign-in server (signin.gillavr.com/signin):
+                   SignInBody{metaId,nonce,failed,attestation,attestError,build:int}.
+                   the server validates metaId+nonce against meta and replies
+                   {"ticket":...} or {"refused":...}. known refusals:
+                     update     build too old (needs >= 487427)
+                     bad-request empty/non-numeric metaId or empty nonce
+                     meta-error meta rejected the pair (metaCode/metaMessage) */
+                if (!g_signin_ticket[0]) {
+                    /* canonical endpoint first, then anything the apk leaked */
+                    char try_urls[68][256]; int ntry = 0;
+                    strncpy(try_urls[ntry++], "https://signin.gillavr.com/signin", 255);
+                    for (int u = 0; u < g_nsignin && ntry < 68; u++) {
                         const char *cu = g_signin_urls[u];
                         if (!strstr(cu, "gilla") && !strstr(cu, "azure") && !strstr(cu, "sign") &&
                             !strstr(cu, "api.") && !strstr(cu, "worker") && !strstr(cu, "pages") &&
                             !strstr(cu, "cloudapp") && !strstr(cu, "windows.net")) continue;
-                        fprintf(stderr, "sign-in try: %s\n", cu);
+                        int dup = 0;
+                        for (int k = 0; k < ntry; k++) if (!strcmp(try_urls[k], cu)) dup = 1;
+                        if (!dup) strncpy(try_urls[ntry++], cu, 255);
+                    }
+                    char body[1280];
+                    snprintf(body, sizeof body,
+                             "{\"metaId\":\"%s\",\"nonce\":\"%s\",\"failed\":\"\",\"attestation\":\"\",\"attestError\":\"\",\"build\":%ld}",
+                             g_metaid, g_nonce, g_signin_build);
+                    fprintf(stderr, "sign-in body: build %ld, metaId %s, nonce %s\n",
+                            g_signin_build, g_metaid[0] ? g_metaid : "(empty)",
+                            g_nonce[0] ? "set" : "(empty)");
+                    for (int u = 0; u < ntry && !g_signin_ticket[0]; u++) {
+                        fprintf(stderr, "sign-in try: %s\n", try_urls[u]);
                         buf_t out = { 0 };
-                        if (post_url(g_signin_urls[u], body, &out) || !out.n) {
+                        if (post_url(try_urls[u], body, &out) || !out.n) {
                             fprintf(stderr, "  (transport fail)\n");
                             buf_free(&out); continue;
                         }
-                        fprintf(stderr, "  raw: %.300s\n", (char *)out.p);
-                        if (!json_get_str((char *)out.p, "ticket", g_signin_ticket, sizeof g_signin_ticket)) {
+                        fprintf(stderr, "  raw: %.400s\n", (char *)out.p);
+                        if (json_get_str((char *)out.p, "ticket", g_signin_ticket, sizeof g_signin_ticket)) {
+                            char refused[256] = "", mm[512] = "";
+                            json_get_str((char *)out.p, "refused", refused, sizeof refused);
+                            if (refused[0]) {
+                                long mc = 0;
+                                const char *p = strstr((char *)out.p, "\"metaCode\":");
+                                if (p) mc = atol(p + 11);
+                                json_get_str((char *)out.p, "metaMessage", mm, sizeof mm);
+                                fprintf(stderr, "  refused: %s", refused);
+                                if (mc) fprintf(stderr, " (metaCode %ld)", mc);
+                                if (mm[0]) fprintf(stderr, " - %s", mm);
+                                fprintf(stderr, "\n");
+                                if (!strcmp(refused, "update"))
+                                    fprintf(stderr, "  HINT: build too old, retry with --build >= 487427\n");
+                                else if (!strcmp(refused, "bad-request"))
+                                    fprintf(stderr, "  HINT: metaId must be the numeric meta user id, nonce non-empty\n");
+                                else if (!strcmp(refused, "meta-error"))
+                                    fprintf(stderr, "  HINT: metaId+nonce must be a REAL one-time meta proof from the headset\n");
+                            }
+                        } else {
                             json_get_str((char *)out.p, "player", g_signin_player, sizeof g_signin_player);
                             fprintf(stderr, "  -> SIGN-IN TICKET OK (player %s)\n", g_signin_player);
                         }
