@@ -1,47 +1,207 @@
-==== olliE pcwork output v21 | 10.12.2026 15:27:18,75 ====
+==== olliE pcwork output v22 | 10.12.2026 15:37:41,68 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 21 : build + install modded game 487427 ==== 
-==== pcwork battery 21 : build + install modded game 487427 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 22 : crash triage ==== 
+==== pcwork battery 22 : crash triage ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -L -m 120 -o pipeline\patch_apk.py "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=1741210084" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- crash buffer ---- 
+---- crash buffer ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- patch apk, please wait ---- 
----- patch apk, please wait ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -b crash -t 300" 
+--------- beginning of crash
+12-10 15:33:17.763 10638 10689 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x135 in tid 10689 (Unity Main Thre), pid 10638 (playgilla.gilla)
+12-10 15:33:18.009 10738 10738 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-10 15:33:18.009 10738 10738 F DEBUG   : Build fingerprint: 'oculus/panther/panther:14/UP1A.231005.007.A1/4183210021300610:user/abl_signing_keys:release,amss_signing_keys:release,release-keys'
+12-10 15:33:18.009 10738 10738 F DEBUG   : Revision: '0'
+12-10 15:33:18.009 10738 10738 F DEBUG   : ABI: 'arm64'
+12-10 15:33:18.009 10738 10738 F DEBUG   : Timestamp: 2026-12-10 15:33:17.833789278+0500
+12-10 15:33:18.009 10738 10738 F DEBUG   : Process uptime: 3445s
+12-10 15:33:18.009 10738 10738 F DEBUG   : Diagnostic-Collection-Type: Tombstone Proto
+12-10 15:33:18.009 10738 10738 F DEBUG   : Has-Diagnostic-Summary: Yes
+12-10 15:33:18.009 10738 10738 F DEBUG   : Vm-Swap-Kb: 0
+12-10 15:33:18.009 10738 10738 F DEBUG   : Rss-Shmem-Kb: 908
+12-10 15:33:18.009 10738 10738 F DEBUG   : Rss-Anon-Kb: 67472
+12-10 15:33:18.009 10738 10738 F DEBUG   : Rss-Hwm-Kb: 182840
+12-10 15:33:18.009 10738 10738 F DEBUG   : APK-Location: /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/base.apk
+12-10 15:33:18.009 10738 10738 F DEBUG   : Debugging: No
+12-10 15:33:18.009 10738 10738 F DEBUG   : Rss-Kb: 173412
+12-10 15:33:18.009 10738 10738 F DEBUG   : Has-Waited-For-Debugger: No
+12-10 15:33:18.009 10738 10738 F DEBUG   : Last-Activity-Time: 3457038
+12-10 15:33:18.009 10738 10738 F DEBUG   : Process-Runtime: 1074
+12-10 15:33:18.009 10738 10738 F DEBUG   : Waiting-To-Kill: 
+12-10 15:33:18.009 10738 10738 F DEBUG   : Killed-By-AM: No
+12-10 15:33:18.009 10738 10738 F DEBUG   : Removed: No
+12-10 15:33:18.009 10738 10738 F DEBUG   : Wanted-ANR-Ui: No
+12-10 15:33:18.009 10738 10738 F DEBUG   : Killed: No
+12-10 15:33:18.009 10738 10738 F DEBUG   : OOM-Score-Adj: 0
+12-10 15:33:18.009 10738 10738 F DEBUG   : Wanted-Error-Ui: No
+12-10 15:33:18.009 10738 10738 F DEBUG   : Kill-Time: 0
+12-10 15:33:18.009 10738 10738 F DEBUG   : State: TOP 
+12-10 15:33:18.009 10738 10738 F DEBUG   : Foreground: Yes
+12-10 15:33:18.009 10738 10738 F DEBUG   : Executable: /system/bin/app_process64
+12-10 15:33:18.009 10738 10738 F DEBUG   : Cmdline: com.playgilla.gilla
+12-10 15:33:18.009 10738 10738 F DEBUG   : pid: 10638, tid: 10689, name: Unity Main Thre  >>> com.playgilla.gilla <<<
+12-10 15:33:18.009 10738 10738 F DEBUG   : uid: 10209
+12-10 15:33:18.009 10738 10738 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-10 15:33:18.009 10738 10738 F DEBUG   : syscall: running
+12-10 15:33:18.009 10738 10738 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000135
+12-10 15:33:18.009 10738 10738 F DEBUG   : Cause: null pointer dereference
+12-10 15:33:18.009 10738 10738 F DEBUG   :     x0  0000000000000000  x1  0000000000000000  x2  0000000000000000  x3  00000074f9a1df80
+12-10 15:33:18.009 10738 10738 F DEBUG   :     x4  00000074f9a1e000  x5  0000000000000004  x6  000000000a352d30  x7  7f7f7f7f7f7f7f7f
+12-10 15:33:18.009 10738 10738 F DEBUG   :     x8  00000073e8197d78  x9  0000000000000040  x10 0000000000000040  x11 00000074f9a1dfc0
+12-10 15:33:18.009 10738 10738 F DEBUG   :     x12 00000074f9a1e000  x13 0000000000000000  x14 00000000ffffffec  x15 00000073e2431772
+12-10 15:33:18.010 10738 10738 F DEBUG   :     x16 00000073e7e05d20  x17 0000007505ce5b80  x18 00000073cdcce000  x19 0000000000000000
+12-10 15:33:18.010 10738 10738 F DEBUG   :     x20 0000000000000000  x21 0000000000000135  x22 00000073eac379dd  x23 00000073eac3056d
+12-10 15:33:18.010 10738 10738 F DEBUG   :     x24 0000007445a67788  x25 0000007445a677c0  x26 000000000000004b  x27 000000000000001f
+12-10 15:33:18.010 10738 10738 F DEBUG   :     x28 00000073ea70bd40  x29 00000073ea70b7d0
+12-10 15:33:18.010 10738 10738 F DEBUG   :     lr  00000073e418cbf4  sp  00000073ea70a3b0  pc  00000073e419a7f0  pst 0000000020001000
+12-10 15:33:18.010 10738 10738 F DEBUG   : 12 total frames
+12-10 15:33:18.010 10738 10738 F DEBUG   : backtrace:
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #00 pc 0000000002ec97f0  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #01 pc 0000000002ebbbf0  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #02 pc 0000000001122e00  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libunity.so (BuildId: e54f067c898952d8)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #03 pc 000000000112f784  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libunity.so (BuildId: e54f067c898952d8)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #04 pc 0000000000012b00  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (Unity::UnityApplication::OnApplicationCommand(android_app*, int)+852) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #05 pc 000000000001da28  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #06 pc 0000000000013184  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (Unity::UnityApplication::Loop()+240) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #07 pc 0000000000015678  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (MainLoop(android_app*)+60) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #08 pc 0000000000015724  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (android_main+116) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #09 pc 000000000001d8fc  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #10 pc 000000000013846c  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+204) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
+12-10 15:33:18.010 10738 10738 F DEBUG   :       #11 pc 00000000000d0330  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 365134d53380afaaf2f6d0e9d09beaf4)
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\patch_apk.py --apk store-base.apk --libmod pipeline\libmodmenu.so --classes2 pipeline\classes2.dex --key pipeline\modmenu.pk8 --cert pipeline\modmenu.x509.der -o gilla-mod-487427.apk 
-[patch] DT_NEEDED libmodmenu.so via dynstr clone at 0x1a30
-[patch] DT_NEEDED libmodmenu.so via .dynamic relocation at 0x1b00
-[patch] dex: Lcom/gilla/guard/GillaGameActivity;: FINAL cleared (0x11 -> 0x1)
-[patch] guard methods patched: 1
-[patch]   Lcom/gilla/guard/GillaGameActivity;: FINAL cleared (0x11 -> 0x1)
-[patch] manifest activity -> com.modmenu.ModActivity
-[patch] repacked: 825857272
-[patch] signed v2 -> gilla-mod-487427.apk
-[patch] verify: content digest + RSA signature OK (apksig-faithful)
-[patch] structural checks OK (content digest 0x5a082bcdfe7dd19f)
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- fatal/unity/mod traces ---- 
+---- fatal/unity/mod traces ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- install ---- 
----- install ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 6000 | grep -iE 'FATAL|AndroidRuntime|Unity|il2cpp|modmenu|dumper|SIGSEGV|SIGABRT|DEBUG|tombstone|CheckJNI|art  ' | tail -100" 
+12-10 15:35:21.949  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:24.153  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 2 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:25.755  3474  3577 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:25.861  3129  3268 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:27.430  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:30.755  3474  3577 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:30.861  3129  3268 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:32.430  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:35.755  3474  3577 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:35.861  3129  3268 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:37.431  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:51.640  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:35:56.640  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:00.832  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:01.318  2463  2821 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:01.639  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:02.384 11139 11186 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:02.534  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:02.546  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:04.158  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:05.833  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:06.318  2463  2821 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:06.640  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:07.384 11139 11186 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:07.533  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:07.546  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:09.155  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:10.058  3474  3577 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:10.058  3129  3268 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:10.833  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:11.317  2463  2821 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:11.655  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:12.384 11139 11186 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:12.533  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:12.546  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:14.155  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:15.058  3474  3577 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:15.058  3129  3268 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:15.832  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:16.351  2463  2821 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:16.806  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:17.383 11139 11186 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:17.533  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:17.545  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:19.156  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:20.058  3129  3268 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:20.058  3474  3577 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:20.832  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:21.352  2463  2821 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:21.806  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:22.385 11139 11186 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:22.533  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:22.546  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:24.156  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:25.057  3129  3268 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:25.057  3474  3577 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:26.351  2463  2821 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:26.805  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:30.057  3474  3577 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:30.057  3129  3268 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:31.352  2463  2821 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:31.805  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:36.351  2463  2821 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:36.820  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:42.359  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:42.577  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:45.782  2610  2656 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:45.782  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:45.783  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:47.360  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:47.577  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:50.782  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:50.782  2610  2656 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:50.783  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:52.360  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:52.576  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:55.782  2610  2656 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:55.782  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:55.783  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:57.360  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:36:57.576  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:00.782  2610  2656 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:00.782  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:00.783  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:02.360  2885  3012 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:04.212  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:05.782  3176  3304 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:05.782  2610  2656 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:05.783  4949  5284 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 2 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:06.781  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:09.212  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:11.781  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:14.212  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:16.782  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:19.212  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:21.781  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:24.213  4668  4839 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 1 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:26.791  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:32.549  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
+12-10 15:37:37.549  3021  3204 W MessageExecutionMonitor: Skipping getStackTrace: target thread state RUNNABLE, MQD callback delayed by 0 ms; risk of ART nterp stack-walk SIGSEGV / suspension timeout
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb uninstall com.playgilla.gilla 
-Failure [DELETE_FAILED_INTERNAL_ERROR]
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- dump files ---- 
+---- dump files ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb install -g gilla-mod-487427.apk 
-Performing Streamed Install
-Success
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/ 
+total 324
+drwxrws--- 3 u0_a209 ext_data_rw   4096 2026-12-10 15:33 .
+drwxrws--- 3 u0_a209 ext_data_rw   4096 2026-12-10 15:33 ..
+drwxr-s--- 4 u0_a209 ext_data_rw   4096 2026-12-10 15:33 il2cpp
+-rw-rw---- 1 u0_a209 ext_data_rw    234 2026-12-10 15:33 modmenu.log
+-rw------- 1 u0_a209 ext_data_rw 311718 2026-12-10 15:33 tombstone_00
+-rw------- 1 u0_a209 ext_data_rw      0 2026-12-10 15:33 tombstone_01
+-rw------- 1 u0_a209 ext_data_rw      0 2026-12-10 15:33 tombstone_02
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- verify installed ---- 
----- verify installed ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- gs-dump content ---- 
+---- gs-dump content ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell dumpsys package com.playgilla.gilla   | findstr /i "versionCode versionName" 
-    versionCode=487427 minSdk=29 targetSdk=34
-    versionName=0.1.0
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/gs-dump.txt 2>/dev/null | tail -20" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 21 done ==== 
-==== battery 21 done ====
-==== end v21 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- process state ---- 
+---- process state ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "ps -A | grep -i gilla" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 22 done ==== 
+==== battery 22 done ====
+==== end v22 ====
