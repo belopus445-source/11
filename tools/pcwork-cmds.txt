@@ -1,15 +1,13 @@
-#VER 22
+#VER 23
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 22 : crash triage ====
-echo ---- crash buffer ----
-adb shell "logcat -d -b crash -t 300"
-echo ---- fatal/unity/mod traces ----
-adb shell "logcat -d -t 6000 | grep -iE 'FATAL|AndroidRuntime|Unity|il2cpp|modmenu|dumper|SIGSEGV|SIGABRT|DEBUG|tombstone|CheckJNI|art  ' | tail -100"
-echo ---- dump files ----
-adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/
-echo ---- gs-dump content ----
-adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/gs-dump.txt 2>/dev/null | tail -20"
-echo ---- process state ----
-adb shell "ps -A | grep -i gilla"
-echo ==== battery 22 done ====
+echo ==== pcwork battery 23 : mod log + crash context ====
+echo ---- modmenu.log ----
+adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log"
+echo ---- tombstone head ----
+adb shell "head -c 3000 /sdcard/Android/data/com.playgilla.gilla/files/tombstone_00"
+echo ---- unity/guard context before crash ----
+adb shell "logcat -d -t 8000 | grep -iE 'guard|copy|modif|cheat|attest|GillaCloud|AskSignIn|initJni|engine|preload|modmenu|dumper' | tail -60"
+echo ---- full unity lines near crash ----
+adb shell "logcat -d -t 8000 | grep -E 'Unity|il2cpp' | tail -40"
+echo ==== battery 23 done ====
