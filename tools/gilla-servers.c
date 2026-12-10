@@ -1457,6 +1457,19 @@ static int apk_extract(zip_t *z, const char *name, buf_t *out) {
 /* ------------------------------------------------------------------ */
 /* main                                                                */
 /* ------------------------------------------------------------------ */
+/* playfab title ids look like 1E8B93: 6-8 chars, A-Z + digits, has a digit.
+   this kills the class-name / shader / uuid noise from global-metadata. */
+static int titleid_ok(const char *s) {
+    int n = 0, dig = 0;
+    for (; s[n]; n++) {
+        char c = s[n];
+        if (c >= 'A' && c <= 'Z') continue;
+        if (c >= '0' && c <= '9') { dig = 1; continue; }
+        return 0;
+    }
+    return n >= 6 && n <= 8 && dig;
+}
+
 static void usage(void) {
     printf(
         "gilla-servers - GILLA room list (players filter)\n"
@@ -1476,6 +1489,7 @@ static void usage(void) {
         "  --nonce P     one-time meta proof (nonce) for the sign-in\n"
         "  --build N     build code sent to the sign-in (default 487427)\n"
         "  --nopause     never wait for Enter at the end (for the relay)\n"
+        "  --ticket T    use this sign-in ticket as the photon token (skips sign-in)\n"
         "\n"
         "the apk is only scanned for the photon app id + build stamp; results\n"
         "are cached in gilla-servers.cfg next to the exe.\n");
@@ -1517,6 +1531,10 @@ static int run_main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--nonce") && i + 1 < argc) strncpy(g_nonce, argv[++i], sizeof g_nonce - 1);
         else if (!strcmp(argv[i], "--build") && i + 1 < argc) g_signin_build = atol(argv[++i]);
         else if (!strcmp(argv[i], "--nopause")) g_nopause = 1;
+        else if (!strcmp(argv[i], "--ticket") && i + 1 < argc) {
+            strncpy(g_signin_ticket, argv[++i], sizeof g_signin_ticket - 1);
+            fprintf(stderr, "using --ticket (len %d)\n", (int)strlen(g_signin_ticket));
+        }
         else if (argv[i][0] != '-') apk = argv[i];
         else { fprintf(stderr, "unknown option %s\n", argv[i]); return 2; }
     }
@@ -1772,11 +1790,14 @@ static int run_main(int argc, char **argv) {
                 if (!g_titleid[0]) {
                     /* strings next to the PlayFabSharedSettings anchor first - that is
                        where the real TitleId lives - then the rest, throttled */
-                    int streak429 = 0;
+                    int streak429 = 0, tprobes = 0;
                     for (int pass2 = 0; pass2 < 3 && !g_titleid[0]; pass2++) {
                         int nt = pass2 == 0 ? ntitles0 : (pass2 == 1 ? ntitles : ntitles2);
                         for (int t = 0; t < nt && !g_titleid[0]; t++) {
                             const char *cand = pass2 == 0 ? titles0[t] : (pass2 == 1 ? titles[t] : titles2[t]);
+                            if (!titleid_ok(cand)) continue;   /* class-name noise never */
+                            if (tprobes >= 6) { pass2 = 3; break; }
+                            tprobes++;
                             fprintf(stderr, "probing title %s ...\n", cand);
                             if (playfab_try_login(cand, "gs-guest")) {
                                 strncpy(g_titleid, cand, sizeof g_titleid - 1);
@@ -1806,8 +1827,11 @@ static int run_main(int argc, char **argv) {
 
                 /* probe app id candidates: photonappsettings pair first, then the rest */
                 char keep[64] = "";
+                int gprobes = 0;
                 for (int pass = 0; pass < 2 && !keep[0]; pass++) {
                     for (int gi = 0; gi < ng && !keep[0]; gi++) {
+                        if (gprobes >= 6) { pass = 2; break; }
+                        gprobes++;
                         if (pass == 0) {
                             if (gi >= npair) break;
                             strncpy(g_appid, pair_guids[gi], sizeof g_appid - 1);
@@ -1823,12 +1847,13 @@ static int run_main(int argc, char **argv) {
                         char ptoken[1024] = "";
                         if (g_signin_ticket[0]) {
                             strncpy(ptoken, g_signin_ticket, sizeof ptoken - 1);
-                            fprintf(stderr, "  using sign-in ticket as photon token\n");
+                            fprintf(stderr, "  using sign-in ticket as photon token (len %d)\n", (int)strlen(ptoken));
                         } else if (g_session[0]) {
                             if (playfab_photon_token(g_appid, ptoken, sizeof ptoken) == 0) {
-                                fprintf(stderr, "  got photon token\n");
+                                fprintf(stderr, "  got photon token (len %d)\n", (int)strlen(ptoken));
                             }
                         }
+                        fprintf(stderr, "  photon token len %d\n", (int)strlen(ptoken));
 
                         char master[256] = "";
                         unsigned char *tok = NULL; int tokn = 0;
