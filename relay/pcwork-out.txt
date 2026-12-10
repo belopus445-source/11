@@ -1,649 +1,214 @@
-==== olliE pcwork output v11 | 10.12.2026 13:17:09,07 ====
+==== olliE pcwork output v12 | 10.12.2026 13:22:23,04 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 11 : sign-in ladder ==== 
-==== pcwork battery 11 : sign-in ladder ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 12 : build 487427 ladder ==== 
+==== pcwork battery 12 : build 487427 ladder ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":476774}  1>b1.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":487427}  1>c1.json 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"y","attestError":"","build":476774}  1>b2.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"","failed":"","attestation":"","attestError":"","build":487427}  1>c2.json 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"build":476774}  1>b3.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"","nonce":"x","failed":"","attestation":"","attestError":"","build":487427}  1>c3.json 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"","failed":"","attestation":"","attestError":"","build":476774}  1>b4.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"guest","nonce":"guest","failed":"","attestation":"","attestError":"","build":487427}  1>c4.json 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":"476774"}  1>b5.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"y","attestError":"","build":487427}  1>c5.json 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"guest","nonce":"","failed":"","attestation":"","attestError":"","build":476774,"version":"0.1.0","device":"quest3","platform":"android"}  1>b6.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"z","attestation":"","attestError":"e","build":487427}  1>c6.json 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"","nonce":"x","failed":"","attestation":"","attestError":"","build":476774}  1>b7.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":487428}  1>c7.json 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin body1 ==== 
-==== POST /signin body1 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c1 ==== 
+==== POST /signin c1 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/signin 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://signin.gillavr.com/signin 
 HTTP/1.1 200 OK
-Date: Thu, 10 Dec 2026 08:17:11 GMT
+Date: Thu, 10 Dec 2026 08:22:24 GMT
 Content-Type: application/json
-Content-Length: 20
+Content-Length: 108
 Connection: keep-alive
 Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=njI%2BXgSs%2BfXz%2FHKItu7UEbkfvBzjDT8B1anOG4OJr6EeBkAudTZeszTTrg56ZyqeKxQA4KFfh9wA4A0%2FqG32yu0zKmJJWTdwiClEMVdpn0cG1YyYI17%2BMjfhuhQ8reLOPAdm%2B68%3D"}]}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=RpAMAuH9LQcFrbCyfQefnqVTK9ouJZUcEU7RUv884G8Dcb9cQsIWj6bHotFv1ayvw9joq88We0Ehe3fvjk0C3mvcza63sbhY4NVt2rW%2FJTEG51Bf%2BvoRmjff67GQBhM1vbY1wg0%3D"}]}
 Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
 Server: cloudflare
-CF-RAY: a67acfcab9e08e2c-FRA
+CF-RAY: a67ad76f0865d27c-FRA
 alt-svc: h3=":443"; ma=86400
 
-{"refused":"update"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin body2 ==== 
-==== POST /signin body2 ====
+{"refused":"meta-error","metaCode":100,"metaMessage":"Parameter user_id: invalid user id: 1000000000000001"}
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c2 ==== 
+==== POST /signin c2 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b2.json https://signin.gillavr.com/signin 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c2.json https://signin.gillavr.com/signin 
+HTTP/1.1 400 Bad Request
+Date: Thu, 10 Dec 2026 08:22:25 GMT
+Content-Type: application/json
+Content-Length: 25
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=pwvyhtKJokKM9wr%2FsY5BEmDMJWQjCVdBEdJwoNxrTFNkFrifIVOFCiQDUNVMmxWAU9NyZVKAFWRYWZ77UoaELmfKBcyByYYi1Ut9giJAujLcHILGTm5qqw1NSCYvwtBUgs7dqLk%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a67ad778ce4cdc94-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"refused":"bad-request"}
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c3 ==== 
+==== POST /signin c3 ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c3.json https://signin.gillavr.com/signin 
+HTTP/1.1 400 Bad Request
+Date: Thu, 10 Dec 2026 08:22:26 GMT
+Content-Type: application/json
+Content-Length: 25
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=wErbHmYX51luuvNlfFTjaqJaz8fbaX9GF6GEHOPpFt6PdjzhHoYdppJOk8%2FeII8bictAwfcCJOJ2meAsmCBOduwlwKjMKuPqV9bH9BzUMWhWW1%2Fl1%2Fbh5nm42ZFGIXDnF4uUUeI%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a67ad77d4d5cea1e-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"refused":"bad-request"}
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c4 ==== 
+==== POST /signin c4 ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c4.json https://signin.gillavr.com/signin 
+HTTP/1.1 400 Bad Request
+Date: Thu, 10 Dec 2026 08:22:28 GMT
+Content-Type: application/json
+Content-Length: 25
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=uREEZk%2Bvr0zmF7z6eU8r9JZR7qEBE1SjJzadKpUV%2BCIB7yWDNpj8zWuu510nU%2BGRKCrU8ojquyq1hvgrZReNfdCMnHSZHZwA2Aq1clqX9SB8OBFN9j4d7sHyiASWttIwin81%2F9E%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a67ad78e3d73ae55-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"refused":"bad-request"}
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c5 ==== 
+==== POST /signin c5 ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c5.json https://signin.gillavr.com/signin 
 HTTP/1.1 200 OK
-Date: Thu, 10 Dec 2026 08:17:11 GMT
+Date: Thu, 10 Dec 2026 08:22:29 GMT
 Content-Type: application/json
-Content-Length: 20
+Content-Length: 108
 Connection: keep-alive
 Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=1E0xrac%2BWUf3%2FW8siPXwQhvULb7YymhFK5zfodVdyhmtXQT9fMcCjJr6wTIqwassvvhoIgPwCmH0Nf1Ef8C0X4aV6PGBHRPxvjqisFUHjGCXiciaANXCRGd0Na4sfQXoVSBI95A%3D"}]}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=xI4c%2BL%2BFHkpU7m3jVcTyq%2F2nVogHsF2Hl2m5CYicvJLdJCx5IcBsqTon2Ol84SkCkl%2BmzqnMiK8%2FNR19XzFT1j1waX74WAKLTGtUXC5iUPYYv9bYRm2YJMyxrCdyoBXf%2FxcaNnc%3D"}]}
 Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
 Server: cloudflare
-CF-RAY: a67acfd00fb0ebd2-FRA
+CF-RAY: a67ad7922ac051b5-FRA
 alt-svc: h3=":443"; ma=86400
 
-{"refused":"update"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin body3 ==== 
-==== POST /signin body3 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b3.json https://signin.gillavr.com/signin 
-HTTP/1.1 400 Bad Request
-Date: Thu, 10 Dec 2026 08:17:12 GMT
-Content-Type: application/json
-Content-Length: 25
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=uFMWVlqXIhB3FFavYo3N%2FwjR5uEXrane7G%2BCfQRRoC0pgrq8imUMQBDiZ5N4%2F05EmxnY8XgQWnMy8Kp3AdlsY1Etkfud0BbzOSZ11cfkTC9G6Mk5%2Byj0iMoo%2FvyRKPCN8lky%2FDQ%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67acfd54f93a19f-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"bad-request"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin body4 ==== 
-==== POST /signin body4 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b4.json https://signin.gillavr.com/signin 
-HTTP/1.1 400 Bad Request
-Date: Thu, 10 Dec 2026 08:17:13 GMT
-Content-Type: application/json
-Content-Length: 25
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=lSuYlGC3NxqCfXSdkpigMeOesgsXGqAZfvvTqcgo53loWDHQIqWXTGVkJoOJCt42O%2FhbmVbNNIZi1wNBgDw4sYBuOpVUb%2BZMCtA9JFn37E3aV4axiscKdfW6NoEYGEodRjy5mzk%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67acfda4c75dcb5-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"bad-request"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin body5 ==== 
-==== POST /signin body5 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b5.json https://signin.gillavr.com/signin 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin body6 ==== 
-==== POST /signin body6 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b6.json https://signin.gillavr.com/signin 
-HTTP/1.1 400 Bad Request
-Date: Thu, 10 Dec 2026 08:17:17 GMT
-Content-Type: application/json
-Content-Length: 25
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=a3OsLfIUpGp%2FqQgj6Ek7Mtze6fO88nckKToS94HT3R6ijrK5HWo%2F3D49AOD5pcVg9%2BabKHvRfDpnJFEquJiJq8wkR1P2CcSgUkn31OBsV2%2BYhTyFuIVOG0gfKcYNoDrhUCEUox4%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67acff5db5ad27c-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"bad-request"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin body7 ==== 
-==== POST /signin body7 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b7.json https://signin.gillavr.com/signin 
-HTTP/1.1 400 Bad Request
-Date: Thu, 10 Dec 2026 08:17:19 GMT
-Content-Type: application/json
-Content-Length: 25
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=FQmlOGyJ946pH1Z09b3TJAKvfRXV0M92s5DFsqfdB3teCh6VQmfbvubBw8z91VYbpDJ7IuXX0MGX4AHlfeguLfMndmnSNejskrHh0NSfvef2YSXvyoyBlsSvHAOvFR%2FLrW1tLdw%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67acfffda03d364-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"bad-request"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== GET /signin ==== 
-==== GET /signin ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i https://signin.gillavr.com/signin 
-HTTP/1.1 405 Method Not Allowed
-Date: Thu, 10 Dec 2026 08:17:19 GMT
-Content-Type: application/json
-Content-Length: 23
-Connection: keep-alive
-Allow: POST
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=b2%2FNJxOr5h7DUQNPqRmZCLpQwWNzz8qZyahyMT4vFNrVbGGgmgyGLVSkd2oXqNfyXqeM6AMClvVhhqQdflVJ%2B1Zfcm4hOBKV2KuZxJNrKrJ9HfflrifbcCKYi3cW1aZ05yeykZ8%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad0036cfed2bf-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"post-only"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/rooms ==== 
-==== POST signin.gillavr.com/rooms ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/rooms 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:20 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=vBqWcRF6GeJPSDFw94SchfQ9POiXAoRRK8NELKR%2BjM0i8PvYPBdoda8v7NUDHCvJtKxAt9%2F3qmo%2F%2BIBbx3kyk4jMlDPqd1IbwM5NgNQde4vklzUQTB166kCB58WiIRzgq16c3Ok%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad00718503374-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/status ==== 
-==== POST signin.gillavr.com/status ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/status 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:21 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=JgHUviaLYKeYKxh4rP%2BQ74XSpUaou9ISTkvruIYsDrsYYI%2FaQl%2FA62pmiPUD4N01m5%2BwVGbwT%2Fu4KeFLhzMJhk1uED6k6XzFdqiIrXikNp2tJWxyaLVL3zgJUhbqKA0haPyqIQk%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad00a9b6189d8-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/health ==== 
-==== POST signin.gillavr.com/health ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/health 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:21 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=XtG6%2BelK0ivBfHN2piNuVXi%2FagRlLaW8ZhjhqkbL%2FAmZuTwDNEc52cgeFQ7uChIsmZm%2FrLkiryBkqRdwVLP2doSlo3qzIxVvu2eea0q%2BKUDjcfvI3DZOkBzp62JxLM%2FTGFfQOmY%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad00e3d52cef6-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/list ==== 
-==== POST signin.gillavr.com/list ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/list 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:22 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Di4C0f6EjJmNQOcX%2BrSvkRegFYSkT7HPfWPLNgJ6h7JabNRUzhvUKjlWNynbSm0MEPlNd4cXW9lnbhqawr96%2FeWqI3fQ4QkHfjJ9gtQT4y7Bs1Vp6NZg8jnFJ1YoLJbHylpiS44%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad011d8521024-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/api/rooms ==== 
-==== POST signin.gillavr.com/api/rooms ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/api/rooms 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:22 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=oRz2tfvzjUAxgXoRvoeOzif1tL9vrwPfCQo%2B2KzD5Am1q%2BPwkcieJVOJJ%2F7uTOxjC%2BXr2%2BBHFJF3sYySOBIok%2B6zRRD0NGQUvxilBXFu44OselhNZG6CeQIo1NKIG%2BEPpK9g77I%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad0156f6ae9f6-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/api/status ==== 
-==== POST signin.gillavr.com/api/status ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/api/status 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:25 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=cZ%2BpvIqIZ7MNOizGiF69KlChorlmlAbmD%2F4J1WVZn77gG1%2FWYJ%2FZdSwEujmOmsfAppBbTKD%2BcZY1cV9kBgl89A7jjdiNvG4IYFYM5KmZgOkom5UUoicsC3nE8Ji4qLYytMa66oM%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad027989e4d26-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/note ==== 
-==== POST signin.gillavr.com/note ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/note 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:27 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=pgzBQcEBp7eK47V9yc5kZ%2BeswW9EWWXjBk84dEJuP0puHRoex2jgey5Xuk%2FmTHVTgkX6qV78Cepn%2BnghaCxSs%2Fboux%2BxWbb5f4TwsvbG7SEi2JmIz7pEEeKb1u%2B7ysIduVSeJn4%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad0315a1865c9-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/report ==== 
-==== POST signin.gillavr.com/report ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/report 
-HTTP/1.1 400 Bad Request
-Date: Thu, 10 Dec 2026 08:17:27 GMT
-Content-Type: application/json
-Content-Length: 25
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=rImZcxArxEJoSKMjC76BcIkG8z5MetRynOMgDKS2n%2BBZ1rNy%2FKMdJ6K2McXpsrNayJSt4k6UpHGbeCXgrz4M83%2By0H%2FgOPraWRoyYRHt53FlvF95Bv%2Fmv%2Fumn%2Bdr2d8XIv1B3q4%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad0352a1258c0-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"bad-request"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/version ==== 
-==== POST signin.gillavr.com/version ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/version 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:28 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=86wEiX6U%2BX2c3sl08PJG92aW4YbWFCXZ56lLi6DBl7pP5lMuiMTNd%2B3AFDqWDRE2tkMIGsmgpuJIES3RStnyKP%2F8jwK3ou4pxgX7IAJVPrkYcq67ii1aaxyZi9VzfiEZy9EEQ%2BI%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad038dea0bb97-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin.gillavr.com/info ==== 
-==== POST signin.gillavr.com/info ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://signin.gillavr.com/info 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:29 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=hwzY%2BPxrfk1s6Sv%2Fcj5MpQF6cjQSIDYxZ0YYOXm6ltH7fuleBCXWGyiIdQGnAZkcHBPM7YXUZIcLDrxEeXbKwC3XYqASnFRy%2BuOTjN1NqkdnAyQy2m8IHnE4l5SuUv0zUfWm%2Fp4%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad03c6e0d2757-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/rooms ==== 
-==== POST login.gillavr.com/rooms ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/rooms 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:31 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=mgYIPBoxY2riR2LVodak8Y%2FICZOvOt7ENaAK%2FZSTXfkVd8P87kL6AI8NguCGArEepsiHWl3idIL3L6IsUk1gtK7hVpXCRTv1%2BgmWb3hCIQJ7eAHB9BhC91kM40%2Br4jZBXtGwkQ%3D%3D"}]}
-CF-RAY: a67ad0490afeb18d-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/status ==== 
-==== POST login.gillavr.com/status ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/status 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:32 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=E3%2BDA3jgv2Kc9b5j%2FO8GzgORAKXJIlfeNlFtcMqkfISP9JdB9%2BXi6JjOhHk8A%2Fp9c48lyBMd30NMGQUNPtTLj8580WAAcmX72wI7kPEx2Jt9niQzZEklYnAf4aIShfTYoVnbwg%3D%3D"}]}
-CF-RAY: a67ad04dbc5ddc8e-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/health ==== 
-==== POST login.gillavr.com/health ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/health 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:33 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9ip1C%2FaUQzpBSSuk%2FSh8wXGyMOiAn7KT%2BdPevkWZhAr5VxOyCBSO3l6iAgYpexwcMJ2r1zikFXAGD3kjuB%2FQuGPQbYblO0G4Jkle%2BxERZZUTiTg2Fxup1efkPV2YMr2%2FZlIIng%3D%3D"}]}
-CF-RAY: a67ad05a2c3e68a5-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/list ==== 
-==== POST login.gillavr.com/list ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/list 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:35 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=cmdxOf4XWi0j4L2DuKIgQZS33mUbqWfGEY2q6zihy%2F3vt7WRZx6Zo4cXX82Khy60FY6lUGoTtawjxd00mGI6SCRT4hXI0iUdyzwzomSvm1aWM5Au96BkBPKYPxwpB45OG3Rfyw%3D%3D"}]}
-CF-RAY: a67ad0651e775147-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/api/rooms ==== 
-==== POST login.gillavr.com/api/rooms ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/api/rooms 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:36 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=FIeB2pOdeirNO6618wpLqMCp7T7%2FhgCWA0MzsTN9lm11%2FRJjAr3A7J1ETbJxT%2FErfu1LURgBYBmta%2Bivy33QHIEW8nIcNGcvKvg1Dv%2B3F8i9qvHTF3iu1VLsBltWWrVH8jek3g%3D%3D"}]}
-CF-RAY: a67ad069cb5c382b-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/api/status ==== 
-==== POST login.gillavr.com/api/status ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/api/status 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:38 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4LtyFqrjRRCqYazVstBVYbprPZfTwmwWQIpzxnq87Hh8XCm9PqObXDo5l7r1uTdxHXUOqLu%2FJB2XXBIw%2Bdm%2F9iIJRHapYhhV%2FZBDAvMJUtxce3tlDoKYflfaTjktp8HQ4joNFQ%3D%3D"}]}
-CF-RAY: a67ad074cfe35db1-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/note ==== 
-==== POST login.gillavr.com/note ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/note 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:38 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=hs0kM%2B3c1AFz%2F2TrhTUTzOEA%2F6i3NgjMpYS0ErtpvfNovjXgH5fXxmCoyNghoVL5oZB%2BHu2QdKe1Ot%2B9vTMKkTekqjx7mhaWN0WKeR1Hf2r8%2Fes%2BZtTucaaZ6dF0mBtsopiawQ%3D%3D"}]}
-CF-RAY: a67ad0793a17dcd1-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/report ==== 
-==== POST login.gillavr.com/report ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/report 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:39 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=aJ%2BrrdsiQmNz6kKxS9TC2aceXE4ryjNhvaVZnjUD7HybkNlggAwEWtBL%2ByO3aDlKv2Pbv7hYYWb7wO7v0G7UohJUQcgWtJpiy8pA72a5k3l6XPWBhwF2hy%2BPb%2FDWqVws8ZDvzQ%3D%3D"}]}
-CF-RAY: a67ad07ddca7ce9d-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/version ==== 
-==== POST login.gillavr.com/version ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/version 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:41 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=vafh%2FmQ3XGP5LV8cEiqkmL3YUIgfcPJ3d71uAxlgN7BIQbFxPJLw9SYq2W63VLgikFUi5XVgTSx2TksB2wyQyUJotkQJaPTzqVtwD3%2FR%2BhCdcqhP8ULrw0R3Z6xxRQz7bNjvlg%3D%3D"}]}
-CF-RAY: a67ad088c85b2e7d-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login.gillavr.com/info ==== 
-==== POST login.gillavr.com/info ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://login.gillavr.com/info 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:42 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ObJpL8EdOWngES6yJiuIqcCiJQ4r7gG5ctdIbuAW2gVyPXdFQ%2BkB9RViFdzkrz83ExqD%2FIs55lkPa0zpdGOlsVY%2Bz5BCkXpkciCVhbKmoJz%2BJV6VKKRRP%2FVOgGRJP2s47sMXPQ%3D%3D"}]}
-CF-RAY: a67ad08d5ee4d259-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/rooms ==== 
-==== POST auth.gillavr.com/rooms ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/rooms 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:43 GMT
-Content-Type: text/plain; charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=x8M%2FTDFq90WOJh5jzLcvljyZPjW%2BmX8I%2Fjsc4Nho6Yq1JhBHWFmIIAPO6TeJFACXVKPcubvYBbGaprd6%2FEJzsECBOgwSNTlrRIdbI2Wod60j1uGBlPtgqp20BQ5WFNcvRHkI"}]}
-CF-RAY: a67ad0947f988806-FRA
-alt-svc: h3=":443"; ma=86400
-
-not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/status ==== 
-==== POST auth.gillavr.com/status ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/status 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:45 GMT
-Content-Type: text/plain; charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=U3bi5L2NLnhEVlG4NS8oxYE1sZXgYuDnCZjpAaQ42QGVLGouVoqmwbp6M6cnNaeW7nZnW6uz2oVkuLcndbR8yf%2BSQlIYa2zuABzuvIMvsvKLSalrzMLCwLwoe8E%2BV0nYE0qH"}]}
-CF-RAY: a67ad0a03f171997-FRA
-alt-svc: h3=":443"; ma=86400
-
-not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/health ==== 
-==== POST auth.gillavr.com/health ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/health 
+{"refused":"meta-error","metaCode":100,"metaMessage":"Parameter user_id: invalid user id: 1000000000000001"}
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c6 ==== 
+==== POST /signin c6 ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c6.json https://signin.gillavr.com/signin 
 HTTP/1.1 200 OK
-Date: Thu, 10 Dec 2026 08:17:45 GMT
+Date: Thu, 10 Dec 2026 08:22:31 GMT
 Content-Type: application/json
-Content-Length: 11
+Content-Length: 108
 Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=eItpIH26Q3eQPczqr2mr4MH1aQyNF1L0lN5BW5tW6C2KWVraabUjTJaIhvEJj6b1fXIwP2zBk9tF4b4gN%2BoFiYzFrawj5MP7FzGIfuNaoeb9EBbwgAfYbr0li%2BDUO6eymXX8"}]}
-CF-RAY: a67ad0a4ae398586-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"ok":true}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/list ==== 
-==== POST auth.gillavr.com/list ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/list 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:47 GMT
-Content-Type: text/plain; charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=G3Wc%2FhfILVen65bXRVEJovpjV%2Ff073tTgXfcwHfUe4bweeYZbAQam%2BviEnx4y3diE3r4fnCS6z8EPtsrAmlw6ngGnzXtrfm86ML%2B3U1lbxs4VeCCTxqX4rsvLAm%2BO7Z6%2BM5D"}]}
-CF-RAY: a67ad0b02e4dd28a-FRA
-alt-svc: h3=":443"; ma=86400
-
-not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/api/rooms ==== 
-==== POST auth.gillavr.com/api/rooms ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/api/rooms 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:49 GMT
-Content-Type: text/plain; charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=bpzV714HT0w7jOhECr4Bbn3V7Fcfng5BjM0hiqQe0uwfRPwAYIXaFTyWFqJ2yAbSb9sm8MQOpINCy9%2Bh9Ei0UFvjJJXffD6nBmGWu44vZnlkviIW6yMzCGWMGeiNe7gbZJcZ"}]}
-CF-RAY: a67ad0bbbc549749-FRA
-alt-svc: h3=":443"; ma=86400
-
-not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/api/status ==== 
-==== POST auth.gillavr.com/api/status ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/api/status 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:51 GMT
-Content-Type: text/plain; charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VNOshFmAXkn7vudAbsg0z%2FHRhVr5%2FLcLRkdASORIHfYo8GNBRNyv7sfc5I89fsgwHiQM536Hd8aZ6b8n6vMeFUqWAxNCByeW2hy%2BxLca3q8onRfO47IFKsBIdtsVfsb%2Bm48D"}]}
-CF-RAY: a67ad0c698db4d40-FRA
-alt-svc: h3=":443"; ma=86400
-
-not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/note ==== 
-==== POST auth.gillavr.com/note ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/note 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:52 GMT
-Content-Type: text/plain; charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=a7QQ6%2FU66N5XLdlY6yCBP%2FMjDVDzxpmb6cdIm%2FCJ%2BK7rasAKNKJ7EbbzR%2FoY5abwMVH1cUQKlQ2OklLbLiRaECNmWMX87AhokNyakziVvf2p5G8%2Btr%2BseV7c30b7t805o3WJ"}]}
-CF-RAY: a67ad0cb5c000ac2-FRA
-alt-svc: h3=":443"; ma=86400
-
-not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/report ==== 
-==== POST auth.gillavr.com/report ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/report 
-HTTP/1.1 403 Forbidden
-Date: Thu, 10 Dec 2026 08:17:52 GMT
-Content-Type: application/json
-Content-Length: 109
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4BkkI7GfPxuBeNsqGJrlKXjWtaOU2HpoobDK6Jvw6HIVbAp4oGISNg73RXbGGWtJJaUCE4Uhp04Q3ACHjNKWBQJeEn6XDJkaqjNvItnoVROM%2F%2BxPepiKVheX4m6bLhlM6Oa8"}]}
-CF-RAY: a67ad0cfde38aa35-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"ok":false,"code":"Failed","reason":"Report: missing_token","category":"network","serverTime":1796890672685}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/version ==== 
-==== POST auth.gillavr.com/version ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/version 
-HTTP/1.1 200 OK
-Date: Thu, 10 Dec 2026 08:17:53 GMT
-Content-Type: application/json
-Content-Length: 241
-Connection: keep-alive
-Server: cloudflare
 Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=QJ2bfvFerQBhv6g1tiaVuMxdlP0Ib8MR7Tgvtx7Fyq7MxAKXWaC6%2Fzye%2BvgGplOgFtgGCWLTK9EFuaA%2Bttf5oewk1Vqou9Q9O2hyVV5Xr6CCeXR0rJGeMe37Kxi%2BFeNHM2kcPVY%3D"}]}
 Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=75h%2F%2Br83K278pasVyDu95fx4fOyM3QX4zSog14hDcwhSIcqq4eRmVViB7FSsiU1TgcWPCubTt5c6ihT3wyZfeWdcv2IkA0CYMqB2TlS5AC2958uxhuP2HMHAhrmZP%2FHlOgUv"}]}
-CF-RAY: a67ad0d66f32dc8a-FRA
+Server: cloudflare
+CF-RAY: a67ad797badcf82d-FRA
 alt-svc: h3=":443"; ma=86400
 
-{"latest":"0.1.0 (487427)","message":"Update your game.","minimumBuild":487427,"netVersion":78,"signers":["ec30fe11a0dd2f07cb9c9f1e8c6b1748b29552e59b7043bbb44ab70e72b1f92d","87e810c6e92c3f285d3782cad3c64589afbcddb132576a70c62c43fbf60a6158"]}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST auth.gillavr.com/info ==== 
-==== POST auth.gillavr.com/info ====
+{"refused":"meta-error","metaCode":100,"metaMessage":"Parameter user_id: invalid user id: 1000000000000001"}
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c7 ==== 
+==== POST /signin c7 ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @b1.json https://auth.gillavr.com/info 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c7.json https://signin.gillavr.com/signin 
+HTTP/1.1 200 OK
+Date: Thu, 10 Dec 2026 08:22:32 GMT
+Content-Type: application/json
+Content-Length: 108
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0GgAZAVAxJTAsxbXs98j8TcvR8vRwjemIKUZrH2FhojIxcM56klnq7OACTDS%2FQicSsgQBolxu1gJAte2WC73EISvwUZUMPjiseuq2b%2BJjBLf%2B5y7HbvpGPMsH5Yo4va5ZIsloZY%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a67ad7a128c2d9d7-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"refused":"meta-error","metaCode":100,"metaMessage":"Parameter user_id: invalid user id: 1000000000000001"}
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== GET signin /version ==== 
+==== GET signin /version ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i https://signin.gillavr.com/version 
 HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:17:55 GMT
-Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 08:22:33 GMT
+Content-Type: text/plain;charset=UTF-8
 Content-Length: 9
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=QnR3fIovtfZWne2qv3NTvjne%2BMUPNryT3RyJ0Ids%2F67igsE8ofBRJ0rRIhJl5OXCl3OlWwE%2BM2jhg2ljGEd4ZesH7AwBorUwQqKr5lVYP2gegxmZFLz%2BFbJYlVHoR9vl%2BgdUmvE%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a67ad7ad2dde1daa-FRA
+alt-svc: h3=":443"; ma=86400
+
+Not found
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin /version ==== 
+==== POST signin /version ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://signin.gillavr.com/version 
+HTTP/1.1 404 Not Found
+Date: Thu, 10 Dec 2026 08:22:35 GMT
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 9
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=i9UaJG%2FcIhv3heYfbmR5m%2BDIbg%2F8Gn1ImXdgareTzFjiFM%2BKUAMiLp6htc2%2BnXMcb6nQlQNoCuGGN0qPJSxH9B2Ox1%2F2HJPSNh9HYVxSgHop%2BgXyzHBdu9SqRwm1mJz0M%2F9KRK4%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a67ad7b6e812a617-FRA
+alt-svc: h3=":443"; ma=86400
+
+Not found
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== GET auth /version ==== 
+==== GET auth /version ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 https://auth.gillavr.com/version 
+not found
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== GET signin /health ==== 
+==== GET signin /health ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i https://signin.gillavr.com/health 
+HTTP/1.1 404 Not Found
+Date: Thu, 10 Dec 2026 08:22:39 GMT
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 9
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=C%2Fp1MWjWw40UhIQX7c1rwa00YH5WdTgJzywPEkWt2zpp9aodP4SZg8vUSu9QUt%2BSvGdd%2FODKAlk1xyayowB2ARfJWXJmDmfKYmq%2B2EWzetE%2BM%2BErTDt0RUy0VbaWoxE8tIY6JAc%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a67ad7d09f6e5d66-FRA
+alt-svc: h3=":443"; ma=86400
+
+Not found
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login /signin ==== 
+==== POST login /signin ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://login.gillavr.com/signin 
+HTTP/1.1 404 Not Found
+Date: Thu, 10 Dec 2026 08:22:40 GMT
+Content-Length: 0
 Connection: keep-alive
 Server: cloudflare
 Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
 cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4VtVkNfcKvS6RE84MGuTQx%2BwWOUOdFo3QL%2FJpDOnOnsq6ZaEXuU3WcVyZkao%2BZOeVnawJelcG6AoX5wUFGkAXrTPCp6jhWkwpPhX4lfSQi2%2BWikKVHU8z8rM6pOOAxRbOcZc"}]}
-CF-RAY: a67ad0e14e2b2676-FRA
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=W73LT72i9W5aS3YZrLWskVX0XfwF60MTE3tUHGe%2Fta5a%2FR%2F5ft1JuBJZ01pjfK%2Buzcbs6L%2F9YEm0XGQRobHYIr%2FlsB5laY26WgX0o5HzzfXt1IEBchacj5moceEgppDqUB9BKA%3D%3D"}]}
+CF-RAY: a67ad7d54b561b4c-FRA
 alt-svc: h3=":443"; ma=86400
 
-not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 11 done ---- 
----- battery 11 done ----
-==== end v11 ====
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 12 done ---- 
+---- battery 12 done ----
+==== end v12 ====
