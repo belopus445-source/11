@@ -157,7 +157,8 @@ public class CapService extends VpnService {
             f.label = key;
             try {
                 Socket s = new Socket();
-                protect(s);
+                s.bind(new InetSocketAddress(0)); // force fd creation before protect
+                if (!protect(s)) Log.e(TAG, "PROTECT FAILED tcp " + key);
                 s.connect(new InetSocketAddress(InetAddress.getByAddress(dstIp), dport), 8000);
                 s.setTcpNoDelay(true);
                 f.tcp = s;
@@ -263,8 +264,9 @@ public class CapService extends VpnService {
             nf.udp = true;
             nf.label = key;
             try {
-                DatagramSocket ds = new DatagramSocket();
-                protect(ds);
+                DatagramSocket ds = new DatagramSocket(null);
+                ds.bind(new InetSocketAddress(0)); // fd exists before protect
+                if (!protect(ds)) Log.e(TAG, "PROTECT FAILED udp " + key);
                 nf.udpSock = ds;
             } catch (Exception e) {
                 Log.e(TAG, "udp socket failed " + key + " " + e);
