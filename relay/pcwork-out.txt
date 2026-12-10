@@ -1,27 +1,67 @@
-==== olliE pcwork output v47 | 10.12.2026 20:46:59,05 ====
+==== olliE pcwork output v48 | 10.12.2026 20:52:22,92 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 47 : token + room list ====
----- gillacap files ----
-ls: /sdcard/Android/data/com.ollfx.gillacap/files/: No such file or directory
-adb: error: failed to stat remote object '/sdcard/Android/data/com.ollfx.gillacap/files/token.txt': No such file or directory
----- gillacap logcat ----
----- pick token ----
-You cannot call a method on a null-valued expression.
-At line:1 char:101
-+ ... $t.Length -lt 10) { $l=(Get-Content token-lc.txt -Raw).Trim(); if ($l ...
-+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
-    + FullyQualifiedErrorId : InvokeMethodOnNull
- 
-token len=0
----- room list ----
-You cannot call a method on a null-valued expression.
-At line:1 char:1
-+ $t=(Get-Content token-use.txt -Raw).Trim(); if ($t.Length -gt 10) { & ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
-    + FullyQualifiedErrorId : InvokeMethodOnNull
- 
-NO TOKEN
-==== battery 47 done ====
-==== end v47 ====
+==== pcwork battery 48 : rescue + gillacap v3 + capture ====
+---- rescue internal files of current install ----
+ls: files/: No such file or directory
+cat: files/token.txt: No such file or directory
+cat: files/auth-frames.bin: No such file or directory
+---- fresh apk ----
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+10.12.2026  20:52            20 905 gillacap.apk
+               1 File(s)         20 905 bytes
+               0 Dir(s)   7 342 731 264 bytes free
+Performing Streamed Install
+Success
+    versionName=3.0
+    lastUpdateTime=2026-12-10 20:52:32
+Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
+ui bytes 3385
+buttons: []
+no buttons found; interactive nodes:
+ui bytes 3385
+buttons: []
+no buttons found; interactive nodes:
+---- capture alive + vpn up ----
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1013ms
+
+---- launch game ----
+  bash arg: -p
+  bash arg: com.playgilla.gilla
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.playgilla.gilla"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.playgilla.gilla"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=17ms (0ms mobile, 0ms wifi, 17ms not connected)
+ui bytes 3385
+buttons: []
+no buttons found; interactive nodes:
+---- state + flows ----
+12-10 20:52:32.507  1570  1701 I ActivityManager: Force stopping com.ollfx.gillacap appid=10213 user=0: pkg removed
+12-10 20:52:32.519  1570  1570 I Telecom : CarModeTracker: Package com.ollfx.gillacap is not tracked.: SSH.oR@ALU
+12-10 20:52:32.519  1570  1779 W PackageConfigPersister: App-specific configuration not found for packageName: com.ollfx.gillacap and userId: 0
+12-10 20:52:32.538  1570  1570 W AlarmManager: Package com.ollfx.gillacap, uid 10213 lost permission to set exact alarms!
+12-10 20:52:34.169  1570  3377 I ActivityManager: Force stopping com.ollfx.gillacap appid=10213 user=0: from pid 19132
+12-10 20:52:34.172  1570  3377 I AppsFilter: interaction: PackageSetting{32c0e3d com.NewFolderGames.IAmCat/10175} -> PackageSetting{e1b1a32 com.ollfx.gillacap/10213} BLOCKED
+12-10 20:52:34.172  1570  3377 I AppsFilter: interaction: PackageSetting{e189f83 com.mydearest.devils_roulette/10159} -> PackageSetting{e1b1a32 com.ollfx.gillacap/10213} BLOCKED
+12-10 20:52:34.172  1570  3377 I AppsFilter: interaction: PackageSetting{3680500 mr.com.CyDream.BattleTalent/10158} -> PackageSetting{e1b1a32 com.ollfx.gillacap/10213} BLOCKED
+12-10 20:52:34.252  1570  5586 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ollfx.gillacap/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 20:52:44.254  1570  1662 W VolumetricWindowManagerServiceImpl: Timeout while requesting window placement. Request=VolumetricWindowPlacementRequest { volumetricWindowToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@632ce90, persistableToken = 8185db42-3996-488e-a23d-4ee59454c220 }, volumetricWindowInfo = null, intent = Intent { flg=0x10000000 cmp=com.ollfx.gillacap/.MainActivity }, intentSender = IntentSender{1f20389: PendingIntentRecord{6156f8e com.android.shell startActivity}}, launchIntent = Intent { flg=0x10000000 cmp=com.ollfx.gillacap/.MainActivity }, targetActivity = ActivityInfo{4f1f3af com.ollfx.gillacap.MainActivity}, launchTargetActivity = ActivityInfo{4f1f3af com.ollfx.gillacap.MainActivity}, sourceActivity = null, sourceVolumetricWindowToken = null, activityOptions = ActivityOptions(194921404), mPackageName=null, mAnimationType=-1, mStartX=0, mStartY=0, mWidth=0, mHeight=0, mLaunchDisplayId=-1, launchActivityOptions = ActivityOptions(194921404), mPackageName=null, mAnimationType=-1, mStartX=0, mStartY=0, mWidth=0, mHeight=0, mLaunchDisplayId=-1, placementParams = VolumetricWindowPlacementParams { volumetricWindowType = 1, parentWindowToken = null, inParentPixels = false, requestedPose = null, requestedBounds = Extent3f { width = 0.625, height = 1.0, depth = 0.0 }, requestedSurfaceSize = 500x800, layoutParams = null, pendingIntent = null, surfacePackage = null, visible = true, name = null, hints = 0, cornerShape = DEFAULT, relativeLayerOrder = 0 } }
+12-10 20:52:55.016  1570  2857 I AppsFilter: interaction: PackageSetting{e1b1a32 com.ollfx.gillacap/10213} -> PackageSetting{a0790f3 com.playgilla.gilla/10212} BLOCKED
+12-10 20:53:35.850  3176  3489 D [SEO] ShellApplication: sendLaunchIntent: 'com.ollfx.gillacap/com.ollfx.gillacap.MainActivity' launchId: 'c7c0d996-2df6-42f0-a260-53a915620230'
+==== battery 48 done ====
+==== end v48 ====
