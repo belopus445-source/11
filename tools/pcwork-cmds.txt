@@ -1,15 +1,21 @@
-#VER 18
+#VER 19
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 18 : session leak hunt + scan new game ====
-echo ---- game files root ----
-adb shell ls -la /sdcard/Android/data/com.playgilla.gilla/files/
-echo ---- game files deeper ----
-adb shell ls -laR /sdcard/Android/data/com.playgilla.gilla/files/ 
-echo ---- grep token-ish in game files ----
-adb shell "grep -r -l -i -E 'ticket|session|token|photon' /sdcard/Android/data/com.playgilla.gilla/files/ 2>/dev/null"
-echo ---- logcat leak hunt ----
-adb shell "logcat -d -t 3000 | grep -i -E 'ticket|photon|signin|sign-in|session' | tail -40"
-echo ---- scan store-base.apk (new game 487427) ----
-gilla-servers.exe --nopause --scan-only store-base.apk
-echo ==== battery 18 done ====
+echo ==== pcwork battery 19 : toolchain + env check ----
+echo ---- python ----
+python --version
+py --version
+python3 --version
+echo ---- java ----
+java -version
+echo ---- keys in work dirs ----
+dir /b "%USERPROFILE%\Desktop\platform-tools\*.pem"
+dir /b "%USERPROFILE%\Desktop\platform-tools\*.der"
+dir /b "%USERPROFILE%\Desktop\platform-tools\*.pk8"
+dir /b "%USERPROFILE%\Desktop\platform-tools\hi\*.pem"
+dir /b "%USERPROFILE%\Desktop\platform-tools\hi\*.der"
+echo ---- store-base size ----
+dir store-base.apk
+echo ---- python zipfile smoke on store-base ----
+python -c "import zipfile; z=zipfile.ZipFile('store-base.apk'); n=z.namelist(); print('entries', len(n)); print('has libmain', 'lib/arm64-v8a/libmain.so' in n); print('has classes', 'classes.dex' in n); print('manifest', 'AndroidManifest.xml' in n)"
+echo ==== battery 19 done ====
