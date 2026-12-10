@@ -16,7 +16,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build APK
-        run: bash gillacap/build.sh > gillacap/build.log 2>&1 || (echo "=== build failed, tail: ==="; tail -40 gillacap/build.log; exit 1)
+        run: |
+          bash gillacap/build.sh > gillacap/build.log 2>&1 || (echo "build failed, tail:"; tail -40 gillacap/build.log; exit 1)
 
       - name: Publish APK and log to branch
         if: always()
