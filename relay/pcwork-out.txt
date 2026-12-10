@@ -1,72 +1,37 @@
-==== olliE pcwork output v51 | 10.12.2026 21:13:18,02 ====
+==== olliE pcwork output v52 | 10.12.2026 21:22:26,52 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 51 : gillacap v4 + capture + game ====
- Volume in drive C has no label.
- Volume Serial Number is 7076-0FCB
-
- Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-
-10.12.2026  21:13            20 905 gillacap.apk
-               1 File(s)         20 905 bytes
-               0 Dir(s)   7 358 484 480 bytes free
-Performing Streamed Install
-Success
-    versionName=4.0
-Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
-ui bytes 1461
-buttons: []
-no buttons found; interactive nodes:
-ui bytes 1389
-buttons: []
-no buttons found; interactive nodes:
----- capture state ----
-25260
-12-10 21:13:42.155 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:50254>2a06:98c1:3122:8000:0:0:0:5:443 java.net.ConnectException: failed to connect to /2a06:98c1:3122:8000::5 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 54533) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:13:43.179 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49182>2606:50c0:8003:0:0:0:0:154:443 java.net.ConnectException: failed to connect to /2606:50c0:8003::154 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 49141) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:13:44.202 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44672>2606:4700:0:0:0:0:6810:b370:443 java.net.ConnectException: failed to connect to /2606:4700::6810:b370 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 45643) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:13:44.286 25260 25306 I gillacap: FLOW t10.77.0.2:48020>185.199.109.133:443
-12-10 21:13:44.368 25260 25306 I gillacap: FLOW t10.77.0.2:48984>8.47.69.5:443
-12-10 21:13:44.409 25260 25306 I gillacap: FLOW t10.77.0.2:33098>104.16.180.112:443
-12-10 21:13:45.431 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:47486>2001:4860:4860:0:0:0:0:8844:853 java.net.ConnectException: failed to connect to /2001:4860:4860::8844 (port 853) from /fe80::b0ab:42ff:fe82:ef50 (port 34177) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:13:46.469 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:51714>2001:4860:4860:0:0:0:0:8888:853 java.net.ConnectException: failed to connect to /2001:4860:4860::8888 (port 853) from /fe80::b0ab:42ff:fe82:ef50 (port 53885) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:13:46.479 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:53036>2a06:98c1:3123:8000:0:0:0:5:443 java.net.ConnectException: failed to connect to /2a06:98c1:3123:8000::5 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 54219) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:13:47.510 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:57322>2606:50c0:8002:0:0:0:0:154:443 java.net.ConnectException: failed to connect to /2606:50c0:8002::154 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 38015) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
----- launch game ----
-  bash arg: -p
-  bash arg: com.playgilla.gilla
-  bash arg: -c
-  bash arg: android.intent.category.LAUNCHER
-  bash arg: 1
-args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
- arg: "-p"
- arg: "com.playgilla.gilla"
- arg: "-c"
- arg: "android.intent.category.LAUNCHER"
- arg: "1"
-data="com.playgilla.gilla"
-data="android.intent.category.LAUNCHER"
-Events injected: 1
-## Network stats: elapsed time=35ms (0ms mobile, 0ms wifi, 35ms not connected)
-ui bytes 2483
-buttons: []
-no buttons found; interactive nodes:
----- state ----
-25490
-25260
-12-10 21:14:23.452 25260 25306 I gillacap: FLOW t10.77.0.2:46366>157.240.205.54:443
-12-10 21:14:23.454 25260 25306 I gillacap: AUTHFRAME t10.77.0.2:41918>157.240.205.54:443 n=302
-12-10 21:14:23.547 25260 25306 I gillacap: FLOW t10.77.0.2:48834>188.114.97.1:443
-12-10 21:14:23.590 25260 25306 I gillacap: FLOW t10.77.0.2:41930>157.240.205.54:443
-12-10 21:14:23.599 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:41632>2a06:98c1:3121:0:0:0:0:1:443 java.net.ConnectException: failed to connect to /2a06:98c1:3121::1 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 46869) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:14:24.633 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49818>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 48293) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:14:24.680 25260 25306 I gillacap: FLOW t10.77.0.2:52282>157.240.205.1:443
-12-10 21:14:25.701 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49822>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 55513) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:14:25.750 25260 25306 I gillacap: FLOW t10.77.0.2:46366>157.240.205.54:443
-12-10 21:14:25.810 25260 25306 I gillacap: FLOW t10.77.0.2:43114>157.240.205.1:443
-12-10 21:14:26.848 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:42838>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 41583) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:14:27.888 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:46438>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 55513) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:14:28.926 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:46446>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 59149) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:14:29.968 25260 25306 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:42838>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 47405) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
-12-10 21:14:30.013 25260 25306 I gillacap: FLOW t10.77.0.2:46378>157.240.205.54:443
-==== battery 51 done ====
-==== end v51 ====
+==== pcwork battery 52 : token + room list ====
+---- files ----
+total 20
+drwxrws--- 2 u0_a213 ext_data_rw 4096 2026-12-10 21:13 .
+drwxrws--- 3 u0_a213 ext_data_rw 4096 2026-12-10 21:13 ..
+-rw-rw---- 1 u0_a213 ext_data_rw 9586 2026-12-10 21:15 auth-frames.bin
+ls: files/: No such file or directory
+---- logcat token lines ----
+---- pick token ----
+You cannot call a method on a null-valued expression.
+At line:1 char:35
++ ... Test-Path token.txt) { $t=(Get-Content token.txt -Raw).Trim() }; if ( ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+You cannot call a method on a null-valued expression.
+At line:1 char:101
++ ... $t.Length -lt 10) { $l=(Get-Content token-lc.txt -Raw).Trim(); if ($l ...
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+token len=0
+---- room list ----
+You cannot call a method on a null-valued expression.
+At line:1 char:1
++ $t=(Get-Content token-use.txt -Raw).Trim(); if ($t.Length -gt 10) { & ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+NO TOKEN YET
+==== battery 52 done ====
+==== end v52 ====
