@@ -54,6 +54,6 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 + ls -la out/gillacap.apk
--rw-r--r-- 1 runner runner 20905 Dec 10 15:50 out/gillacap.apk
+-rw-r--r-- 1 runner runner 20905 Dec 10 16:11 out/gillacap.apk
 + echo 'OK out/gillacap.apk'
 OK out/gillacap.apk
