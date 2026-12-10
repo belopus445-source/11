@@ -602,7 +602,7 @@ def dex_guard_patch(dex: bytes) -> tuple[bytes, list[str]]:
                     notes.append("skip %s.%s (ret %s)" % (cls, name, ret))
                     continue
                 struct.pack_into("<HHHHII", buf, code_off,
-                                 regs, ins, 0, 0, 0, 0, len(new_insns))
+                                 regs, ins, 0, 0, 0, len(new_insns))
                 for k, w in enumerate(new_insns):
                     struct.pack_into("<H", buf, code_off + 16 + 2 * k, w)
                 notes.append("clear %s.%s -> %s" % (cls, name,
