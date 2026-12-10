@@ -14,7 +14,8 @@ def main() -> None:
     print("ui bytes", len(xml))
     labels = ("continue", "open", "ok", "launch", "run", "start", "proceed",
               "got it", "understand", "запустить", "продолжить", "открыть",
-              "ок", "понятно", "далее")
+              "ок", "понятно", "далее", "без отслеживания", "resume",
+              "unofficial", "неофициальн")
     best = None
     for pat in (r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
                 r'content-desc="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'):
