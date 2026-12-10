@@ -1,49 +1,25 @@
-==== olliE pcwork output v42 | 10.12.2026 20:14:22,40 ====
+==== olliE pcwork output v44 | 10.12.2026 20:28:12,59 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 42 : after unlock - gillacap + game ====
----- focused now ----
-  mFocusedApp=null
-  mFocusedApp=ActivityRecord{b51f214 u0 com.oculus.vrshell/.FocusPlaceholderActivity t5894}
----- start gillacap ----
-Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
-ui bytes 6514
-buttons: [('Allow', 'android:id/button1', '50', '494', '450', '549'), ("Don't allow", 'android:id/button2', '50', '559', '450', '614')]
-tap button 'Allow' at 250 521
-ui bytes 3517
-buttons: [('START CAPTURE', '', '48', '224', '452', '284')]
-tap button 'START CAPTURE' at 250 254
----- capture state ----
-6040
-12-10 20:14:45.774  3176  3354 V [SEO] 0Pm: isNotificationAToast() - isToastPriority = false, isValidToast = true, isWifiCaptivePortal = false, isRecommendation = false, sbn.key = 0|com.ollfx.gillacap|1|null|10213
-12-10 20:14:45.774  3176  3354 V [SEO] 0Pm: isNotificationAToast() - isToastPriority = false, isValidToast = true, isWifiCaptivePortal = false, isRecommendation = false, sbn.key = 0|com.ollfx.gillacap|1|null|10213
-12-10 20:14:45.774  3176  3354 D [SEO] 0Pz: setSeenState - seen state for key [0|com.ollfx.gillacap|1|null|10213] had a cached value of [null]. The attempted update for after is [UNSEEN_AND_UNREAD]. Updated? true
-12-10 20:14:45.774  3176  3354 D [SEO] 0Pz: setSeenState - attempting to update the seen state in the server for notification key [0|com.ollfx.gillacap|1|null|10213]
-12-10 20:14:45.774  3176  3354 D [SEO] 0Pm: setSeenState() - notification key [0|com.ollfx.gillacap|1|null|10213]: was seen state tracker updated? [true] was sbn seen state updated? [false]
-12-10 20:14:45.774  3176  3354 I [SEO] 0Pm: addNotificationToCache() - key = 0|com.ollfx.gillacap|1|null|10213, type = unspecified, isToast = false, isBlocked with reason = true Blocked by does not contain all markers for a toast notification
-12-10 20:14:45.774  3176  3354 V [SEO] 0Pm: isNotificationAToast() - isToastPriority = false, isValidToast = true, isWifiCaptivePortal = false, isRecommendation = false, sbn.key = 0|com.ollfx.gillacap|1|null|10213
-12-10 20:14:45.774  3176  3354 D VrNotificationAnalytics: logNotificationPosted: key(0|com.ollfx.gillacap|1|null|10213), type(unspecified), isToast(false)
----- launch gilla ----
-  bash arg: -p
-  bash arg: com.playgilla.gilla
-  bash arg: -c
-  bash arg: android.intent.category.LAUNCHER
-  bash arg: 1
-args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
- arg: "-p"
- arg: "com.playgilla.gilla"
- arg: "-c"
- arg: "android.intent.category.LAUNCHER"
- arg: "1"
-data="com.playgilla.gilla"
-data="android.intent.category.LAUNCHER"
-Events injected: 1
-## Network stats: elapsed time=18ms (0ms mobile, 0ms wifi, 18ms not connected)
-ui bytes 2483
-buttons: []
-no buttons found; interactive nodes:
----- alive ----
-6367
-  mFocusedApp=null
-  mFocusedApp=ActivityRecord{fa6bdbd u0 com.playgilla.gilla/com.gilla.guard.GillaGameActivity t5900}
-==== battery 42 done ====
-==== end v42 ====
+==== pcwork battery 44 : token pull + relay fix ====
+relayfix: patched fetch with cache buster
+relayfix: wrote pcwork-relay.new.cmd + restart-relay.cmd
+---- gillacap files ----
+ls: /sdcard/Android/data/com.ollfx.gillacap/files/: No such file or directory
+---- pull token + dump ----
+adb: error: failed to stat remote object '/sdcard/Android/data/com.ollfx.gillacap/files/token.txt': No such file or directory
+adb: error: failed to stat remote object '/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin': No such file or directory
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+File Not Found
+---- token info ----
+NO TOKEN FILE
+---- run room list ----
+no token
+==== battery 44 done ====
+==== end v44 ====
