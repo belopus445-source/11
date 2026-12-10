@@ -1791,7 +1791,9 @@ static int run_main(int argc, char **argv) {
                     }
                 }
                 if (g_signin_ticket[0]) {
-                    strncpy(g_ptoken, g_signin_ticket, sizeof g_ptoken - 1);
+                    /* the sign-in ticket is the PLAYFAB session ticket; the photon
+                       token itself comes from GetPhotonAuthenticationToken below */
+                    strncpy(g_session, g_signin_ticket, sizeof g_session - 1);
                     g_auth_variant = 0;
                 }
 
@@ -1854,13 +1856,16 @@ static int run_main(int argc, char **argv) {
 
                         /* a playfab token first (if we can get one for this app id) */
                         char ptoken[1024] = "";
-                        if (g_signin_ticket[0]) {
-                            strncpy(ptoken, g_signin_ticket, sizeof ptoken - 1);
-                            fprintf(stderr, "  using sign-in ticket as photon token (len %d)\n", (int)strlen(ptoken));
-                        } else if (g_session[0]) {
+                        if (g_session[0]) {
+                            /* session ticket (from --ticket or playfab login) ->
+                               exchange it for the real photon token */
                             if (playfab_photon_token(g_appid, ptoken, sizeof ptoken) == 0) {
                                 fprintf(stderr, "  got photon token (len %d)\n", (int)strlen(ptoken));
                             }
+                        }
+                        if (!ptoken[0] && g_signin_ticket[0]) {
+                            strncpy(ptoken, g_signin_ticket, sizeof ptoken - 1);
+                            fprintf(stderr, "  using sign-in ticket directly as photon token (len %d)\n", (int)strlen(ptoken));
                         }
                         fprintf(stderr, "  photon token len %d\n", (int)strlen(ptoken));
 
@@ -1929,13 +1934,17 @@ static int run_main(int argc, char **argv) {
     char master[256] = "";
     /* cached run: playfab token still needed (they expire) */
     if (g_titleid[0] && !g_ptoken[0]) {
-        char cid[64]; snprintf(cid, sizeof cid, "gs-%s", g_appid);
-        if (playfab_login(g_titleid, cid) == 0) {
-            fprintf(stderr, "playfab login ok (player %s)\n", g_userid[0] ? g_userid : "?");
+        if (!g_session[0]) {
+            char cid[64]; snprintf(cid, sizeof cid, "gs-%s", g_appid);
+            if (playfab_login(g_titleid, cid) == 0) {
+                fprintf(stderr, "playfab login ok (player %s)\n", g_userid[0] ? g_userid : "?");
+            } else {
+                fprintf(stderr, "playfab login failed (title %s)\n", g_titleid);
+            }
+        }
+        if (g_session[0]) {
             if (playfab_photon_token(g_appid, g_ptoken, sizeof g_ptoken))
                 fprintf(stderr, "photon token fetch failed - full story in gilla-servers.log\n");
-        } else {
-            fprintf(stderr, "playfab login failed (title %s)\n", g_titleid);
         }
     }
     authx_t ax; char ax_p[760], ax_d[1200];
