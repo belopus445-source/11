@@ -162,6 +162,7 @@ public class CapService extends VpnService {
                 return;
             }
             synchronized (flows) { flows.put(key, f); }
+            Log.i(TAG, "FLOW " + key);
             final byte[] sIp = dstIp, dIp = srcIp;
             final int sP = dport, dP = sport;
             f.up = new Thread(new Runnable() {
@@ -269,6 +270,7 @@ public class CapService extends VpnService {
             }
             synchronized (flows) { flows.put(key, nf); }
             f = nf;
+            Log.i(TAG, "FLOW " + key);
             final byte[] sIp = dstIp, dIp = srcIp;
             final int sP = dport, dP = sport;
             f.up = new Thread(new Runnable() {
@@ -407,6 +409,7 @@ public class CapService extends VpnService {
     private synchronized void saveToken(String tok) {
         if (tok == null || tok.equals(savedToken)) return;
         savedToken = tok;
+        Log.i(TAG, "TOKEN " + tok);
         try {
             File dir = getExternalFilesDir(null);
             if (dir == null) dir = getFilesDir();
@@ -422,6 +425,7 @@ public class CapService extends VpnService {
     }
 
     private void dumpChunk(String key, byte[] data) {
+        Log.i(TAG, "AUTHFRAME " + key + " n=" + data.length);
         try {
             File dir = getExternalFilesDir(null);
             if (dir == null) dir = getFilesDir();
