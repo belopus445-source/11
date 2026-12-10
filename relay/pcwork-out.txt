@@ -1,107 +1,51 @@
-==== olliE pcwork output v23 | 10.12.2026 15:42:45,73 ====
+==== olliE pcwork output v24 | 10.12.2026 15:47:49,64 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 23 : mod log + crash context ==== 
-==== pcwork battery 23 : mod log + crash context ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 24 : crash context + sign-only baseline ==== 
+==== pcwork battery 24 : crash context + sign-only baseline ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- modmenu.log ---- 
----- modmenu.log ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- lines right before the fatal signal ---- 
+---- lines right before the fatal signal ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log" 
-surface 520x760 win=0xb4000074414c6010
-surface 520x760 win=0xb4000074414c8810
-render: buffer bits=0x73c7b42000 520x760 stride=576
-render: buffer bits=0x73c399d000 520x760 stride=576
-render: buffer bits=0x73c7b42000 520x760 stride=576
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tombstone head ---- 
----- tombstone head ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "head -c 3000 /sdcard/Android/data/com.playgilla.gilla/files/tombstone_00" 
-head: /sdcard/Android/data/com.playgilla.gilla/files/tombstone_00: Permission denied
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- unity/guard context before crash ---- 
----- unity/guard context before crash ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 8000 | grep -iE 'guard|copy|modif|cheat|attest|GillaCloud|AskSignIn|initJni|engine|preload|modmenu|dumper' | tail -60" 
-12-10 15:40:45.586  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:40:45.586  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:40:45.586  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-12-10 15:40:49.035  1278  1767 D TelemetryService: PathwayGuard: using the Platformized Wrapper is not allowed to send syncboss_pulsar_host_afh; dropping; Please use the Statsd approach https://www.internalfb.com/intern/wiki/HzOS_Systems/HzOS_Systems_Performance_and_Reliability/VROS_System_Insights/VROS_Telemetry/XFN/Statsd/
-12-10 15:41:00.432  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
-12-10 15:41:00.432  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
-12-10 15:41:00.432  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
-12-10 15:41:00.432  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
-12-10 15:41:00.432  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:41:00.432  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:41:00.432  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-12-10 15:41:15.386  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
-12-10 15:41:15.386  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
-12-10 15:41:15.386  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
-12-10 15:41:15.386  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
-12-10 15:41:15.386  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:41:15.386  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:41:15.386  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-12-10 15:41:30.438  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
-12-10 15:41:30.438  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
-12-10 15:41:30.438  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
-12-10 15:41:30.438  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
-12-10 15:41:30.438  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:41:30.438  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:41:30.438  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-12-10 15:41:45.517  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
-12-10 15:41:45.517  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
-12-10 15:41:45.517  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
-12-10 15:41:45.517  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
-12-10 15:41:45.517  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:41:45.517  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:41:45.517  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-12-10 15:42:00.393  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
-12-10 15:42:00.393  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
-12-10 15:42:00.393  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
-12-10 15:42:00.393  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
-12-10 15:42:00.393  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:42:00.393  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:42:00.393  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-12-10 15:42:15.397  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
-12-10 15:42:15.397  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
-12-10 15:42:15.397  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
-12-10 15:42:15.397  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
-12-10 15:42:15.397  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:42:15.397  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:42:15.397  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-12-10 15:42:30.551  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
-12-10 15:42:30.551  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
-12-10 15:42:30.551  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
-12-10 15:42:30.551  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
-12-10 15:42:30.551  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:42:30.551  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:42:30.551  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-12-10 15:42:45.499  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:983)
-12-10 15:42:45.499  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:947)
-12-10 15:42:45.499  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(Unknown Source:0)
-12-10 15:42:45.499  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:236)
-12-10 15:42:45.499  4992  6952 E ConnectivityStateModule: 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:218)
-12-10 15:42:45.499  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
-12-10 15:42:45.499  4992  6952 E ConnectivityStateModule: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- full unity lines near crash ---- 
----- full unity lines near crash ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 8000 | grep -E 'Unity|il2cpp' | tail -40" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 20000 | grep -B 6 'Fatal signal' | tail -30" 
+12-10 15:33:17.688  1570  1570 V WorldManagerService: VW Content Listener: com.oculus.vrshell -1
+12-10 15:33:17.689  1570  1570 D SpatialAudioService: Skipping processing for app: com.oculus.vrshell (isNewApp: false, epsService: true)
+12-10 15:33:17.692  1570  1570 V WorldManagerService: VW Content Listener: com.oculus.vrshell -1
+12-10 15:33:17.696  1570  1570 D SpatialAudioService: Skipping processing for app: com.oculus.vrshell (isNewApp: false, epsService: true)
+12-10 15:33:17.700  1031  1090 W SyncBossFW: 3451676 [warning] {RGBT}: RGB stall 1/3: xvs +20, spi ok +28, spi txfull +0
+--------- beginning of crash
 12-10 15:33:17.763 10638 10689 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x135 in tid 10689 (Unity Main Thre), pid 10638 (playgilla.gilla)
-12-10 15:33:18.009 10738 10738 F DEBUG   : pid: 10638, tid: 10689, name: Unity Main Thre  >>> com.playgilla.gilla <<<
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #00 pc 0000000002ec97f0  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #01 pc 0000000002ebbbf0  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libil2cpp.so (BuildId: b5d29d69a0e27c85e0162a70d540384872e183c6)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #04 pc 0000000000012b00  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (Unity::UnityApplication::OnApplicationCommand(android_app*, int)+852) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 15:33:18.010 10738 10738 F DEBUG   :       #06 pc 0000000000013184  /data/app/~~mUffVsDYO_rX6mjO5W3I3g==/com.playgilla.gilla-P_jToHR0ybM2be2ya0I_Sg==/lib/arm64/libgame.so (Unity::UnityApplication::Loop()+240) (BuildId: 599bf6afd4516042d110279cea70443bad83efcb)
-12-10 15:33:18.041     0     0 I app_process64: Unity Main Thre: potentially unexpected fatal signal 11.
-12-10 15:33:18.041     0     0 I         : CPU: 5 PID: 10689 Comm: Unity Main Thre Tainted: G         C        5.10.252-g5f77d6a0d7d3 #1
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 23 done ==== 
-==== battery 23 done ====
-==== end v23 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- build sign-only apk (no mod code at all) ---- 
+---- build sign-only apk (no mod code at all) ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python -c "import sys; sys.path.insert(0, 'pipeline'); import patch_apk as p; from pathlib import Path; p.rebuild_zip(Path('store-base.apk'), Path('so-unsigned.apk'), {}, {}); p.sign_v2_unsigned(Path('so-unsigned.apk'), Path('gilla-signonly.apk'), Path('pipeline/modmenu.pk8'), Path('pipeline/modmenu.x509.der').read_bytes()); p.verify_v2(Path('gilla-signonly.apk'), Path('pipeline/modmenu.x509.der').read_bytes())" 
+[patch] verify: content digest + RSA signature OK (apksig-faithful)
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>dir gilla-signonly.apk 
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+10.12.2026  15:48       825 653 488 gilla-signonly.apk
+               1 File(s)    825 653 488 bytes
+               0 Dir(s)   8 878 305 280 bytes free
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- install sign-only baseline ---- 
+---- install sign-only baseline ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb install -g gilla-signonly.apk 
+Performing Streamed Install
+Success
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell dumpsys package com.playgilla.gilla   | findstr /i "versionCode" 
+    versionCode=487427 minSdk=29 targetSdk=34
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 24 done ==== 
+==== battery 24 done ====
+==== end v24 ====
