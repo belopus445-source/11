@@ -36,17 +36,22 @@ public class MainActivity extends Activity {
         b.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent consent = VpnService.prepare(MainActivity.this);
-                if (consent != null) {
-                    status.setText("Waiting for VPN consent...");
-                    startActivityForResult(consent, REQ_CONSENT);
-                } else {
-                    start();
-                }
+                tryStart();
             }
         });
         root.addView(b);
         setContentView(root);
+        tryStart();
+    }
+
+    private void tryStart() {
+        Intent consent = VpnService.prepare(MainActivity.this);
+        if (consent != null) {
+            status.setText("Waiting for VPN consent...");
+            startActivityForResult(consent, REQ_CONSENT);
+        } else {
+            start();
+        }
     }
 
     @Override
