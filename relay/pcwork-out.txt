@@ -1,15 +1,7 @@
-==== olliE pcwork output v62 | 10.12.2026 22:21:45,80 ====
+==== olliE pcwork output v64 | 10.12.2026 22:22:34,92 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 62 : frame walker ====
-/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 26.9 MB/s (455149 bytes in 0.016s)
- Volume in drive C has no label.
- Volume Serial Number is 7076-0FCB
-
- Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-
-10.12.2026  22:21           455 149 frames2.bin
-               1 File(s)        455 149 bytes
-               0 Dir(s)   7 326 134 272 bytes free
-walk end records=1549 pos=455149/455149
-==== battery 62 done ====
-==== end v62 ====
+==== pcwork battery 64 : find token frame ====
+/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 31.0 MB/s (458024 bytes in 0.014s)
+walk end records=1554
+==== battery 64 done ====
+==== end v64 ====
