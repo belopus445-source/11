@@ -35,8 +35,25 @@ warning: [options] To suppress warnings about obsolete options, use -Xlint:-opti
 + /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 link -o out/base.apk -I /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar --manifest AndroidManifest.xml
 + echo '[4/5] add dex + align'
 [4/5] add dex + align
-+ cp out/classes.dex out/base-work.apk.tmp
 + cp out/base.apk out/aligned.apk
 + cd out
-+ cp classes.dex .
-cp: 'classes.dex' and './classes.dex' are the same file
++ zip -q aligned.apk classes.dex
++ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f 4 out/aligned.apk out/aligned2.apk
++ echo '[5/5] sign'
+[5/5] sign
++ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --key /home/runner/work/11/11/gillacap/../modmenu/keys/modmenu.pk8 --cert /home/runner/work/11/11/gillacap/../modmenu/keys/modmenu.x509.pem --out out/gillacap.apk out/aligned2.apk
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
++ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner verify out/gillacap.apk
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
++ ls -la out/gillacap.apk
+-rw-r--r-- 1 runner runner 16809 Dec 10 14:56 out/gillacap.apk
++ echo 'OK out/gillacap.apk'
+OK out/gillacap.apk
