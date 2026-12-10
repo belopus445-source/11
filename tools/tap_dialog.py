@@ -18,12 +18,12 @@ def main() -> None:
               "unofficial", "неофициальн")
     best = None
     btns = re.findall(
-        r'class="android\.widget\.Button"[^>]*?text="([^"]*)"[^>]*?'
+        r'class="[^"]*Button[^"]*"[^>]*?text="([^"]*)"[^>]*?'
         r'resource-id="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
         xml)
     if not btns:
         btns = re.findall(
-            r'text="([^"]*)"[^>]*?class="android\.widget\.Button"[^>]*?'
+            r'text="([^"]*)"[^>]*?class="[^"]*Button[^"]*"[^>]*?'
             r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
         btns = [(t, "", a, b, c, d) for (t, a, b, c, d) in btns]
     print("buttons:", [(b[0][:40], b[1], b[2], b[3], b[4], b[5]) for b in btns])
