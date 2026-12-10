@@ -1,37 +1,55 @@
-==== olliE pcwork output v26 | 10.12.2026 17:21:39,65 ====
+==== olliE pcwork output v27 | 10.12.2026 17:26:52,72 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 26 : guard-clear build + install + self-launch ==== 
-==== pcwork battery 26 : guard-clear build + install + self-launch ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 27 : guard-clear rebuild + install + self-launch ==== 
+==== pcwork battery 27 : guard-clear rebuild + install + self-launch ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=704926900' -OutFile pipeline\patch_apk.py" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/mk_guardclear.py?cb=167307558' -OutFile pipeline\mk_guardclear.py" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=807116047' -OutFile pipeline\patch_apk.py" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"return-object v0" pipeline\patch_apk.py   1>nul  || (echo STALE patch_apk   && goto done ) 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"guard-clear test apk" pipeline\mk_guardclear.py   1>nul  || (echo STALE helper   && goto done ) 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- package state ---- 
+---- package state ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "pm list packages | grep gilla" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "dumpsys package com.playgilla.gilla | grep -i -m 4 'versionCode\|signatures\|primaryCpuAbi'" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- build guard-clear ---- 
+---- build guard-clear ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\mk_guardclear.py store-base.apk gilla-guardclear.apk pipeline\modmenu.pk8 pipeline\modmenu.x509.der 
-Traceback (most recent call last):
-  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\mk_guardclear.py", line 41, in <module>
-    main()
-  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\mk_guardclear.py", line 21, in main
-    pdex, notes = p.dex_guard_patch(dex)
-                  ^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\patch_apk.py", line 604, in dex_guard_patch
-    struct.pack_into("<HHHHII", buf, code_off,
-struct.error: pack_into expected 6 items for packing (got 7)
+[classes.dex] cleared 7, skipped 7
+   skip Lcom/gilla/guard/GillaGameActivity;.updateUnityCommandLineArguments (ret Ljava/lang/String;)
+   skip Lcom/gilla/guard/GillaObbGuard;.cut (ret Ljava/lang/String;)
+   skip Lcom/gilla/guard/GillaObbGuard;.left (ret Ljava/lang/String;)
+   skip Lcom/gilla/guard/GillaObbGuard;.removed (ret Ljava/lang/String;)
+   skip Lcom/gilla/guard/GillaObbGuard;.getType (ret Ljava/lang/String;)
+   skip Lcom/gilla/guard/GillaObbGuard;.insert (ret Landroid/net/Uri;)
+   skip Lcom/gilla/guard/GillaObbGuard;.query (ret Landroid/database/Cursor;)
+[patch] verify: content digest + RSA signature OK (apksig-faithful)
+OK gilla-guardclear.apk
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>dir gilla-guardclear.apk 
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+10.12.2026  17:27       825 653 488 gilla-guardclear.apk
+               1 File(s)    825 653 488 bytes
+               0 Dir(s)   7 970 619 392 bytes free
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb install -g gilla-guardclear.apk 
 Performing Streamed Install
-adb.exe: failed to stat gilla-guardclear.apk: No such file or directory
+Success
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell dumpsys package com.playgilla.gilla   | findstr /i "versionCode" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "pm list packages | grep gilla" 
+package:com.playgilla.gilla
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- self-launch ---- 
 ---- self-launch ----
@@ -62,7 +80,8 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
  arg: "1"
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
-** No activities found to run, monkey aborted.
+Events injected: 1
+## Network stats: elapsed time=12ms (0ms mobile, 0ms wifi, 12ms not connected)
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 120 127.0.0.1  1>nul 
 
@@ -71,14 +90,14 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- ali
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "pidof com.playgilla.gilla" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- crash count in last 3000 lines ---- 
----- crash count in last 3000 lines ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- crash count last 3000 ---- 
+---- crash count last 3000 ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 3000 | grep -c 'Fatal signal'" 
 0
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- last crash context ---- 
----- last crash context ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- last crash ---- 
+---- last crash ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 3000 | grep -B 4 'Fatal signal' | tail -12" 
 
@@ -86,14 +105,14 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- top
 ---- top activity ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "dumpsys activity activities | grep -i topResumedActivity" 
-      topResumedActivity=ActivityRecord{1f68a1b u0 com.oculus.vrshell/.FocusPlaceholderActivity t5804}
-      topResumedActivity=ActivityRecord{159ad9d u0 com.oculus.store/.StoreActivity t5754}
+      topResumedActivity=ActivityRecord{ed81186 u0 com.oculus.vrshell/.FocusPlaceholderActivity t5812}
+      topResumedActivity=ActivityRecord{7e81862 u0 com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity t5808}
       topResumedActivity=ActivityRecord{1503c1a u0 com.oculus.vrshell/.HomeActivity t5738}
       topResumedActivity=ActivityRecord{45245a8 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t5756}
       topResumedActivity=ActivityRecord{5fb650e u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity t5750}
       topResumedActivity=ActivityRecord{74021f6 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t5748}
       topResumedActivity=ActivityRecord{dbdf4f3 u0 com.oculus.systemux/com.oculus.panelapp.activetaskbar.ActiveTaskBarActivity t5740}
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 26 done ==== 
-==== battery 26 done ====
-==== end v26 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 27 done ==== 
+==== battery 27 done ====
+==== end v27 ====
