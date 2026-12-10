@@ -159,9 +159,21 @@ public class CapService extends VpnService {
                 Socket s = new Socket();
                 s.bind(new InetSocketAddress(0)); // force fd creation before protect
                 if (!protect(s)) Log.e(TAG, "PROTECT FAILED tcp " + key);
-                s.connect(new InetSocketAddress(InetAddress.getByAddress(dstIp), dport), 8000);
+                s.connect(new InetSocketAddress("127.0.0.1", 10808), 4000);
                 s.setTcpNoDelay(true);
-                f.tcp = s;
+                if (socks5Connect(s, dstIp, dport)) {
+                    f.tcp = s;
+                    Log.i(TAG, "PROXY OK " + key);
+                } else {
+                    s.close();
+                    Socket s2 = new Socket();
+                    s2.bind(new InetSocketAddress(0));
+                    if (!protect(s2)) Log.e(TAG, "PROTECT FAILED tcp2 " + key);
+                    s2.connect(new InetSocketAddress(InetAddress.getByAddress(dstIp), dport), 8000);
+                    s2.setTcpNoDelay(true);
+                    f.tcp = s2;
+                    Log.i(TAG, "DIRECT " + key);
+                }
             } catch (Exception e) {
                 Log.e(TAG, "upstream connect failed " + key + " " + e);
                 writePkt(tcpPkt(dstIp, srcIp, dport, sport, 0, seq + 1, 0x04, null, v6));
@@ -306,6 +318,59 @@ public class CapService extends VpnService {
             // socket closed
         }
         closeFlow(f.label, f);
+    }
+
+    // ---------------- socks5 ----------------
+
+    private static byte[] readFully(InputStream in, int n) throws IOException {
+        byte[] b = new byte[n];
+        int o = 0;
+        while (o < n) {
+            int r = in.read(b, o, n - o);
+            if (r < 0) throw new IOException("eof");
+            o += r;
+        }
+        return b;
+    }
+
+    /** SOCKS5 CONNECT through the local proxy; false = caller falls back to direct */
+    private static boolean socks5Connect(Socket s, byte[] ip, int port) {
+        try {
+            InputStream in = s.getInputStream();
+            java.io.OutputStream out = s.getOutputStream();
+            out.write(new byte[] { 5, 1, 0 });
+            out.flush();
+            byte[] r = readFully(in, 2);
+            if ((r[0] & 0xFF) != 5 || (r[1] & 0xFF) != 0) return false;
+            byte[] req;
+            if (ip.length == 16) {
+                req = new byte[22];
+                req[3] = 4;
+                System.arraycopy(ip, 0, req, 4, 16);
+                putBe16(req, 20, port);
+            } else {
+                req = new byte[10];
+                req[3] = 1;
+                System.arraycopy(ip, 0, req, 4, 4);
+                putBe16(req, 8, port);
+            }
+            req[0] = 5; req[1] = 1; req[2] = 0;
+            out.write(req);
+            out.flush();
+            byte[] h = readFully(in, 4);
+            if ((h[1] & 0xFF) != 0) return false;
+            int atyp = h[3] & 0xFF;
+            if (atyp == 1) readFully(in, 4 + 2);
+            else if (atyp == 4) readFully(in, 16 + 2);
+            else if (atyp == 3) {
+                byte[] l = readFully(in, 1);
+                readFully(in, (l[0] & 0xFF) + 2);
+            } else return false;
+            return true;
+        } catch (Exception e) {
+            Log.e(TAG, "socks5 failed: " + e);
+            return false;
+        }
     }
 
     // ---------------- packet crafting ----------------
