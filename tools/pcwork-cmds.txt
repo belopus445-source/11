@@ -1,17 +1,19 @@
-#VER 65
+#VER 66
 @echo off
 chcp 65001 >nul
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 65 : build + run with session ticket ====
+echo ==== pcwork battery 66 : static build + run ====
+taskkill /im gilla-servers.exe /f >nul 2>&1
 del gilla-servers.c
 powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.c?cb=%RANDOM%%RANDOM%' -OutFile gilla-servers.c"
-gcc -O2 gilla-servers.c -o gilla-servers.exe -lwinhttp -lws2_32
-if errorlevel 1 (echo BUILD FAILED & goto end_v65)
+gcc -O2 -static gilla-servers.c -o gilla-servers.exe -lwinhttp -lws2_32
+if errorlevel 1 (echo BUILD FAILED - trying plain gcc & gcc -O2 gilla-servers.c -o gilla-servers.exe -lwinhttp -lws2_32)
+if not exist gilla-servers.exe (echo NO EXE & goto end_v66)
 del gilla-servers.cfg
-gilla-servers.exe store-base.apk --ticket "At3Unwn910xhvryJSWEZnyYOOQe8s7Nhp0fnl3hL2PXj/oSgkOVOhGmH1UNKQT8TfDCnBTcnGxjtjLHYaSP9XSIVQti0CUA6BVFiRVKniOWVGywKg6isZ2yFatLE81TRWimvmlwldBH5cY8nb58YZA8sRzepx4DoP3MH3ffeK0YiGyKcsMMfk0OUw7PUdvNI6qEmW9r0va6PJbXMclgn7AVjIGiDEyolmjpshEvk4d1rNvz0zCA3eT0gsjrs4k/9Pho44/qwcyl9G4sMGqORfwuonDIzwsGu8aIukBJB4xko1HBe1zUdU4ZdP9/NQt7vigmvaxEMLjCXWF/YODlraU+7i2YVVopOg9ECQdul+8erRwzM+8mVM3VtOeXHagh9Hra4IBBuU5vgNqdkFfGUmfTY/v2Nf7+MdyJRxvCmWGuMzC+UtnrK4BfmqazKggRDIg6s25IrNG0QxyRVE6+URzx9GSBwjGVv9aT27GuimW9/uHKVK9YgSwTE27c+5nJDOQds81H9500R2iYnk3RKhdk7zyKqk1cheuPqXk9OTEoSJWBuXHBFSAc3FJwIwJwTDg==" --titleid 1E8B93 --all --nopause
+gilla-servers.exe store-base.apk --ticket "At3Unwn910xhvryJSWEZnyYOOQe8s7Nhp0fnl3hL2PXj/oSgkOVOhGmH1UNKQT8TfDCnBTcnGxjtjLHYaSP9XSIVQti0CUA6BVFiRVKniOWVGywKg6isZ2yFatLE81TRWimvmlwldBH5cY8nb58YZA8sRzepx4DoP3MH3ffeK0YiGyKcsMMfk0OUw7PUdvNI6qEmW9r0va6PJbXMclgn7AVjIGiDEyolmjpshEvk4d1rNvz0zCA3eT0gsjrs4k/9Pho44/qwcyl9G4sMGqORfwuonDIzwsGu8aIukBJB4xko1HBe1zUdU4ZdP9/NQt7vigmvaxEMLjCXWF/YODlraU+7i2YVVopOg9ECQdul+8erRwzM+8mVM3VtOeXHagh9Hra4IBBuU5vgNqdkFfGUmfTY/v2Nf7+MdyJRxvCmWGuMzC+UtnrK4BfmqazKggRDIg6s25IrNG0QxyRVE6+URzx9GSBwjGVv9aT27GuimW9/uHKVK9YgSwTE27c+5nJDOQds81H9500R2iYnk3RKhdk7zyKqk1cheuPqXk9OTEoSJWBuXHBFSAc3FJwIwJwTDg==" --titleid 1E8B93 --nopause
 echo ---- log tail ----
-powershell -Command "Get-Content gilla-servers.log -Tail 40"
-echo ==== battery 65 done ====
-:end_v65
+powershell -Command "Get-Content gilla-servers.log -Tail 30"
+echo ==== battery 66 done ====
+:end_v66
