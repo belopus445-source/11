@@ -1,14 +1,17 @@
-#VER 14
+#VER 15
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 14 : exe live run v2 (timeouts fixed) ====
+echo ==== pcwork battery 15 : exe v3 (titleid filter + cache busted) ====
 taskkill /f /im gilla-servers.exe 2>nul
-curl -s -L -m 120 -o gilla-servers.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe
+del /q gilla-servers.exe 2>nul
+curl -s -L -m 120 -o gilla-servers.exe "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe?cb=%RANDOM%%RANDOM%"
 dir gilla-servers.exe
-echo ==== exe run: nopause, count 1, verbose ====
-gilla-servers.exe --nopause --count 1 --verbose --metaid 1000000000000001 --nonce x "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
-echo ==== gilla-servers.log tail ====
-powershell -NoProfile -Command "if (Test-Path gilla-servers.log) { Get-Content gilla-servers.log -Tail 60 }"
-echo ==== exe run 2: nopause, all rooms, plain ====
-gilla-servers.exe --nopause --all --metaid 1000000000000001 --nonce x "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
-echo ==== battery 14 done ====
+echo ==== exe freshness check ====
+gilla-servers.exe --help > gs-help.txt
+findstr /c:"--ticket" gs-help.txt
+findstr /c:"--nopause" gs-help.txt
+echo ==== run 1: titleid pinned, junk meta pair ====
+gilla-servers.exe --nopause --count 1 --verbose --titleid 1E8B93 --metaid 1000000000000001 --nonce x "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
+echo ==== run 2: title filter selftest ====
+gilla-servers.exe --nopause --all --verbose --metaid 1000000000000001 --nonce x "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
+echo ==== battery 15 done ====
