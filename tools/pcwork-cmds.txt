@@ -1,13 +1,41 @@
-#VER 24
+#VER 25
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 24 : crash context + sign-only baseline ====
-echo ---- lines right before the fatal signal ----
+echo ==== pcwork battery 25 : self-launch sign-only + crash capture + recon ====
+echo ---- recon: root + sdk ----
+adb shell getprop ro.build.type
+adb shell getprop ro.debuggable
+adb root
+adb shell id
+where d8 2>nul || echo no d8 in PATH
+dir "C:\Program Files\Android" 2>nul || echo no android sdk dir
+echo ---- launch attempt 1 (direct tile) ----
+adb shell "input keyevent KEYCODE_WAKEUP"
+adb shell "svc power stayon true"
+adb shell "am force-stop com.oculus.vrlockscreen"
+adb shell "am force-stop com.playgilla.gilla"
+adb shell "input tap 240 315"
+ping -n 5 127.0.0.1 >nul
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 15 127.0.0.1 >nul
+adb shell "pidof com.playgilla.gilla"
+echo ---- launch attempt 2 (launcher icon) ----
+adb shell "input swipe 150 414 488 414 300"
+adb shell "input tap 263 436"
+ping -n 6 127.0.0.1 >nul
+adb shell "monkey -p com.oculus.vrshell.home -c android.intent.category.LAUNCHER 1"
+ping -n 20 127.0.0.1 >nul
+adb shell "input tap 240 315"
+ping -n 6 127.0.0.1 >nul
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+echo ---- wait 100s for load + crash ----
+ping -n 100 127.0.0.1 >nul
+echo ---- crash context ----
 adb shell "logcat -d -t 20000 | grep -B 6 'Fatal signal' | tail -30"
-echo ---- build sign-only apk (no mod code at all) ----
-python -c "import sys; sys.path.insert(0, 'pipeline'); import patch_apk as p; from pathlib import Path; p.rebuild_zip(Path('store-base.apk'), Path('so-unsigned.apk'), {}, {}); p.sign_v2_unsigned(Path('so-unsigned.apk'), Path('gilla-signonly.apk'), Path('pipeline/modmenu.pk8'), Path('pipeline/modmenu.x509.der').read_bytes()); p.verify_v2(Path('gilla-signonly.apk'), Path('pipeline/modmenu.x509.der').read_bytes())"
-dir gilla-signonly.apk
-echo ---- install sign-only baseline ----
-adb install -g gilla-signonly.apk
-adb shell dumpsys package com.playgilla.gilla | findstr /i "versionCode"
-echo ==== battery 24 done ====
+echo ---- modmenu.log ----
+adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log 2>/dev/null"
+echo ---- files ----
+adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/"
+echo ---- alive? ----
+adb shell "pidof com.playgilla.gilla"
+echo ==== battery 25 done ====
