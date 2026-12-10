@@ -1,66 +1,49 @@
-==== olliE pcwork output v30 | 10.12.2026 17:53:17,71 ====
+==== olliE pcwork output v31 | 10.12.2026 17:58:23,77 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 30 : am start direct + smart taps ==== 
-==== pcwork battery 30 : am start direct + smart taps ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 31 : buttons dump + escape tap ==== 
+==== pcwork battery 31 : buttons dump + escape tap ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=1324712911' -OutFile pipeline\tap_dialog.py" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=1424725124' -OutFile pipeline\tap_dialog.py" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"resume" pipeline\tap_dialog.py   1>nul  || (echo STALE tap_dialog   && goto done ) 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- wake ---- 
----- wake ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"rightmost" pipeline\tap_dialog.py   1>nul  || (echo STALE tap_dialog   && goto done ) 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input keyevent KEYCODE_WAKEUP" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "svc power stayon true" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input keyevent 82" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 3 127.0.0.1  1>nul 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input swipe 640 600 640 200 300" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 3 127.0.0.1  1>nul 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
-ui bytes 4979
-no known button; dump:
-<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="com.oculus.browser:id/action_bar_root" class="android.widget.LinearLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="com.oculus.browser:id/edge_to_edge_base_layout" class="android.widget.FrameLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="com.oculus.browser:id/panel_content_view_layout" class="android.widget.FrameLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]"><node index="0" text="" resource-id="" class="android.view.View" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]" /><node index="1" text="" resource-id="com.oculus.browser:id/panel_sidebar_holder" class="android.widget.FrameLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,800]" /><node index="2" text="" resource-id="com.oculus.browser:id/panel_extensionui_holder" class="android.widget.FrameLayout" package="com.oculus.browser" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bo
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- am start direct ---- 
----- am start direct ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "am force-stop com.playgilla.gilla" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "am start -n com.playgilla.gilla/com.gilla.guard.GillaGameActivity" 
 Starting: Intent { cmp=com.playgilla.gilla/com.gilla.guard.GillaGameActivity }
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 10 127.0.0.1  1>nul 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 8 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tap pass 1 ---- 
+---- tap pass 1 ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
-ui bytes 5417
-tap button 'Наша Политика в отношении неправомерного использования платформы запрещает пиратство, неправомерную модификацию, мошенничество и другие виды несанкционированного использования.&#10;&#10;Если эта неофициальная версия приложения GILLA используется не в целях разработки, восстановите версию приложения из Магазина Meta Horizon прямо сейчас.' at 240 290
+  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\tap_dialog.py", line 43
+    break
+    ^^^^^
+SyntaxError: 'break' outside loop
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 20 127.0.0.1  1>nul 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 8 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tap pass 2 ---- 
+---- tap pass 2 ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
-ui bytes 5417
-tap button 'Наша Политика в отношении неправомерного использования платформы запрещает пиратство, неправомерную модификацию, мошенничество и другие виды несанкционированного использования.&#10;&#10;Если эта неофициальная версия приложения GILLA используется не в целях разработки, восстановите версию приложения из Магазина Meta Horizon прямо сейчас.' at 240 290
+  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\tap_dialog.py", line 43
+    break
+    ^^^^^
+SyntaxError: 'break' outside loop
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- alive after 20s? ---- 
----- alive after 20s? ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "pidof com.playgilla.gilla" 
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- wait 60 more ---- 
----- wait 60 more ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 60 127.0.0.1  1>nul 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 25 127.0.0.1  1>nul 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- alive? ---- 
 ---- alive? ----
@@ -72,11 +55,6 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- cra
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 4000 | grep -c 'Fatal signal'" 
 0
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- gilla lines ---- 
----- gilla lines ----
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 4000 | grep -i 'playgilla\|gilla' | tail -12" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- top activity ---- 
 ---- top activity ----
@@ -96,6 +74,6 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- fil
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/" 
 ls: /sdcard/Android/data/com.playgilla.gilla/files/: No such file or directory
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 30 done ==== 
-==== battery 30 done ====
-==== end v30 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 31 done ==== 
+==== battery 31 done ====
+==== end v31 ====
