@@ -1,4 +1,4 @@
-#VER 37
+#VER 38
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
@@ -6,23 +6,15 @@ set BASEAPK=hi\store-base.apk
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 36 : pristine store build control + root check ====
-adb root
-ping -n 3 127.0.0.1 >nul
-adb wait-for-device
-adb shell id
-echo ---- remove re-signed build, install pristine ----
-adb uninstall com.playgilla.gilla
-adb shell pm uninstall com.playgilla.gilla
-adb shell pm uninstall --user 0 com.playgilla.gilla
-adb install -g store-base.apk
-adb shell dumpsys package com.playgilla.gilla   | findstr /i "versionCode"
-echo ---- launch pristine ----
+echo ==== pcwork battery 38 : pristine evidence + relaunch + toolchain ====
+echo ---- crash buffer (previous pristine attempt) ----
+adb shell "logcat -d -b crash -t 200"
+echo ---- relaunch via monkey ----
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
 adb shell "am force-stop com.playgilla.gilla"
-adb shell "am start -n com.playgilla.gilla/com.gilla.guard.GillaGameActivity"
-ping -n 8 127.0.0.1 >nul
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 11 127.0.0.1 >nul
 python pipeline\tap_dialog.py
 ping -n 25 127.0.0.1 >nul
 echo ---- alive after 25s ----
@@ -30,7 +22,13 @@ adb shell "pidof com.playgilla.gilla"
 ping -n 35 127.0.0.1 >nul
 echo ---- alive after +35s ----
 adb shell "pidof com.playgilla.gilla"
-echo ---- crash tail ----
-adb shell "logcat -d -b crash -t 40 | grep -E signal|name:|Cmdline"
-echo ==== battery 36 done ====
-:end_v36
+echo ---- crash buffer (after relaunch) ----
+adb shell "logcat -d -b crash -t 200"
+echo ---- filtered main log ----
+adb shell "logcat -d -t 8000 | grep -E 'playgilla|FATAL|AndroidRuntime' | tail -25"
+echo ---- toolchain ----
+where javac
+where java
+dir "C:\Users\Компьютерный Мир\re-tools\android-sdk\build-tools" 2>nul
+echo ==== battery 38 done ====
+:end_v38
