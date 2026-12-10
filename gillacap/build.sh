@@ -2,6 +2,7 @@
 # Build gillacap.apk with the Android SDK on the build host.
 # Needs: ANDROID_HOME, JDK 17, zip.
 set -e
+set -x
 cd "$(dirname "$0")"
 ROOT="$(pwd)"
 
