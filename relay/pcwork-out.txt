@@ -1,82 +1,41 @@
-==== olliE pcwork output v57 | 10.12.2026 21:53:36,88 ====
+==== olliE pcwork output v58 | 10.12.2026 21:58:45,97 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 57 : capture v6 + game (awake) ====
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=Window{e0da3b6 u0 com.oculus.vrshell/com.oculus.vrshell.HomeActivity}
-Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
-ui bytes 3517
-buttons: [('START CAPTURE', '', '48', '224', '452', '284')]
-tap button 'START CAPTURE' at 250 254
-ui bytes 3517
-buttons: [('START CAPTURE', '', '48', '224', '452', '284')]
-tap button 'START CAPTURE' at 250 254
-  bash arg: -p
-  bash arg: com.playgilla.gilla
-  bash arg: -c
-  bash arg: android.intent.category.LAUNCHER
-  bash arg: 1
-args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
- arg: "-p"
- arg: "com.playgilla.gilla"
- arg: "-c"
- arg: "android.intent.category.LAUNCHER"
- arg: "1"
-data="com.playgilla.gilla"
-data="android.intent.category.LAUNCHER"
-Events injected: 1
-## Network stats: elapsed time=10ms (0ms mobile, 0ms wifi, 10ms not connected)
-ui bytes 2483
-buttons: []
-no buttons found; interactive nodes:
-ui bytes 2483
-buttons: []
-no buttons found; interactive nodes:
----- state ----
-7407
-7207
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=null
-  mCurrentFocus=Window{e64e1e5 u0 com.playgilla.gilla/com.gilla.guard.GillaGameActivity}
----- gillacap logs ----
-12-10 21:55:14.060  7207  7245 I gillacap: AUTHFRAME t10.77.0.2:50564>157.240.205.21:443 n=211
-12-10 21:55:14.813  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:14.883  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=131
-12-10 21:55:14.938  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=131
-12-10 21:55:15.008  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=129
-12-10 21:55:15.063  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=129
-12-10 21:55:15.132  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:15.189  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:15.313  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:23.394  7207  7245 E gillacap: upstream connect failed t10.77.0.2:49070>157.240.205.54:7 java.net.SocketTimeoutException: failed to connect to /157.240.205.54 (port 7) from /192.168.68.113 (port 41633) after 8000ms
-12-10 21:55:23.395  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=129
-12-10 21:55:23.396  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=129
-12-10 21:55:23.397  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=129
-12-10 21:55:23.399  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=129
-12-10 21:55:23.400  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=141
-12-10 21:55:23.401  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=129
-12-10 21:55:23.402  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:23.404  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:23.406  7207  7245 I gillacap: AUTHFRAME t10.77.0.2:41466>150.171.109.198:443 n=240
-12-10 21:55:23.407  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=131
-12-10 21:55:23.409  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:23.410  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:23.413  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:23.414  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=132
-12-10 21:55:23.416  7207  7245 I gillacap: AUTHFRAME u10.77.0.2:33027>86.105.169.153:27002 n=133
----- token check ----
-AtM9YlO2vlzWytWxgJNTM5EjoQAIC8cZdIS0USY8usT1IKUNUuXIg85Yvlkw8rLj3AdAVmcJaUwLt9jyN8353uzIpPfqk5Eowpm8kubXGM8DE6buOf71QGHVr0DHNdRL1dzNOoLpsTuygokv+1e9bXheFdLUaMHaX6oo/0AqlK0h1xOtvVpaARLwe9/Y2348pb0kRYxY57RcwYuEO531M31bUMkqZjVnx77oL2G3GQmjmFRz7Vc2P+yOF6RTAoJF5QBS3qHe3FK0yzjs3R4zQWrEQr1eIhJcZpNTlPXbt4U9DVdaqzMCKMXeqmgDf69Ng32S3veS/arvuTTp+x16Ztd1vk8Tu+pwMFu4g6uFTpaC/62LBphZfseNLnJMehGM8V3vsOWtO3+KmluXudBwCE+LGxTqJ/0GOzo+25kncTV212Y9veL2kifoiDay0qFgE8KE4+1PO/y5w4EoOX3CbxcbOv926SVlWRBmVk105f2CXMwiOtrlrEPtTsB+hl5G31RndQBY1x5gGsqHSa+HayW9W6XNa2CNUnD0Q9dGPxNl35gIg3qgTr3kZD9yihphMw==
-total 152
-drwxrws--- 2 u0_a213 ext_data_rw   4096 2026-12-10 21:54 .
-drwxrws--- 3 u0_a213 ext_data_rw   4096 2026-12-10 21:13 ..
--rw-rw---- 1 u0_a213 ext_data_rw 137038 2026-12-10 21:55 auth-frames.bin
--rw-rw---- 1 u0_a213 ext_data_rw    581 2026-12-10 21:54 token.txt
-==== battery 57 done ====
-==== end v57 ====
+==== pcwork battery 58 : gilla-servers --ticket ====
+EXE=gilla-servers.exe
+using --ticket (len 580)
+no apk given and no gilla-servers.cfg - cannot learn the app id
+put gilla-mod.apk next to the exe or run: gilla-servers.exe C:\path\to\gilla-mod.apk
+(full story in gilla-servers.log)
+---- log tail ----
+  title cand: GillaAnonymous
+  title cand: GillaAtmosphere
+  title cand: GillaBackpack
+  title cand: GillaBalloonBucket
+  title cand: GillaBanHammer
+  title cand: GillaBotReport
+  title cand: GillaBrokenArm
+  title cand: GillaCaveFuses
+  title cand: GillaCaveWater
+  title cand: GillaCheapLogs
+  title cand: NoStackTraces
+  title cand: QuietVoice
+  title cand: GillaCloud
+  title cand: GillaComputer
+  title cand: ForgetDisguise
+  title cand: GillaContent
+  title cand: OpenContentFirst
+  title cand: GillaCorpse
+  title cand: FreshRips
+  title cand: GillaDoorCut
+  title cand: FreshCounts
+  title cand: FreshTurns
+  title cand: GillaDarkness
+scan-only: apk scan done, no network
+
+==== gilla-servers 2026-12-10 21:58:46 ====
+using --ticket (len 580)
+no apk given and no gilla-servers.cfg - cannot learn the app id
+put gilla-mod.apk next to the exe or run: gilla-servers.exe C:\path\to\gilla-mod.apk
+(full story in gilla-servers.log)
+==== battery 58 done ====
+==== end v58 ====
