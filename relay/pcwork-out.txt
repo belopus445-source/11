@@ -1,15 +1,133 @@
-==== olliE pcwork output v24 | 10.12.2026 15:47:49,64 ====
+==== olliE pcwork output v25 | 10.12.2026 17:11:21,71 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 24 : crash context + sign-only baseline ==== 
-==== pcwork battery 24 : crash context + sign-only baseline ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 25 : self-launch sign-only + crash capture + recon ==== 
+==== pcwork battery 25 : self-launch sign-only + crash capture + recon ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- lines right before the fatal signal ---- 
----- lines right before the fatal signal ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- recon: root + sdk ---- 
+---- recon: root + sdk ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell getprop ro.build.type 
+user
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell getprop ro.debuggable 
+0
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb root 
+adbd cannot run as root in production builds
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell id 
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>where d8   2>nul  || echo no d8 in PATH 
+no d8 in PATH
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>dir "C:\Program Files\Android"   2>nul  || echo no android sdk dir 
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Program Files\Android
+
+08.09.2026  20:49    <DIR>          .
+08.09.2026  20:49    <DIR>          ..
+08.09.2026  20:49    <DIR>          Android Studio
+               0 File(s)              0 bytes
+               3 Dir(s)   8 812 830 720 bytes free
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- launch attempt 1 (direct tile) ---- 
+---- launch attempt 1 (direct tile) ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input keyevent KEYCODE_WAKEUP" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "svc power stayon true" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "am force-stop com.oculus.vrlockscreen" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "am force-stop com.playgilla.gilla" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input tap 240 315" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 5 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1" 
+  bash arg: -p
+  bash arg: com.playgilla.gilla
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.playgilla.gilla"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.playgilla.gilla"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=8ms (0ms mobile, 0ms wifi, 8ms not connected)
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 15 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "pidof com.playgilla.gilla" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- launch attempt 2 (launcher icon) ---- 
+---- launch attempt 2 (launcher icon) ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input swipe 150 414 488 414 300" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input tap 263 436" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 6 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "monkey -p com.oculus.vrshell.home -c android.intent.category.LAUNCHER 1" 
+  bash arg: -p
+  bash arg: com.oculus.vrshell.home
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.oculus.vrshell.home, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.oculus.vrshell.home"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.oculus.vrshell.home"
+data="android.intent.category.LAUNCHER"
+** No activities found to run, monkey aborted.
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 20 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input tap 240 315" 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 6 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1" 
+  bash arg: -p
+  bash arg: com.playgilla.gilla
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.playgilla.gilla"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.playgilla.gilla"
+data="android.intent.category.LAUNCHER"
+** No activities found to run, monkey aborted.
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- wait 100s for load + crash ---- 
+---- wait 100s for load + crash ----
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 100 127.0.0.1  1>nul 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- crash context ---- 
+---- crash context ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "logcat -d -t 20000 | grep -B 6 'Fatal signal' | tail -30" 
 12-10 15:33:17.688  1570  1570 V WorldManagerService: VW Content Listener: com.oculus.vrshell -1
@@ -19,33 +137,39 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "lo
 12-10 15:33:17.700  1031  1090 W SyncBossFW: 3451676 [warning] {RGBT}: RGB stall 1/3: xvs +20, spi ok +28, spi txfull +0
 --------- beginning of crash
 12-10 15:33:17.763 10638 10689 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x135 in tid 10689 (Unity Main Thre), pid 10638 (playgilla.gilla)
+--
+12-10 17:01:10.544  1570  1661 V WindowManager:     info={id=77 t=SLEEP f=0x200000 trk=0 r=[] c=[]}
+12-10 17:01:10.544  1570  1692 V DisplayPowerController2[17]: Brightness [0.0] reason changing to: 'manual', previous reason: '0'.
+12-10 17:01:10.544  1570  1692 I DisplayPowerController2[17]: BrightnessEvent: disp=17, physDisp=virtual:android,1000,MirrorRoot for c0d3e9aa-c1d8-4a54-9a87-b1aa8f8fe735,0, brt=0.0, initBrt=NaN, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=-1, thrmMax=1.0, powerFactor=1.0, wasShortTermModelActive=false, flags=, reason=manual, autoBrightness=false, strategy=InvalidBrightnessStrategy
+12-10 17:01:10.545  1570  1664 I DisplayDeviceRepository: Display device changed state: "MirrorRoot for c0d3e9aa-c1d8-4a54-9a87-b1aa8f8fe735", ON
+12-10 17:01:10.545  1570  1664 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"MirrorRoot for c0d3e9aa-c1d8-4a54-9a87-b1aa8f8fe735": uniqueId="virtual:android,1000,MirrorRoot for c0d3e9aa-c1d8-4a54-9a87-b1aa8f8fe735,0", 480 x 750, modeId 24, renderFrameRate 60.0, defaultModeId 24, supportedModes [{id=24, width=480, height=750, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch NONE, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner android (uid 1000), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_OWN_CONTENT_ONLY, FLAG_DESTROY_CONTENT_ON_REMOVAL, installOrientation 0, displayShape DisplayShape{ spec=-1868409829 displayWidth=480 displayHeight=750 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-10 17:01:10.549  1570  1913 W Looper  : Slow delivery took 205ms android.vwr h=android.os.Handler c=oculus.internal.volumetricwindow.VwrThread$$ExternalSyntheticLambda0@7fbdb68 m=0
+12-10 17:01:10.551 15369 15410 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x135 in tid 15410 (Unity Main Thre), pid 15369 (playgilla.gilla)
+--
+12-10 17:11:29.722  1570  1913 D VolumetricContentMonitor: Focused window changed to RunningWindowInfo{  pid: 3176, uid: 10102, userId: 0, windowContainerToken: 67940010, windowToken: android.view.IWindow$Stub$Proxy@81a5a9b, windowId: com.android.server.wm.WindowState$WindowId@9b5fe38, displayId: 0, windowType: 1, activity: RunningActivityInfo { rootTask: 5785, uid: 10102, pid: 3176, userId: 0, activity: com.oculus.vrshell.FocusPlaceholderActivity, rootActivityPkg: com.oculus.vrshell, rootActivityUserId: 0, windowId: com.android.server.wm.WindowState$WindowId@9b5fe38, state: ACTIVITY_STATE_VISIBLE}}, from android.view.IWindow$Stub$Proxy@3b60765
+12-10 17:11:29.723  1570  1661 V WindowManager: Finish Transition #101: created at 12-10 17:11:29.673 collect-started=0.029ms request-sent=5.324ms started=13.658ms ready=13.642ms sent=37.113ms finished=50.189ms
+12-10 17:11:29.726  1570  1570 V WorldManagerService: VW Content Listener: com.playgilla.gilla -1
+12-10 17:11:29.726  1570  1570 D SpatialAudioService: Skipping processing for app: com.playgilla.gilla (isNewApp: false, epsService: true)
+12-10 17:11:29.727  1570  1570 V WorldManagerService: VW Content Listener: com.oculus.vrshell -1
+12-10 17:11:29.727  1570  1570 D SpatialAudioService: Skipping processing for app: com.oculus.vrshell (isNewApp: false, epsService: true)
+12-10 17:11:29.802 16283 16317 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x135 in tid 16317 (Unity Main Thre), pid 16283 (playgilla.gilla)
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- build sign-only apk (no mod code at all) ---- 
----- build sign-only apk (no mod code at all) ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- modmenu.log ---- 
+---- modmenu.log ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python -c "import sys; sys.path.insert(0, 'pipeline'); import patch_apk as p; from pathlib import Path; p.rebuild_zip(Path('store-base.apk'), Path('so-unsigned.apk'), {}, {}); p.sign_v2_unsigned(Path('so-unsigned.apk'), Path('gilla-signonly.apk'), Path('pipeline/modmenu.pk8'), Path('pipeline/modmenu.x509.der').read_bytes()); p.verify_v2(Path('gilla-signonly.apk'), Path('pipeline/modmenu.x509.der').read_bytes())" 
-[patch] verify: content digest + RSA signature OK (apksig-faithful)
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log 2>/dev/null" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>dir gilla-signonly.apk 
- Volume in drive C has no label.
- Volume Serial Number is 7076-0FCB
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- files ---- 
+---- files ----
 
- Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/" 
+ls: /sdcard/Android/data/com.playgilla.gilla/files/: No such file or directory
 
-10.12.2026  15:48       825 653 488 gilla-signonly.apk
-               1 File(s)    825 653 488 bytes
-               0 Dir(s)   8 878 305 280 bytes free
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- alive? ---- 
+---- alive? ----
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- install sign-only baseline ---- 
----- install sign-only baseline ----
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "pidof com.playgilla.gilla" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb install -g gilla-signonly.apk 
-Performing Streamed Install
-Success
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell dumpsys package com.playgilla.gilla   | findstr /i "versionCode" 
-    versionCode=487427 minSdk=29 targetSdk=34
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 24 done ==== 
-==== battery 24 done ====
-==== end v24 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 25 done ==== 
+==== battery 25 done ====
+==== end v25 ====
