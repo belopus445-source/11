@@ -25,11 +25,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Transparent IPv4 TCP/UDP forwarder on a VpnService tun.
+ * Transparent IPv4/IPv6 TCP/UDP forwarder on a VpnService tun (v3).
  * Every flow is spliced to its real destination through a protected socket,
  * while game->server bytes are scanned for a Photon Auth frame (cmd 0xE6)
- * carrying the session token (param 0xDD, string type 0x07).
- * The game itself is never modified.
+ * carrying the session token (param 0xDD). The game is never modified.
  */
 public class CapService extends VpnService {
     private static final String TAG = "gillacap";
@@ -49,8 +48,8 @@ public class CapService extends VpnService {
         Socket tcp;
         DatagramSocket udpSock;
         Thread up;
-        long ourSeq;     // next seq we send toward the game
-        long gameSeq;    // next seq expected from the game
+        long ourSeq;
+        long gameSeq;
         long ourIsn;
         ByteArrayOutputStream scan = new ByteArrayOutputStream();
         String label;
@@ -80,7 +79,9 @@ public class CapService extends VpnService {
                     .setSession("gillacap")
                     .setMtu(MTU)
                     .addAddress("10.77.0.2", 32)
+                    .addAddress("fd77::2", 128)
                     .addRoute("0.0.0.0", 0)
+                    .addRoute("::", 0)
                     .establish();
         } catch (Exception e) {
             Log.e(TAG, "vpn establish failed", e);
@@ -90,7 +91,7 @@ public class CapService extends VpnService {
         running = true;
         tunThread = new Thread(new Runnable() { public void run() { tunLoop(); } }, "gillacap-tun");
         tunThread.start();
-        Log.i(TAG, "capture started");
+        Log.i(TAG, "capture started v3");
         return START_STICKY;
     }
 
@@ -106,21 +107,26 @@ public class CapService extends VpnService {
     private void tunLoop() {
         FileInputStream in = new FileInputStream(tun.getFileDescriptor());
         tunOut = new FileOutputStream(tun.getFileDescriptor());
-        byte[] buf = new byte[MTU + 128];
+        byte[] buf = new byte[MTU + 256];
         try {
             while (running) {
                 int n = in.read(buf);
                 if (n < 20) continue;
-                if (((buf[0] >> 4) & 0xF) != 4) continue;
-                int ihl = (buf[0] & 0xF) * 4;
-                if (ihl < 20 || n < ihl) continue;
-                int proto = buf[9] & 0xFF;
-                byte[] srcIp = Arrays.copyOfRange(buf, 12, 16);
-                byte[] dstIp = Arrays.copyOfRange(buf, 16, 20);
-                if (proto == 6) {
-                    handleTcp(buf, ihl, n, srcIp, dstIp);
-                } else if (proto == 17) {
-                    handleUdp(buf, ihl, n, srcIp, dstIp);
+                int ver = (buf[0] >> 4) & 0xF;
+                if (ver == 4) {
+                    int ihl = (buf[0] & 0xF) * 4;
+                    if (ihl < 20 || n < ihl) continue;
+                    int proto = buf[9] & 0xFF;
+                    byte[] srcIp = Arrays.copyOfRange(buf, 12, 16);
+                    byte[] dstIp = Arrays.copyOfRange(buf, 16, 20);
+                    if (proto == 6) handleTcp(buf, ihl, n, srcIp, dstIp, false);
+                    else if (proto == 17) handleUdp(buf, ihl, n, srcIp, dstIp, false);
+                } else if (ver == 6 && n >= 40) {
+                    int proto = buf[6] & 0xFF;
+                    byte[] srcIp = Arrays.copyOfRange(buf, 8, 24);
+                    byte[] dstIp = Arrays.copyOfRange(buf, 24, 40);
+                    if (proto == 6) handleTcp(buf, 40, n, srcIp, dstIp, true);
+                    else if (proto == 17) handleUdp(buf, 40, n, srcIp, dstIp, true);
                 }
             }
         } catch (Exception e) {
@@ -130,8 +136,7 @@ public class CapService extends VpnService {
 
     // ---------------- TCP ----------------
 
-    private void handleTcp(byte[] buf, int ihl, int n, byte[] srcIp, byte[] dstIp) throws IOException {
-        int t = ihl;
+    private void handleTcp(byte[] buf, int t, int n, byte[] srcIp, byte[] dstIp, boolean v6) throws IOException {
         if (n < t + 20) return;
         int sport = be16(buf, t);
         int dport = be16(buf, t + 2);
@@ -158,19 +163,20 @@ public class CapService extends VpnService {
                 f.tcp = s;
             } catch (Exception e) {
                 Log.e(TAG, "upstream connect failed " + key + " " + e);
-                writePkt(tcpPkt(dstIp, srcIp, dport, sport, 0, seq + 1, 0x04, null));
+                writePkt(tcpPkt(dstIp, srcIp, dport, sport, 0, seq + 1, 0x04, null, v6));
                 return;
             }
             synchronized (flows) { flows.put(key, f); }
             Log.i(TAG, "FLOW " + key);
             final byte[] sIp = dstIp, dIp = srcIp;
             final int sP = dport, dP = sport;
+            final boolean fv6 = v6;
             f.up = new Thread(new Runnable() {
-                public void run() { upstreamTcp(f, sIp, dIp, sP, dP); }
+                public void run() { upstreamTcp(f, sIp, dIp, sP, dP, fv6); }
             }, "up-" + key);
             f.up.setDaemon(true);
             f.up.start();
-            writePkt(tcpPkt(sIp, dIp, sP, dP, f.ourIsn, f.gameSeq, 0x12, null));
+            writePkt(tcpPkt(sIp, dIp, sP, dP, f.ourIsn, f.gameSeq, 0x12, null, v6));
             return;
         }
 
@@ -179,37 +185,35 @@ public class CapService extends VpnService {
         if (f == null) return;
 
         if (dataLen > 0) {
-            if (seq != f.gameSeq) { // retransmit or gap: re-ack, do not corrupt stream
-                writePkt(tcpPkt(dstIp, srcIp, dport, sport, f.ourSeq, f.gameSeq, 0x10, null));
+            if (seq != f.gameSeq) {
+                writePkt(tcpPkt(dstIp, srcIp, dport, sport, f.ourSeq, f.gameSeq, 0x10, null, v6));
                 return;
             }
             byte[] data = Arrays.copyOfRange(buf, dataOff, n);
             f.gameSeq = seq + dataLen;
-            // scan for the token
             if (f.scan.size() < MAXBUF) f.scan.write(data);
             String tok = findToken(data);
             if (tok == null && f.scan.size() > 0) tok = findToken(f.scan.toByteArray());
             if (tok != null) saveToken(tok);
             if (contains(data, (byte) 0xE6) || contains(data, (byte) 0xDD)) dumpChunk(key, data);
-            // forward upstream
             try {
                 f.tcp.getOutputStream().write(data);
             } catch (IOException e) {
                 closeFlow(key, f);
-                writePkt(tcpPkt(dstIp, srcIp, dport, sport, f.ourSeq, f.gameSeq, 0x04, null));
+                writePkt(tcpPkt(dstIp, srcIp, dport, sport, f.ourSeq, f.gameSeq, 0x04, null, v6));
                 return;
             }
-            writePkt(tcpPkt(dstIp, srcIp, dport, sport, f.ourSeq, f.gameSeq, 0x10, null));
-        } else if ((flags & 0x01) != 0) { // FIN
+            writePkt(tcpPkt(dstIp, srcIp, dport, sport, f.ourSeq, f.gameSeq, 0x10, null, v6));
+        } else if ((flags & 0x01) != 0) {
             f.gameSeq = seq + 1;
-            writePkt(tcpPkt(dstIp, srcIp, dport, sport, f.ourSeq, f.gameSeq, 0x11, null));
+            writePkt(tcpPkt(dstIp, srcIp, dport, sport, f.ourSeq, f.gameSeq, 0x11, null, v6));
             closeFlow(key, f);
-        } else if ((flags & 0x04) != 0) { // RST
+        } else if ((flags & 0x04) != 0) {
             closeFlow(key, f);
         }
     }
 
-    private void upstreamTcp(final Flow f, final byte[] sIp, final byte[] dIp, final int sP, final int dP) {
+    private void upstreamTcp(final Flow f, final byte[] sIp, final byte[] dIp, final int sP, final int dP, final boolean v6) {
         byte[] buf = new byte[8192];
         try {
             InputStream in = f.tcp.getInputStream();
@@ -220,17 +224,16 @@ public class CapService extends VpnService {
                 while (off < n) {
                     int chunk = Math.min(1400, n - off);
                     byte[] payload = Arrays.copyOfRange(buf, off, off + chunk);
-                    writePkt(tcpPkt(sIp, dIp, sP, dP, f.ourSeq, f.gameSeq, 0x18, payload));
+                    writePkt(tcpPkt(sIp, dIp, sP, dP, f.ourSeq, f.gameSeq, 0x18, payload, v6));
                     f.ourSeq += chunk;
                     off += chunk;
                 }
             }
         } catch (Exception e) {
-            // fall through to close
+            // fall through
         }
-        try { writePkt(tcpPkt(sIp, dIp, sP, dP, f.ourSeq, f.gameSeq, 0x11, null)); } catch (Exception ignored) {}
-        String key = f.label;
-        closeFlow(key, f);
+        try { writePkt(tcpPkt(sIp, dIp, sP, dP, f.ourSeq, f.gameSeq, 0x11, null, v6)); } catch (Exception ignored) {}
+        closeFlow(f.label, f);
     }
 
     private void closeFlow(String key, Flow f) {
@@ -243,8 +246,7 @@ public class CapService extends VpnService {
 
     // ---------------- UDP ----------------
 
-    private void handleUdp(byte[] buf, int ihl, int n, byte[] srcIp, byte[] dstIp) throws IOException {
-        int u = ihl;
+    private void handleUdp(byte[] buf, int u, int n, byte[] srcIp, byte[] dstIp, boolean v6) throws IOException {
         if (n < u + 8) return;
         int sport = be16(buf, u);
         int dport = be16(buf, u + 2);
@@ -273,8 +275,9 @@ public class CapService extends VpnService {
             Log.i(TAG, "FLOW " + key);
             final byte[] sIp = dstIp, dIp = srcIp;
             final int sP = dport, dP = sport;
+            final boolean fv6 = v6;
             f.up = new Thread(new Runnable() {
-                public void run() { upstreamUdp(nf, sIp, dIp, sP, dP); }
+                public void run() { upstreamUdp(nf, sIp, dIp, sP, dP, fv6); }
             }, "upu-" + key);
             f.up.setDaemon(true);
             f.up.start();
@@ -288,20 +291,19 @@ public class CapService extends VpnService {
         }
     }
 
-    private void upstreamUdp(final Flow f, final byte[] sIp, final byte[] dIp, final int sP, final int dP) {
+    private void upstreamUdp(final Flow f, final byte[] sIp, final byte[] dIp, final int sP, final int dP, final boolean v6) {
         byte[] buf = new byte[65507];
         try {
             while (running) {
                 DatagramPacket p = new DatagramPacket(buf, buf.length);
                 f.udpSock.receive(p);
                 byte[] payload = Arrays.copyOfRange(p.getData(), p.getOffset(), p.getOffset() + p.getLength());
-                writePkt(udpPkt(sIp, dIp, sP, dP, payload));
+                writePkt(udpPkt(sIp, dIp, sP, dP, payload, v6));
             }
         } catch (Exception e) {
             // socket closed
         }
-        String key = f.label;
-        closeFlow(key, f);
+        closeFlow(f.label, f);
     }
 
     // ---------------- packet crafting ----------------
@@ -312,57 +314,120 @@ public class CapService extends VpnService {
 
     private synchronized int nextId() { return (ipId++) & 0xFFFF; }
 
-    private byte[] tcpPkt(byte[] sIp, byte[] dIp, int sP, int dP, long seq, long ack, int flags, byte[] payload) {
+    private byte[] tcpPkt(byte[] sIp, byte[] dIp, int sP, int dP, long seq, long ack, int flags, byte[] payload, boolean v6) {
         int dlen = payload == null ? 0 : payload.length;
-        int total = 20 + 20 + dlen;
+        int ipLen = v6 ? 40 : 20;
+        int total = ipLen + 20 + dlen;
         byte[] p = new byte[total];
-        p[0] = 0x45;
-        putBe16(p, 2, total);
-        putBe16(p, 4, nextId());
-        p[6] = 0x40; p[7] = 0;
-        p[8] = 64; p[9] = 6;
-        System.arraycopy(sIp, 0, p, 12, 4);
-        System.arraycopy(dIp, 0, p, 16, 4);
-        putBe16(p, 10, ipCsum(p, 20));
-        int t = 20;
+        if (v6) {
+            p[0] = 0x60;
+            putBe16(p, 4, 20 + dlen);       // payload length
+            p[6] = 6;                        // next header TCP
+            p[7] = 64;                       // hop limit
+            System.arraycopy(sIp, 0, p, 8, 16);
+            System.arraycopy(dIp, 0, p, 24, 16);
+        } else {
+            p[0] = 0x45;
+            putBe16(p, 2, total);
+            putBe16(p, 4, nextId());
+            p[6] = 0x40; p[7] = 0;
+            p[8] = 64; p[9] = 6;
+            System.arraycopy(sIp, 0, p, 12, 4);
+            System.arraycopy(dIp, 0, p, 16, 4);
+            putBe16(p, 10, ipCsum(p, 20));
+        }
+        int t = ipLen;
         putBe16(p, t, sP);
         putBe16(p, t + 2, dP);
         putBe32(p, t + 4, seq);
         putBe32(p, t + 8, ack);
-        p[t + 12] = 0x50; // data offset 5 words
+        p[t + 12] = 0x50;
         p[t + 13] = (byte) flags;
-        putBe16(p, t + 14, 65535); // window
+        putBe16(p, t + 14, 65535);
         if (dlen > 0) System.arraycopy(payload, 0, p, t + 20, dlen);
-        putBe16(p, t + 16, tcpCsum(p, sIp, dIp, 20 + 20 + dlen));
+        putBe16(p, t + 16, l4Csum(p, sIp, dIp, ipLen, 20 + dlen, 6, v6));
         return p;
     }
 
-    private byte[] udpPkt(byte[] sIp, byte[] dIp, int sP, int dP, byte[] payload) {
+    private byte[] udpPkt(byte[] sIp, byte[] dIp, int sP, int dP, byte[] payload, boolean v6) {
         int dlen = payload.length;
-        int total = 20 + 8 + dlen;
+        int ipLen = v6 ? 40 : 20;
+        int total = ipLen + 8 + dlen;
         byte[] p = new byte[total];
-        p[0] = 0x45;
-        putBe16(p, 2, total);
-        putBe16(p, 4, nextId());
-        p[6] = 0x40; p[7] = 0;
-        p[8] = 64; p[9] = 17;
-        System.arraycopy(sIp, 0, p, 12, 4);
-        System.arraycopy(dIp, 0, p, 16, 4);
-        putBe16(p, 10, ipCsum(p, 20));
-        int u = 20;
+        if (v6) {
+            p[0] = 0x60;
+            putBe16(p, 4, 8 + dlen);
+            p[6] = 17;
+            p[7] = 64;
+            System.arraycopy(sIp, 0, p, 8, 16);
+            System.arraycopy(dIp, 0, p, 24, 16);
+        } else {
+            p[0] = 0x45;
+            putBe16(p, 2, total);
+            putBe16(p, 4, nextId());
+            p[6] = 0x40; p[7] = 0;
+            p[8] = 64; p[9] = 17;
+            System.arraycopy(sIp, 0, p, 12, 4);
+            System.arraycopy(dIp, 0, p, 16, 4);
+            putBe16(p, 10, ipCsum(p, 20));
+        }
+        int u = ipLen;
         putBe16(p, u, sP);
         putBe16(p, u + 2, dP);
         putBe16(p, u + 4, 8 + dlen);
-        putBe16(p, u + 6, 0); // checksum optional for IPv4
+        putBe16(p, u + 6, 0);
         System.arraycopy(payload, 0, p, u + 8, dlen);
+        int c = l4Csum(p, sIp, dIp, ipLen, 8 + dlen, 17, v6);
+        if (v6 && c == 0) c = 0xFFFF;
+        putBe16(p, u + 6, c);
         return p;
+    }
+
+    // ---------------- checksums ----------------
+
+    private static int ipCsum(byte[] hdr, int len) {
+        long s = 0;
+        int i = 0;
+        while (len > 1) {
+            s += ((hdr[i] & 0xFF) << 8) | (hdr[i + 1] & 0xFF);
+            i += 2; len -= 2;
+        }
+        if (len > 0) s += (hdr[i] & 0xFF) << 8;
+        while ((s >> 16) != 0) s = (s & 0xFFFF) + (s >> 16);
+        return (int) (~s & 0xFFFF);
+    }
+
+    /** transport checksum over p[ipOff .. ipOff+l4len) with pseudo header */
+    private static int l4Csum(byte[] p, byte[] sIp, byte[] dIp, int ipOff, int l4len, int proto, boolean v6) {
+        long s = 0;
+        if (v6) {
+            for (int i = 0; i < 16; i += 2) {
+                s += ((sIp[i] & 0xFF) << 8) | (sIp[i + 1] & 0xFF);
+                s += ((dIp[i] & 0xFF) << 8) | (dIp[i + 1] & 0xFF);
+            }
+        } else {
+            s += ((sIp[0] & 0xFF) << 8) | (sIp[1] & 0xFF);
+            s += ((sIp[2] & 0xFF) << 8) | (sIp[3] & 0xFF);
+            s += ((dIp[0] & 0xFF) << 8) | (dIp[1] & 0xFF);
+            s += ((dIp[2] & 0xFF) << 8) | (dIp[3] & 0xFF);
+        }
+        s += proto;
+        s += l4len;
+        int i = ipOff;
+        int len = l4len;
+        while (len > 1) {
+            s += ((p[i] & 0xFF) << 8) | (p[i + 1] & 0xFF);
+            i += 2; len -= 2;
+        }
+        if (len > 0) s += (p[i] & 0xFF) << 8;
+        while ((s >> 16) != 0) s = (s & 0xFFFF) + (s >> 16);
+        return (int) (~s & 0xFFFF);
     }
 
     // ---------------- token scanning ----------------
 
     private static String findToken(byte[] b) {
         int n = b.length;
-        // strict: param key 0xDD + string type 0x07, varint32 length, ascii body
         for (int i = 0; i + 3 < n; i++) {
             if ((b[i] & 0xFF) == 0xDD && (b[i + 1] & 0xFF) == 0x07) {
                 int p = i + 2;
@@ -380,7 +445,6 @@ public class CapService extends VpnService {
                 }
             }
         }
-        // fallback: longest printable run >= 40 chars
         int best = 0, bestLen = 0, cur = -1, curLen = 0;
         for (int i = 0; i < n; i++) {
             int c = b[i] & 0xFF;
@@ -469,37 +533,14 @@ public class CapService extends VpnService {
     }
 
     private static String ipStr(byte[] ip) {
+        if (ip.length == 16) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < 16; i += 2) {
+                if (i > 0) sb.append(':');
+                sb.append(Integer.toHexString(((ip[i] & 0xFF) << 8) | (ip[i + 1] & 0xFF)));
+            }
+            return sb.toString();
+        }
         return (ip[0] & 0xFF) + "." + (ip[1] & 0xFF) + "." + (ip[2] & 0xFF) + "." + (ip[3] & 0xFF);
-    }
-
-    private static int ipCsum(byte[] hdr, int len) {
-        long s = 0;
-        int i = 0;
-        while (len > 1) {
-            s += ((hdr[i] & 0xFF) << 8) | (hdr[i + 1] & 0xFF);
-            i += 2; len -= 2;
-        }
-        if (len > 0) s += (hdr[i] & 0xFF) << 8;
-        while ((s >> 16) != 0) s = (s & 0xFFFF) + (s >> 16);
-        return (int) (~s & 0xFFFF);
-    }
-
-    private static int tcpCsum(byte[] p, byte[] sIp, byte[] dIp, int tcpLen) {
-        long s = 0;
-        s += ((sIp[0] & 0xFF) << 8) | (sIp[1] & 0xFF);
-        s += ((sIp[2] & 0xFF) << 8) | (sIp[3] & 0xFF);
-        s += ((dIp[0] & 0xFF) << 8) | (dIp[1] & 0xFF);
-        s += ((dIp[2] & 0xFF) << 8) | (dIp[3] & 0xFF);
-        s += 6;
-        s += tcpLen;
-        int i = 20;
-        int len = tcpLen;
-        while (len > 1) {
-            s += ((p[i] & 0xFF) << 8) | (p[i + 1] & 0xFF);
-            i += 2; len -= 2;
-        }
-        if (len > 0) s += (p[i] & 0xFF) << 8;
-        while ((s >> 16) != 0) s = (s & 0xFFFF) + (s >> 16);
-        return (int) (~s & 0xFFFF);
     }
 }
