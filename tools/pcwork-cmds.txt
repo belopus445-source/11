@@ -1,21 +1,42 @@
-#VER 47
+#VER 48
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 47 : token + room list ====
-echo ---- gillacap files ----
-adb shell "ls -la /sdcard/Android/data/com.ollfx.gillacap/files/"
-adb pull /sdcard/Android/data/com.ollfx.gillacap/files/token.txt token.txt
-echo ---- gillacap logcat ----
-adb shell "logcat -d | grep -E 'gillacap' | grep -E 'TOKEN|FLOW|AUTHFRAME|capture started' | tail -30" > gillacap-log.txt
-type gillacap-log.txt
-adb shell "logcat -d | grep 'gillacap.*TOKEN ' | tail -1" > token-lc.txt
-echo ---- pick token ----
-powershell -Command "$t=''; if (Test-Path token.txt) { $t=(Get-Content token.txt -Raw).Trim() }; if ($t.Length -lt 10) { $l=(Get-Content token-lc.txt -Raw).Trim(); if ($l -match 'TOKEN (.+)$') { $t=$Matches[1].Trim() } }; Write-Host ('token len=' + $t.Length); $t | Set-Content -NoNewline token-use.txt"
-echo ---- room list ----
-powershell -Command "$t=(Get-Content token-use.txt -Raw).Trim(); if ($t.Length -gt 10) { & .\gilla-servers.exe --ticket $t --version 487427 --nopause } else { Write-Host 'NO TOKEN' }"
-echo ==== battery 47 done ====
-:end_v47
+echo ==== pcwork battery 48 : rescue + gillacap v3 + capture ====
+echo ---- rescue internal files of current install ----
+adb shell "run-as com.ollfx.gillacap ls -la files/"
+adb shell "run-as com.ollfx.gillacap cat files/token.txt"
+adb shell "run-as com.ollfx.gillacap cat files/auth-frames.bin" > auth-frames.bin
+echo ---- fresh apk ----
+del gillacap.apk
+powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/gillacap/gillacap.apk?cb=%RANDOM%%RANDOM%' -OutFile gillacap.apk"
+dir gillacap.apk
+adb install -g gillacap.apk
+adb shell "dumpsys package com.ollfx.gillacap | grep -E 'versionName|lastUpdateTime' | head -2"
+adb shell "input keyevent KEYCODE_WAKEUP"
+adb shell "svc power stayon true"
+adb shell "am force-stop com.ollfx.gillacap"
+adb shell "am start -n com.ollfx.gillacap/.MainActivity"
+ping -n 6 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 5 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 5 127.0.0.1 >nul
+echo ---- capture alive + vpn up ----
+adb shell "pidof com.ollfx.gillacap"
+adb shell "ping -c 2 -W 2 1.1.1.1"
+echo ---- launch game ----
+adb shell "am force-stop com.playgilla.gilla"
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 25 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 15 127.0.0.1 >nul
+echo ---- state + flows ----
+adb shell "pidof com.playgilla.gilla"
+adb shell "pidof com.ollfx.gillacap"
+adb shell "logcat -d | grep gillacap | tail -12"
+echo ==== battery 48 done ====
+:end_v48
