@@ -1,41 +1,81 @@
-==== olliE pcwork output v58 | 10.12.2026 21:58:45,97 ====
+==== olliE pcwork output v57 | 10.12.2026 21:59:14,90 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 58 : gilla-servers --ticket ====
-EXE=gilla-servers.exe
-using --ticket (len 580)
-no apk given and no gilla-servers.cfg - cannot learn the app id
-put gilla-mod.apk next to the exe or run: gilla-servers.exe C:\path\to\gilla-mod.apk
-(full story in gilla-servers.log)
----- log tail ----
-  title cand: GillaAnonymous
-  title cand: GillaAtmosphere
-  title cand: GillaBackpack
-  title cand: GillaBalloonBucket
-  title cand: GillaBanHammer
-  title cand: GillaBotReport
-  title cand: GillaBrokenArm
-  title cand: GillaCaveFuses
-  title cand: GillaCaveWater
-  title cand: GillaCheapLogs
-  title cand: NoStackTraces
-  title cand: QuietVoice
-  title cand: GillaCloud
-  title cand: GillaComputer
-  title cand: ForgetDisguise
-  title cand: GillaContent
-  title cand: OpenContentFirst
-  title cand: GillaCorpse
-  title cand: FreshRips
-  title cand: GillaDoorCut
-  title cand: FreshCounts
-  title cand: FreshTurns
-  title cand: GillaDarkness
-scan-only: apk scan done, no network
-
-==== gilla-servers 2026-12-10 21:58:46 ====
-using --ticket (len 580)
-no apk given and no gilla-servers.cfg - cannot learn the app id
-put gilla-mod.apk next to the exe or run: gilla-servers.exe C:\path\to\gilla-mod.apk
-(full story in gilla-servers.log)
-==== battery 58 done ====
-==== end v58 ====
+==== pcwork battery 57 : capture v6 + game (awake) ====
+  mCurrentFocus=null
+  mCurrentFocus=null
+  mCurrentFocus=null
+  mCurrentFocus=null
+  mCurrentFocus=null
+  mCurrentFocus=Window{e64e1e5 u0 com.playgilla.gilla/com.gilla.guard.GillaGameActivity}
+Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
+ui bytes 1389
+buttons: []
+no buttons found; interactive nodes:
+ui bytes 1389
+buttons: []
+no buttons found; interactive nodes:
+  bash arg: -p
+  bash arg: com.playgilla.gilla
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.playgilla.gilla"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.playgilla.gilla"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=25ms (0ms mobile, 0ms wifi, 25ms not connected)
+ui bytes 2483
+buttons: []
+no buttons found; interactive nodes:
+ui bytes 2483
+buttons: []
+no buttons found; interactive nodes:
+---- state ----
+8814
+8547
+  mCurrentFocus=null
+  mCurrentFocus=null
+  mCurrentFocus=null
+  mCurrentFocus=null
+  mCurrentFocus=null
+  mCurrentFocus=Window{832dd0d u0 com.playgilla.gilla/com.gilla.guard.GillaGameActivity}
+---- gillacap logs ----
+12-10 22:00:43.164  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44444>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 42419) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:44.207  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:38298>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 46361) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:45.244  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44444>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 35999) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:46.286  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:38298>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 46255) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:47.313  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44444>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 54425) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:47.319  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:55156>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 36599) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:47.376  8547  8596 I gillacap: FLOW t10.77.0.2:39436>34.160.81.0:443
+12-10 22:00:48.391  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:38298>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 45235) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:48.435  8547  8596 I gillacap: FLOW t10.77.0.2:36208>157.240.205.54:443
+12-10 22:00:49.459  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:45180>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 37645) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:50.497  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:48594>2a06:98c1:3120:0:0:0:0:1:443 java.net.ConnectException: failed to connect to /2a06:98c1:3120::1 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 38713) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:50.581  8547  8596 I gillacap: FLOW t10.77.0.2:51866>188.114.96.1:443
+12-10 22:00:51.620  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:38298>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 60377) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:52.657  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:48594>2a06:98c1:3120:0:0:0:0:1:443 java.net.ConnectException: failed to connect to /2a06:98c1:3120::1 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 53125) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:53.697  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:57414>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 37995) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:54.739  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:48594>2a06:98c1:3120:0:0:0:0:1:443 java.net.ConnectException: failed to connect to /2a06:98c1:3120::1 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 47785) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:55.779  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:57414>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 53627) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:55.827  8547  8596 I gillacap: FLOW t10.77.0.2:50242>157.240.205.1:443
+12-10 22:00:55.882  8547  8596 I gillacap: FLOW t10.77.0.2:44078>34.160.81.0:443
+12-10 22:00:56.901  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:37884>2600:1901:0:5e8a:0:0:0:0:443 java.net.ConnectException: failed to connect to /2600:1901:0:5e8a:: (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 43443) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:57.936  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:60158>2a06:98c1:3121:0:0:0:0:1:443 java.net.ConnectException: failed to connect to /2a06:98c1:3121::1 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 51267) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:00:58.018  8547  8596 I gillacap: FLOW t10.77.0.2:45734>188.114.97.1:443
+12-10 22:00:59.057  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:57414>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 57627) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:01:00.088  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:37884>2600:1901:0:5e8a:0:0:0:0:443 java.net.ConnectException: failed to connect to /2600:1901:0:5e8a:: (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 51241) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-10 22:01:01.109  8547  8596 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:60158>2a06:98c1:3121:0:0:0:0:1:443 java.net.ConnectException: failed to connect to /2a06:98c1:3121::1 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 41957) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+---- token check ----
+At3Unwn910xhvryJSWEZnyYOOQe8s7Nhp0fnl3hL2PXj/oSgkOVOhGmH1UNKQT8TfDCnBTcnGxjtjLHYaSP9XSIVQti0CUA6BVFiRVKniOWVGywKg6isZ2yFatLE81TRWimvmlwldBH5cY8nb58YZA8sRzepx4DoP3MH3ffeK0YiGyKcsMMfk0OUw7PUdvNI6qEmW9r0va6PJbXMclgn7AVjIGiDEyolmjpshEvk4d1rNvz0zCA3eT0gsjrs4k/9Pho44/qwcyl9G4sMGqORfwuonDIzwsGu8aIukBJB4xko1HBe1zUdU4ZdP9/NQt7vigmvaxEMLjCXWF/YODlraU+7i2YVVopOg9ECQdul+8erRwzM+8mVM3VtOeXHagh9Hra4IBBuU5vgNqdkFfGUmfTY/v2Nf7+MdyJRxvCmWGuMzC+UtnrK4BfmqazKggRDIg6s25IrNG0QxyRVE6+URzx9GSBwjGVv9aT27GuimW9/uHKVK9YgSwTE27c+5nJDOQds81H9500R2iYnk3RKhdk7zyKqk1cheuPqXk9OTEoSJWBuXHBFSAc3FJwIwJwTDg==
+total 416
+drwxrws--- 2 u0_a213 ext_data_rw   4096 2026-12-10 21:54 .
+drwxrws--- 3 u0_a213 ext_data_rw   4096 2026-12-10 21:13 ..
+-rw-rw---- 1 u0_a213 ext_data_rw 406398 2026-12-10 22:00 auth-frames.bin
+-rw-rw---- 1 u0_a213 ext_data_rw    581 2026-12-10 21:58 token.txt
+==== battery 57 done ====
+==== end v57 ====
