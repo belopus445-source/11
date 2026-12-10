@@ -1,12 +1,17 @@
-#VER 64
+#VER 65
 @echo off
 chcp 65001 >nul
-set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 64 : find token frame ====
-adb pull /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin frames3.bin
-powershell -Command "$b=[IO.File]::ReadAllBytes('frames3.bin'); $i=0; $cnt=0; while ($i+8 -le $b.Length) { $kl=$b[$i]*16777216+$b[$i+1]*65536+$b[$i+2]*256+$b[$i+3]; $dl=$b[$i+4]*16777216+$b[$i+5]*65536+$b[$i+6]*256+$b[$i+7]; if (($kl -gt 4000) -or ($i+8+$kl+$dl -gt $b.Length)) { Write-Output ('BAD at '+$i); break }; $k=[Text.Encoding]::ASCII.GetString($b[($i+8)..($i+7+$kl)]); $pay=$b[($i+8+$kl)..($i+7+$kl+$dl)]; $txt=[Text.Encoding]::ASCII.GetString($pay); if ($txt.Contains('At3Unwn9')) { $p=$txt.IndexOf('At3Unwn9'); Write-Output ('TOKEN IN '+$k+' n='+$dl+' at '+$p); Write-Output 'hex-before-120:'; Write-Output (($pay[[Math]::Max(0,$p-120)..($p-1)] | ForEach-Object { $_.ToString('x2') }) -join ' '); Write-Output 'ascii-before:'; Write-Output (($txt.Substring([Math]::Max(0,$p-120), [Math]::Min(120, $p))) -replace '[^ -~]', '.') }; $cnt=$cnt+1; $i=$i+8+$kl+$dl }; Write-Output ('walk end records='+$cnt)"
-echo ==== battery 64 done ====
-:end_v64
+echo ==== pcwork battery 65 : build + run with session ticket ====
+del gilla-servers.c
+powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.c?cb=%RANDOM%%RANDOM%' -OutFile gilla-servers.c"
+gcc -O2 gilla-servers.c -o gilla-servers.exe -lwinhttp -lws2_32
+if errorlevel 1 (echo BUILD FAILED & goto end_v65)
+del gilla-servers.cfg
+gilla-servers.exe store-base.apk --ticket "At3Unwn910xhvryJSWEZnyYOOQe8s7Nhp0fnl3hL2PXj/oSgkOVOhGmH1UNKQT8TfDCnBTcnGxjtjLHYaSP9XSIVQti0CUA6BVFiRVKniOWVGywKg6isZ2yFatLE81TRWimvmlwldBH5cY8nb58YZA8sRzepx4DoP3MH3ffeK0YiGyKcsMMfk0OUw7PUdvNI6qEmW9r0va6PJbXMclgn7AVjIGiDEyolmjpshEvk4d1rNvz0zCA3eT0gsjrs4k/9Pho44/qwcyl9G4sMGqORfwuonDIzwsGu8aIukBJB4xko1HBe1zUdU4ZdP9/NQt7vigmvaxEMLjCXWF/YODlraU+7i2YVVopOg9ECQdul+8erRwzM+8mVM3VtOeXHagh9Hra4IBBuU5vgNqdkFfGUmfTY/v2Nf7+MdyJRxvCmWGuMzC+UtnrK4BfmqazKggRDIg6s25IrNG0QxyRVE6+URzx9GSBwjGVv9aT27GuimW9/uHKVK9YgSwTE27c+5nJDOQds81H9500R2iYnk3RKhdk7zyKqk1cheuPqXk9OTEoSJWBuXHBFSAc3FJwIwJwTDg==" --titleid 1E8B93 --all --nopause
+echo ---- log tail ----
+powershell -Command "Get-Content gilla-servers.log -Tail 40"
+echo ==== battery 65 done ====
+:end_v65
