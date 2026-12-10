@@ -585,25 +585,29 @@ def dex_guard_patch(dex: bytes) -> tuple[bytes, list[str]]:
                     "<HHI", dex, mo + 8 * mi)
                 name = str_at(name_i)
                 ret = proto_ret(proto_i)
-                if not code_off or not GUARD_NAME.search(name):
-                    continue
-                if ret.lstrip("[") not in SAFE_RET:
-                    notes.append("skip %s.%s (ret %s)" % (cls, name, ret))
+                if not code_off or name in ("<init>", "<clinit>"):
                     continue
                 regs, ins, outs, tries, dbg, insns = struct.unpack_from(
                     "<HHHHII", dex, code_off)
                 if regs < 1:
                     regs = 1
+                base = ret.lstrip("[")
                 if ret == "V":
                     new_insns = [0x000E]  # return-void
-                else:
+                elif base in ("Z", "B", "S", "C", "I"):
                     new_insns = [0x1012, 0x000F]  # const/4 v0,#1; return v0
+                elif base in ("L",):
+                    new_insns = [0x0012, 0x0011]  # const/4 v0,#0; return-object v0
+                else:
+                    notes.append("skip %s.%s (ret %s)" % (cls, name, ret))
+                    continue
                 struct.pack_into("<HHHHII", buf, code_off,
                                  regs, ins, 0, 0, 0, 0, len(new_insns))
                 for k, w in enumerate(new_insns):
                     struct.pack_into("<H", buf, code_off + 16 + 2 * k, w)
-                patched.append("%s.%s -> %s" % (cls, name,
-                                                "return-void" if ret == "V" else "return true/1"))
+                notes.append("clear %s.%s -> %s" % (cls, name,
+                                                    "return-void" if ret == "V"
+                                                    else ("return null" if base == "L" else "return 1")))
     return bytes(buf), notes
 
 
