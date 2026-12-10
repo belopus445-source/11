@@ -53,6 +53,8 @@ static int sk_timed(sock_t s, int ms) {
 #include <netdb.h>
 #include <unistd.h>
 #include <sys/select.h>
+#include <fcntl.h>
+#include <errno.h>
 #include <sys/time.h>
 #include <errno.h>
 typedef int sock_t;
@@ -744,6 +746,17 @@ typedef struct {
     uint64_t last_send;
 } conn_t;
 
+static void sk_noblock(sock_t s, int on) {
+#ifdef _WIN32
+    unsigned long v = on ? 1 : 0;
+    ioctlsocket(s, FIONBIO, &v);
+#else
+    int fl = fcntl(s, F_GETFL, 0);
+    if (on) fcntl(s, F_SETFL, fl | O_NONBLOCK);
+    else fcntl(s, F_SETFL, fl & ~O_NONBLOCK);
+#endif
+}
+
 static int conn_connect(conn_t *c, const char *host, const char *port) {
     struct addrinfo hints, *res = NULL, *a;
     memset(&hints, 0, sizeof hints);
@@ -756,8 +769,30 @@ static int conn_connect(conn_t *c, const char *host, const char *port) {
         struct timeval tv; tv.tv_sec = 8; tv.tv_usec = 0;
         setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv, sizeof tv);
         setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, (const char *)&tv, sizeof tv);
-        if (!connect(s, a->ai_addr, (int)a->ai_addrlen)) { c->s = s; break; }
-        sk_close(s);
+        /* non-blocking connect: a dead route must never cost more than 4s */
+        sk_noblock(s, 1);
+        int cr = connect(s, a->ai_addr, (int)a->ai_addrlen);
+        if (cr) {
+#ifdef _WIN32
+            if (WSAGetLastError() != WSAEWOULDBLOCK) { sk_close(s); continue; }
+#else
+            if (errno != EINPROGRESS) { sk_close(s); continue; }
+#endif
+            fd_set w; FD_ZERO(&w); FD_SET(s, &w);
+            struct timeval ctv; ctv.tv_sec = 4; ctv.tv_usec = 0;
+            int sel = select((int)s + 1, NULL, &w, NULL, &ctv);
+            if (sel <= 0) { sk_close(s); continue; }
+            int err = 0;
+#ifdef _WIN32
+            int el = sizeof err;
+#else
+            socklen_t el = sizeof err;
+#endif
+            getsockopt(s, SOL_SOCKET, SO_ERROR, (char *)&err, &el);
+            if (err) { sk_close(s); continue; }
+        }
+        sk_noblock(s, 0);
+        c->s = s; break;
     }
     freeaddrinfo(res);
     if (c->s == SOCK_BAD) return -1;
@@ -1192,7 +1227,7 @@ static int playfab_try_login(const char *title, const char *custom_id) {
              custom_id);
     buf_t out = { 0 };
     int rc = -1, code = -1;
-    for (int attempt = 0; attempt < 3; attempt++) {
+    for (int attempt = 0; attempt < 2; attempt++) {
         buf_free(&out); memset(&out, 0, sizeof out);
         rc = playfab_call(title, "LoginWithCustomID", body, NULL, &out);
         if (rc == 0 && out.n) {
@@ -1201,7 +1236,7 @@ static int playfab_try_login(const char *title, const char *custom_id) {
             code = cc ? atoi(cc) : -1;
             if (code == 429) {
                 fprintf(stderr, "  (rate limited, waiting 15s)\n");
-                sleep_ms(15000);
+                sleep_ms(4000);
                 g_pf_429 = 1;
                 continue;
             }
@@ -1440,15 +1475,18 @@ static void usage(void) {
         "  --metaid ID   meta user id for the gilla sign-in\n"
         "  --nonce P     one-time meta proof (nonce) for the sign-in\n"
         "  --build N     build code sent to the sign-in (default 487427)\n"
+        "  --nopause     never wait for Enter at the end (for the relay)\n"
         "\n"
         "the apk is only scanned for the photon app id + build stamp; results\n"
         "are cached in gilla-servers.cfg next to the exe.\n");
 }
 
+static int g_nopause = 0;
 #ifdef _WIN32
 static void maybe_pause(void) {
     /* double-clicked from explorer: the console would vanish with the
        output; leave the window up. a shell/automation run never pauses. */
+    if (g_nopause) return;
     DWORD list[4] = { 0 };
     if (GetConsoleProcessList(list, 4) == 1) {
         printf("\n(close the window or press Enter)\n");
@@ -1478,6 +1516,7 @@ static int run_main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--metaid") && i + 1 < argc) strncpy(g_metaid, argv[++i], sizeof g_metaid - 1);
         else if (!strcmp(argv[i], "--nonce") && i + 1 < argc) strncpy(g_nonce, argv[++i], sizeof g_nonce - 1);
         else if (!strcmp(argv[i], "--build") && i + 1 < argc) g_signin_build = atol(argv[++i]);
+        else if (!strcmp(argv[i], "--nopause")) g_nopause = 1;
         else if (argv[i][0] != '-') apk = argv[i];
         else { fprintf(stderr, "unknown option %s\n", argv[i]); return 2; }
     }
