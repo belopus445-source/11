@@ -1,16 +1,18 @@
-==== olliE pcwork output v31 | 10.12.2026 17:58:23,77 ====
+==== olliE pcwork output v32 | 10.12.2026 18:03:37,76 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 31 : buttons dump + escape tap ==== 
-==== pcwork battery 31 : buttons dump + escape tap ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 32 : buttons + escape tap (fixed) ==== 
+==== pcwork battery 32 : buttons + escape tap (fixed) ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=1424725124' -OutFile pipeline\tap_dialog.py" 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=1527225019' -OutFile pipeline\tap_dialog.py" 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"rightmost" pipeline\tap_dialog.py   1>nul  || (echo STALE tap_dialog   && goto done ) 
+
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>findstr /c:"interactive nodes" pipeline\tap_dialog.py   1>nul  || (echo STALE v2   && goto done ) 
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "input keyevent KEYCODE_WAKEUP" 
 
@@ -27,10 +29,9 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tap
 ---- tap pass 1 ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
-  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\tap_dialog.py", line 43
-    break
-    ^^^^^
-SyntaxError: 'break' outside loop
+ui bytes 5417
+buttons: [('Восстановить', 'com.oculus.vrshell:id/oc_dialog_primary_button', '40', '422', '440', '477'), ('Открыть приложение', 'com.oculus.vrshell:id/oc_dialog_secondary_button', '40', '487', '440', '542'), ('Закрыть', 'com.oculus.vrshell:id/oc_dialog_tertiary_button', '40', '552', '440', '607')]
+tap button 'Открыть приложение' at 240 514
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 8 127.0.0.1  1>nul 
 
@@ -38,10 +39,9 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- tap
 ---- tap pass 2 ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>python pipeline\tap_dialog.py 
-  File "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\pipeline\tap_dialog.py", line 43
-    break
-    ^^^^^
-SyntaxError: 'break' outside loop
+ui bytes 5826
+buttons: [('Отправить отзыв', 'android:id/aerr_report', '1652', '982', '2012', '1037'), ('Закрыть приложение', 'android:id/aerr_close', '1652', '1047', '2012', '1102')]
+tap button 'Закрыть приложение' at 1832 1074
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>ping -n 25 127.0.0.1  1>nul 
 
@@ -60,9 +60,9 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- top
 ---- top activity ----
 
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "dumpsys activity activities | grep -i topResumedActivity" 
-      topResumedActivity=ActivityRecord{5a30319 u0 com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity t5836}
-      topResumedActivity=ActivityRecord{b7649ca u0 com.oculus.vrshell/.FocusPlaceholderActivity t5834}
+      topResumedActivity=ActivityRecord{448821f u0 com.oculus.vrshell/.FocusPlaceholderActivity t5842}
       topResumedActivity=ActivityRecord{1503c1a u0 com.oculus.vrshell/.HomeActivity t5738}
+      topResumedActivity=ActivityRecord{3d80fdd u0 com.oculus.vrshell/.systemdialog.launchcheck.UnOfficialAppDialogActivity t5840}
       topResumedActivity=ActivityRecord{45245a8 u0 com.oculus.vrshell/com.oculus.panelapp.controlbar.ControlBarActivity t5756}
       topResumedActivity=ActivityRecord{5fb650e u0 com.oculus.vrshell/com.oculus.panelapp.desktopmanager.DesktopManagerActivity t5750}
       topResumedActivity=ActivityRecord{74021f6 u0 com.oculus.vrshell/com.oculus.panelapp.toasts.ToastsActivity t5748}
@@ -74,6 +74,6 @@ C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- fil
 C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/" 
 ls: /sdcard/Android/data/com.playgilla.gilla/files/: No such file or directory
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 31 done ==== 
-==== battery 31 done ====
-==== end v31 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== battery 32 done ==== 
+==== battery 32 done ====
+==== end v32 ====
