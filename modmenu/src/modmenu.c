@@ -259,9 +259,47 @@ static unsigned long find_il2cpp_base(void) {
                         closed; hooks inert unless mode_offline is armed        */
 extern int *__errno(void);
 static int (*o_connect)(int, const void *, unsigned int);
+static long (*o_send)(int, const void *, unsigned long, int);
 static long (*o_sendto)(int, const void *, unsigned long, int, const void *, unsigned int);
 static long (*o_sendmsg)(int, const void *, int);
 static int (*o_getaddrinfo)(const char *, const char *, const void *, void **);
+
+/* ---- ticket dumper: file output + photon auth-frame sniffer ---- */
+extern int  open(const char *, int, int);
+extern long write(int, const void *, unsigned long);
+extern int  close(int);
+
+static void dump_str(const char *path, const char *s) {
+    int fd = open(path, 1 | 64 | 1024 /* O_WRONLY|O_CREAT|O_APPEND */, 0660);
+    if (fd < 0) return;
+    write(fd, s, xstrlen(s));
+    close(fd);
+}
+#define DUMP_PATH "/sdcard/Android/data/com.playgilla.gilla/files/gs-dump.txt"
+#define NET_PATH  "/sdcard/Android/data/com.playgilla.gilla/files/gs-net.bin"
+
+static int g_netdumps;
+/* photon tcp frame: [0xFB][u32BE len][chan][rel][0xF3][cmd][payload].
+   cmd 0xE6 = Auth (op 230) - its payload carries the session token (param
+   221). capture those frames as raw bytes; the exe parses them offline. */
+static void net_payload_dump(const unsigned char *p, long n) {
+    long i;
+    if (!p || n < 12 || g_netdumps >= 16) return;
+    for (i = 0; i + 9 < n && i < 8192; i++) {
+        if (p[i] == 0xFB && p[i + 7] == 0xF3 && p[i + 8] == 0xE6) {
+            int fd = open(NET_PATH, 1 | 64 | 1024, 0660);
+            if (fd < 0) return;
+            char hdr[64];
+            int hl = snprintf(hdr, sizeof hdr, "--AUTH n=%ld--\n", n);
+            write(fd, hdr, (unsigned long)hl);
+            write(fd, p, n > 8192 ? 8192 : n);
+            close(fd);
+            g_netdumps++;
+            LOGI("dump: photon AUTH frame captured (%ld bytes)", n);
+            return;
+        }
+    }
+}
 
 static int net_blocked(const void *sa) {
     unsigned short fam;
@@ -304,8 +342,13 @@ static int h_connect(int fd, const void *sa, unsigned int len) {
     net_log("connect tcp", sa, len, r, r < 0 ? *__errno() : 0);
     return r;
 }
+static long h_send(int fd, const void *buf, unsigned long n, int fl) {
+    net_payload_dump((const unsigned char *)buf, (long)n);
+    return o_send ? o_send(fd, buf, n, fl) : -1;
+}
 static long h_sendto(int fd, const void *buf, unsigned long n, int fl,
                      const void *sa, unsigned int len) {
+    net_payload_dump((const unsigned char *)buf, (long)n);
     if (net_blocked(sa)) { *__errno() = 1; return -1; }     /* EPERM */
     long r = o_sendto ? o_sendto(fd, buf, n, fl, sa, len) : -1;
     net_log("sendto udp", sa, len, r, r < 0 ? *__errno() : 0);
@@ -316,6 +359,10 @@ static long h_sendmsg(int fd, const void *mh, int fl) {
     if (mh) {
         xmemcpy(&name, mh, 8);
         xmemcpy(&nlen, (const char *)mh + 8, 4);
+        void *iov_base = 0; unsigned long iov_len = 0;
+        xmemcpy(&iov_base, (const char *)mh + 16, 8);
+        xmemcpy(&iov_len, (const char *)mh + 24, 8);
+        if (iov_base && iov_len) net_payload_dump((const unsigned char *)iov_base, (long)iov_len);
         if (name && nlen >= 2 && net_blocked(name)) { *__errno() = 1; return -1; }
     }
     long r = o_sendmsg ? o_sendmsg(fd, mh, fl) : -1;
@@ -745,6 +792,7 @@ static void scan_patch_modules(void) {
                 patched += got_patch_module(start, "gettimeofday", (void *)h_gettimeofday) != 0;
                 patched += got_patch_module(start, "time", (void *)h_time) != 0;
                 patched += got_patch_module(start, "connect", (void *)h_connect) != 0;
+                patched += got_patch_module(start, "send", (void *)h_send) != 0;
                 patched += got_patch_module(start, "sendto", (void *)h_sendto) != 0;
                 patched += got_patch_module(start, "sendmsg", (void *)h_sendmsg) != 0;
                 patched += got_patch_module(start, "getaddrinfo", (void *)h_getaddrinfo) != 0;
@@ -1469,6 +1517,7 @@ static void build_items(void) {
     g_nitem = 0;
     add_item(IT_SLIDER, "Time scale (speed)", 0, &g.timescale, 0.1f, 3.0f, -1);
     for (unsigned i = 0; i < sizeof(wire_targets) / sizeof(wire_targets[0]); i++) {
+        if (!wire_targets[i].name) continue;   /* disabled entries */
         if (wire_targets[i].kind == WIRE_F32)
             add_item(IT_SLIDER, wire_targets[i].name, 0, 0, 0.0f, 30.0f, (int)i);
         else
@@ -1476,6 +1525,116 @@ static void build_items(void) {
     }
     add_item(IT_BUTTON, "Save config", 0, 0, 0, 0, -1);
     add_item(IT_BUTTON, "Load config", 0, 0, 0, 0, -1);
+}
+
+/* ---- il2cpp state dumper: version-safe field reads via the runtime API ----
+   polls GillaCloud statics + instance fields and appends them to DUMP_PATH
+   whenever anything changes (plus a slow heartbeat). no hardcoded offsets:
+   everything goes through il2cpp_* exports resolved by name. */
+typedef void *(*fn_vv)(void);
+typedef void **(*fn_vpvul)(void *, unsigned long *);
+typedef void *(*fn_pv)(void *);
+typedef const char *(*fn_pcv)(void *);
+typedef void *(*fn_cls)(void *, const char *, const char *);
+typedef void *(*fn_fld)(void *, const char *);
+typedef void (*fn_fget)(void *, void *);
+typedef void (*fn_fget3)(void *, void *, void *);
+typedef int (*fn_slen)(void *);
+typedef unsigned short *(*fn_schars)(void *);
+
+static int u16_to_a(const unsigned short *s, int n, char *out, int cap) {
+    int i, m = n < cap - 1 ? n : cap - 1;
+    for (i = 0; i < m; i++) out[i] = (char)(s[i] < 128 ? s[i] : '?');
+    out[m] = 0;
+    return m;
+}
+
+static int il2_str(void *str, char *out, int cap) {
+    /* Il2CppString: { void *klass; void *monitor; int len; uint16 chars[] } */
+    if (!str) { out[0] = 0; return 0; }
+    int n;
+    xmemcpy(&n, (const char *)str + 16, 4);
+    if (n < 0 || n > 4096) { out[0] = 0; return 0; }
+    return u16_to_a((const unsigned short *)((const char *)str + 20), n, out, cap);
+}
+
+static void *dump_thread(void *arg) {
+    (void)arg;
+    fn_cls p_cls = 0; fn_fld p_fld = 0; fn_fget p_fget = 0; fn_fget3 p_iget = 0;
+    fn_vv p_dom = 0; fn_vpvul p_asms = 0; fn_pv p_aimg = 0; fn_pcv p_iname = 0;
+    char last[1400]; last[0] = 0;
+    int beat = 0;
+    LOGI("dumper: thread up");
+    for (;;) {
+        xsleep_ms(2000);
+        if (!p_cls) {
+            void *h = dlopen("libil2cpp.so", 2 /* RTLD_NOW */);
+            if (!h) continue;
+            p_dom  = (fn_vv)dlsym(h, "il2cpp_domain_get");
+            p_asms = (fn_vpvul)dlsym(h, "il2cpp_domain_get_assemblies");
+            p_aimg = (fn_pv)dlsym(h, "il2cpp_assembly_get_image");
+            p_iname = (fn_pcv)dlsym(h, "il2cpp_image_get_name");
+            p_cls  = (fn_cls)dlsym(h, "il2cpp_class_from_name");
+            p_fld  = (fn_fld)dlsym(h, "il2cpp_class_get_field_from_name");
+            p_fget = (fn_fget)dlsym(h, "il2cpp_field_static_get_value");
+            p_iget = (fn_fget3)dlsym(h, "il2cpp_field_get_value");
+            if (!p_cls || !p_fld || !p_fget || !p_dom || !p_asms) continue;
+            LOGI("dumper: il2cpp api ready");
+            dump_str(DUMP_PATH, "dumper: il2cpp api ready\n");
+        }
+        /* find Assembly-CSharp image */
+        unsigned long nasm = 0;
+        void **asms = p_asms(p_dom(), &nasm);
+        void *img = 0;
+        unsigned long i;
+        for (i = 0; i < nasm && asms; i++) {
+            void *im = p_aimg ? p_aimg(asms[i]) : 0;
+            const char *nm = im && p_iname ? p_iname(im) : 0;
+            if (nm && xstrlen(nm) >= 15 && !xstrcmp(nm, "Assembly-CSharp.dll")) { img = im; break; }
+            if (nm && !xstrcmp(nm, "Assembly-CSharp")) { img = im; break; }
+        }
+        if (!img) continue;
+        void *cls = p_cls(img, "", "GillaCloud");
+        if (!cls) cls = p_cls(img, "", "GillaCloud");
+        if (!cls) continue;
+
+        char pb[300] = "", pbi[300] = "", via[80] = "", prob[200] = "", mid[80] = "";
+        unsigned char signed_in = 0, banned = 0;
+        void *fld, *obj = 0;
+
+        fld = p_fld(cls, "SignedIn");
+        if (fld) p_fget(fld, &signed_in);
+        fld = p_fld(cls, "Banned");
+        if (fld) p_fget(fld, &banned);
+        fld = p_fld(cls, "photonBound");
+        if (fld) { void *s = 0; p_fget(fld, &s); il2_str(s, pb, sizeof pb); }
+        fld = p_fld(cls, "photonBinding");
+        if (fld) { void *s = 0; p_fget(fld, &s); il2_str(s, pbi, sizeof pbi); }
+        fld = p_fld(cls, "SignInVia");
+        if (fld) { void *s = 0; p_fget(fld, &s); il2_str(s, via, sizeof via); }
+        fld = p_fld(cls, "Problem");
+        if (fld) { void *s = 0; p_fget(fld, &s); il2_str(s, prob, sizeof prob); }
+        fld = p_fld(cls, "instance");
+        if (fld) p_fget(fld, &obj);
+        if (obj && p_iget) {
+            void *mf = p_fld(cls, "metaId");
+            if (mf) { void *s = 0; p_iget(obj, mf, &s); il2_str(s, mid, sizeof mid); }
+        }
+
+        char line[1300];
+        int n = snprintf(line, sizeof line,
+            "state: signedIn=%d banned=%d via=%s metaId=%s problem=%s bound=%s binding=%s\n",
+            signed_in, banned, via, mid, prob, pb, pbi);
+        if (n > 0 && xstrcmp(line, last)) {
+            xmemcpy(last, line, (unsigned long)n + 1);
+            dump_str(DUMP_PATH, line);
+            beat = 0;
+        } else if (++beat >= 15) {   /* heartbeat ~30s so the file always moves */
+            beat = 0;
+            dump_str(DUMP_PATH, line);
+        }
+    }
+    return 0;
 }
 
 static void *init_thread(void *arg) {
@@ -1506,10 +1665,11 @@ static void *init_thread(void *arg) {
     LOGI("modmenu: core up, waiting for ModActivity preload");
 
     /* threads */
-    void *t1 = malloc(65536), *t2 = malloc(65536);
+    void *t1 = malloc(65536), *t2 = malloc(65536), *t3 = malloc(65536);
     pthread_create(t1, 0, render_thread, 0);
     pthread_create(t2, 0, udp_thread, 0);
-    LOGI("modmenu up");
+    pthread_create(t3, 0, dump_thread, 0);
+    LOGI("modmenu up (ticket dumper armed)");
     return 0;
 }
 
