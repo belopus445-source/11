@@ -1,0 +1,28 @@
+name: gillacap
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'gillacap/src/**'
+      - 'gillacap/AndroidManifest.xml'
+      - 'gillacap/build.sh'
+      - '.github/workflows/gillacap.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build APK
+        run: bash gillacap/build.sh
+
+      - name: Publish APK to branch
+        run: |
+          cp gillacap/out/gillacap.apk gillacap/gillacap.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gillacap/gillacap.apk
+          git diff --cached --quiet || git commit -m "gillacap: build apk"
+          git push
