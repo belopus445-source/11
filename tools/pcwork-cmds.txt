@@ -1,9 +1,9 @@
-#VER 28
+#VER 29
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 28 : launch + tap through unofficial dialog ====
+echo ==== pcwork battery 29 : launch + tap dialog button1 ====
 powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/tap_dialog.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\tap_dialog.py"
-findstr /c:"Tap through Meta" pipeline\tap_dialog.py >nul || (echo STALE tap_dialog && goto done)
+findstr /c:"button1" pipeline\tap_dialog.py >nul || (echo STALE tap_dialog && goto done)
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
 adb shell "am force-stop com.oculus.vrlockscreen"
@@ -14,7 +14,10 @@ adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
 ping -n 8 127.0.0.1 >nul
 echo ---- tap the dialog ----
 python pipeline\tap_dialog.py
-ping -n 120 127.0.0.1 >nul
+ping -n 20 127.0.0.1 >nul
+echo ---- tap again if it reappeared ----
+python pipeline\tap_dialog.py
+ping -n 100 127.0.0.1 >nul
 echo ---- alive? ----
 adb shell "pidof com.playgilla.gilla"
 echo ---- crash count ----
@@ -23,5 +26,5 @@ echo ---- top activity ----
 adb shell "dumpsys activity activities | grep -i topResumedActivity"
 echo ---- files ----
 adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/"
-echo ==== battery 28 done ====
+echo ==== battery 29 done ====
 :done
