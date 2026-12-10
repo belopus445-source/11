@@ -1,15 +1,15 @@
-#VER 25
+#VER 26
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 25 : self-launch sign-only + crash capture + recon ====
-echo ---- recon: root + sdk ----
-adb shell getprop ro.build.type
-adb shell getprop ro.debuggable
-adb root
-adb shell id
-where d8 2>nul || echo no d8 in PATH
-dir "C:\Program Files\Android" 2>nul || echo no android sdk dir
-echo ---- launch attempt 1 (direct tile) ----
+echo ==== pcwork battery 26 : guard-clear build + install + self-launch ====
+powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\patch_apk.py"
+powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/mk_guardclear.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\mk_guardclear.py"
+findstr /c:"return-object v0" pipeline\patch_apk.py >nul || (echo STALE patch_apk && goto done)
+findstr /c:"guard-clear test apk" pipeline\mk_guardclear.py >nul || (echo STALE helper && goto done)
+python pipeline\mk_guardclear.py store-base.apk gilla-guardclear.apk pipeline\modmenu.pk8 pipeline\modmenu.x509.der
+adb install -g gilla-guardclear.apk
+adb shell dumpsys package com.playgilla.gilla | findstr /i "versionCode"
+echo ---- self-launch ----
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
 adb shell "am force-stop com.oculus.vrlockscreen"
@@ -17,25 +17,14 @@ adb shell "am force-stop com.playgilla.gilla"
 adb shell "input tap 240 315"
 ping -n 5 127.0.0.1 >nul
 adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
-ping -n 15 127.0.0.1 >nul
-adb shell "pidof com.playgilla.gilla"
-echo ---- launch attempt 2 (launcher icon) ----
-adb shell "input swipe 150 414 488 414 300"
-adb shell "input tap 263 436"
-ping -n 6 127.0.0.1 >nul
-adb shell "monkey -p com.oculus.vrshell.home -c android.intent.category.LAUNCHER 1"
-ping -n 20 127.0.0.1 >nul
-adb shell "input tap 240 315"
-ping -n 6 127.0.0.1 >nul
-adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
-echo ---- wait 100s for load + crash ----
-ping -n 100 127.0.0.1 >nul
-echo ---- crash context ----
-adb shell "logcat -d -t 20000 | grep -B 6 'Fatal signal' | tail -30"
-echo ---- modmenu.log ----
-adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log 2>/dev/null"
-echo ---- files ----
-adb shell "ls -la /sdcard/Android/data/com.playgilla.gilla/files/"
+ping -n 120 127.0.0.1 >nul
 echo ---- alive? ----
 adb shell "pidof com.playgilla.gilla"
-echo ==== battery 25 done ====
+echo ---- crash count in last 3000 lines ----
+adb shell "logcat -d -t 3000 | grep -c 'Fatal signal'"
+echo ---- last crash context ----
+adb shell "logcat -d -t 3000 | grep -B 4 'Fatal signal' | tail -12"
+echo ---- top activity ----
+adb shell "dumpsys activity activities | grep -i topResumedActivity"
+echo ==== battery 26 done ====
+:done
