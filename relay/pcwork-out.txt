@@ -1,214 +1,2002 @@
-==== olliE pcwork output v12 | 10.12.2026 13:22:23,04 ====
+==== olliE pcwork output v13 | 10.12.2026 13:32:50,95 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 12 : build 487427 ladder ==== 
-==== pcwork battery 12 : build 487427 ladder ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Program Files (x86)\Nmap;C:\metasploit-framework\bin;C:\metasploit-framework\bin;C:\Program Files\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\Arduino CLI\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Python312\;C:\Users\Компьютерный Мир\AppData\Local\Programs\Python\Launcher\;C:\Users\Компьютерный Мир\.unsloth\studio\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\7-Zip;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WindowsApps;C:\Users\Компьютерный Мир\AppData\Local\Programs\Ollama;C:\Users\Компьютерный Мир\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Компьютерный Мир\.local\bin;C:\Users\Компьютерный Мир\.dotnet\tools;C:\Users\Компьютерный Мир\AppData\Roaming\npm;C:\Users\Компьютерный Мир\re-tools\bin;C:\Users\Компьютерный Мир\re-tools\jadx\bin;C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\re-tools\frida-venv\Scripts;C:\Users\Компьютерный Мир\re-tools\dex2jar;C:\Users\Компьютерный Мир\.lmstudio\bin;C:\Users\Компьютерный Мир\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\Компьютерный Мир\Desktop\platform-tools" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":487427}  1>c1.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>cd /d "C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\" 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"","failed":"","attestation":"","attestError":"","build":487427}  1>c2.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== pcwork battery 13 : gilla-servers.exe live run ==== 
+==== pcwork battery 13 : gilla-servers.exe live run ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"","nonce":"x","failed":"","attestation":"","attestError":"","build":487427}  1>c3.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -L -m 120 -o gilla-servers.exe https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe 
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"guest","nonce":"guest","failed":"","attestation":"","attestError":"","build":487427}  1>c4.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>dir gilla-servers.exe 
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"y","attestError":"","build":487427}  1>c5.json 
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"z","attestation":"","attestError":"e","build":487427}  1>c6.json 
+10.12.2026  13:32           273 920 gilla-servers.exe
+               1 File(s)        273 920 bytes
+               0 Dir(s)  10 817 474 560 bytes free
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo {"metaId":"1000000000000001","nonce":"x","failed":"","attestation":"","attestError":"","build":487428}  1>c7.json 
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== exe run: count 1, verbose, junk meta pair ==== 
+==== exe run: count 1, verbose, junk meta pair ====
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c1 ==== 
-==== POST /signin c1 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>gilla-servers.exe --count 1 --verbose --metaid 1000000000000001 --nonce x "C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-mod.apk" 
+str near PlayFabSharedSettings @240 in assets/bin/Data/698b2db098268c640929a7b8090a31eb:
+  str: 6000.5.2f1
+  str: globalgamemanagers.assets
+  str: PlayFabSharedSettings
+  str: 1E8B93
+1 id candidate(s) in assets/bin/Data/6b1304928eb2feb45b549349716992ae
+build stamp 476774 found in assets/bin/Data/7fb06837455a75b41818c12ea0727327
+cluster near playgilla @193 in assets/bin/Data/7fb06837455a75b41818c12ea0727327:
+  lit: 6000.5.2f1
+  lit: GillaBuildStamp
+  lit:     "identifier": "com.playgilla.gilla",
+  lit:     "version": "0.1.0",
+  lit:     "signer": "87e810c6e92c3f285d3782cad3c64589afbcddb132576a70c62c43fbf60a6158",
+  lit:     "commit": "42f7912e",
+  lit:     "built": "2026-11-28 02:16 UTC",
+  lit:     "code": 476774,
+  lit:     "net": 68
+12 id candidate(s) in assets/bin/Data/Managed/Metadata/global-metadata.dat
+str near playfabapi @8709727 in assets/bin/Data/Managed/Metadata/global-metadata.dat:
+  str: 2.244.260922
+  str: adobuild_unitysdk_167
+  str: UnitySDK-2.244.260922
+  str: playfabapi.com
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhj
+  str: .02468
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: 6com.playfab.events.sessions
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: .02468
+  str: BDFHJLNPRTVXZ
+  str: bdfhjlnprtvxz
+  str: .024
+  str: PlayFab
+  str: PlayFabAddonAPI
+  str: PlayFab
+  str: PlayFabAddonInstanceAPI
+  str: 3PlayFab.AddonModels
+  str: ConfigurePSNEventStreamsRequest
+  str: 4PlayFab.AddonModels
+  str: ConfigurePSNEventStreamsResponse
+  str: .PlayFab.AddonModels
+  str: CreateOrUpdateAppleRequest
+  str: PlayFab.AddonModels
+  str: CreateOrUpdateAppleResponse
+  str: PlayFab.AddonModels
+  str: PlayFab.AddonModels
+  str: 1PlayFab.AddonModels
+  str: CreateOrUpdateFacebookRequest
+  str: 2PlayFab.AddonModels
+  str: CreateOrUpdateFacebookResponse
+  str: PlayFab.AddonModels
+  str: CreateOrUpdateGoogleRequest
+  str: 0PlayFab.AddonModels
+  str: CreateOrUpdateGoogleResponse
+  str: 3PlayFab.AddonModels
+  str: CreateOrUpdateKongregateRequest
+  str: 4PlayFab.AddonModels
+  str: CreateOrUpdateKongregateResponse
+  str: 1PlayFab.AddonModels
+  str: CreateOrUpdateNintendoRequest
+  str: 2PlayFab.AddonModels
+  str: CreateOrUpdateNintendoResponse
+  str: PlayFab.AddonModels
+  str: CreateOrUpdatePSNRequest
+  str: -PlayFab.AddonModels
+  str: CreateOrUpdatePSNResponse
+  str: .PlayFab.AddonModels
+  str: ... (more not shown)
+url found: https://doc.photonengine.com/fusion/v2/manual/network-object#networkbehaviour
+url found: https://doc.photonengine.com/fusion/v2/manual/sync-components/network-network-mecanim-animator
+url found: https://doc.photonengine.com/fusion/v2/manual/advanced/simulation-behaviour
+url found: https://doc.photonengine.com/fusion/v2/manual/sync-components/network-transform
+url found: https://doc.photonengine.com/fusion/v2/manual/sync-components/network-trsp
+url found: https://doc.photonengine.com/fusion/v2/manual/advanced/lag-compensation
+url found: https://doc.photonengine.com/fusion/v2/manual/network-object
+url found: https://doc.photonengine.com/fusion/current/manual/network-object
+url found: https://doc.photonengine.com/fusion/v2/manual/network-runner
+url found: https://www.newtonsoft.com/jsonschema
+url found: https://www.nuget.org/packages/Newtonsoft.Json.Bson
+url found: https://github.com/sousapedro/Newtonsoft.Json-for-Unity.git
+url found: https://doc.photonengine.com/fusion/v2/manual/scene-loading
+url found: http://schemas.datacontract.org/2004/07/System
+url found: http://www.photonengine.com
+url found: https://doc.photonengine.com/en-us/voice/v2/getting-started/recorder
+url found: https://doc.photonengine.com/en-us/voice/v2/getting-started/voice-intro
+url found: https://doc.photonengine.com/en-us/voice/v2
+url found: https://github.com/jilleJr/Newtonsoft.Json-for-Unity/issues/54
+url found: https://github.com/jilleJr/Newtonsoft.Json-for-Unity/issues/8
+url found: https://github.com/jilleJr/Newtonsoft.Json-for-Unity/issues/65
+url found: http://www.ascendercorp.com/
+url found: http://www.ascendercorp.com/typedesigners.html
+url found: http://scripts.sil.org/OFL
+url found: http://chilliant.blogspot.com.au/2012/08/srgb-aG
+2 id candidate(s) in assets/bin/Data/b4f9ad51c9dc6874eaf44427e0994289
+str near PlayFabSharedSettings @107508 in assets/bin/Data/globalgamemanagers.assets.split0:
+  str: LckAudioSoftLimiter
+  str: LckAudioSoftLimiter
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DecalProjector
+  str: DecalProjector
+  str: UnityEngine.Rendering.Universal
+  str: Unity.RenderPipelines.Universal.Runtime
+  str: TMP_SubMesh
+  str: AVjz
+  str: TMP_SubMesh
+  str: TMPro
+  str: Unity.TextMeshPro
+  str: ProbeBrickPool
+  str: ProbeBrickPool
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: InputEventListener
+  str: InputEventListener
+  str: UnityEngine.InputSystem.LowLevel
+  str: Unity.InputSystem
+  str: NormalTextureInfo
+  str: NormalTextureInfo
+  str: GLTFast.Newtonsoft.Schema
+  str: glTFast.Newtonsoft
+  str: InputExitPlayModeAnalytic
+  str: InputExitPlayModeAnalytic
+  str: UnityEngine.InputSystem.Editor
+  str: Unity.InputSystem
+  str: LckOutputConfigurer
+  str: LckOutputConfigurer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DoubleRewindableAllocators
+  str: DoubleRewindableAllocators
+  str: Unity.Collections
+  str: Unity.Collections
+  str: PlayFabExperimentationModels
+  str: CreateExclusionGroupRequest
+  str: PlayFab.ExperimentationModels
+  str: PlayFab
+  str: ILckPreviewer
+  str: ILckPreviewer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: Texture2DAtlas
+  str: Texture2DAtlas
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: ConnectElements
+  str: ConnectElements
+  str: UnityEngine.ProBuilder.MeshOperations
+  str: Unity.ProBuilder
+  str: UnityOnPointerUpMessageListener
+  str: UnityOnPointerUpMessageListener
+  str: Unity.VisualScripting
+  str: Unity.VisualScripting.Core
+  str: NEON_AArch64_rdma
+  str: Unity.Burst.Intrinsics
+  str: Unity.Burst
+  str: ... (more not shown)
+str near PlayFabSharedSettings @107556 in assets/bin/Data/globalgamemanagers.assets.split0:
+  str: LckAudioSoftLimiter
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DecalProjector
+  str: DecalProjector
+  str: UnityEngine.Rendering.Universal
+  str: Unity.RenderPipelines.Universal.Runtime
+  str: TMP_SubMesh
+  str: AVjz
+  str: TMP_SubMesh
+  str: TMPro
+  str: Unity.TextMeshPro
+  str: ProbeBrickPool
+  str: ProbeBrickPool
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: InputEventListener
+  str: InputEventListener
+  str: UnityEngine.InputSystem.LowLevel
+  str: Unity.InputSystem
+  str: NormalTextureInfo
+  str: NormalTextureInfo
+  str: GLTFast.Newtonsoft.Schema
+  str: glTFast.Newtonsoft
+  str: InputExitPlayModeAnalytic
+  str: InputExitPlayModeAnalytic
+  str: UnityEngine.InputSystem.Editor
+  str: Unity.InputSystem
+  str: LckOutputConfigurer
+  str: LckOutputConfigurer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DoubleRewindableAllocators
+  str: DoubleRewindableAllocators
+  str: Unity.Collections
+  str: Unity.Collections
+  str: PlayFabExperimentationModels
+  str: CreateExclusionGroupRequest
+  str: PlayFab.ExperimentationModels
+  str: PlayFab
+  str: ILckPreviewer
+  str: ILckPreviewer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: Texture2DAtlas
+  str: Texture2DAtlas
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: ConnectElements
+  str: ConnectElements
+  str: UnityEngine.ProBuilder.MeshOperations
+  str: Unity.ProBuilder
+  str: UnityOnPointerUpMessageListener
+  str: UnityOnPointerUpMessageListener
+  str: Unity.VisualScripting
+  str: Unity.VisualScripting.Core
+  str: NEON_AArch64_rdma
+  str: Unity.Burst.Intrinsics
+  str: Unity.Burst
+  str: GillaItemDirector
+  str: ... (more not shown)
+33 id candidate(s) in assets/bin/Data/globalgamemanagers.assets.split7
+cluster near gillavr @400705 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: 521016869
+  lit: 176758616
+  lit: 081609340
+  lit: p8593736
+  lit: %`NonJit=%
+  lit: ^_Prev1
+  lit: 800605929J
+  lit: 71879660$
+  lit: 3373015512
+  lit: U_W.9/
+  lit: X`#>$:<=H
+  lit: EFGHIJKLM>
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+cluster near gillavr @401388 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: p8593736
+  lit: %`NonJit=%
+  lit: ^_Prev1
+  lit: 800605929J
+  lit: 71879660$
+  lit: 3373015512
+  lit: U_W.9/
+  lit: X`#>$:<=H
+  lit: EFGHIJKLM>
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+  lit: # 11. RESPONSIBILITY IF SOMETHING GOES WRONG
+  lit: If you are an Australian consumer, you have rights under the Australian Consumer Law that cannot be excluded. If you live elsewhere, you keep the mandatory consumer protections that apply where you live.
+  lit: # 12. COPYRIGHT REPORTS
+  lit: If you believe Gilla or something posted on one of our official services infringes your copyright, email s
+cluster near gillavr @401570 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: p8593736
+  lit: %`NonJit=%
+  lit: ^_Prev1
+  lit: 800605929J
+  lit: 71879660$
+  lit: 3373015512
+  lit: U_W.9/
+  lit: X`#>$:<=H
+  lit: EFGHIJKLM>
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+  lit: # 11. RESPONSIBILITY IF SOMETHING GOES WRONG
+  lit: If you are an Australian consumer, you have rights under the Australian Consumer Law that cannot be excluded. If you live elsewhere, you keep the mandatory consumer protections that apply where you live.
+  lit: # 12. COPYRIGHT REPORTS
+cluster near gillavr @403890 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: EFGHIJKLM>
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+  lit: # 11. RESPONSIBILITY IF SOMETHING GOES WRONG
+  lit: If you are an Australian consumer, you have rights under the Australian Consumer Law that cannot be excluded. If you live elsewhere, you keep the mandatory consumer protections that apply where you live.
+  lit: # 12. COPYRIGHT REPORTS
+  lit: We may ask a platform to remove material that infringes rights we own or are authorized to enforce. Our gameplay and fan content permissions are set out in Section 4.
+  lit: # 13. CHANGES TO THESE TERMS
+  lit: You can stop using Gilla at any time. To ask us to delete your data, follow the Privacy Policy or email support@gillavr.com. Uninstalling the game alone does not send us a deletion request.
+  lit: # 14. CONTACT AND APPLICABLE LAW
+  lit: Florida law governs these terms, subject to any mandatory protections that apply where you live. Nothing here takes away any right you have to bring a claim in your local courts or contact a consumer regulator.
+  lit: If a part of these terms cannot be enforced, the rest continues to apply. If you have a problem, you can contact us directly.
+  lit: Support, reports, privacy requests and ban appeals: support@gillavr.com
+  lit: Website: gillavr.com
+  lit: Select I Agree to accept these terms, or Quit to leave Gilla.
+  lit: PixelOperatorHB8z
+  lit: # Pixel Operator HB 8 by Jayvee Enaguas, CC0 1.0 (public domain), baked from PixelOperatorHB8.ttf at 8 px by Tools/gilla_fonts.py
+  lit: size 8 ascent 7 descent 1 cap 7
+  lit: 32 4 0 0 0 0
+  lit: 33 6 2 0 2 7 3 3 3 3 3 0 3
+  lit: 34 7 1 0 5 3 1b 1b 1b
+  lit: 35 9 1 1 7 6 36 7f 36 36 7f 36
+  lit: 36 9 1 0 7 7 8 3e 68 3e b 7e 8
+  lit: 37 14 1 0 12 7 708 d98 db0 76e db 19b 10e
+  lit: 38 8 1 0 6 7 1e 31 30 1e 33 33 1f
+  lit: 39 6 2 0 2 3 3 3 3
+  lit: 40 8 3 0 4 7 3 6 c c c 6 3
+  lit: 41 8 1 0 4 7 c 6 3 3 3 6 c
+  lit: 42 7 1 0 5 7 4 15 1f e 1f 15 4
+  lit: 43 8 1 1 6 5 c c 3f c c
+  lit: 44 6 1 5 3 3 3 3 6
+  lit: 45 6 1 3 4 1 f
+  lit: 46 6 2 6 2 1 3
+  lit: 47 6 1 0 4 7 3 3 6 6 6 c c
+  lit: 48 8 1 0 6 7 1e 33 37 3f 3b 33 1e
+  lit: 49 8 2 0 4 7 3 7 b 3 3 3 3
+  lit: 50 8 1 0 6 7 1e 23 3 6 c 18 3f
+  lit: 51 8 1 0 6 7 1e 23 3 e 3 23 1e
+  lit: 52 8 1 0 6 7 7 b 13 33 3f 3 3
+  lit: 53 8 1 0 6 7 3f 30 3e 3 3 23 1e
+  lit: 54 8 1 0 6 7 1e 31 30 3e 33 33 1e
+  lit: 55 8 1 0 6 7 3f 3 6 c 18 30 30
+  lit: 56 8 1 0 6 7 1e 33 33 1e 33 33 1e
+  lit: 57 8 1 0 6 7 1e 33 33 1f 3 23 1e
+  lit: 58 6 2 2 2 5 3 0 0 0 3
+  lit: 59 6 1 2 3 6 3 0 0 3 3 6
+  lit: 60 6 1 1 4 5 3 6 c 6 3
+  lit: 61 6 1 2 4 3 f 0 f
+  lit: 62 6 1 1 4 5 c 6 3 6 c
+  lit: 63 8 1 0 6 7 1e 23 3 6 c 0 c
+  lit: ... (more not shown)
+cluster near gillavr @405032 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+  lit: # 11. RESPONSIBILITY IF SOMETHING GOES WRONG
+  lit: If you are an Australian consumer, you have rights under the Australian Consumer Law that cannot be excluded. If you live elsewhere, you keep the mandatory consumer protections that apply where you live.
+  lit: # 12. COPYRIGHT REPORTS
+  lit: We may ask a platform to remove material that infringes rights we own or are authorized to enforce. Our gameplay and fan content permissions are set out in Section 4.
+  lit: # 13. CHANGES TO THESE TERMS
+  lit: You can stop using Gilla at any time. To ask us to delete your data, follow the Privacy Policy or email support@gillavr.com. Uninstalling the game alone does not send us a deletion request.
+  lit: # 14. CONTACT AND APPLICABLE LAW
+  lit: Florida law governs these terms, subject to any mandatory protections that apply where you live. Nothing here takes away any right you have to bring a claim in your local courts or contact a consumer regulator.
+  lit: If a part of these terms cannot be enforced, the rest continues to apply. If you have a problem, you can contact us directly.
+  lit: Support, reports, privacy requests and ban appeals: support@gillavr.com
+  lit: Website: gillavr.com
+  lit: Select I Agree to accept these terms, or Quit to leave Gilla.
+  lit: PixelOperatorHB8z
+  lit: # Pixel Operator HB 8 by Jayvee Enaguas, CC0 1.0 (public domain), baked from PixelOperatorHB8.ttf at 8 px by Tools/gilla_fonts.py
+  lit: size 8 ascent 7 descent 1 cap 7
+  lit: 32 4 0 0 0 0
+  lit: 33 6 2 0 2 7 3 3 3 3 3 0 3
+  lit: 34 7 1 0 5 3 1b 1b 1b
+  lit: 35 9 1 1 7 6 36 7f 36 36 7f 36
+  lit: 36 9 1 0 7 7 8 3e 68 3e b 7e 8
+  lit: 37 14 1 0 12 7 708 d98 db0 76e db 19b 10e
+  lit: 38 8 1 0 6 7 1e 31 30 1e 33 33 1f
+  lit: 39 6 2 0 2 3 3 3 3
+  lit: 40 8 3 0 4 7 3 6 c c c 6 3
+  lit: 41 8 1 0 4 7 c 6 3 3 3 6 c
+  lit: 42 7 1 0 5 7 4 15 1f e 1f 15 4
+  lit: 43 8 1 1 6 5 c c 3f c c
+  lit: 44 6 1 5 3 3 3 3 6
+  lit: 45 6 1 3 4 1 f
+  lit: 46 6 2 6 2 1 3
+  lit: 47 6 1 0 4 7 3 3 6 6 6 c c
+  lit: 48 8 1 0 6 7 1e 33 37 3f 3b 33 1e
+  lit: 49 8 2 0 4 7 3 7 b 3 3 3 3
+  lit: 50 8 1 0 6 7 1e 23 3 6 c 18 3f
+  lit: 51 8 1 0 6 7 1e 23 3 e 3 23 1e
+  lit: 52 8 1 0 6 7 7 b 13 33 3f 3 3
+  lit: 53 8 1 0 6 7 3f 30 3e 3 3 23 1e
+  lit: 54 8 1 0 6 7 1e 31 30 3e 33 33 1e
+  lit: 55 8 1 0 6 7 3f 3 6 c 18 30 30
+  lit: 56 8 1 0 6 7 1e 33 33 1e 33 33 1e
+  lit: 57 8 1 0 6 7 1e 33 33 1f 3 23 1e
+  lit: 58 6 2 2 2 5 3 0 0 0 3
+  lit: 59 6 1 2 3 6 3 0 0 3 3 6
+  lit: 60 6 1 1 4 5 3 6 c 6 3
+  lit: 61 6 1 2 4 3 f 0 f
+  lit: 62 6 1 1 4 5 c 6 3 6 c
+  lit: 63 8 1 0 6 7 1e 23 3 6 c 0 c
+  lit: 64 9 1 0 7 8 3e 41 4d 55 55 4e 40 3e
+  lit: ... (more not shown)
+scanned 85 data file(s) of 497 entries
+apk scan: 48 candidate id(s), 78+48+24 title id candidate(s)
+  title cand (near settings): 6000.5.2f1
+  title cand (near settings): globalgamemanagers.assets
+  title cand (near settings): PlayFabSharedSettings
+  title cand (near settings): 1E8B93
+  title cand (near settings): 2.244.260922
+  title cand (near settings): adobuild_unitysdk_167
+  title cand (near settings): UnitySDK-2.244.260922
+  title cand (near settings): playfabapi.com
+  title cand (near settings): .02468
+  title cand (near settings): BDFHJLNPRTVXZ
+  title cand (near settings): bdfhj
+  title cand (near settings): bdfhjlnprtvxz
+  title cand (near settings): 6com.playfab.events.sessions
+  title cand (near settings): .024
+  title cand (near settings): PlayFab
+  title cand (near settings): PlayFabAddonAPI
+  title cand (near settings): PlayFabAddonInstanceAPI
+  title cand (near settings): 3PlayFab.AddonModels
+  title cand (near settings): ConfigurePSNEventStreamsRequest
+  title cand (near settings): 4PlayFab.AddonModels
+  title cand (near settings): ConfigurePSNEventStreamsResponse
+  title cand (near settings): .PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateAppleRequest
+  title cand (near settings): PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateAppleResponse
+  title cand (near settings): 1PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateFacebookRequest
+  title cand (near settings): 2PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateFacebookResponse
+  title cand (near settings): CreateOrUpdateGoogleRequest
+  title cand (near settings): 0PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdateGoogleResponse
+  title cand (near settings): CreateOrUpdateKongregateRequest
+  title cand (near settings): CreateOrUpdateKongregateResponse
+  title cand (near settings): CreateOrUpdateNintendoRequest
+  title cand (near settings): CreateOrUpdateNintendoResponse
+  title cand (near settings): CreateOrUpdatePSNRequest
+  title cand (near settings): -PlayFab.AddonModels
+  title cand (near settings): CreateOrUpdatePSNResponse
+  title cand (near settings): LckAudioSoftLimiter
+  title cand (near settings): Liv.Lck
+  title cand (near settings): LIV.LCK
+  title cand (near settings): DecalProjector
+  title cand (near settings): UnityEngine.Rendering.Universal
+  title cand (near settings): Unity.RenderPipelines.Universal.Runtime
+  title cand (near settings): TMP_SubMesh
+  title cand (near settings): AVjz
+  title cand (near settings): TMPro
+  title cand (near settings): Unity.TextMeshPro
+  title cand (near settings): ProbeBrickPool
+  title cand (near settings): UnityEngine.Rendering
+  title cand (near settings): Unity.RenderPipelines.Core.Runtime
+  title cand (near settings): InputEventListener
+  title cand (near settings): UnityEngine.InputSystem.LowLevel
+  title cand (near settings): Unity.InputSystem
+  title cand (near settings): NormalTextureInfo
+  title cand (near settings): GLTFast.Newtonsoft.Schema
+  title cand (near settings): glTFast.Newtonsoft
+  title cand (near settings): InputExitPlayModeAnalytic
+  title cand (near settings): UnityEngine.InputSystem.Editor
+  title cand (near settings): LckOutputConfigurer
+  title cand (near settings): DoubleRewindableAllocators
+  title cand (near settings): Unity.Collections
+  title cand (near settings): PlayFabExperimentationModels
+  title cand (near settings): CreateExclusionGroupRequest
+  title cand (near settings): PlayFab.ExperimentationModels
+  title cand (near settings): ILckPreviewer
+  title cand (near settings): Texture2DAtlas
+  title cand (near settings): ConnectElements
+  title cand (near settings): UnityEngine.ProBuilder.MeshOperations
+  title cand (near settings): Unity.ProBuilder
+  title cand (near settings): UnityOnPointerUpMessageListener
+  title cand (near settings): Unity.VisualScripting
+  title cand (near settings): Unity.VisualScripting.Core
+  title cand (near settings): NEON_AArch64_rdma
+  title cand (near settings): Unity.Burst.Intrinsics
+  title cand (near settings): Unity.Burst
+  title cand (near settings): GillaItemDirector
+  title cand: globalgamemanagers
+  title cand: assets
+  title cand: PlayFabSharedSettings
+  title cand: 1E8B93
+  title cand: VMA4tB
+  title cand: FsTLX3N
+  title cand: OPp1yh
+  title cand: 2xzVJk
+  title cand: jIzL2U
+  title cand: 6g3yLqhc
+  title cand: ebkd3b
+  title cand: JSLLQty
+  title cand: zy3bM4
+  title cand: 2qc2UE
+  title cand: LZNxse
+  title cand: ybPgYx8
+  title cand: emqozZ
+  title cand: r5ol2q
+  title cand: wXKMYz
+  title cand: CFeCx3
+  title cand: n0CVApQ
+  title cand: zp8INS
+  title cand: BpxAU4
+  title cand: VRWItu
+  title cand: rqIa4rQ
+  title cand: eHHBDj3
+  title cand: 3yi1jz
+  title cand: 0CkllQD
+  title cand: 155gY2
+  title cand: EwMydvG
+  title cand: fwtq6L
+  title cand: EmvDZI
+  title cand: umBsBM
+  title cand: Q4gapoZ
+  title cand: EqNWzi
+  title cand: EyM9KM
+  title cand: bZrztv
+  title cand: QfvV84
+  title cand: noW37F
+  title cand: dqmOUt
+  title cand: MbpjGe
+  title cand: gB9YIb
+  title cand: Lz5LLS
+  title cand: 7J3Eauk
+  title cand: QakRqD
+  title cand: lbWDHj
+  title cand: C2dBAm
+  title cand: gRf4Lj
+probing title 6000.5.2f1 ...
+  (transport fail)
+probing title globalgamemanagers.assets ...
+  (transport fail)
+probing title PlayFabSharedSettings ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 1E8B93 ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 2.244.260922 ...
+  (transport fail)
+probing title adobuild_unitysdk_167 ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title UnitySDK-2.244.260922 ...
+  (transport fail)
+probing title playfabapi.com ...
+  (transport fail)
+probing title .02468 ...
+  (transport fail)
+probing title BDFHJLNPRTVXZ ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title bdfhj ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title bdfhjlnprtvxz ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 6com.playfab.events.sessions ...
+  (transport fail)
+probing title .024 ...
+  (transport fail)
+probing title PlayFab ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":5,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title PlayFabAddonAPI ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title PlayFabAddonInstanceAPI ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 3PlayFab.AddonModels ...
+  (transport fail)
+probing title ConfigurePSNEventStreamsRequest ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 4PlayFab.AddonModels ...
+  (transport fail)
+probing title ConfigurePSNEventStreamsResponse ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":5,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title .PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateAppleRequest ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateAppleResponse ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":6,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 1PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateFacebookRequest ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 2PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateFacebookResponse ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":6,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title CreateOrUpdateGoogleRequest ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 0PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdateGoogleResponse ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title CreateOrUpdateKongregateRequest ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title CreateOrUpdateKongregateResponse ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title CreateOrUpdateNintendoRequest ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title CreateOrUpdateNintendoResponse ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title CreateOrUpdatePSNRequest ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title -PlayFab.AddonModels ...
+  (transport fail)
+probing title CreateOrUpdatePSNResponse ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title LckAudioSoftLimiter ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title Liv.Lck ...
+  (transport fail)
+probing title LIV.LCK ...
+  (transport fail)
+probing title DecalProjector ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title UnityEngine.Rendering.Universal ...
+  (transport fail)
+probing title Unity.RenderPipelines.Universal.Runtime ...
+  (transport fail)
+probing title TMP_SubMesh ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title AVjz ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title TMPro ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title Unity.TextMeshPro ...
+  (transport fail)
+probing title ProbeBrickPool ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title UnityEngine.Rendering ...
+  (transport fail)
+probing title Unity.RenderPipelines.Core.Runtime ...
+  (transport fail)
+probing title InputEventListener ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title UnityEngine.InputSystem.LowLevel ...
+  (transport fail)
+probing title Unity.InputSystem ...
+  (transport fail)
+probing title NormalTextureInfo ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title GLTFast.Newtonsoft.Schema ...
+  (transport fail)
+probing title glTFast.Newtonsoft ...
+  (transport fail)
+probing title InputExitPlayModeAnalytic ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title UnityEngine.InputSystem.Editor ...
+  (transport fail)
+probing title LckOutputConfigurer ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":2,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title DoubleRewindableAllocators ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title Unity.Collections ...
+  (transport fail)
+probing title PlayFabExperimentationModels ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":5,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title CreateExclusionGroupRequest ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title PlayFab.ExperimentationModels ...
+  (transport fail)
+probing title ILckPreviewer ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":4,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title Texture2DAtlas ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title ConnectElements ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":7,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title UnityEngine.ProBuilder.MeshOperations ...
+  (transport fail)
+probing title Unity.ProBuilder ...
+  (transport fail)
+probing title UnityOnPointerUpMessageListener ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title Unity.VisualScripting ...
+  (transport fail)
+probing title Unity.VisualScripting.Core ...
+  (transport fail)
+probing title NEON_AArch64_rdma ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":4,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title Unity.Burst.Intrinsics ...
+  (transport fail)
+probing title Unity.Burst ...
+  (transport fail)
+probing title GillaItemDirector ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title globalgamemanagers ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title assets ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title PlayFabSharedSettings ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 1E8B93 ...
+  (rate limited, waiting 15s)
+  (playfab code 403 NotAuthorizedByTitle) raw: {"code":403,"status":"Forbidden","error":"NotAuthorizedByTitle","errorCode":1191,"errorMessage":"Action not authorized by title"}
+probing title VMA4tB ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title FsTLX3N ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title OPp1yh ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 2xzVJk ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title jIzL2U ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 6g3yLqhc ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title ebkd3b ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title JSLLQty ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title zy3bM4 ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 2qc2UE ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title LZNxse ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title ybPgYx8 ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title emqozZ ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title r5ol2q ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title wXKMYz ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title CFeCx3 ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title n0CVApQ ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title zp8INS ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title BpxAU4 ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":6,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title VRWItu ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title rqIa4rQ ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title eHHBDj3 ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 3yi1jz ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 0CkllQD ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 155gY2 ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title EwMydvG ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title fwtq6L ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":3,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title EmvDZI ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title umBsBM ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title Q4gapoZ ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title EqNWzi ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title EyM9KM ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title bZrztv ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title QfvV84 ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title noW37F ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title dqmOUt ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title MbpjGe ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title gB9YIb ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title Lz5LLS ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 7J3Eauk ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title QakRqD ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":7,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title lbWDHj ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title C2dBAm ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title gRf4Lj ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 9cb691ed12f573842860b94cad8331e1 ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title FacePickerURP ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title MOTIONVECTORS ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title QueueControl ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title QueueOffset ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title BaseColor ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title RadialChartIcon ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title 8f14e15b2825c714fa545a42f3b23e76 ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title FusionRadialChartShader ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title INVERT ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title Invert ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title ColorHigh ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title ColorLow ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":8,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title ColorMedium ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title globalgamemanagers ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title assets ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title 0000000000000000f000000000000000 ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title cd47be5e43c45cb4e9341fe41d571689 ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title ed6dc841b3679da48aced99029a36e1e ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":10,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title Sliding ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title MaxCount ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title Placeholder ...
+  (rate limited, waiting 15s)
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+probing title Search ...
+  (playfab code 429 APIClientRequestRateLimitExceeded) raw: {"code":429,"status":"TooManyRequests","retryAfterSeconds":9,"error":"APIClientRequestRateLimitExceeded","errorCode":1199,"errorMessage":"The client has exceeded the maximum API request rate and is being throttled"}
+probing title Handle ...
+  (playfab code 400 InvalidAPIEndpoint) raw: {"code":400,"status":"BadRequest","error":"InvalidAPIEndpoint","errorCode":1131,"errorMessage":"Could not determine a title id for this."}
+no playfab title found in the apk - pass --titleid
+(full story in gilla-servers.log)
+probing 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32755) Missing token
+  auth variant 1 ...
+auth refused (32755) Authentication type 'None' not supported
+  auth variant 2 ...
+auth refused (32755) Missing token
+  auth variant 3 ...
+auth refused (32755) Missing token
+  auth variant 4 ...
+auth refused (32755) Missing token
+  auth variant 5 ...
+auth refused (32755) Missing token
+auth refused (32755) Authentication type 'None' not supported
+probing 3d840be1-61d4-452e-804a-195890327972 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32755) Missing token
+  auth variant 1 ...
+auth refused (32755) Authentication type 'None' not supported
+  auth variant 2 ...
+auth refused (32755) Missing token
+  auth variant 3 ...
+auth refused (32755) Missing token
+  auth variant 4 ...
+auth refused (32755) Missing token
+  auth variant 5 ...
+auth refused (32755) Missing token
+auth refused (32755) Authentication type 'None' not supported
+probing 41a670cd-e5c3-4164-8d62-ab185061e6df ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 1A5E0066-58DC-428A-B21C-0AD6CDAE2789 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 03973551-57A1-3900-A2B5-9083E3FF2943 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 17156360-2F1A-384A-BC52-FDE93C215C5B ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing B42B6AAC-317E-34D5-9FA9-093BB4160C50 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing D002E9BA-D9E3-3749-B1D3-D565A08B13E7 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 993634C4-E47A-32CC-BE08-85F567DC27D6 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 35167F8E-49B2-4b96-AB86-435B59336B5E ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 0866B2B8-5CEF-5DB9-2612-0C0FFD814A44 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing BED7F4EA-1A96-11D2-8F08-00A0C9A6186D ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 9ca358aa-317b-4925-8ada-4a29e943a363 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing d4f464c7-9b15-460d-b4bc-2cacd1c1df73 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing a9b8c4b5-b4a9-4800-8268-e8ec3b93d9ac ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing df70fa95-8a34-4494-b137-73ab6b9c7d37 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 6b444451-8a00-4d00-a97e-f47457f736a8 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 6c2ab1b8-8984-453a-af3d-a3c78ae1679a ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 852140f2-7766-474d-8707-702459ba45f3 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 27c5f898-bc57-4ee1-8800-db469aca5fe3 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing f1ba0d36-48eb-4cd5-b651-1c94a6531f70 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 2776c80d-3c14-4091-8c56-d04ced07a2b0 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing b7230bb6-fc9b-4f52-8b25-f5e19cb2c2ba ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 641cd816-40e6-41b4-8c3d-04687c349290 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 978bfe49-cc26-4a3d-ab7b-7d7a29327403 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 00ca640b-d935-4593-8157-c05846ea39b3 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing e2062cb9-1b15-46a2-838c-2f8d72a0bdd9 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 8180e8bd-4097-4f4e-ab88-4523101a6ce9 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 320bffee-a40b-4347-ac70-c210eb8bc73a ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 1c5327b5-f71c-4f60-99c7-4e737386f1d1 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing d2581a9b-1d11-4566-b27d-b92aff5fabbc ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 2e46982e-44cc-431b-9f0b-c11910bf467a ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing fcfe95b8-67b9-4526-84b5-5d0bc98d6400 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 77bff152-3580-4b21-b6de-dcd0c7e41164 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 1635d3fe-58b6-4ba9-a4e2-f4b964f6b5c8 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 3ea4d645-4504-4529-b061-ab81934c3752 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing c1f7a91b-d0fd-4a62-997e-7fb9b69bf235 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 8c8e490b-c610-4785-884f-f04217b23ca4 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 3e5f5442-8668-4b27-a940-df99bad7e831 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 143bb1cd-cc10-4eca-a2f0-a3664166fe91 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 05f6913d-c316-48b2-a6bb-e225f14c7960 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 886e731e-7071-4ae4-95c0-e61739dad6fd ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing ee3d0cd2-254e-47a7-a8cb-bc94d9658c54 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing 8255d333-5683-4943-a58a-ccb207ff1dce ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing b3c1c7f0-bd20-4ee7-a0f1-899b24bca6d7 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing cbac6039-9c09-46a1-b5f2-4e5124ccb5ed ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing e15ca19d-e649-4852-97d5-7fe8ccc44e94 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+no candidate authenticated - is the network up? wrong region? try --region
+(full story in gilla-servers.log)
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://signin.gillavr.com/signin 
-HTTP/1.1 200 OK
-Date: Thu, 10 Dec 2026 08:22:24 GMT
-Content-Type: application/json
-Content-Length: 108
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=RpAMAuH9LQcFrbCyfQefnqVTK9ouJZUcEU7RUv884G8Dcb9cQsIWj6bHotFv1ayvw9joq88We0Ehe3fvjk0C3mvcza63sbhY4NVt2rW%2FJTEG51Bf%2BvoRmjff67GQBhM1vbY1wg0%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad76f0865d27c-FRA
-alt-svc: h3=":443"; ma=86400
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== gilla-servers.log tail ==== 
+==== gilla-servers.log tail ====
 
-{"refused":"meta-error","metaCode":100,"metaMessage":"Parameter user_id: invalid user id: 1000000000000001"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c2 ==== 
-==== POST /signin c2 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>powershell -NoProfile -Command "if (Test-Path gilla-servers.log) { Get-Content gilla-servers.log -Tail 40 }" 
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing cbac6039-9c09-46a1-b5f2-4e5124ccb5ed ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+probing e15ca19d-e649-4852-97d5-7fe8ccc44e94 ...
+  using sign-in ticket as photon token
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+no candidate authenticated - is the network up? wrong region? try --region
+(full story in gilla-servers.log)
 
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c2.json https://signin.gillavr.com/signin 
-HTTP/1.1 400 Bad Request
-Date: Thu, 10 Dec 2026 08:22:25 GMT
-Content-Type: application/json
-Content-Length: 25
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=pwvyhtKJokKM9wr%2FsY5BEmDMJWQjCVdBEdJwoNxrTFNkFrifIVOFCiQDUNVMmxWAU9NyZVKAFWRYWZ77UoaELmfKBcyByYYi1Ut9giJAujLcHILGTm5qqw1NSCYvwtBUgs7dqLk%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad778ce4cdc94-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"bad-request"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c3 ==== 
-==== POST /signin c3 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c3.json https://signin.gillavr.com/signin 
-HTTP/1.1 400 Bad Request
-Date: Thu, 10 Dec 2026 08:22:26 GMT
-Content-Type: application/json
-Content-Length: 25
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=wErbHmYX51luuvNlfFTjaqJaz8fbaX9GF6GEHOPpFt6PdjzhHoYdppJOk8%2FeII8bictAwfcCJOJ2meAsmCBOduwlwKjMKuPqV9bH9BzUMWhWW1%2Fl1%2Fbh5nm42ZFGIXDnF4uUUeI%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad77d4d5cea1e-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"bad-request"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c4 ==== 
-==== POST /signin c4 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c4.json https://signin.gillavr.com/signin 
-HTTP/1.1 400 Bad Request
-Date: Thu, 10 Dec 2026 08:22:28 GMT
-Content-Type: application/json
-Content-Length: 25
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=uREEZk%2Bvr0zmF7z6eU8r9JZR7qEBE1SjJzadKpUV%2BCIB7yWDNpj8zWuu510nU%2BGRKCrU8ojquyq1hvgrZReNfdCMnHSZHZwA2Aq1clqX9SB8OBFN9j4d7sHyiASWttIwin81%2F9E%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad78e3d73ae55-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"bad-request"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c5 ==== 
-==== POST /signin c5 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c5.json https://signin.gillavr.com/signin 
-HTTP/1.1 200 OK
-Date: Thu, 10 Dec 2026 08:22:29 GMT
-Content-Type: application/json
-Content-Length: 108
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=xI4c%2BL%2BFHkpU7m3jVcTyq%2F2nVogHsF2Hl2m5CYicvJLdJCx5IcBsqTon2Ol84SkCkl%2BmzqnMiK8%2FNR19XzFT1j1waX74WAKLTGtUXC5iUPYYv9bYRm2YJMyxrCdyoBXf%2FxcaNnc%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad7922ac051b5-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"meta-error","metaCode":100,"metaMessage":"Parameter user_id: invalid user id: 1000000000000001"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c6 ==== 
-==== POST /signin c6 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c6.json https://signin.gillavr.com/signin 
-HTTP/1.1 200 OK
-Date: Thu, 10 Dec 2026 08:22:31 GMT
-Content-Type: application/json
-Content-Length: 108
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=QJ2bfvFerQBhv6g1tiaVuMxdlP0Ib8MR7Tgvtx7Fyq7MxAKXWaC6%2Fzye%2BvgGplOgFtgGCWLTK9EFuaA%2Bttf5oewk1Vqou9Q9O2hyVV5Xr6CCeXR0rJGeMe37Kxi%2BFeNHM2kcPVY%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad797badcf82d-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"meta-error","metaCode":100,"metaMessage":"Parameter user_id: invalid user id: 1000000000000001"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST /signin c7 ==== 
-==== POST /signin c7 ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c7.json https://signin.gillavr.com/signin 
-HTTP/1.1 200 OK
-Date: Thu, 10 Dec 2026 08:22:32 GMT
-Content-Type: application/json
-Content-Length: 108
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0GgAZAVAxJTAsxbXs98j8TcvR8vRwjemIKUZrH2FhojIxcM56klnq7OACTDS%2FQicSsgQBolxu1gJAte2WC73EISvwUZUMPjiseuq2b%2BJjBLf%2B5y7HbvpGPMsH5Yo4va5ZIsloZY%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad7a128c2d9d7-FRA
-alt-svc: h3=":443"; ma=86400
-
-{"refused":"meta-error","metaCode":100,"metaMessage":"Parameter user_id: invalid user id: 1000000000000001"}
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== GET signin /version ==== 
-==== GET signin /version ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i https://signin.gillavr.com/version 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:22:33 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=QnR3fIovtfZWne2qv3NTvjne%2BMUPNryT3RyJ0Ids%2F67igsE8ofBRJ0rRIhJl5OXCl3OlWwE%2BM2jhg2ljGEd4ZesH7AwBorUwQqKr5lVYP2gegxmZFLz%2BFbJYlVHoR9vl%2BgdUmvE%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad7ad2dde1daa-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST signin /version ==== 
-==== POST signin /version ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://signin.gillavr.com/version 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:22:35 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=i9UaJG%2FcIhv3heYfbmR5m%2BDIbg%2F8Gn1ImXdgareTzFjiFM%2BKUAMiLp6htc2%2BnXMcb6nQlQNoCuGGN0qPJSxH9B2Ox1%2F2HJPSNh9HYVxSgHop%2BgXyzHBdu9SqRwm1mJz0M%2F9KRK4%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad7b6e812a617-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== GET auth /version ==== 
-==== GET auth /version ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 https://auth.gillavr.com/version 
-not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== GET signin /health ==== 
-==== GET signin /health ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 10 -i https://signin.gillavr.com/health 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:22:39 GMT
-Content-Type: text/plain;charset=UTF-8
-Content-Length: 9
-Connection: keep-alive
-Cache-Control: no-store
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=C%2Fp1MWjWw40UhIQX7c1rwa00YH5WdTgJzywPEkWt2zpp9aodP4SZg8vUSu9QUt%2BSvGdd%2FODKAlk1xyayowB2ARfJWXJmDmfKYmq%2B2EWzetE%2BM%2BErTDt0RUy0VbaWoxE8tIY6JAc%3D"}]}
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-Server: cloudflare
-CF-RAY: a67ad7d09f6e5d66-FRA
-alt-svc: h3=":443"; ma=86400
-
-Not found
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== POST login /signin ==== 
-==== POST login /signin ====
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>curl -s -m 15 -i -X POST -H "Content-Type: application/json" --data-binary @c1.json https://login.gillavr.com/signin 
-HTTP/1.1 404 Not Found
-Date: Thu, 10 Dec 2026 08:22:40 GMT
-Content-Length: 0
-Connection: keep-alive
-Server: cloudflare
-Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-cache-status: DYNAMIC
-Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=W73LT72i9W5aS3YZrLWskVX0XfwF60MTE3tUHGe%2Fta5a%2FR%2F5ft1JuBJZ01pjfK%2Buzcbs6L%2F9YEm0XGQRobHYIr%2FlsB5laY26WgX0o5HzzfXt1IEBchacj5moceEgppDqUB9BKA%3D%3D"}]}
-CF-RAY: a67ad7d54b561b4c-FRA
-alt-svc: h3=":443"; ma=86400
-
-
-C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ---- battery 12 done ---- 
----- battery 12 done ----
-==== end v12 ====
+C:\Users\Компьютерный Мир\Desktop\platform-tools\hi>echo ==== exe exit ok ==== 
+==== exe exit ok ====
+==== end v13 ====
