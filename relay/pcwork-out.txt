@@ -1,15 +1,48 @@
-==== olliE pcwork output v62 | 10.12.2026 22:17:18,63 ====
+==== olliE pcwork output v63 | 10.12.2026 22:20:13,73 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 62 : frame walker ====
-/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 29.0 MB/s (427599 bytes in 0.014s)
- Volume in drive C has no label.
- Volume Serial Number is 7076-0FCB
-
- Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-
-10.12.2026  22:17           427 599 frames2.bin
-               1 File(s)        427 599 bytes
-               0 Dir(s)   7 327 711 232 bytes free
-walk end records=1490 pos=427599/427599
-==== battery 62 done ====
-==== end v62 ====
+==== pcwork battery 63 : v7 auth stream capture ====
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
+ui bytes 1389
+buttons: []
+no buttons found; interactive nodes:
+  bash arg: -p
+  bash arg: com.playgilla.gilla
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.playgilla.gilla"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.playgilla.gilla"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=10ms (0ms mobile, 0ms wifi, 10ms not connected)
+---- tokenflow log ----
+---- token.txt ----
+At3Unwn910xhvryJSWEZnyYOOQe8s7Nhp0fnl3hL2PXj/oSgkOVOhGmH1UNKQT8TfDCnBTcnGxjtjLHYaSP9XSIVQti0CUA6BVFiRVKniOWVGywKg6isZ2yFatLE81TRWimvmlwldBH5cY8nb58YZA8sRzepx4DoP3MH3ffeK0YiGyKcsMMfk0OUw7PUdvNI6qEmW9r0va6PJbXMclgn7AVjIGiDEyolmjpshEvk4d1rNvz0zCA3eT0gsjrs4k/9Pho44/qwcyl9G4sMGqORfwuonDIzwsGu8aIukBJB4xko1HBe1zUdU4ZdP9/NQt7vigmvaxEMLjCXWF/YODlraU+7i2YVVopOg9ECQdul+8erRwzM+8mVM3VtOeXHagh9Hra4IBBuU5vgNqdkFfGUmfTY/v2Nf7+MdyJRxvCmWGuMzC+UtnrK4BfmqazKggRDIg6s25IrNG0QxyRVE6+URzx9GSBwjGVv9aT27GuimW9/uHKVK9YgSwTE27c+5nJDOQds81H9500R2iYnk3RKhdk7zyKqk1cheuPqXk9OTEoSJWBuXHBFSAc3FJwIwJwTDg==
+---- pull stream ----
+adb: error: failed to stat remote object '/sdcard/Android/data/com.ollfx.gillacap/files/token-stream.bin': No such file or directory
+Exception calling "ReadAllBytes" with "1" argument(s): "Could not find file 'C:\Users\Компьютерный Мир\Desktop\platform
+-tools\hi\stream.bin'."
+At line:1 char:1
++ $b=[IO.File]::ReadAllBytes('stream.bin'); Write-Output ('len=' + $b.L ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : FileNotFoundException
+ 
+len=0
+Exception calling "GetString" with "1" argument(s): "Array cannot be null.
+Parameter name: bytes"
+At line:1 char:78
++ ... ('len=' + $b.Length); $s=[Text.Encoding]::ASCII.GetString($b); $m='At ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+ 
+==== battery 63 done ====
+==== end v63 ====
