@@ -570,6 +570,8 @@ def dex_guard_patch(dex: bytes) -> tuple[bytes, list[str]]:
         cls = type_name(class_idx)
         if not GUARD_CLASS.match(cls):
             continue
+        if not cdo:
+            continue  # interface/abstract: no class_data - reading at 0 corrupts
         p = cdo
         nsf, p = uleb_at(p); nif, p = uleb_at(p)
         ndm, p = uleb_at(p); nvm, p = uleb_at(p)
@@ -586,6 +588,9 @@ def dex_guard_patch(dex: bytes) -> tuple[bytes, list[str]]:
                 name = str_at(name_i)
                 ret = proto_ret(proto_i)
                 if not code_off or name in ("<init>", "<clinit>"):
+                    continue
+                if code_off + 16 + 64 > len(dex):
+                    notes.append("skip %s.%s (code_off out of range)" % (cls, name))
                     continue
                 regs, ins, outs, tries, dbg, insns = struct.unpack_from(
                     "<HHHHII", dex, code_off)
