@@ -1,34 +1,25 @@
-#VER 38
+#VER 39
 @echo off
 chcp 65001 >nul
-set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
-set BASEAPK=hi\store-base.apk
-set RELAYDIR=.
-set RELAYTOKEN=
+set "PATH=C:\Users\Компьютерный Мир\re-tools\android-sdk\cmdline-tools\latest\bin;C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 38 : pristine evidence + relaunch + toolchain ====
-echo ---- crash buffer (previous pristine attempt) ----
-adb shell "logcat -d -b crash -t 200"
-echo ---- relaunch via monkey ----
+echo ==== pcwork battery 39 : android sdk packages + retry launch ====
+echo ---- licenses ----
+(for /l %%i in (1,1,12) do @echo y) | sdkmanager --licenses >nul 2>&1
+echo ---- install platform + build-tools ----
+sdkmanager "platforms;android-34" "build-tools;34.0.0" > sdk-install.log 2>&1
+echo sdkmanager exitcode %errorlevel%
+echo ---- verify ----
+dir "C:\Users\Компьютерный Мир\re-tools\android-sdk\build-tools\34.0.0" 2>nul | findstr /i "d8 aapt2 apksigner zipalign"
+dir "C:\Users\Компьютерный Мир\re-tools\android-sdk\platforms\android-34" 2>nul | findstr /i "android.jar"
+echo ---- retry pristine launch ----
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
 adb shell "am force-stop com.playgilla.gilla"
 adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
-ping -n 11 127.0.0.1 >nul
-python pipeline\tap_dialog.py
 ping -n 25 127.0.0.1 >nul
 echo ---- alive after 25s ----
 adb shell "pidof com.playgilla.gilla"
-ping -n 35 127.0.0.1 >nul
-echo ---- alive after +35s ----
-adb shell "pidof com.playgilla.gilla"
-echo ---- crash buffer (after relaunch) ----
-adb shell "logcat -d -b crash -t 200"
-echo ---- filtered main log ----
-adb shell "logcat -d -t 8000 | grep -E 'playgilla|FATAL|AndroidRuntime' | tail -25"
-echo ---- toolchain ----
-where javac
-where java
-dir "C:\Users\Компьютерный Мир\re-tools\android-sdk\build-tools" 2>nul
-echo ==== battery 38 done ====
-:end_v38
+adb shell "logcat -d -t 3000 | grep -E 'blocked because|Fatal signal' | tail -4"
+echo ==== battery 39 done ====
+:end_v39
