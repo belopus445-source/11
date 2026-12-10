@@ -1,19 +1,27 @@
-#VER 16
+#VER 17
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 16 : hunt new gilla apk + headset state ====
-echo ---- desktop platform-tools ----
-dir /b "%USERPROFILE%\Desktop\platform-tools\*.apk"
-echo ---- hi folder ----
-dir /b "%USERPROFILE%\Desktop\platform-tools\hi\*.apk"
-echo ---- desktop root ----
-dir /b "%USERPROFILE%\Desktop\*.apk"
-echo ---- downloads ----
-dir /b "%USERPROFILE%\Downloads\*.apk"
+echo ==== pcwork battery 17 : headset + pull game + scan apks ====
+del /q gilla-servers.exe 2>nul
+curl -s -L -m 120 -o gilla-servers.exe "https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/gilla-servers.exe?cb=%RANDOM%%RANDOM%"
+gilla-servers.exe --help > gs-help.txt
+findstr /c:"--scan-only" gs-help.txt
 echo ---- adb devices ----
 adb devices
-echo ---- installed package ----
+echo ---- installed package paths ----
 adb shell pm path com.playgilla.gilla
 echo ---- installed version ----
 adb shell dumpsys package com.playgilla.gilla | findstr /i "versionName versionCode lastUpdateTime"
-echo ==== battery 16 done ====
+echo ---- pull installed splits ----
+adb shell pm path com.playgilla.gilla > apkpath.txt
+for /f "tokens=2 delims=:" %%a in (apkpath.txt) do adb pull %%a store-%%~nxa
+dir /b store-*.apk
+echo ---- local apk sizes ----
+dir "%USERPROFILE%\Desktop\platform-tools\*.apk"
+echo ---- scan gilla-mod-updated.apk ----
+gilla-servers.exe --nopause --scan-only "%USERPROFILE%\Desktop\platform-tools\gilla-mod-updated.apk"
+echo ---- scan gilla-original.apk ----
+gilla-servers.exe --nopause --scan-only "%USERPROFILE%\Desktop\platform-tools\gilla-original.apk"
+echo ---- scan gilla-mod.apk ----
+gilla-servers.exe --nopause --scan-only "%USERPROFILE%\Desktop\platform-tools\gilla-mod.apk"
+echo ==== battery 17 done ====
