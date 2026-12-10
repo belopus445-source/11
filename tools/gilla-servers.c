@@ -1536,6 +1536,7 @@ static int run_main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--scan-only")) g_scan_only = 1;
         else if (!strcmp(argv[i], "--ticket") && i + 1 < argc) {
             strncpy(g_signin_ticket, argv[++i], sizeof g_signin_ticket - 1);
+            strncpy(g_session, g_signin_ticket, sizeof g_session - 1); /* it IS the playfab session */
             fprintf(stderr, "using --ticket (len %d)\n", (int)strlen(g_signin_ticket));
         }
         else if (argv[i][0] != '-') apk = argv[i];
