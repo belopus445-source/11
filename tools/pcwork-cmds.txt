@@ -1,13 +1,13 @@
-#VER 23
+#VER 24
 set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
 cd /d "%~dp0"
-echo ==== pcwork battery 23 : mod log + crash context ====
-echo ---- modmenu.log ----
-adb shell "cat /sdcard/Android/data/com.playgilla.gilla/files/modmenu.log"
-echo ---- tombstone head ----
-adb shell "head -c 3000 /sdcard/Android/data/com.playgilla.gilla/files/tombstone_00"
-echo ---- unity/guard context before crash ----
-adb shell "logcat -d -t 8000 | grep -iE 'guard|copy|modif|cheat|attest|GillaCloud|AskSignIn|initJni|engine|preload|modmenu|dumper' | tail -60"
-echo ---- full unity lines near crash ----
-adb shell "logcat -d -t 8000 | grep -E 'Unity|il2cpp' | tail -40"
-echo ==== battery 23 done ====
+echo ==== pcwork battery 24 : crash context + sign-only baseline ====
+echo ---- lines right before the fatal signal ----
+adb shell "logcat -d -t 20000 | grep -B 6 'Fatal signal' | tail -30"
+echo ---- build sign-only apk (no mod code at all) ----
+python -c "import sys; sys.path.insert(0, 'pipeline'); import patch_apk as p; from pathlib import Path; p.rebuild_zip(Path('store-base.apk'), Path('so-unsigned.apk'), {}, {}); p.sign_v2_unsigned(Path('so-unsigned.apk'), Path('gilla-signonly.apk'), Path('pipeline/modmenu.pk8'), Path('pipeline/modmenu.x509.der').read_bytes()); p.verify_v2(Path('gilla-signonly.apk'), Path('pipeline/modmenu.x509.der').read_bytes())"
+dir gilla-signonly.apk
+echo ---- install sign-only baseline ----
+adb install -g gilla-signonly.apk
+adb shell dumpsys package com.playgilla.gilla | findstr /i "versionCode"
+echo ==== battery 24 done ====
