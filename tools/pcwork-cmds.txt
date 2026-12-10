@@ -1,31 +1,29 @@
-#VER 34
-set "PATH=%PATH%;%USERPROFILE%\Desktop\platform-tools"
-cd /d "%~dp0"
-echo ==== pcwork battery 34 : guard-clear v2 rebuild + launch ====
-powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/patch_apk.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\patch_apk.py"
-powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/tools/mk_guardclear.py?cb=%RANDOM%%RANDOM%' -OutFile pipeline\mk_guardclear.py"
-findstr /c:"class_data_off" pipeline\mk_guardclear.py >nul || findstr /c:"verify problems" pipeline\mk_guardclear.py >nul || (echo STALE helper && goto done)
-echo ---- build guard-clear v2 ----
-python pipeline\mk_guardclear.py store-base.apk gilla-guardclear.apk pipeline\modmenu.pk8 pipeline\modmenu.x509.der
-adb install -g gilla-guardclear.apk
-echo ---- launch ----
+@echo off
+chcp 65001 >nul
+set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
+set BASEAPK=hi\store-base.apk
+set RELAYDIR=.
+set RELAYTOKEN=
+cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+echo ==== pcwork battery 25 : root test + crash confirm + restore original + self-launch ====
+echo ---- adb root attempt ----
+adb root
+ping -n 4 127.0.0.1 >nul
+adb wait-for-device
+adb shell id
+echo ---- sign-only crash signature ----
+adb shell "logcat -d | grep -B 2 -A 10 Fatal signal | tail -45"
+echo ---- reinstall original store build ----
+adb install -g store-base.apk
+adb shell dumpsys package com.playgilla.gilla   | findstr /i "versionCode"
+echo ---- self-launch (user allowed me to launch) ----
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "svc power stayon true"
-adb shell "am force-stop com.playgilla.gilla"
-adb shell "am start -n com.playgilla.gilla/com.gilla.guard.GillaGameActivity"
-ping -n 8 127.0.0.1 >nul
-python pipeline\tap_dialog.py
-ping -n 25 127.0.0.1 >nul
-python pipeline\tap_dialog.py
-echo ---- alive after 25s? ----
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 21 127.0.0.1 >nul
+echo ---- post-launch state ----
 adb shell "pidof com.playgilla.gilla"
-echo ---- wait 60 more ----
-ping -n 60 127.0.0.1 >nul
-echo ---- alive? ----
-adb shell "pidof com.playgilla.gilla"
-echo ---- crash buffer tail ----
-adb shell "logcat -d -b crash -t 60"
-echo ---- fatal ----
-adb shell "logcat -d -t 6000 | grep -B 4 'Fatal signal\|FATAL EXCEPTION' | tail -20"
-echo ==== battery 34 done ====
-:done
+adb shell "logcat -d -t 3000 | grep -E Fatal signal|playgilla | tail -8"
+echo ==== battery 25 done ====
+
+:end_v25
