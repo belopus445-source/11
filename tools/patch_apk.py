@@ -36,6 +36,76 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+# ---------- pure-python RSA (pkcs8/cert DER + pkcs1-v1.5 sha256) ----------
+# the target PC has no openssl; everything the signer/verifier needs is done
+# with int math and a tiny DER walker. keys and certs here are RSA-2048.
+
+def _der_len(b: bytes, i: int):
+    n = b[i]; i += 1
+    if n & 0x80:
+        k = n & 0x7F
+        n = int.from_bytes(b[i:i + k], "big"); i += k
+    return n, i
+
+def _der_tlv4(b: bytes, i: int):
+    tag = b[i]; j = i + 1
+    n, j = _der_len(b, j)
+    return tag, b[i:j + n], b[j:j + n], j + n
+
+def _der_children(b: bytes):
+    out, i = [], 0
+    while i < len(b):
+        t, raw, v, i = _der_tlv4(b, i)
+        out.append((t, raw, v))
+    return out
+
+def rsa_priv_from_pkcs8(der: bytes):
+    _, _, seq, _ = _der_tlv4(der, 0)
+    kids = _der_children(seq)
+    octets = kids[2][2]                      # OCTET STRING wrapping PKCS#1
+    _, _, pk1, _ = _der_tlv4(octets, 0)
+    ints = [int.from_bytes(v, "big") for t, raw, v in _der_children(pk1) if t == 0x02]
+    return ints[1], ints[2], ints[3]         # n, e, d
+
+def rsa_pub_from_spki(spki: bytes):
+    _, _, seq, _ = _der_tlv4(spki, 0)
+    kids = _der_children(seq)
+    bits = kids[1][2]                        # BIT STRING { RSAPublicKey }
+    assert bits[0] == 0
+    _, _, pk, _ = _der_tlv4(bits[1:], 0)
+    ints = [int.from_bytes(v, "big") for t, raw, v in _der_children(pk) if t == 0x02]
+    return ints[0], ints[1]                  # n, e
+
+_OID_RSA = bytes.fromhex("2a864886f70d010101")
+
+def spki_from_cert(cert: bytes) -> bytes:
+    _, _, certseq, _ = _der_tlv4(cert, 0)
+    kids = _der_children(certseq)
+    _t0, _r0, tbs = kids[0]                  # tbsCertificate is the first element
+    for t, raw, v in _der_children(tbs):
+        if t == 0x30 and _OID_RSA in v[:24] and b"\x03" in v[:40]:
+            return raw
+    raise SystemExit("verify: SPKI not found in cert")
+
+def _em_sha256(msg: bytes, k: int) -> int:
+    import hashlib
+    di = bytes.fromhex("3031300d060960864801650304020105000420") + hashlib.sha256(msg).digest()
+    if k < len(di) + 11:
+        raise SystemExit("rsa: key too small")
+    em = b"\x00\x01" + b"\xff" * (k - len(di) - 3) + b"\x00" + di
+    return int.from_bytes(em, "big")
+
+def rsa_sign_pkcs1v15_sha256(n: int, e: int, d: int, msg: bytes) -> bytes:
+    k = (n.bit_length() + 7) // 8
+    s = pow(_em_sha256(msg, k), d, n)
+    return s.to_bytes(k, "big")
+
+def rsa_verify_pkcs1v15_sha256(n: int, e: int, msg: bytes, sig: bytes) -> bool:
+    k = (n.bit_length() + 7) // 8
+    if len(sig) != k:
+        return False
+    return pow(int.from_bytes(sig, "big"), e, n) == _em_sha256(msg, k)
+
 APK_SIG_MAGIC = b"APK Sig Block 42"
 APK_SIG_V2_ID = 0x7109871A
 CHUNK = 1024 * 1024
@@ -771,16 +841,9 @@ def sign_v2_unsigned(apk: Path, out: Path, key: Path, cert_der: bytes,
     extra = struct.pack("<I", 0)      # apksig trailing empty element
     signed = digests + certs + attrs + extra
 
-    with tempfile.NamedTemporaryFile(delete=False) as tf:
-        tf.write(signed)
-        tfp = tf.name
-    sig = subprocess.run(["openssl", "dgst", "-sha256", "-sign", str(key), tfp],
-                         capture_output=True, check=True).stdout
-    os.unlink(tfp)
-    pub = subprocess.run(["openssl", "x509", "-inform", "DER", "-pubkey", "-noout"],
-                         input=cert_der, capture_output=True, check=True).stdout
-    pub_der = subprocess.run(["openssl", "pkey", "-pubin", "-outform", "DER"],
-                             input=pub, capture_output=True, check=True).stdout
+    _n, _e, _d = rsa_priv_from_pkcs8(Path(key).read_bytes())
+    sig = rsa_sign_pkcs1v15_sha256(_n, _e, _d, signed)
+    pub_der = spki_from_cert(cert_der)
 
     sent = struct.pack("<III", 8 + len(sig), 0x0103, len(sig)) + sig
     # signer = length-prefixed signed | length-prefixed signatures entries
@@ -899,25 +962,12 @@ def verify_v2(apk: Path, cert_der: bytes | None = None) -> bool:
         raise SystemExit("verify: certificate mismatch (block vs provided)")
     if blk_cert is None:
         raise SystemExit("verify: no certificate")
-    pub = subprocess.run(["openssl", "x509", "-inform", "DER", "-pubkey", "-noout"],
-                         input=blk_cert, capture_output=True, check=True).stdout
-    spki = subprocess.run(["openssl", "pkey", "-pubin", "-outform", "DER"],
-                          input=pub, capture_output=True, check=True).stdout
-    if spki != pub_der:
+    if spki_from_cert(blk_cert) != pub_der:
         raise SystemExit("verify: public key does not match certificate")
 
-    with tempfile.NamedTemporaryFile(delete=False) as tf:
-        tf.write(signed); tfp = tf.name          # RSA covers signed data CONTENT
-    with tempfile.NamedTemporaryFile(delete=False) as tf2:
-        tf2.write(sig); sfp = tf2.name
-    with tempfile.NamedTemporaryFile(delete=False) as tf3:
-        tf3.write(pub); cfp = tf3.name
-    r = subprocess.run(["openssl", "dgst", "-sha256", "-verify", cfp,
-                        "-signature", sfp, tfp], capture_output=True)
-    for f in (tfp, sfp, cfp):
-        os.unlink(f)
-    if r.returncode != 0:
-        raise SystemExit("verify: RSA signature invalid (%s)" % r.stderr.decode()[:120])
+    vn, ve = rsa_pub_from_spki(pub_der)
+    if not rsa_verify_pkcs1v15_sha256(vn, ve, signed, sig):
+        raise SystemExit("verify: RSA signature invalid")
     log("verify: content digest + RSA signature OK (apksig-faithful)")
     return True
 
