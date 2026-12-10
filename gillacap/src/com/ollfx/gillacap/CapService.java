@@ -201,7 +201,17 @@ public class CapService extends VpnService {
             if (f.scan.size() < MAXBUF) f.scan.write(data);
             String tok = findToken(data);
             if (tok == null && f.scan.size() > 0) tok = findToken(f.scan.toByteArray());
-            if (tok != null) saveToken(tok);
+            if (tok != null) {
+                saveToken(tok);
+                try { // dump the whole upstream stream around the auth for protocol study
+                    File dir = getExternalFilesDir(null);
+                    if (dir == null) dir = getFilesDir();
+                    FileOutputStream o = new FileOutputStream(new File(dir, "token-stream.bin"));
+                    o.write(f.scan.toByteArray());
+                    o.close();
+                } catch (Exception ignored) {}
+                Log.i(TAG, "TOKENFLOW " + key + " scanlen=" + f.scan.size());
+            }
             if (contains(data, (byte) 0xE6) || contains(data, (byte) 0xDD)) dumpChunk(key, data);
             try {
                 f.tcp.getOutputStream().write(data);
