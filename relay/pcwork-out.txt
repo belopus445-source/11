@@ -1,12 +1,109 @@
-==== olliE pcwork output v75 | 11.12.2026 20:07:12,20 ====
+==== olliE pcwork output v76 | 11.12.2026 20:17:33,81 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 75 : install v8 + state ====
-adb.exe: no devices/emulators found
-adb.exe: no devices/emulators found
----- game after update ----
-adb.exe: no devices/emulators found
----- version endpoints ----
-not found
-not found
-==== battery 75 done ====
-==== end v75 ====
+==== pcwork battery 76 : soundpack recon + install v8 ====
+---- sound folder ----
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\пак звуков для саундпада
+
+24.06.2026  18:41    <DIR>          .
+24.06.2026  18:41    <DIR>          ..
+20.03.2025  19:53            305079 40-let-kak-pod-narkozom.mp3
+20.03.2025  20:08            119826 aguliatsiia.mp3
+20.03.2025  20:07             14138 anime-ahh.mp3
+20.03.2025  20:07             13811 announcer_kill_monster_01_1.mp3
+20.03.2025  20:07              8290 announcer_kill_rampage_01.mp3
+20.03.2025  19:54            107634 arbitrazh-vse-del.mp3
+20.03.2025  20:08             14228 baby-cry.mp3
+20.03.2025  20:07             86863 baby-smeh.mp3
+20.03.2025  20:13            129749 bad-piggies.mp3
+20.03.2025  20:07            259007 bich-ia-borat.mp3
+20.03.2025  19:52            180719 bla-bla-bla-ble-ble-ble.mp3
+20.03.2025  19:53             96045 chto-za-pidor-na-moem-rabochem-meste.mp3
+20.03.2025  20:20            100382 crocodilo-penisini.mp3
+20.03.2025  20:08             33375 da-chiot-net.mp3
+20.03.2025  19:53            141886 dildo-poterialsia.mp3
+20.03.2025  20:07             90625 discord-call-sound.mp3
+20.03.2025  20:07              8301 discord-notification.mp3
+20.03.2025  20:08             34879 discord_leave_sound.mp3
+20.03.2025  19:53             67840 ei-chuvak.mp3
+20.03.2025  20:14             78014 eto-raion-dlia-geev.mp3
+20.03.2025  20:07            196995 fu-fu-fu-eto-opiat-on.mp3
+20.03.2025  20:12            161330 gde-ti-blyat.mp3
+20.03.2025  20:07            305776 gimn-tvicha-bass-boosted_M97f2UC.mp3
+20.03.2025  19:53            280875 gimn-tvicha-mzlf.mp3
+20.03.2025  20:08            261581 gimn-uzbekistana.mp3
+20.03.2025  19:52             35793 goida_hRZ6vDr.mp3
+20.03.2025  20:08            101554 hen.mp3
+20.03.2025  19:46            171352 homelander-theme-28-sec.mp3
+20.03.2025  20:11             59648 ia-ochen-stal-boss.mp3
+20.03.2025  20:08            100190 ia-zhirnyi-ueban.mp3
+20.03.2025  20:08            243598 idi-nakhui-idi-na-khui.mp3
+20.03.2025  19:53             25642 izvinis-pered-rytsarem.mp3
+20.03.2025  19:53            198402 kakie-nakhui-kirieshki.mp3
+20.03.2025  20:07            104742 laughing_baby.mp3
+20.03.2025  19:45            236205 let-me-know.mp3
+20.03.2025  19:53            255706 lingan-guli-wacha.mp3
+20.03.2025  20:07            257835 litvin-a-nu-idi-siuda.mp3
+20.03.2025  19:53            121965 lobotomy-sound-effect.mp3
+20.03.2025  19:53            228973 mama-ia-pokakal.mp3
+20.03.2025  19:52             98304 marmok.mp3
+20.03.2025  20:07            200129 menia-zvat-ne-andrei-ne-petro.mp3
+20.03.2025  20:08            279936 mge-bratok.mp3
+20.03.2025  19:53            186964 minetiki.mp3
+20.03.2025  20:07             89375 minuta-poshla.mp3
+20.03.2025  20:07            262811 mur-mur-timur.mp3
+20.03.2025  19:45            234962 my-mommy-said-no-more-skibidi-toilet.mp3
+20.03.2025  19:52             26863 net-idi-na.mp3
+20.03.2025  19:53            244550 net-poshel-ty-togda-nakhui-rytsaria-zaderzhal.mp3
+20.03.2025  20:08            293471 nichego-na-svete-luchshe-netu.mp3
+20.03.2025  19:53            294593 nolik-bombit.mp3
+20.03.2025  19:53            166521 o-net-fimoz.mp3
+20.03.2025  20:07             22741 obediniaemsia-eto-zhenshchina.mp3
+20.03.2025  19:53            226578 pisia-zhopa-sisia-kaka.mp3
+20.03.2025  19:53             76875 podlaia-evreiskaia-muzyka.mp3
+20.03.2025  19:52            240522 ponos-mp3.mp3
+20.03.2025  20:08             82892 sebalos-chudishche.mp3
+20.03.2025  19:53            269953 sidim-ne-rypaemsia.mp3
+20.03.2025  19:53            258172 sigma-boy-arab.mp3
+20.03.2025  19:53            109024 sirena-stony.mp3
+20.03.2025  20:08            240429 sistema-poiska-pidorasov.mp3
+20.03.2025  20:11            118117 skype-call-sound-download-link-mp3cut.mp3
+20.03.2025  20:08            245007 smekh-rebenka-top.mp3
+20.03.2025  19:52            245786 smekh-rebenka.mp3
+20.03.2025  20:08            331276 social-credit-music.mp3
+20.03.2025  19:54             97426 sosal.mp3
+20.03.2025  19:53            155733 sqeeling-pig.mp3
+20.03.2025  20:08             75132 staryi-bog-ty-videl-kakie-u-menia-ogromnye.mp3
+20.03.2025  20:08            117384 trebuetsia-minetchitsa.mp3
+20.03.2025  20:08            230643 trippi-troppi-troppa-trippa.mp3
+20.03.2025  19:53             50140 ty-rytsaria-poslal.mp3
+20.03.2025  20:07             94595 ukh-artem.mp3
+20.03.2025  19:52            192438 uletaiu-na-gaiti.mp3
+20.03.2025  19:53            252044 vdv-s-neba-privet.mp3
+20.03.2025  20:07            305247 vou-mne-uzhe-nravitsia-kak-on-streifit.mp3
+20.03.2025  20:15            101336 vy-chio-vse-gei-choli-tut.mp3
+20.03.2025  19:52             37786 vykliuchi-ego-na-i.mp3
+20.03.2025  20:07            151059 zab-zab-zab-bla-bla-blu-blu-alien-tiktok-meme.mp3
+20.03.2025  20:07            215256 zhdi-doks-zhdi-svat.mp3
+20.03.2025  19:52            144076 zhizn-eto-prosto-povod-poest-govna.mp3
+20.03.2025  20:08            105868 zvuk-dozhdia-sndtag.mp3
+              80 File(s)       12410867 bytes
+
+     Total Files Listed:
+              80 File(s)       12410867 bytes
+               2 Dir(s)      7056220160 bytes free
+---- adb ----
+List of devices attached
+340YC20G7C0BYN	device
+
+    versionCode=495984 minSdk=29 targetSdk=34
+    versionName=0.1.0
+    lastUpdateTime=2026-12-11 19:58:58
+---- install v8 ----
+Performing Streamed Install
+Success
+    versionName=8.0
+==== battery 76 done ====
+==== end v76 ====
