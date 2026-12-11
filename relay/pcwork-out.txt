@@ -1,4 +1,4 @@
-==== olliE pcwork output v87 | 11.12.2026 21:09:04,92 ====
+==== olliE pcwork output v87 | 11.12.2026 21:14:17,66 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 ==== pcwork battery 87 : exe run with 3 live tokens ====
 ERROR: The process "gilla-servers.exe" not found.
@@ -6,46 +6,46 @@ Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\h
 --- try 1 (AiSioc 516) ---
 using --ticket (len 516)
 cannot open apk store-base.apk
-auth refused (32767) ApplicationNotFound
-  auth variant 5 ...
-auth refused (32767) ApplicationNotFound
-auth refused (32767) ApplicationNotFound
-no candidate authenticated - is the network up? wrong region? try --region
-(full story in gilla-servers.log)
+using --ticket (len 556)
+cannot open apk store-base.apk
 
 ==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:14:17 ====
 using --ticket (len 516)
 cannot open apk store-base.apk
 Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
 --- try 2 (Ag5q 556) ---
 using --ticket (len 556)
 cannot open apk store-base.apk
-no candidate authenticated - is the network up? wrong region? try --region
-(full story in gilla-servers.log)
-
-==== gilla-servers 2026-12-11 21:09:05 ====
 using --ticket (len 516)
 cannot open apk store-base.apk
 
-==== gilla-servers 2026-12-11 21:09:05 ====
+==== gilla-servers 2026-12-11 21:14:17 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:14:18 ====
 using --ticket (len 556)
 cannot open apk store-base.apk
 Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
 --- try 3 (AqTz 516) ---
 using --ticket (len 516)
 cannot open apk store-base.apk
-no candidate authenticated - is the network up? wrong region? try --region
-(full story in gilla-servers.log)
-
-==== gilla-servers 2026-12-11 21:09:05 ====
 using --ticket (len 516)
 cannot open apk store-base.apk
 
-==== gilla-servers 2026-12-11 21:09:05 ====
+==== gilla-servers 2026-12-11 21:14:17 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:14:18 ====
 using --ticket (len 556)
 cannot open apk store-base.apk
 
-==== gilla-servers 2026-12-11 21:09:05 ====
+==== gilla-servers 2026-12-11 21:14:18 ====
 using --ticket (len 516)
 cannot open apk store-base.apk
 ==== battery 87 done ====
