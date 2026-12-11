@@ -1,14 +1,28 @@
-==== olliE pcwork output v83 | 11.12.2026 20:53:47,81 ====
+==== olliE pcwork output v84 | 11.12.2026 20:57:40,59 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 83 : token forensics ====
-12-11 20:33:33.358  1602  1692 I VolumetricWindowManagerServiceImpl: Handling SWMS response: launch into NEW_VOLUMETRIC_WINDOW VolumetricWindowPlacementResponse { volumetricToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@f3d0a0a, persistableToken = 384b0fb5-2258-48d4-9efd-44859e1ea6d6 }, pose = Pose { orientation = Vector4f { x = 0.0, y = 0.0, z = 0.0, w = 1.0 }, position = Vector3f { x = 0.0, y = 0.0, z = 0.0 } }, bounds = Extent3f { width = 0.1, height = 0.1, depth = 0.0 }, surfaceSize = 1x1, densityDpi = 0, visible = true } for launch request [ActivityInfo{4fdca75 com.ollfx.gillacap.MainActivity}]
-12-11 20:33:33.461  1602  1691 V WindowManager: Sent Transition #216 createdAt=12-11 20:33:33.371 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=6235 displayId=0 isRunning=true baseIntent=Intent { flg=0x10010100 cmp=com.ollfx.gillacap/.MainActivity } baseActivity=ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} topActivity=ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} origActivity=null realActivity=ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} numActivities=1 numActivitiesPerUser={0=1} lastActiveTime=32498706 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=1 token=WCT{RemoteToken{ee00fc5 Task{852cb57 #6235 type=standard A=10213:com.ollfx.gillacap}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{192ed1a com.ollfx.gillacap.MainActivity} launchCookies=[] telemetryLaunchIds=[] positionInParent=Point(0, 0) parentTaskId=6234 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden finishingActivityExitReason=0}, remoteTransition = null, displayChange = null }
-total 612
-drwxrws--- 2 u0_a213 ext_data_rw   4096 2026-12-11 20:33 .
-drwxrws--- 3 u0_a213 ext_data_rw   4096 2026-12-10 21:13 ..
--rw-rw---- 1 u0_a213 ext_data_rw 610652 2026-12-11 20:53 auth-frames.bin
----- is game still up ----
-1132
-682
-==== battery 83 done ====
-==== end v83 ====
+==== pcwork battery 84 : token datagram hex + findToken sim ====
+Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\walk.b64
+Входная длина = 2443
+Функция EncodeToFile возвратила Файл существует. 0x80070050 (WIN32: 80 ERROR_FILE_EXISTS)
+CertUtil: -decode команда НЕ ВЫПОЛНЕНА: 0x80070050 (WIN32: 80 ERROR_FILE_EXISTS)
+CertUtil: Файл существует.
+records 1735 bytes 588484 / 588484
+top flows:
+  u10.77.0.2:56561>86.105.169.121:27002 x299
+  u10.77.0.2:33826>86.105.169.182:27002 x293
+  u10.77.0.2:33027>86.105.169.153:27002 x232
+  t10.77.0.2:43314>157.240.205.54:443 x154
+  t10.77.0.2:41466>150.171.109.198:443 x122
+  t10.77.0.2:45210>157.240.205.54:443 x56
+  u10.77.0.2:51933>157.240.205.54:443 x44
+  u10.77.0.2:49731>86.105.169.168:27002 x31
+  t10.77.0.2:58278>188.114.96.1:443 x30
+  t10.77.0.2:34806>157.240.205.15:443 x21
+  t10.77.0.2:52354>157.240.205.54:443 x20
+  t10.77.0.2:45800>150.171.109.198:443 x17
+printable runs: 3
+  u10.77.0.2:45792>86.105.169.212:27001 n=710 at=194 len=516 AiSioc+eVASfYamnShyG9aB76lFnior5
+  u10.77.0.2:56561>86.105.169.121:27002 n=770 at=214 len=556 Ag5qC2LZAdFphbwG16LvO/5PDKVSQWWl
+  u10.77.0.2:51124>86.105.169.212:27001 n=730 at=214 len=516 AqTzS+MojThV+tCpHoDzvjaK6vB+fOyq
+==== battery 84 done ====
+==== end v84 ====
