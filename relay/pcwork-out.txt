@@ -1,60 +1,68 @@
-==== olliE pcwork output v94 | 11.12.2026 22:12:29,00 ====
+==== olliE pcwork output v95 | 11.12.2026 22:17:31,02 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 94 : TCP 4530 usw sweep over game hosts ====
---- ns 86.105.169.182:4530 region usw ---
+==== pcwork battery 95 : auth variant sweep (--variant) on 182 usw ====
+Входная длина = 366698
+Выходная длина = 274944
+CertUtil: -decode — команда успешно выполнена.
+--- variant 0 ---
 using --ticket (len 516)
 photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
 auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
-using sign-in ticket directly (len 516)
 auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
---- ns 86.105.169.153:4530 region usw ---
+--- variant 1 ---
 using --ticket (len 516)
 photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
 auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
-using sign-in ticket directly (len 516)
 auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
---- ns 86.105.169.121:4530 region usw ---
+--- variant 2 ---
 using --ticket (len 516)
 photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
 auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
+auth refused (32767) Non token authentication is not allowed
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+--- variant 3 ---
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
 auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
---- ns 86.105.169.60:4530 region usw ---
+auth refused (32767) Non token authentication is not allowed
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+--- variant 4 ---
 using --ticket (len 516)
 photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
+auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
-using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
+auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
---- ns 86.105.169.168:4530 region usw ---
+--- variant 5 ---
 using --ticket (len 516)
 photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
+auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
-using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
+auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
-==== battery 94 done ====
-==== end v94 ====
+==== battery 95 done ====
+==== end v95 ====
