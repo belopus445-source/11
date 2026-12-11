@@ -15256,3 +15256,800 @@ auth refused (32767) ApplicationNotFound
 auth refused (32767) ApplicationNotFound
 no candidate authenticated - is the network up? wrong region? try --region
 (full story in gilla-servers.log)
+
+==== gilla-servers 2026-12-11 11:55:23 ====
+using --ticket (len 580)
+str near PlayFabSharedSettings @240 in assets/bin/Data/698b2db098268c640929a7b8090a31eb:
+  str: 6000.5.2f1
+  str: globalgamemanagers.assets
+  str: PlayFabSharedSettings
+  str: 1E8B93
+1 id candidate(s) in assets/bin/Data/6b1304928eb2feb45b549349716992ae
+build stamp 487427 found in assets/bin/Data/7fb06837455a75b41818c12ea0727327
+cluster near playgilla @193 in assets/bin/Data/7fb06837455a75b41818c12ea0727327:
+  lit: 6000.5.2f1
+  lit: GillaBuildStamp
+  lit:     "identifier": "com.playgilla.gilla",
+  lit:     "version": "0.1.0",
+  lit:     "signer": "87e810c6e92c3f285d3782cad3c64589afbcddb132576a70c62c43fbf60a6158",
+  lit:     "commit": "611ff457",
+  lit:     "built": "2026-12-05 11:53 UTC",
+  lit:     "code": 487427,
+  lit:     "net": 78
+url found: https://github.com/jilleJr/Newtonsoft.Json-for-Unity/issues/54
+url found: https://github.com/jilleJr/Newtonsoft.Json-for-Unity/issues/8
+url found: https://github.com/jilleJr/Newtonsoft.Json-for-Unity/issues/65
+url found: http://www.ascendercorp.com/
+url found: http://www.ascendercorp.com/typedesigners.html
+url found: http://scripts.sil.org/OFL
+url found: http://chilliant.blogspot.com.au/2012/08/srgb-aG
+2 id candidate(s) in assets/bin/Data/b4f9ad51c9dc6874eaf44427e0994289
+str near PlayFabSharedSettings @108132 in assets/bin/Data/globalgamemanagers.assets.split0:
+  str: LckAudioSoftLimiter
+  str: LckAudioSoftLimiter
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DecalProjector
+  str: DecalProjector
+  str: UnityEngine.Rendering.Universal
+  str: Unity.RenderPipelines.Universal.Runtime
+  str: TMP_SubMesh
+  str: AVjz
+  str: TMP_SubMesh
+  str: TMPro
+  str: Unity.TextMeshPro
+  str: ProbeBrickPool
+  str: ProbeBrickPool
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: InputEventListener
+  str: InputEventListener
+  str: UnityEngine.InputSystem.LowLevel
+  str: Unity.InputSystem
+  str: NormalTextureInfo
+  str: NormalTextureInfo
+  str: GLTFast.Newtonsoft.Schema
+  str: glTFast.Newtonsoft
+  str: InputExitPlayModeAnalytic
+  str: InputExitPlayModeAnalytic
+  str: UnityEngine.InputSystem.Editor
+  str: Unity.InputSystem
+  str: LckOutputConfigurer
+  str: LckOutputConfigurer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DoubleRewindableAllocators
+  str: DoubleRewindableAllocators
+  str: Unity.Collections
+  str: Unity.Collections
+  str: PlayFabExperimentationModels
+  str: CreateExclusionGroupRequest
+  str: PlayFab.ExperimentationModels
+  str: PlayFab
+  str: ILckPreviewer
+  str: ILckPreviewer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: Texture2DAtlas
+  str: Texture2DAtlas
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: ConnectElements
+  str: ConnectElements
+  str: UnityEngine.ProBuilder.MeshOperations
+  str: Unity.ProBuilder
+  str: UnityOnPointerUpMessageListener
+  str: UnityOnPointerUpMessageListener
+  str: Unity.VisualScripting
+  str: Unity.VisualScripting.Core
+  str: NEON_AArch64_rdma
+  str: Unity.Burst.Intrinsics
+  str: Unity.Burst
+  str: ... (more not shown)
+str near PlayFabSharedSettings @108180 in assets/bin/Data/globalgamemanagers.assets.split0:
+  str: LckAudioSoftLimiter
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DecalProjector
+  str: DecalProjector
+  str: UnityEngine.Rendering.Universal
+  str: Unity.RenderPipelines.Universal.Runtime
+  str: TMP_SubMesh
+  str: AVjz
+  str: TMP_SubMesh
+  str: TMPro
+  str: Unity.TextMeshPro
+  str: ProbeBrickPool
+  str: ProbeBrickPool
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: InputEventListener
+  str: InputEventListener
+  str: UnityEngine.InputSystem.LowLevel
+  str: Unity.InputSystem
+  str: NormalTextureInfo
+  str: NormalTextureInfo
+  str: GLTFast.Newtonsoft.Schema
+  str: glTFast.Newtonsoft
+  str: InputExitPlayModeAnalytic
+  str: InputExitPlayModeAnalytic
+  str: UnityEngine.InputSystem.Editor
+  str: Unity.InputSystem
+  str: LckOutputConfigurer
+  str: LckOutputConfigurer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: DoubleRewindableAllocators
+  str: DoubleRewindableAllocators
+  str: Unity.Collections
+  str: Unity.Collections
+  str: PlayFabExperimentationModels
+  str: CreateExclusionGroupRequest
+  str: PlayFab.ExperimentationModels
+  str: PlayFab
+  str: ILckPreviewer
+  str: ILckPreviewer
+  str: Liv.Lck
+  str: LIV.LCK
+  str: Texture2DAtlas
+  str: Texture2DAtlas
+  str: UnityEngine.Rendering
+  str: Unity.RenderPipelines.Core.Runtime
+  str: ConnectElements
+  str: ConnectElements
+  str: UnityEngine.ProBuilder.MeshOperations
+  str: Unity.ProBuilder
+  str: UnityOnPointerUpMessageListener
+  str: UnityOnPointerUpMessageListener
+  str: Unity.VisualScripting
+  str: Unity.VisualScripting.Core
+  str: NEON_AArch64_rdma
+  str: Unity.Burst.Intrinsics
+  str: Unity.Burst
+  str: GillaItemDirector
+  str: ... (more not shown)
+45 id candidate(s) in assets/bin/Data/globalgamemanagers.assets.split7
+cluster near gillavr @401025 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: 521016869
+  lit: 176758616
+  lit: 081609340
+  lit: p8593736
+  lit: %`NonJit=%
+  lit: ^_Prev1
+  lit: 800605929J
+  lit: 71879660$
+  lit: 3373015512
+  lit: U_W.9/
+  lit: X`#>$:<=H
+  lit: EFGHIJKLM>
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+cluster near gillavr @401708 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: p8593736
+  lit: %`NonJit=%
+  lit: ^_Prev1
+  lit: 800605929J
+  lit: 71879660$
+  lit: 3373015512
+  lit: U_W.9/
+  lit: X`#>$:<=H
+  lit: EFGHIJKLM>
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+  lit: # 11. RESPONSIBILITY IF SOMETHING GOES WRONG
+  lit: If you are an Australian consumer, you have rights under the Australian Consumer Law that cannot be excluded. If you live elsewhere, you keep the mandatory consumer protections that apply where you live.
+  lit: # 12. COPYRIGHT REPORTS
+  lit: If you believe Gilla or something posted on one of our official services infringes your copyright, email s
+cluster near gillavr @401890 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: p8593736
+  lit: %`NonJit=%
+  lit: ^_Prev1
+  lit: 800605929J
+  lit: 71879660$
+  lit: 3373015512
+  lit: U_W.9/
+  lit: X`#>$:<=H
+  lit: EFGHIJKLM>
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+  lit: # 11. RESPONSIBILITY IF SOMETHING GOES WRONG
+  lit: If you are an Australian consumer, you have rights under the Australian Consumer Law that cannot be excluded. If you live elsewhere, you keep the mandatory consumer protections that apply where you live.
+  lit: # 12. COPYRIGHT REPORTS
+cluster near gillavr @404210 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: EFGHIJKLM>
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+  lit: # 11. RESPONSIBILITY IF SOMETHING GOES WRONG
+  lit: If you are an Australian consumer, you have rights under the Australian Consumer Law that cannot be excluded. If you live elsewhere, you keep the mandatory consumer protections that apply where you live.
+  lit: # 12. COPYRIGHT REPORTS
+  lit: We may ask a platform to remove material that infringes rights we own or are authorized to enforce. Our gameplay and fan content permissions are set out in Section 4.
+  lit: # 13. CHANGES TO THESE TERMS
+  lit: You can stop using Gilla at any time. To ask us to delete your data, follow the Privacy Policy or email support@gillavr.com. Uninstalling the game alone does not send us a deletion request.
+  lit: # 14. CONTACT AND APPLICABLE LAW
+  lit: Florida law governs these terms, subject to any mandatory protections that apply where you live. Nothing here takes away any right you have to bring a claim in your local courts or contact a consumer regulator.
+  lit: If a part of these terms cannot be enforced, the rest continues to apply. If you have a problem, you can contact us directly.
+  lit: Support, reports, privacy requests and ban appeals: support@gillavr.com
+  lit: Website: gillavr.com
+  lit: Select I Agree to accept these terms, or Quit to leave Gilla.
+  lit: PixelOperatorHB8z
+  lit: # Pixel Operator HB 8 by Jayvee Enaguas, CC0 1.0 (public domain), baked from PixelOperatorHB8.ttf at 8 px by Tools/gilla_fonts.py
+  lit: size 8 ascent 7 descent 1 cap 7
+  lit: 32 4 0 0 0 0
+  lit: 33 6 2 0 2 7 3 3 3 3 3 0 3
+  lit: 34 7 1 0 5 3 1b 1b 1b
+  lit: 35 9 1 1 7 6 36 7f 36 36 7f 36
+  lit: 36 9 1 0 7 7 8 3e 68 3e b 7e 8
+  lit: 37 14 1 0 12 7 708 d98 db0 76e db 19b 10e
+  lit: 38 8 1 0 6 7 1e 31 30 1e 33 33 1f
+  lit: 39 6 2 0 2 3 3 3 3
+  lit: 40 8 3 0 4 7 3 6 c c c 6 3
+  lit: 41 8 1 0 4 7 c 6 3 3 3 6 c
+  lit: 42 7 1 0 5 7 4 15 1f e 1f 15 4
+  lit: 43 8 1 1 6 5 c c 3f c c
+  lit: 44 6 1 5 3 3 3 3 6
+  lit: 45 6 1 3 4 1 f
+  lit: 46 6 2 6 2 1 3
+  lit: 47 6 1 0 4 7 3 3 6 6 6 c c
+  lit: 48 8 1 0 6 7 1e 33 37 3f 3b 33 1e
+  lit: 49 8 2 0 4 7 3 7 b 3 3 3 3
+  lit: 50 8 1 0 6 7 1e 23 3 6 c 18 3f
+  lit: 51 8 1 0 6 7 1e 23 3 e 3 23 1e
+  lit: 52 8 1 0 6 7 7 b 13 33 3f 3 3
+  lit: 53 8 1 0 6 7 3f 30 3e 3 3 23 1e
+  lit: 54 8 1 0 6 7 1e 31 30 3e 33 33 1e
+  lit: 55 8 1 0 6 7 3f 3 6 c 18 30 30
+  lit: 56 8 1 0 6 7 1e 33 33 1e 33 33 1e
+  lit: 57 8 1 0 6 7 1e 33 33 1f 3 23 1e
+  lit: 58 6 2 2 2 5 3 0 0 0 3
+  lit: 59 6 1 2 3 6 3 0 0 3 3 6
+  lit: 60 6 1 1 4 5 3 6 c 6 3
+  lit: 61 6 1 2 4 3 f 0 f
+  lit: 62 6 1 1 4 5 c 6 3 6 c
+  lit: 63 8 1 0 6 7 1e 23 3 6 c 0 c
+  lit: ... (more not shown)
+cluster near gillavr @405352 in assets/bin/Data/sharedassets0.assets.split1:
+  lit: 588433128
+  lit: _SpaceWarpNDCModifi
+  lit: 1265494537
+  lit: v5956379
+  lit: 4121207576X
+  lit: 77658875t
+  lit: 80485385D
+  lit: 1685730016P
+  lit: 271095601
+  lit: ;0a9bn
+  lit: APPLICATION_SPACE_WARP_MO
+  lit: TRANSPAREN
+  lit: Gilla_Terms
+  lit: // Gilla's terms of service: shown on the loading screen the first time the game starts (GillaTerms), and at gillavr.com/terms
+  lit: // (Website/build.py makes that page from this file). "# " starts a heading, "- " a point, an empty line is a gap, and lines
+  lit: // starting with // aren't shown. Plain ASCII only (the pixel font has nothing else). The board ends with I AGREE and QUIT:
+  lit: // only I AGREE records acceptance, kept on the headset as the version accepted. When a change needs everyone to agree again,
+  lit: // raise GillaTerms.Version: the terms come up once more for every player. Then build and upload the site, so it matches.
+  lit: Last updated 18 November 2026
+  lit: These terms are between you and Content Media LLC, operating as Play Gilla ("we", "us" or "our"). They cover Gilla, its online services, gillavr.com and the official Gilla Discord server.
+  lit: Read these terms before you play. At the end, select I Agree to accept them or Quit to leave the game. You can read them again at gillavr.com/terms.
+  lit: # 1. WHO CAN PLAY
+  lit: If you meet the minimum age but are under 18 or under the age of adulthood where you live, a parent or legal guardian must read and accept these terms with you. A parent's permission does not lower the minimum age.
+  lit: You need a Meta account that you are allowed to use. Meta's own terms apply to that account. Keep your login details private. Do not buy, sell, trade or share accounts.
+  lit: # 2. BEFORE YOU PUT ON THE HEADSET
+  lit: Gilla is a multiplayer VR horror game. It contains blood, gore, sudden scares, loud sounds, flashing lights and dark spaces. A scare can make you step back, turn or swing your arms without thinking.
+  lit: - Set your Quest boundary before playing. Leave enough room beyond it that an outstretched arm cannot hit a wall, person, pet or piece of furniture.
+  lit: - Secure your controller straps. Stop playing if someone enters your space.
+  lit: - Follow the health and safety guidance for your headset. Take regular breaks and stop if you feel dizzy, sick, disoriented or sore.
+  lit: - If you or someone in your family has a history of seizures or blackouts, check your headset's safety guidance and speak with a doctor before playing.
+  lit: # 3. PLAYING GILLA
+  lit: We give you a personal, limited licence to install and play Gilla for your own entertainment on a supported headset you are allowed to use. You cannot sell or transfer that licence.
+  lit: We and our licensors keep our rights in Gilla, including its code, characters, monsters, maps, models, textures, animations, artwork, music and sounds.
+  lit: # 4. VIDEOS, FAN ART AND GAME FILES
+  lit: If you download the official Gilla player model, the GILLA Player Model License provided with the download governs how you can use that model. Read it before using the model in a project. Our fan content guidelines are at gillavr.com/fan-content.
+  lit: Unless we give you permission or applicable law gives you the right, do not:
+  lit: - rip, extract or redistribute game files or assets;
+  lit: - use our assets in another game, mod, avatar, app or asset pack;
+  lit: - sell our assets, upload them for others to download or claim them as your own;
+  lit: - copy Gilla's code, artwork, maps or other protected material to make another game;
+  lit: - decompile, reverse engineer, crack or repackage Gilla, or bypass its security or update checks.
+  lit: # 5. FAIR PLAY
+  lit: Do not:
+  lit: - use cheats, unofficial mod menus, injectors or modified game clients;
+  lit: - exploit a bug to gain an unfair advantage, duplicate items or disrupt a room;
+  lit: - fake purchases or generate coins or items outside the game's normal systems;
+  lit: - interfere with our servers, another player's connection, account or data;
+  lit: - evade a mute, kick, suspension or ban, including by switching accounts;
+  lit: - spam, flood or attack the game, website or official Discord.
+  lit: You can use menus and features sold or provided by Play Gilla, such as the Size, OP and Punch menus, in the modes where we turn them on.
+  lit: If you find a bug, you can report it to support@gillavr.com. Finding a bug during normal play is fine.
+  lit: # 6. HOW TO TREAT OTHER PLAYERS
+  lit: These rules apply to voice chat, player names, in-game actions and the official Gilla Discord.
+  lit: - Do not harass, bully, threaten or stalk anyone.
+  lit: - Do not use slurs or attack someone because of their race, nationality, religion, sex, gender, sexuality, disability or age.
+  lit: - Do not share sexual content or direct sexual comments at other players. Never seek, create or share sexual content involving a minor.
+  lit: - Do not share private information or pressure someone to reveal their name, address, school, contact details or login information.
+  lit: - Do not scam players, impersonate staff or other players, or buy, sell or trade accounts, coins or items for real money.
+  lit: - Do not spam, advertise without permission, encourage self-harm or violence, or use Gilla for illegal activity.
+  lit: You can mute a player to stop hearing them and report them through the in-game reporting option. For support or to follow up on a report, email support@gillavr.com. Never include your password.
+  lit: # 7. VOICE CHAT AND PRIVACY
+  lit: When your microphone is on, other players in your room can hear you. Avoid saying anything you would not want someone else in the room to hear or capture in gameplay footage.
+  lit: Our Privacy Policy is available at gillavr.com. It explains what information we and our service providers collect, how it is used and kept, and how to request access or deletion. You can also send privacy requests to support@gillavr.com.
+  lit: If you send us a suggestion for Gilla, we may use it without owing you payment or credit.
+  lit: # 8. COINS, COSMETICS AND PURCHASES
+  lit: Coins and items are for use inside Gilla. Buying one gives you a licence to use it in the game. Coins have no cash value and cannot be cashed out. You cannot sell or trade coins or items for real money.
+  lit: Paid purchases go through the Meta Horizon Store. Check the item and price before confirming. Only make a purchase if you have permission to use the payment method.
+  lit: # 9. MODERATION AND APPEALS
+  lit: We may remove coins, items or progress obtained through cheating or fraud. A permanent ban may prevent you from accessing purchases on that account.
+  lit: If you think we made a mistake, email support@gillavr.com with your player name, what happened and roughly when. We will review the action and correct it if we got it wrong. Your rights under applicable consumer law still apply.
+  lit: # 10. UPDATES AND SERVICE AVAILABILITY
+  lit: We may update Gilla to fix bugs, improve safety, balance gameplay, add content or keep the game working with supported headsets and services. You may need to install an update to keep playing. Maintenance and outages can interrupt access.
+  lit: # 11. RESPONSIBILITY IF SOMETHING GOES WRONG
+  lit: If you are an Australian consumer, you have rights under the Australian Consumer Law that cannot be excluded. If you live elsewhere, you keep the mandatory consumer protections that apply where you live.
+  lit: # 12. COPYRIGHT REPORTS
+  lit: We may ask a platform to remove material that infringes rights we own or are authorized to enforce. Our gameplay and fan content permissions are set out in Section 4.
+  lit: # 13. CHANGES TO THESE TERMS
+  lit: You can stop using Gilla at any time. To ask us to delete your data, follow the Privacy Policy or email support@gillavr.com. Uninstalling the game alone does not send us a deletion request.
+  lit: # 14. CONTACT AND APPLICABLE LAW
+  lit: Florida law governs these terms, subject to any mandatory protections that apply where you live. Nothing here takes away any right you have to bring a claim in your local courts or contact a consumer regulator.
+  lit: If a part of these terms cannot be enforced, the rest continues to apply. If you have a problem, you can contact us directly.
+  lit: Support, reports, privacy requests and ban appeals: support@gillavr.com
+  lit: Website: gillavr.com
+  lit: Select I Agree to accept these terms, or Quit to leave Gilla.
+  lit: PixelOperatorHB8z
+  lit: # Pixel Operator HB 8 by Jayvee Enaguas, CC0 1.0 (public domain), baked from PixelOperatorHB8.ttf at 8 px by Tools/gilla_fonts.py
+  lit: size 8 ascent 7 descent 1 cap 7
+  lit: 32 4 0 0 0 0
+  lit: 33 6 2 0 2 7 3 3 3 3 3 0 3
+  lit: 34 7 1 0 5 3 1b 1b 1b
+  lit: 35 9 1 1 7 6 36 7f 36 36 7f 36
+  lit: 36 9 1 0 7 7 8 3e 68 3e b 7e 8
+  lit: 37 14 1 0 12 7 708 d98 db0 76e db 19b 10e
+  lit: 38 8 1 0 6 7 1e 31 30 1e 33 33 1f
+  lit: 39 6 2 0 2 3 3 3 3
+  lit: 40 8 3 0 4 7 3 6 c c c 6 3
+  lit: 41 8 1 0 4 7 c 6 3 3 3 6 c
+  lit: 42 7 1 0 5 7 4 15 1f e 1f 15 4
+  lit: 43 8 1 1 6 5 c c 3f c c
+  lit: 44 6 1 5 3 3 3 3 6
+  lit: 45 6 1 3 4 1 f
+  lit: 46 6 2 6 2 1 3
+  lit: 47 6 1 0 4 7 3 3 6 6 6 c c
+  lit: 48 8 1 0 6 7 1e 33 37 3f 3b 33 1e
+  lit: 49 8 2 0 4 7 3 7 b 3 3 3 3
+  lit: 50 8 1 0 6 7 1e 23 3 6 c 18 3f
+  lit: 51 8 1 0 6 7 1e 23 3 e 3 23 1e
+  lit: 52 8 1 0 6 7 7 b 13 33 3f 3 3
+  lit: 53 8 1 0 6 7 3f 30 3e 3 3 23 1e
+  lit: 54 8 1 0 6 7 1e 31 30 3e 33 33 1e
+  lit: 55 8 1 0 6 7 3f 3 6 c 18 30 30
+  lit: 56 8 1 0 6 7 1e 33 33 1e 33 33 1e
+  lit: 57 8 1 0 6 7 1e 33 33 1f 3 23 1e
+  lit: 58 6 2 2 2 5 3 0 0 0 3
+  lit: 59 6 1 2 3 6 3 0 0 3 3 6
+  lit: 60 6 1 1 4 5 3 6 c 6 3
+  lit: 61 6 1 2 4 3 f 0 f
+  lit: 62 6 1 1 4 5 c 6 3 6 c
+  lit: 63 8 1 0 6 7 1e 23 3 6 c 0 c
+  lit: 64 9 1 0 7 8 3e 41 4d 55 55 4e 40 3e
+  lit: ... (more not shown)
+scanned 85 data file(s) of 496 entries
+apk scan: 48 candidate id(s), 44+48+24 title id candidate(s)
+  title cand (near settings): 6000.5.2f1
+  title cand (near settings): globalgamemanagers.assets
+  title cand (near settings): PlayFabSharedSettings
+  title cand (near settings): 1E8B93
+  title cand (near settings): LckAudioSoftLimiter
+  title cand (near settings): Liv.Lck
+  title cand (near settings): LIV.LCK
+  title cand (near settings): DecalProjector
+  title cand (near settings): UnityEngine.Rendering.Universal
+  title cand (near settings): Unity.RenderPipelines.Universal.Runtime
+  title cand (near settings): TMP_SubMesh
+  title cand (near settings): AVjz
+  title cand (near settings): TMPro
+  title cand (near settings): Unity.TextMeshPro
+  title cand (near settings): ProbeBrickPool
+  title cand (near settings): UnityEngine.Rendering
+  title cand (near settings): Unity.RenderPipelines.Core.Runtime
+  title cand (near settings): InputEventListener
+  title cand (near settings): UnityEngine.InputSystem.LowLevel
+  title cand (near settings): Unity.InputSystem
+  title cand (near settings): NormalTextureInfo
+  title cand (near settings): GLTFast.Newtonsoft.Schema
+  title cand (near settings): glTFast.Newtonsoft
+  title cand (near settings): InputExitPlayModeAnalytic
+  title cand (near settings): UnityEngine.InputSystem.Editor
+  title cand (near settings): LckOutputConfigurer
+  title cand (near settings): DoubleRewindableAllocators
+  title cand (near settings): Unity.Collections
+  title cand (near settings): PlayFabExperimentationModels
+  title cand (near settings): CreateExclusionGroupRequest
+  title cand (near settings): PlayFab.ExperimentationModels
+  title cand (near settings): PlayFab
+  title cand (near settings): ILckPreviewer
+  title cand (near settings): Texture2DAtlas
+  title cand (near settings): ConnectElements
+  title cand (near settings): UnityEngine.ProBuilder.MeshOperations
+  title cand (near settings): Unity.ProBuilder
+  title cand (near settings): UnityOnPointerUpMessageListener
+  title cand (near settings): Unity.VisualScripting
+  title cand (near settings): Unity.VisualScripting.Core
+  title cand (near settings): NEON_AArch64_rdma
+  title cand (near settings): Unity.Burst.Intrinsics
+  title cand (near settings): Unity.Burst
+  title cand (near settings): GillaItemDirector
+  title cand: globalgamemanagers
+  title cand: assets
+  title cand: PlayFabSharedSettings
+  title cand: 1E8B93
+  title cand: assemblyName
+  title cand: Fusion
+  title cand: Runtime
+  title cand: nameSpace
+  title cand: className
+  title cand: NetworkRunner
+  title cand: methodName
+  title cand: ResetAllSimulationStatics
+  title cand: loadTypes
+  title cand: isUnityClass
+  title cand: NetworkRunnerUpdaterDefault
+  title cand: ClearStatics
+  title cand: Assembly
+  title cand: CSharp
+  title cand: ApeColor
+  title cand: Forget
+  title cand: GillaAudioVolume
+  title cand: ReverbProbe
+  title cand: CosmeticCatalog
+  title cand: ForgetIds
+  title cand: FallRespawn
+  title cand: GillaAnonymous
+  title cand: GillaAtmosphere
+  title cand: GillaBackpack
+  title cand: GillaBalloonBucket
+  title cand: GillaBanHammer
+  title cand: GillaBotReport
+  title cand: GillaBrokenArm
+  title cand: GillaCaveFuses
+  title cand: GillaCaveWater
+  title cand: GillaCheapLogs
+  title cand: NoStackTraces
+  title cand: QuietVoice
+  title cand: GillaCloud
+  title cand: GillaComputer
+  title cand: ForgetDisguise
+  title cand: GillaContent
+  title cand: OpenContentFirst
+  title cand: GillaCorpse
+  title cand: FreshRips
+  title cand: GillaDoorCut
+  title cand: FreshCounts
+  title cand: FreshTurns
+  title cand: GillaDarkness
+probing 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b ...
+  using sign-in ticket directly as photon token (len 580)
+  photon token len 580
+  auth variant 0 ...
+auth refused (32755) Missing token
+  auth variant 1 ...
+auth refused (32755) Authentication type 'None' not supported
+  auth variant 2 ...
+auth refused (32755) Missing token
+  auth variant 3 ...
+auth refused (32755) Missing token
+  auth variant 4 ...
+auth refused (32755) Missing token
+  auth variant 5 ...
+auth refused (32755) Missing token
+auth refused (32755) Authentication type 'None' not supported
+probing 3d840be1-61d4-452e-804a-195890327972 ...
+  using sign-in ticket directly as photon token (len 580)
+  photon token len 580
+  auth variant 0 ...
+auth refused (32755) Missing token
+  auth variant 1 ...
+auth refused (32755) Authentication type 'None' not supported
+  auth variant 2 ...
+auth refused (32755) Missing token
+  auth variant 3 ...
+auth refused (32755) Missing token
+  auth variant 4 ...
+auth refused (32755) Missing token
+  auth variant 5 ...
+auth refused (32755) Missing token
+auth refused (32755) Authentication type 'None' not supported
+probing 41a670cd-e5c3-4164-8d62-ab185061e6df ...
+  using sign-in ticket directly as photon token (len 580)
+  photon token len 580
+  auth variant 0 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 1 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 2 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 3 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 4 ...
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+no candidate authenticated - is the network up? wrong region? try --region
+(full story in gilla-servers.log)
