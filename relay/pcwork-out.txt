@@ -1,25 +1,29 @@
-==== olliE pcwork output v88 | 11.12.2026 21:18:08,52 ====
+==== olliE pcwork output v89 | 11.12.2026 21:21:04,25 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 88 : exe from platform-tools with apk ====
+==== pcwork battery 89 : exe explicit appid/version ====
 ERROR: The process "gilla-servers.exe" not found.
-File Not Found
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-servers.cfg
---- try AiSioc 516 ---
-'gilla-servers.exe' is not recognized as an internal or external command,
-operable program or batch file.
-probing 886e731e-7071-4ae4-95c0-e61739dad6fd ...
-auth refused (32767) ApplicationNotFound
-probing ee3d0cd2-254e-47a7-a8cb-bc94d9658c54 ...
-auth refused (32767) ApplicationNotFound
-probing 8255d333-5683-4943-a58a-ccb207ff1dce ...
-auth refused (32767) ApplicationNotFound
-probing b3c1c7f0-bd20-4ee7-a0f1-899b24bca6d7 ...
-auth refused (32767) ApplicationNotFound
-probing cbac6039-9c09-46a1-b5f2-4e5124ccb5ed ...
-auth refused (32767) ApplicationNotFound
-probing e15ca19d-e649-4852-97d5-7fe8ccc44e94 ...
-auth refused (32767) ApplicationNotFound
-no candidate authenticated - is the network up? wrong region? try --region
-(full story in gilla-servers.log)
-==== battery 88 done ====
-==== end v88 ====
+Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 21:17:31 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 21:21:04 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+==== battery 89 done ====
+==== end v89 ====
