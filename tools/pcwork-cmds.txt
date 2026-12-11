@@ -1,17 +1,40 @@
-#VER 91
+#VER 92
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 91 : read playfab/photon failure story ====
-taskkill /im gilla-servers.exe /f
-echo --- log info ---
-dir gilla-servers.log
-echo --- findstr playfab/photon/token/session ---
-findstr /i "playfab photon token session login http" gilla-servers.log
-echo --- tail 60 ---
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 60"
-echo ==== battery 91 done ====
-:end_v91
+echo ==== pcwork battery 92 : HTTP-mode init POST with raw token ====
+set T1=AiSioc+eVASfYamnShyG9aB76lFnior5W54AavsAH5BGuLH7jcuT6b97ntEBxDX63u1OGRCiF4ld4wNV5M+eCFm3ykz6r5eEFNdnKsIHWSmFfZYVX7GZeK+qmGkUGWNykRd142UaM+WfN2IUhJWEFFoqeJsYBhsA5wYARWAY1u2RsfyTqmro6KQgKr5fgafiQyO83uOkmuo4nYApPTCxFi7rzQe6DdUYa+xjykzjg/dxzVkxpbuUjlpV2sGa4dN4koQOb11KQ0RcbTy0Ebr5NVnPLgrDtn6HTZxVpYxvYJppXfHAkcGelY5kaO8f6KR16rkbrWaLZeEkpsl3NjdH0hL8sKTAnk2Rr62vRufKtwCw8XONIHDNfe5ZyujwEbvT9X5vHzUN5qWlbjjVLmTK6OfuBSf/7I7lCSgNxzDIHaWwOZJ0WCC2h0LjU6uZNVGKIl75zCr04mJfXrcdDJhMoiyto8cIYY14SIP65k80a/h/5illJixwM2GHaC2cn5vnvA==
+set T2=Ag5qC2LZAdFphbwG16LvO/5PDKVSQWWl0rPJ5CF1CiYS3gK1yUNwH5YtNRcFMO8yYATfshunHtLYPfGol4q2MdgBdh/4npaPZ6ctpeSGYuZWusdiGDdn8V3zJO52zoHQjvFEeaIaUAkNa0jXviAniU0NVSkSph68IDhSynyN32UmFbqQIsZqQACaeURaZDWY/taa9pbcLF9dIL2252cKZ77JBvYsH3hSZP9yINg+UvgFlyz4OY+AEgUQQgtoVSBP5itukQHKCPQGZWKgyBa5+vFlPkvrRCOyIoJtpzIdMew4PQlGUDFFaEzGKJ/7673wrhSU9cCfNW3U1wWi++fVIEa37ULJROYS3F4lxeGQApShk0J6DTvQQzGSOR1Xrj+SJi44QjYiV12FMlVFEJY+Pgp0pDL/YMReusWIc8W/6b8B0NYvFwdfs7mD4noqjbH8uTqpH/N50XT1aGaS/jhgYne8B/M0jhXKLN9dbey7/GFJJeHchJgQpOtBDiHtlgfr0PMrb3O4OFyYPxELVTo7OzvZNqJd3VbhtUVwI0k92VZW
+echo %T1%>t1.txt
+echo %T2%>t2.txt
+python -c "b=bytes([7,132,4])+open('t1.txt','rb').read().strip();open('b1.bin','wb').write(b);print('b1 len',len(b))"
+python -c "b=bytes([7,172,4])+open('t2.txt','rb').read().strip();open('b2.bin','wb').write(b);print('b2 len',len(b))"
+echo --- A: T1 -> 212:27001 ---
+del r1.bin h1.txt 2>nul
+curl.exe -s -i --max-time 15 -X POST -H "Content-Type: application/octet-stream" --data-binary @b1.bin "http://86.105.169.212:27001/?init=&app=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b&clientversion=5.1.20.0&protocol=GpBinaryV18&sid=30" -o r1.bin -D h1.txt
+echo curl exit=%ERRORLEVEL%
+type h1.txt
+python -c "d=open('r1.bin','rb').read();print('resp len',len(d));print(d[:200].hex());print(d[:200])"
+echo --- B: T2 -> 212:27001 ---
+del r2.bin h2.txt 2>nul
+curl.exe -s -i --max-time 15 -X POST -H "Content-Type: application/octet-stream" --data-binary @b2.bin "http://86.105.169.212:27001/?init=&app=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b&clientversion=5.1.20.0&protocol=GpBinaryV18&sid=30" -o r2.bin -D h2.txt
+echo curl exit=%ERRORLEVEL%
+type h2.txt
+python -c "d=open('r2.bin','rb').read();print('resp len',len(d));print(d[:200].hex());print(d[:200])"
+echo --- C: T1 -> 121:27002 ---
+del r3.bin h3.txt 2>nul
+curl.exe -s -i --max-time 15 -X POST -H "Content-Type: application/octet-stream" --data-binary @b1.bin "http://86.105.169.121:27002/?init=&app=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b&clientversion=5.1.20.0&protocol=GpBinaryV18&sid=30" -o r3.bin -D h3.txt
+echo curl exit=%ERRORLEVEL%
+type h3.txt
+python -c "d=open('r3.bin','rb').read();print('resp len',len(d));print(d[:200].hex());print(d[:200])"
+echo --- D: T1 -> 103:27001 ---
+del r4.bin h4.txt 2>nul
+curl.exe -s -i --max-time 15 -X POST -H "Content-Type: application/octet-stream" --data-binary @b1.bin "http://86.105.169.103:27001/?init=&app=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b&clientversion=5.1.20.0&protocol=GpBinaryV18&sid=30" -o r4.bin -D h4.txt
+echo curl exit=%ERRORLEVEL%
+type h4.txt
+python -c "d=open('r4.bin','rb').read();print('resp len',len(d));print(d[:200].hex());print(d[:200])"
+echo ==== battery 92 done ====
+:end_v92
