@@ -1,21 +1,20 @@
-#VER 75
+#VER 76
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 75 : install v8 + state ====
+echo ==== pcwork battery 76 : soundpack recon + install v8 ====
+echo ---- sound folder ----
+dir /s /-c "C:\Users\Компьютерный Мир\Desktop\пак звуков для саундпада"
+echo ---- adb ----
+adb devices
+adb shell "dumpsys package com.playgilla.gilla | grep -E 'versionName|versionCode|lastUpdateTime'"
+echo ---- install v8 ----
 del gillacap.apk
 powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/gillacap/gillacap.apk?cb=%RANDOM%%RANDOM%' -OutFile gillacap.apk"
 adb install -g gillacap.apk
 adb shell "dumpsys package com.ollfx.gillacap | grep versionName"
-echo ---- game after update ----
-adb shell "dumpsys package com.playgilla.gilla | grep -E 'versionName|versionCode|lastUpdateTime'"
-echo ---- version endpoints ----
-curl -sk "https://auth.gillavr.com/version?cb=%RANDOM%%RANDOM%"
-echo.
-curl -sk "https://auth.gillavr.com/api/version?cb=%RANDOM%%RANDOM%"
-echo.
-echo ==== battery 75 done ====
-:end_v75
+echo ==== battery 76 done ====
+:end_v76
