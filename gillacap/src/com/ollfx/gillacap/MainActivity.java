@@ -111,6 +111,17 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** photon AppVersion = the installed game's build code */
+    private String gameBuild() {
+        try {
+            android.content.pm.PackageInfo pi =
+                    getPackageManager().getPackageInfo("com.playgilla.gilla", 0);
+            return String.valueOf(pi.versionCode);
+        } catch (Exception e) {
+            return "487427";
+        }
+    }
+
     private void toggleCapture() {
         if (CapService.current != null) {
             stopService(new Intent(this, CapService.class));
@@ -161,7 +172,7 @@ public class MainActivity extends Activity {
                 String err = "";
                 for (String h : hosts) {
                     rooms = PhotonClient.query(h, 4530, ticket,
-                            "5b556c07-784d-4c1a-9c56-1a5fc0a3c47b", "487427", "usw",
+                            "5b556c07-784d-4c1a-9c56-1a5fc0a3c47b", gameBuild(), "usw",
                             new PhotonClient.Protector() {
                                 public boolean protect(java.net.Socket s) {
                                     return CapService.protectSocket(s);
