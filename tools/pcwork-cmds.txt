@@ -1,27 +1,17 @@
-#VER 87
+#VER 88
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
-cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 87 : exe run with 3 live tokens ====
+cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools
+echo ==== pcwork battery 88 : exe from platform-tools with apk ====
 taskkill /im gilla-servers.exe /f
+dir store-base.apk | findstr store-base
 del gilla-servers.cfg
-if exist ..\store-base.apk copy /y ..\store-base.apk store-base.apk >nul
 set T1=AiSioc+eVASfYamnShyG9aB76lFnior5W54AavsAH5BGuLH7jcuT6b97ntEBxDX63u1OGRCiF4ld4wNV5M+eCFm3ykz6r5eEFNdnKsIHWSmFfZYVX7GZeK+qmGkUGWNykRd142UaM+WfN2IUhJWEFFoqeJsYBhsA5wYARWAY1u2RsfyTqmro6KQgKr5fgafiQyO83uOkmuo4nYApPTCxFi7rzQe6DdUYa+xjykzjg/dxzVkxpbuUjlpV2sGa4dN4koQOb11KQ0RcbTy0Ebr5NVnPLgrDtn6HTZxVpYxvYJppXfHAkcGelY5kaO8f6KR16rkbrWaLZeEkpsl3NjdH0hL8sKTAnk2Rr62vRufKtwCw8XONIHDNfe5ZyujwEbvT9X5vHzUN5qWlbjjVLmTK6OfuBSf/7I7lCSgNxzDIHaWwOZJ0WCC2h0LjU6uZNVGKIl75zCr04mJfXrcdDJhMoiyto8cIYY14SIP65k80a/h/5illJixwM2GHaC2cn5vnvA==
-set T2=Ag5qC2LZAdFphbwG16LvO/5PDKVSQWWl0rPJ5CF1CiYS3gK1yUNwH5YtNRcFMO8yYATfshunHtLYPfGol4q2MdgBdh/4npaPZ6ctpeSGYuZWusdiGDdn8V3zJO52zoHQjvFEeaIaUAkNa0jXviAniU0NVSkSph68IDhSynyN32UmFbqQIsZqQACaeURaZDWY/taa9pbcLF9dIL2252cKZ77JBvYsH3hSZP9yINg+UvgFlyz4OY+AEgUQQgtoVSBP5itukQHKCPQGZWKgyBa5+vFlPkvrRCOyIoJtpzIdMew4PQlGUDFFaEzGKJ/7673wrhSU9cCfNW3U1wWi++fVIEa37ULJROYS3F4lxeGQApShk0J6DTvQQzGSOR1Xrj+SJi44QjYiV12FMlVFEJY+Pgp0pDL/YMReusWIc8W/6b8B0NYvFwdfs7mD4noqjbH8uTqpH/N50XT1aGaS/jhgYne8B/M0jhXKLN9dbey7/GFJJeHchJgQpOtBDiHtlgfr0PMrb3O4OFyYPxELVTo7OzvZNqJd3VbhtUVwI0k92VZW
-set T3=AqTzS+MojThV+tCpHoDzvjaK6vB+fOyqcTXNF78TWRicIeL3re8BhneiJsA60benNVqpTeapdUtHcLxMFxLRuVJQbF/2FpI4af+R6WMJSLy4l/gOpDJRGcU7zhYAXAgR1uOWj+STl6tBkaOC/OmJyZ6TznypWF/FG0qdEYRY2/8VGs2XZaz4FTj6dxUKfcxmBuX2twOcKHFDMXhvybRRFy3EoHMoLRPRzA/BEBqpYwzf0ZEQhUgVfr6+vPYufSJ/rohq0OYmNrPkuDIInpxuRJADxyBQytDydWAXIP7Wj31x33BmIsjHQ9dvAURd8njoxozsMZ1M6g+7okZJ4T8rQhApDmnCvrq4JxxK/C2EM0ck2K4E/HsWV2VXBmoIPwONWVJjoV/SDrBAQY1Ecq2kg4zx9ecveoI6sEiuq/cFi0G2q9BT5smow+ssv7Wfp9EV6ZYLcSp/1xwtt8v1m5y186eE9/C49xan2xMr55U2/f007Uhe0VTDuQt+LdJ0uFjO6w==
-echo --- try 1 (AiSioc 516) ---
+echo --- try AiSioc 516 ---
 gilla-servers.exe store-base.apk --ticket %T1% --titleid 1E8B93 --ns 86.105.169.103:4530
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 10"
-del gilla-servers.cfg
-echo --- try 2 (Ag5q 556) ---
-gilla-servers.exe store-base.apk --ticket %T2% --titleid 1E8B93 --ns 86.105.169.103:4530
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 10"
-del gilla-servers.cfg
-echo --- try 3 (AqTz 516) ---
-gilla-servers.exe store-base.apk --ticket %T3% --titleid 1E8B93 --ns 86.105.169.103:4530
 powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 14"
-echo ==== battery 87 done ====
-:end_v87
+echo ==== battery 88 done ====
+:end_v88
