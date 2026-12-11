@@ -1946,6 +1946,10 @@ static int run_main(int argc, char **argv) {
         if (g_session[0]) {
             if (playfab_photon_token(g_appid, g_ptoken, sizeof g_ptoken))
                 fprintf(stderr, "photon token fetch failed - full story in gilla-servers.log\n");
+            if (!g_ptoken[0] && g_signin_ticket[0]) {
+                strncpy(g_ptoken, g_signin_ticket, sizeof g_ptoken - 1);
+                fprintf(stderr, "using sign-in ticket directly (len %d)\n", (int)strlen(g_ptoken));
+            }
         }
     }
     authx_t ax; char ax_p[760], ax_d[1200];
