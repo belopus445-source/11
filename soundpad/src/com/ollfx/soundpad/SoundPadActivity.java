@@ -107,17 +107,27 @@ public class SoundPadActivity extends Activity {
                 }
             }
         } catch (Exception ignored) {}
-        File dir = new File(getExternalFilesDir(null), "sounds");
-        if (dir.isDirectory()) {
-            File[] fs = dir.listFiles();
-            if (fs != null) {
-                for (File f : fs) {
-                    String n = f.getName().toLowerCase();
-                    if (n.endsWith(".wav") || n.endsWith(".ogg") || n.endsWith(".mp3")) {
-                        names.add(strip(f.getName()));
-                        sources.add(f);
-                    }
-                }
+        scanDir(new File(getExternalFilesDir(null), "sounds"));
+        // adb can write here (Android/media/<pkg>) even though Android/data is blocked
+        File[] md = getExternalMediaDirs();
+        if (md != null && md.length > 0) {
+            scanDir(new File(md[0], "sounds"));
+            scanDir(md[0]);
+        }
+        android.util.Log.i("soundpad", "loaded " + names.size() + " sounds");
+    }
+
+    private void scanDir(File dir) {
+        if (dir == null || !dir.isDirectory()) return;
+        File[] fs = dir.listFiles();
+        if (fs == null) return;
+        for (File f : fs) {
+            String n = f.getName().toLowerCase();
+            if (n.endsWith(".wav") || n.endsWith(".ogg") || n.endsWith(".mp3")) {
+                String disp = strip(f.getName());
+                if (names.contains(disp)) continue;
+                names.add(disp);
+                sources.add(f);
             }
         }
     }
@@ -142,7 +152,7 @@ public class SoundPadActivity extends Activity {
             buttons.addView(b);
         }
         status.setText(names.size() + " sounds loaded\n"
-                + "add more: /sdcard/Android/data/com.ollfx.soundpad/files/sounds/");
+                + "add more: /sdcard/Android/media/com.ollfx.soundpad/sounds/");
     }
 
     private void play(int idx) {
