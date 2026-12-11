@@ -1,20 +1,27 @@
-#VER 76
+#VER 77
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 76 : soundpack recon + install v8 ====
-echo ---- sound folder ----
-dir /s /-c "C:\Users\Компьютерный Мир\Desktop\пак звуков для саундпада"
-echo ---- adb ----
-adb devices
-adb shell "dumpsys package com.playgilla.gilla | grep -E 'versionName|versionCode|lastUpdateTime'"
-echo ---- install v8 ----
-del gillacap.apk
-powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/gillacap/gillacap.apk?cb=%RANDOM%%RANDOM%' -OutFile gillacap.apk"
-adb install -g gillacap.apk
-adb shell "dumpsys package com.ollfx.gillacap | grep versionName"
-echo ==== battery 76 done ====
-:end_v76
+echo ==== pcwork battery 77 : install soundpad + push sounds ====
+del soundpad.apk
+powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/soundpad/soundpad.apk?cb=%RANDOM%%RANDOM%' -OutFile soundpad.apk"
+adb install -g soundpad.apk
+adb shell "dumpsys package com.ollfx.soundpad | grep versionName"
+echo ---- copy pack to a clean folder ----
+rd /s /q soundpack
+robocopy "C:\Users\Компьютерный Мир\Desktop\пак звуков для саундпада" soundpack /E /NFL /NDL /NJH /NJS
+dir soundpack | findstr File
+echo ---- push to headset ----
+adb shell "rm -rf /sdcard/Android/data/com.ollfx.soundpad/files/sounds"
+adb push soundpack /sdcard/Android/data/com.ollfx.soundpad/files/
+adb shell "mv /sdcard/Android/data/com.ollfx.soundpad/files/soundpack /sdcard/Android/data/com.ollfx.soundpad/files/sounds"
+adb shell "ls /sdcard/Android/data/com.ollfx.soundpad/files/sounds | wc -l"
+echo ---- launch soundpad once ----
+adb shell "monkey -p com.ollfx.soundpad -c android.intent.category.LAUNCHER 1"
+ping -n 6 127.0.0.1 >nul
+adb shell "logcat -d | grep soundpad | tail -5"
+echo ==== battery 77 done ====
+:end_v77
