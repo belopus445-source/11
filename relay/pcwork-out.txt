@@ -1,21 +1,12 @@
-==== olliE pcwork output v77 | 11.12.2026 20:23:12,87 ====
+==== olliE pcwork output v78 | 11.12.2026 20:28:19,87 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 77 : install soundpad + push sounds ====
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\soundpad.apk
+==== pcwork battery 78 : soundpad v1.1 + sounds to media dir ====
 Performing Streamed Install
 Success
-    versionName=1.0
----- copy pack to a clean folder ----
-The system cannot find the file specified.
-
-              80 File(s)     12 410 867 bytes
----- push to headset ----
-adb: error: failed to copy 'soundpack\40-let-kak-pod-narkozom.mp3' to '/sdcard/Android/data/com.ollfx.soundpad/files/40-let-kak-pod-narkozom.mp3': remote secure_mkdirs failed: Operation not permitted
-[  0%] /sdcard/Android/data/com.ollfx.soundpad/files/40-let-kak-pod-narkozom.mp3: 21%
-mv: bad '/sdcard/Android/data/com.ollfx.soundpad/files/soundpack': No such file or directory
-ls: /sdcard/Android/data/com.ollfx.soundpad/files/sounds: No such file or directory
-0
----- launch soundpad once ----
+---- push sounds ----
+soundpack\.\: 80 files pushed, 0 skipped. 20.3 MB/s (12410867 bytes in 0.582s)
+80
+---- launch + logcat ----
   bash arg: -p
   bash arg: com.ollfx.soundpad
   bash arg: -c
@@ -30,11 +21,9 @@ args: [-p, com.ollfx.soundpad, -c, android.intent.category.LAUNCHER, 1]
 data="com.ollfx.soundpad"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=8ms (0ms mobile, 0ms wifi, 8ms not connected)
-12-11 20:24:08.703  1602  1691 I ActivityTaskManager: Displayed com.ollfx.soundpad/.SoundPadActivity for user 0: +204ms
-12-11 20:24:08.785  1436  1436 D parfait:service: Received TRACE_START memory_heartbeat:com.ollfx.soundpad request
-12-11 20:24:08.785  1436  1436 D parfait:tracing: Trigger scenario name: memory_heartbeat:com.ollfx.soundpad
-12-11 20:24:08.785  1436  1436 I parfait:tracing: Trigger scenario memory_heartbeat:com.ollfx.soundpad not found in config, ignoring.
-12-11 20:24:11.965  2936  3532 E DeviceConfigClientAppVerifier: isSystemApp: Access denied for package 'com.ollfx.soundpad'
-==== battery 77 done ====
-==== end v77 ====
+## Network stats: elapsed time=10ms (0ms mobile, 0ms wifi, 10ms not connected)
+12-11 20:24:08.556 31840 31840 I soundpad: SoundPadActivity onCreate
+12-11 20:28:31.577 32222 32222 I soundpad: SoundPadActivity onCreate
+12-11 20:28:31.594 32222 32222 I soundpad: loaded 88 sounds
+==== battery 78 done ====
+==== end v78 ====
