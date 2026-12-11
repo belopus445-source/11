@@ -1,22 +1,16 @@
-==== olliE pcwork output v85 | 11.12.2026 20:58:26,76 ====
+==== olliE pcwork output v86 | 11.12.2026 21:03:50,01 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 85 : token hex + sim (retry) ====
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\walk.b64
-Входная длина = 2443
-Выходная длина = 1828
+==== pcwork battery 86 : full tokens from frames ====
+/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 37.5 MB/s (639397 bytes in 0.016s)
+Входная длина = 727
+Выходная длина = 543
 CertUtil: -decode — команда успешно выполнена.
-=== u10.77.0.2:45792>86.105.169.212:27001 n=710 run at 194 len 516
-head hex: 85 dc 00 01 00 00 01 e6 19 30 f7 a6 06 00 01 04 00 00 02 ba 00 00 00 01 50 4f 53 54 20 2f 3f 69 6e 69 74 3d 26 61 70 70 3d 35 62 35 35 36 63 30 37 2d 37 38 34 64 2d 34 63 31 61 2d 39 63 35 36 2d 31 61 35 66 63 30 61 33 63 34 37 62 26 63 6c 69 65 6e 74 76 65 72 73 69 6f 6e 3d 35 2e 31 2e 32 30 2e 30 26 70 72 6f 74 6f 63 6f 6c 3d 47 70 42 69 6e 61 72 79 56 31 38 26 73 69 64 3d 33 30 26 20 48 54 54 50 2f 31 2e 31 0d 0a 48 6f 73 74 3a 20 38 36 2e 31 30 35 2e 31 36 39 2e 32 31 32 3a 32 37 30 30 31 0d 0a 43 6f 6e 74 65 6e 74 2d 4c 65 6e 67 74 68 3a 20 35 31 39 0d 0a 0d 0a 07 84 04 41 69 53 69 6f 63 2b 65 56 41 53 66 59 61 6d 6e 53 68 79 47 39 61 42 37 36 6c 46 6e 69 6f 72 35 57 35 34 41 61 76 73 41 48 35
-tail hex: 35 69 6c 6c 4a 69 78 77 4d 32 47 48 61 43 32 63 6e 35 76 6e 76 41 3d 3d
-findToken sim -> fallback at 194 len 516 : AiSioc+eVASfYamnShyG9aB76lFnior5W54AavsA
-=== u10.77.0.2:56561>86.105.169.121:27002 n=770 run at 214 len 556
-head hex: 2d ef 00 02 00 00 01 bc 4b 8c 4b ec 01 ff 00 04 00 00 00 14 00 00 00 00 00 00 00 00 57 e6 a4 83 06 00 01 04 00 00 02 e2 00 00 00 01 50 4f 53 54 20 2f 3f 69 6e 69 74 3d 26 61 70 70 3d 35 62 35 35 36 63 30 37 2d 37 38 34 64 2d 34 63 31 61 2d 39 63 35 36 2d 31 61 35 66 63 30 61 33 63 34 37 62 26 63 6c 69 65 6e 74 76 65 72 73 69 6f 6e 3d 35 2e 31 2e 32 30 2e 30 26 70 72 6f 74 6f 63 6f 6c 3d 47 70 42 69 6e 61 72 79 56 31 38 26 73 69 64 3d 33 30 26 20 48 54 54 50 2f 31 2e 31 0d 0a 48 6f 73 74 3a 20 38 36 2e 31 30 35 2e 31 36 39 2e 31 32 31 3a 32 37 30 30 32 0d 0a 43 6f 6e 74 65 6e 74 2d 4c 65 6e 67 74 68 3a 20 35 35 39 0d 0a 0d 0a 07 ac 04 41 67 35 71 43 32 4c 5a 41 64 46 70 68 62 77 47 31 36 4c 76 4f 2f
-tail hex: 4f 7a 76 5a 4e 71 4a 64 33 56 62 68 74 55 56 77 49 30 6b 39 32 56 5a 57
-findToken sim -> fallback at 214 len 556 : Ag5qC2LZAdFphbwG16LvO/5PDKVSQWWl0rPJ5CF1
-=== u10.77.0.2:51124>86.105.169.212:27001 n=730 run at 214 len 516
-head hex: 65 dd 00 02 00 00 01 ca 14 7f bf 3f 01 ff 00 04 00 00 00 14 00 00 00 00 00 00 00 00 33 cf 01 29 06 00 01 04 00 00 02 ba 00 00 00 01 50 4f 53 54 20 2f 3f 69 6e 69 74 3d 26 61 70 70 3d 35 62 35 35 36 63 30 37 2d 37 38 34 64 2d 34 63 31 61 2d 39 63 35 36 2d 31 61 35 66 63 30 61 33 63 34 37 62 26 63 6c 69 65 6e 74 76 65 72 73 69 6f 6e 3d 35 2e 31 2e 32 30 2e 30 26 70 72 6f 74 6f 63 6f 6c 3d 47 70 42 69 6e 61 72 79 56 31 38 26 73 69 64 3d 33 30 26 20 48 54 54 50 2f 31 2e 31 0d 0a 48 6f 73 74 3a 20 38 36 2e 31 30 35 2e 31 36 39 2e 32 31 32 3a 32 37 30 30 31 0d 0a 43 6f 6e 74 65 6e 74 2d 4c 65 6e 67 74 68 3a 20 35 31 39 0d 0a 0d 0a 07 84 04 41 71 54 7a 53 2b 4d 6f 6a 54 68 56 2b 74 43 70 48 6f 44 7a 76 6a
-tail hex: 37 55 68 65 30 56 54 44 75 51 74 2b 4c 64 4a 30 75 46 6a 4f 36 77 3d 3d
-findToken sim -> fallback at 214 len 516 : AqTzS+MojThV+tCpHoDzvjaK6vB+fOyqcTXNF78T
-walk done
-==== battery 85 done ====
-==== end v85 ====
+TOKEN 516 u10.77.0.2:45792>86.105.169.212:27001
+AiSioc+eVASfYamnShyG9aB76lFnior5W54AavsAH5BGuLH7jcuT6b97ntEBxDX63u1OGRCiF4ld4wNV5M+eCFm3ykz6r5eEFNdnKsIHWSmFfZYVX7GZeK+qmGkUGWNykRd142UaM+WfN2IUhJWEFFoqeJsYBhsA5wYARWAY1u2RsfyTqmro6KQgKr5fgafiQyO83uOkmuo4nYApPTCxFi7rzQe6DdUYa+xjykzjg/dxzVkxpbuUjlpV2sGa4dN4koQOb11KQ0RcbTy0Ebr5NVnPLgrDtn6HTZxVpYxvYJppXfHAkcGelY5kaO8f6KR16rkbrWaLZeEkpsl3NjdH0hL8sKTAnk2Rr62vRufKtwCw8XONIHDNfe5ZyujwEbvT9X5vHzUN5qWlbjjVLmTK6OfuBSf/7I7lCSgNxzDIHaWwOZJ0WCC2h0LjU6uZNVGKIl75zCr04mJfXrcdDJhMoiyto8cIYY14SIP65k80a/h/5illJixwM2GHaC2cn5vnvA==
+TOKEN 556 u10.77.0.2:56561>86.105.169.121:27002
+Ag5qC2LZAdFphbwG16LvO/5PDKVSQWWl0rPJ5CF1CiYS3gK1yUNwH5YtNRcFMO8yYATfshunHtLYPfGol4q2MdgBdh/4npaPZ6ctpeSGYuZWusdiGDdn8V3zJO52zoHQjvFEeaIaUAkNa0jXviAniU0NVSkSph68IDhSynyN32UmFbqQIsZqQACaeURaZDWY/taa9pbcLF9dIL2252cKZ77JBvYsH3hSZP9yINg+UvgFlyz4OY+AEgUQQgtoVSBP5itukQHKCPQGZWKgyBa5+vFlPkvrRCOyIoJtpzIdMew4PQlGUDFFaEzGKJ/7673wrhSU9cCfNW3U1wWi++fVIEa37ULJROYS3F4lxeGQApShk0J6DTvQQzGSOR1Xrj+SJi44QjYiV12FMlVFEJY+Pgp0pDL/YMReusWIc8W/6b8B0NYvFwdfs7mD4noqjbH8uTqpH/N50XT1aGaS/jhgYne8B/M0jhXKLN9dbey7/GFJJeHchJgQpOtBDiHtlgfr0PMrb3O4OFyYPxELVTo7OzvZNqJd3VbhtUVwI0k92VZW
+TOKEN 516 u10.77.0.2:51124>86.105.169.212:27001
+AqTzS+MojThV+tCpHoDzvjaK6vB+fOyqcTXNF78TWRicIeL3re8BhneiJsA60benNVqpTeapdUtHcLxMFxLRuVJQbF/2FpI4af+R6WMJSLy4l/gOpDJRGcU7zhYAXAgR1uOWj+STl6tBkaOC/OmJyZ6TznypWF/FG0qdEYRY2/8VGs2XZaz4FTj6dxUKfcxmBuX2twOcKHFDMXhvybRRFy3EoHMoLRPRzA/BEBqpYwzf0ZEQhUgVfr6+vPYufSJ/rohq0OYmNrPkuDIInpxuRJADxyBQytDydWAXIP7Wj31x33BmIsjHQ9dvAURd8njoxozsMZ1M6g+7okZJ4T8rQhApDmnCvrq4JxxK/C2EM0ck2K4E/HsWV2VXBmoIPwONWVJjoV/SDrBAQY1Ecq2kg4zx9ecveoI6sEiuq/cFi0G2q9BT5smow+ssv7Wfp9EV6ZYLcSp/1xwtt8v1m5y186eE9/C49xan2xMr55U2/f007Uhe0VTDuQt+LdJ0uFjO6w==
+tokens found: 3
+==== battery 86 done ====
+==== end v86 ====
