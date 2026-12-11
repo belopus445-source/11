@@ -1,91 +1,23 @@
-==== olliE pcwork output v90 | 11.12.2026 21:34:49,70 ====
+==== olliE pcwork output v92 | 11.12.2026 21:36:31,85 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 90 : region/ns sweep ====
-ERROR: The process "gilla-servers.exe" not found.
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
---- ns 86.105.169.103:4530 region eu ---
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
-auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
-nameserver auth failed on both hosts
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
-auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
-nameserver auth failed on both hosts
---- ns 86.105.169.103:4530 region use ---
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
-auth refused (32756) Cloud gillavrfusionprod / Region use is not available.
-nameserver auth failed on both hosts
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
-auth refused (32756) Cloud gillavrfusionprod / Region use is not available.
-nameserver auth failed on both hosts
---- ns 86.105.169.212:4530 region eu ---
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Non token authentication is not allowed
-auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
-nameserver auth failed on both hosts
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Non token authentication is not allowed
-auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
-nameserver auth failed on both hosts
---- ns 86.105.169.212:4530 region usw ---
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Non token authentication is not allowed
-auth refused (32755) Missing token
-nameserver auth failed on both hosts
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Non token authentication is not allowed
-auth refused (32755) Missing token
-nameserver auth failed on both hosts
---- ns 86.105.169.121:4530 region eu ---
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Non token authentication is not allowed
-auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
-nameserver auth failed on both hosts
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Non token authentication is not allowed
-auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
-nameserver auth failed on both hosts
---- ns 86.105.169.103:4530 region asia ---
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
-auth refused (32756) Cloud gillavrfusionprod / Region asia is not available.
-nameserver auth failed on both hosts
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-auth refused (32767) Cloud mismatch
-auth refused (32756) Cloud gillavrfusionprod / Region asia is not available.
-nameserver auth failed on both hosts
-==== battery 90 done ====
-==== end v90 ====
+==== pcwork battery 92 : HTTP-mode init POST with raw token ====
+b1 len 519
+b2 len 559
+curl exit=28
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'r1.bin'
+curl exit=28
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'r2.bin'
+curl exit=28
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'r3.bin'
+curl exit=28
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'r4.bin'
+==== battery 92 done ====
+==== end v92 ====
