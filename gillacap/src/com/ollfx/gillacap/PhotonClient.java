@@ -22,7 +22,7 @@ public class PhotonClient {
             OP_JOINLOBBY = 0xE5, OP_LEAVELOBBY = 0xE4, OP_AUTH = 0xE6;
     // param keys
     static final int PK_APPID = 0xE0, PK_APPVERSION = 0xDC, PK_REGION = 0xD2,
-            PK_LOBBYNAME = 0xD5, PK_LOBBYTYPE = 0xD4,
+            PK_LOBBYNAME = 0xD5, PK_LOBBYTYPE = 0xD4, PK_LOBBYSTATS = 0xD3,
             PK_TOKEN = 0xDD, PK_ADDRESS = 0xE6, PK_CLIENTAUTHTYPE = 0xD9,
             PK_GAMELIST = 0xDE,
             PK_MAXPLAYERS = 0xFF, PK_ISOPEN = 0xFD, PK_ISVISIBLE = 0xFE,
@@ -58,15 +58,17 @@ public class PhotonClient {
         void typeBool(boolean b) { u8(b ? 28 : 27); }
     }
 
-    /** parameter table: keys are Integer (byte code) or String */
+    /** parameter table: [count][bare key byte][typed value]... (GpBinaryV18 op params) */
     static W table(Map<Object, Object> p) {
         W w = new W();
-        w.u8(21); // hashtable
-        w.cuint(p.size());
+        w.u8(p.size());
         for (Map.Entry<Object, Object> e : p.entrySet()) {
             Object k = e.getKey();
             if (k instanceof Integer) w.u8(((Integer) k).intValue());
-            else w.str((String) k);
+            else {
+                byte[] kb = ((String) k).getBytes(StandardCharsets.UTF_8);
+                for (byte b : kb) w.u8(b);
+            }
             Object v = e.getValue();
             if (v instanceof String) w.str((String) v);
             else if (v instanceof Boolean) w.typeBool(((Boolean) v).booleanValue());
@@ -374,26 +376,33 @@ public class PhotonClient {
         Map<Object, Object> table = null;
     }
 
+    /** op-level parameter table: [count8][key8][value]... */
+    static Map<Object, Object> parseParams(R rd) {
+        int count = rd.u8();
+        if (count < 0) return null;
+        Map<Object, Object> m = new LinkedHashMap<>();
+        for (int i = 0; i < count; i++) {
+            int k = rd.u8();
+            if (k < 0) return m;
+            Object v = rdValue(rd);
+            m.put((Object) k, v);
+        }
+        return m;
+    }
+
     static OpResp parseOp(byte[] pl, boolean isResp) {
         OpResp r = new OpResp();
         R rd = new R(pl, 0, pl.length);
         r.code = rd.u8();
         if (isResp) {
-            int rc = rd.u8();
-            r.ret = rc;
+            if (rd.end - rd.p >= 2) {
+                r.ret = (short) ((rd.b[rd.p] & 0xFF) | ((rd.b[rd.p + 1] & 0xFF) << 8));
+                rd.p += 2;
+            }
             Object dbg = rdValue(rd);
             if (dbg instanceof String) r.debug = (String) dbg;
-            if (rd.p < rd.end) {
-                Object t = rdValue(rd);
-                if (t instanceof Map) r.table = (Map<Object, Object>) t;
-            }
-        } else {
-            if (rd.p < rd.end) {
-                rd.u8(); // padding byte per protocol
-                Object t = rdValue(rd);
-                if (t instanceof Map) r.table = (Map<Object, Object>) t;
-            }
         }
+        if (rd.p < rd.end) r.table = parseParams(rd);
         return r;
     }
 
@@ -458,7 +467,13 @@ public class PhotonClient {
             return rr;
         }
         Object tk = (r.table != null) ? r.table.get((Object) PK_TOKEN) : null;
-        if (tk instanceof byte[]) rr.newToken = (byte[]) tk;
+        if (tk instanceof String) {
+            W w = new W();
+            w.str((String) tk);
+            rr.newToken = w.toByteArray(); // raw value incl. typecode, ready to replay
+        } else if (tk instanceof byte[]) {
+            rr.newToken = (byte[]) tk;
+        }
         rr.master = findStr(r.table, PK_ADDRESS);
         return rr;
     }
@@ -500,8 +515,7 @@ public class PhotonClient {
             {
                 W op = new W();
                 op.u8(OP_LOBBYSTATS);
-                W t = new W(); t.u8(21); t.cuint(0);
-                op.raw(t.toByteArray());
+                op.u8(0); // empty param table: all lobbies
                 mc.sendMsg(CMD_OP, op.toByteArray());
                 OpResp r = pumpOp(mc, OP_LOBBYSTATS, 8000);
                 if (r != null && r.ret == 0 && r.table != null) {
