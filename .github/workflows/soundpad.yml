@@ -1,0 +1,33 @@
+name: soundpad
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'soundpad/src/**'
+      - 'soundpad/assets/**'
+      - 'soundpad/AndroidManifest.xml'
+      - 'soundpad/build.sh'
+      - '.github/workflows/soundpad.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build APK
+        run: |
+          bash soundpad/build.sh > soundpad/build.log 2>&1 || (echo "build failed, tail:"; tail -40 soundpad/build.log; exit 1)
+
+      - name: Publish APK and log to branch
+        if: always()
+        run: |
+          cp soundpad/out/soundpad.apk soundpad/soundpad.apk 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f soundpad/soundpad.apk soundpad/build.log 2>/dev/null || git add -f soundpad/build.log
+          git diff --cached --quiet || git commit -m "soundpad: build artifacts"
+          git push

@@ -1,0 +1,61 @@
+++ dirname gillacap/build.sh
++ cd gillacap
+++ pwd
++ ROOT=/home/runner/work/11/11/gillacap
+++ sort -V
+++ tail -1
+++ ls -d /usr/local/lib/android/sdk/build-tools/34.0.0 /usr/local/lib/android/sdk/build-tools/35.0.0 /usr/local/lib/android/sdk/build-tools/35.0.1 /usr/local/lib/android/sdk/build-tools/36.0.0 /usr/local/lib/android/sdk/build-tools/36.1.0 /usr/local/lib/android/sdk/build-tools/37.0.0
++ BT=/usr/local/lib/android/sdk/build-tools/37.0.0
+++ sort -V
+++ tail -1
+++ ls -d /usr/local/lib/android/sdk/platforms/android-34 /usr/local/lib/android/sdk/platforms/android-34-ext10 /usr/local/lib/android/sdk/platforms/android-34-ext11 /usr/local/lib/android/sdk/platforms/android-34-ext12 /usr/local/lib/android/sdk/platforms/android-34-ext8 /usr/local/lib/android/sdk/platforms/android-35 /usr/local/lib/android/sdk/platforms/android-35-ext14 /usr/local/lib/android/sdk/platforms/android-35-ext15 /usr/local/lib/android/sdk/platforms/android-36 /usr/local/lib/android/sdk/platforms/android-36-ext18 /usr/local/lib/android/sdk/platforms/android-36-ext19 /usr/local/lib/android/sdk/platforms/android-36.1 /usr/local/lib/android/sdk/platforms/android-37.0 /usr/local/lib/android/sdk/platforms/android-37.1 /usr/local/lib/android/sdk/platforms/android-37.2 /usr/local/lib/android/sdk/platforms/android-37.2-beta1 /usr/local/lib/android/sdk/platforms/android-37.2-beta2 /usr/local/lib/android/sdk/platforms/android-37.2-beta3
++ PLAT=/usr/local/lib/android/sdk/platforms/android-37.2-beta3
++ echo 'build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0'
+build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
++ echo 'platform:    /usr/local/lib/android/sdk/platforms/android-37.2-beta3'
+platform:    /usr/local/lib/android/sdk/platforms/android-37.2-beta3
++ test -x /usr/local/lib/android/sdk/build-tools/37.0.0/d8
++ test -f /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar
++ rm -rf out
++ mkdir -p out/obj
++ echo '[1/5] javac'
+[1/5] javac
++ find src -name '*.java'
++ javac --release 8 -encoding UTF-8 -cp /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar -d out/obj @out/sources.txt
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: src/com/ollfx/gillacap/PhotonClient.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+3 warnings
++ echo '[2/5] d8'
+[2/5] d8
++ /usr/local/lib/android/sdk/build-tools/37.0.0/d8 --min-api 29 --lib /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar --output out 'out/obj/com/ollfx/gillacap/CapService$1.class' 'out/obj/com/ollfx/gillacap/CapService$2.class' 'out/obj/com/ollfx/gillacap/CapService$3.class' 'out/obj/com/ollfx/gillacap/CapService$Flow.class' out/obj/com/ollfx/gillacap/CapService.class 'out/obj/com/ollfx/gillacap/MainActivity$1.class' 'out/obj/com/ollfx/gillacap/MainActivity$2.class' 'out/obj/com/ollfx/gillacap/MainActivity$3$1.class' 'out/obj/com/ollfx/gillacap/MainActivity$3$2.class' 'out/obj/com/ollfx/gillacap/MainActivity$3.class' out/obj/com/ollfx/gillacap/MainActivity.class 'out/obj/com/ollfx/gillacap/PhotonClient$Conn.class' 'out/obj/com/ollfx/gillacap/PhotonClient$OpResp.class' 'out/obj/com/ollfx/gillacap/PhotonClient$Protector.class' 'out/obj/com/ollfx/gillacap/PhotonClient$R.class' 'out/obj/com/ollfx/gillacap/PhotonClient$Room.class' 'out/obj/com/ollfx/gillacap/PhotonClient$Round.class' 'out/obj/com/ollfx/gillacap/PhotonClient$W.class' out/obj/com/ollfx/gillacap/PhotonClient.class
++ test -f out/classes.dex
++ echo '[3/5] aapt2 link'
+[3/5] aapt2 link
++ /usr/local/lib/android/sdk/build-tools/37.0.0/aapt2 link -o out/base.apk -I /usr/local/lib/android/sdk/platforms/android-37.2-beta3/android.jar --manifest AndroidManifest.xml
++ echo '[4/5] add dex + align'
+[4/5] add dex + align
++ cp out/base.apk out/aligned.apk
++ cd out
++ zip -q aligned.apk classes.dex
++ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f 4 out/aligned.apk out/aligned2.apk
++ echo '[5/5] sign'
+[5/5] sign
++ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --key /home/runner/work/11/11/gillacap/../modmenu/keys/modmenu.pk8 --cert /home/runner/work/11/11/gillacap/../modmenu/keys/modmenu.x509.pem --out out/gillacap.apk out/aligned2.apk
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
++ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner verify out/gillacap.apk
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
++ ls -la out/gillacap.apk
+-rw-r--r-- 1 runner runner 29097 Dec 11 15:04 out/gillacap.apk
++ echo 'OK out/gillacap.apk'
+OK out/gillacap.apk
