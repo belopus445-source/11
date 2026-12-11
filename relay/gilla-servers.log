@@ -31690,3 +31690,15 @@ auth refused (32767) ApplicationNotFound
 auth refused (32767) ApplicationNotFound
 no candidate authenticated - is the network up? wrong region? try --region
 (full story in gilla-servers.log)
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 556)
+cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
