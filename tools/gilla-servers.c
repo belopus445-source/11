@@ -1295,6 +1295,7 @@ static int do_auth(conn_t *c, int on_nameserver, const unsigned char *token, int
     buf_t op = { 0 };
     buf_u8(&op, OP_AUTH);
     tbl_t t; tbl_init(&t);
+    fprintf(stderr, "  [dbg] do_auth ns=%d tok=%d tokn=%d ax=%d atype=%d axtok=%d variant=%d\n", on_nameserver, token!=NULL, token_len, ax!=NULL, ax?ax->atype:-9, (ax&&ax->token)?(int)strlen(ax->token):0, g_auth_variant);
     if (token && token_len > 0) {
         tbl_add(&t, PK_TOKEN);
         wr_raw_value(&t.b, token, token_len);
