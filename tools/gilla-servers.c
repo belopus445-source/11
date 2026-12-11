@@ -1919,7 +1919,7 @@ static int run_main(int argc, char **argv) {
                 }
             }
             free(base);
-        } else {
+        } else if (!g_appid[0]) {
             fprintf(stderr, "no apk given and no gilla-servers.cfg - cannot learn the app id\n"
                     "put gilla-mod.apk next to the exe or run: gilla-servers.exe C:\\path\\to\\gilla-mod.apk\n"
                     "(full story in gilla-servers.log)\n");
