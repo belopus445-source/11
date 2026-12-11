@@ -1,16 +1,52 @@
-==== olliE pcwork output v86 | 11.12.2026 21:03:50,01 ====
+==== olliE pcwork output v87 | 11.12.2026 21:09:04,92 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 86 : full tokens from frames ====
-/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 37.5 MB/s (639397 bytes in 0.016s)
-Входная длина = 727
-Выходная длина = 543
-CertUtil: -decode — команда успешно выполнена.
-TOKEN 516 u10.77.0.2:45792>86.105.169.212:27001
-AiSioc+eVASfYamnShyG9aB76lFnior5W54AavsAH5BGuLH7jcuT6b97ntEBxDX63u1OGRCiF4ld4wNV5M+eCFm3ykz6r5eEFNdnKsIHWSmFfZYVX7GZeK+qmGkUGWNykRd142UaM+WfN2IUhJWEFFoqeJsYBhsA5wYARWAY1u2RsfyTqmro6KQgKr5fgafiQyO83uOkmuo4nYApPTCxFi7rzQe6DdUYa+xjykzjg/dxzVkxpbuUjlpV2sGa4dN4koQOb11KQ0RcbTy0Ebr5NVnPLgrDtn6HTZxVpYxvYJppXfHAkcGelY5kaO8f6KR16rkbrWaLZeEkpsl3NjdH0hL8sKTAnk2Rr62vRufKtwCw8XONIHDNfe5ZyujwEbvT9X5vHzUN5qWlbjjVLmTK6OfuBSf/7I7lCSgNxzDIHaWwOZJ0WCC2h0LjU6uZNVGKIl75zCr04mJfXrcdDJhMoiyto8cIYY14SIP65k80a/h/5illJixwM2GHaC2cn5vnvA==
-TOKEN 556 u10.77.0.2:56561>86.105.169.121:27002
-Ag5qC2LZAdFphbwG16LvO/5PDKVSQWWl0rPJ5CF1CiYS3gK1yUNwH5YtNRcFMO8yYATfshunHtLYPfGol4q2MdgBdh/4npaPZ6ctpeSGYuZWusdiGDdn8V3zJO52zoHQjvFEeaIaUAkNa0jXviAniU0NVSkSph68IDhSynyN32UmFbqQIsZqQACaeURaZDWY/taa9pbcLF9dIL2252cKZ77JBvYsH3hSZP9yINg+UvgFlyz4OY+AEgUQQgtoVSBP5itukQHKCPQGZWKgyBa5+vFlPkvrRCOyIoJtpzIdMew4PQlGUDFFaEzGKJ/7673wrhSU9cCfNW3U1wWi++fVIEa37ULJROYS3F4lxeGQApShk0J6DTvQQzGSOR1Xrj+SJi44QjYiV12FMlVFEJY+Pgp0pDL/YMReusWIc8W/6b8B0NYvFwdfs7mD4noqjbH8uTqpH/N50XT1aGaS/jhgYne8B/M0jhXKLN9dbey7/GFJJeHchJgQpOtBDiHtlgfr0PMrb3O4OFyYPxELVTo7OzvZNqJd3VbhtUVwI0k92VZW
-TOKEN 516 u10.77.0.2:51124>86.105.169.212:27001
-AqTzS+MojThV+tCpHoDzvjaK6vB+fOyqcTXNF78TWRicIeL3re8BhneiJsA60benNVqpTeapdUtHcLxMFxLRuVJQbF/2FpI4af+R6WMJSLy4l/gOpDJRGcU7zhYAXAgR1uOWj+STl6tBkaOC/OmJyZ6TznypWF/FG0qdEYRY2/8VGs2XZaz4FTj6dxUKfcxmBuX2twOcKHFDMXhvybRRFy3EoHMoLRPRzA/BEBqpYwzf0ZEQhUgVfr6+vPYufSJ/rohq0OYmNrPkuDIInpxuRJADxyBQytDydWAXIP7Wj31x33BmIsjHQ9dvAURd8njoxozsMZ1M6g+7okZJ4T8rQhApDmnCvrq4JxxK/C2EM0ck2K4E/HsWV2VXBmoIPwONWVJjoV/SDrBAQY1Ecq2kg4zx9ecveoI6sEiuq/cFi0G2q9BT5smow+ssv7Wfp9EV6ZYLcSp/1xwtt8v1m5y186eE9/C49xan2xMr55U2/f007Uhe0VTDuQt+LdJ0uFjO6w==
-tokens found: 3
-==== battery 86 done ====
-==== end v86 ====
+==== pcwork battery 87 : exe run with 3 live tokens ====
+ERROR: The process "gilla-servers.exe" not found.
+Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
+--- try 1 (AiSioc 516) ---
+using --ticket (len 516)
+cannot open apk store-base.apk
+auth refused (32767) ApplicationNotFound
+  auth variant 5 ...
+auth refused (32767) ApplicationNotFound
+auth refused (32767) ApplicationNotFound
+no candidate authenticated - is the network up? wrong region? try --region
+(full story in gilla-servers.log)
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
+Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
+--- try 2 (Ag5q 556) ---
+using --ticket (len 556)
+cannot open apk store-base.apk
+no candidate authenticated - is the network up? wrong region? try --region
+(full story in gilla-servers.log)
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 556)
+cannot open apk store-base.apk
+Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
+--- try 3 (AqTz 516) ---
+using --ticket (len 516)
+cannot open apk store-base.apk
+no candidate authenticated - is the network up? wrong region? try --region
+(full story in gilla-servers.log)
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 556)
+cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:09:05 ====
+using --ticket (len 516)
+cannot open apk store-base.apk
+==== battery 87 done ====
+==== end v87 ====
