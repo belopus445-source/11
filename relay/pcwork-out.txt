@@ -1,47 +1,44 @@
-==== olliE pcwork output v96 | 11.12.2026 22:25:35,74 ====
+==== olliE pcwork output v97 | 11.12.2026 22:26:03,53 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 96 : do_auth debug (what is actually sent) ====
+==== pcwork battery 97 : mk_ax fix, variant sweep on 182 usw ====
 Входная длина = 366698
 Выходная длина = 274944
 CertUtil: -decode — команда успешно выполнена.
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=0 atype=-9 axtok=0 variant=-1
-auth refused (32767) Non token authentication is not allowed
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=0 atype=-9 axtok=0 variant=-1
-auth refused (32755) Missing token
-nameserver auth failed on both hosts
---- log dbg lines ---
+--- variant 0 ---
 photon token fetch failed - full story in gilla-servers.log
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
 auth refused (32753) Authentication token expired
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
 auth refused (32755) Missing token
-nameserver auth failed on both hosts
+--- variant 1 ---
+photon token fetch failed - full story in gilla-servers.log
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=-1 axtok=516 variant=-1
+auth refused (32753) Authentication token expired
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=-1 axtok=516 variant=-1
+auth refused (32755) Missing token
+--- variant 2 ---
+photon token fetch failed - full story in gilla-servers.log
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32753) Authentication token expired
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32755) Missing token
+--- variant 3 ---
 photon token fetch failed - full story in gilla-servers.log
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
 auth refused (32767) Non token authentication is not allowed
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
 auth refused (32755) Missing token
-nameserver auth failed on both hosts
+--- variant 4 ---
 photon token fetch failed - full story in gilla-servers.log
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
 auth refused (32767) Non token authentication is not allowed
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
 auth refused (32755) Missing token
-nameserver auth failed on both hosts
+--- variant 5 ---
 photon token fetch failed - full story in gilla-servers.log
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
 auth refused (32767) Non token authentication is not allowed
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
 auth refused (32755) Missing token
-nameserver auth failed on both hosts
-photon token fetch failed - full story in gilla-servers.log
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=0 atype=-9 axtok=0 variant=-1
-auth refused (32767) Non token authentication is not allowed
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=0 atype=-9 axtok=0 variant=-1
-auth refused (32755) Missing token
-nameserver auth failed on both hosts
-==== battery 96 done ====
-==== end v96 ====
+==== battery 97 done ====
+==== end v97 ====
