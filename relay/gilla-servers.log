@@ -29215,3 +29215,87 @@ no auth response from 86.105.169.153:27002
 no auth response from 86.105.169.153:27002
 no candidate authenticated - is the network up? wrong region? try --region
 (full story in gilla-servers.log)
+
+==== gilla-servers 2026-12-11 12:32:22 ====
+using --ticket (len 580)
+appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b
+version=
+region=usw
+titleid=1E8B93
+variant=-1
+saved C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg (appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b version= region=usw)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+auth refused (32767) Cloud mismatch
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 12:32:24 ====
+using --ticket (len 580)
+appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b
+version=
+region=usw
+titleid=1E8B93
+variant=-1
+saved C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg (appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b version= region=usw)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+no auth response from 86.105.169.103:5056
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 12:32:37 ====
+using --ticket (len 580)
+appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b
+version=
+region=usw
+titleid=1E8B93
+variant=-1
+saved C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg (appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b version= region=usw)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+no auth response from 86.105.169.103:4533
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 12:32:50 ====
+using --ticket (len 580)
+appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b
+version=
+region=usw
+titleid=1E8B93
+variant=-1
+saved C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg (appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b version= region=usw)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+auth refused (32767) Non token authentication is not allowed
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 12:32:52 ====
+using --ticket (len 580)
+appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b
+version=
+region=usw
+titleid=1E8B93
+variant=-1
+saved C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg (appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b version= region=usw)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+no auth response from 86.105.169.182:5056
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 12:33:05 ====
+using --ticket (len 580)
+appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b
+version=
+region=usw
+titleid=1E8B93
+variant=-1
+saved C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg (appid=5b556c07-784d-4c1a-9c56-1a5fc0a3c47b version= region=usw)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+no auth response from 86.105.169.103:443
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
