@@ -167,7 +167,7 @@ public class MainActivity extends Activity {
         final boolean all = showAll.isChecked();
         new Thread(new Runnable() {
             public void run() {
-                String[] hosts = {"86.105.169.103", "86.105.169.182", "86.105.169.153"};
+                String[] hosts = {"86.105.169.182", "86.105.169.153", "86.105.169.103"}; // .182 accepts the build-495984 token
                 List<PhotonClient.Room> rooms = null;
                 String err = "";
                 for (String h : hosts) {
@@ -179,9 +179,7 @@ public class MainActivity extends Activity {
                                 }
                             });
                     if (!rooms.isEmpty()) { err = ""; break; }
-                    err = PhotonClient.lastError;
-                    if (err != null && err.startsWith("connect failed")) continue;
-                    break; // got an answer: don't try other hosts
+                    err = PhotonClient.lastError; // auth refused on this host: try the next one
                 }
                 final List<PhotonClient.Room> fr = rooms;
                 final String fe = err;
