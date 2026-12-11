@@ -1,15 +1,15 @@
-#VER 82
+#VER 83
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 82 : walk frames4 via python ====
-del walk.b64
-echo aW1wb3J0IHN0cnVjdCwgcmUsIHN5cwpkID0gb3BlbignZnJhbWVzNC5iaW4nLCdyYicpLnJlYWQoKQppID0gMApyZWNzID0gMApydW5zID0gW10Ka2V5cyA9IHt9CndoaWxlIGkgKyA4IDw9IGxlbihkKToKICAgIGtsLCBkbCA9IHN0cnVjdC51bnBhY2soJz5JSScsIGRbaTppKzhdKQogICAgaWYga2wgPiA0MDAwIG9yIGkrOCtrbCtkbCA+IGxlbihkKToKICAgICAgICBwcmludCgnQkFEIGF0JywgaSk7IGJyZWFrCiAgICBrID0gZFtpKzg6aSs4K2tsXS5kZWNvZGUoJ2FzY2lpJywncmVwbGFjZScpCiAgICBwYXkgPSBkW2krOCtrbDppKzgra2wrZGxdCiAgICBrZXlzW2tdID0ga2V5cy5nZXQoaywwKSArIDEKICAgIGZvciBtIGluIHJlLmZpbmRpdGVyKHJiJ1tBLVphLXowLTkrLz1dezQwLH0nLCBwYXkpOgogICAgICAgIHJ1bnMuYXBwZW5kKChrLCBkbCwgbS5zdGFydCgpLCBtLmdyb3VwKClbOjMyXS5kZWNvZGUoJ2FzY2lpJywncmVwbGFjZScpLCBsZW4obS5ncm91cCgpKSkpCiAgICByZWNzICs9IDEKICAgIGkgKz0gOCtrbCtkbApwcmludCgncmVjb3JkcycsIHJlY3MsICdieXRlcycsIGksICcvJywgbGVuKGQpKQpwcmludCgndG9wIGZsb3dzOicpCmZvciBrLHYgaW4gc29ydGVkKGtleXMuaXRlbXMoKSwga2V5PWxhbWJkYSB4Oi14WzFdKVs6MTJdOgogICAgcHJpbnQoJyAnLCBrLCAneCcrc3RyKHYpKQpwcmludCgncHJpbnRhYmxlIHJ1bnM6JywgbGVuKHJ1bnMpKQpmb3IgciBpbiBydW5zWzoxNV06CiAgICBwcmludCgnICcsIHJbMF0sICduPScrc3RyKHJbMV0pLCAnYXQ9JytzdHIoclsyXSksICdsZW49JytzdHIocls0XSksIHJbM10pCg== >>walk.b64
-certutil -decode walk.b64 walk.py
-del walk.b64
-python walk.py
-echo ==== battery 82 done ====
-:end_v82
+echo ==== pcwork battery 83 : token forensics ====
+adb shell "logcat -d | grep -E 'TOKEN|token' | grep gillacap | tail -12"
+adb shell "ls -la /sdcard/Android/data/com.ollfx.gillacap/files/"
+echo ---- is game still up ----
+adb shell "pidof com.playgilla.gilla"
+adb shell "pidof com.ollfx.gillacap"
+echo ==== battery 83 done ====
+:end_v83
