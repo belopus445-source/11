@@ -1069,8 +1069,9 @@ static int  g_pf_429 = 0;          /* last playfab call hit the rate limit */
 static int mk_ax(authx_t *ax, char *params, int pcap, char *data, int dcap) {
     memset(ax, 0, sizeof *ax);
     ax->atype = -1;
-    if (!g_ptoken[0] || g_auth_variant < 0) return 0;
-    switch (g_auth_variant) {
+    if (!g_ptoken[0]) return 0;
+    int var = g_auth_variant >= 0 ? g_auth_variant : (g_variant_override >= 0 ? g_variant_override : 0);
+    switch (var) {
     case 0: ax->atype = 0; ax->token = g_ptoken; break;
     case 1: ax->token = g_ptoken; break;
     case 2: ax->atype = 0; ax->token = g_ptoken; ax->userid = g_userid[0] ? g_userid : NULL; break;
