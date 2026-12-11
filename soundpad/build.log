@@ -54,6 +54,6 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 + ls -la out/soundpad.apk
--rw-r--r-- 1 runner runner 1668167 Dec 11 15:16 out/soundpad.apk
+-rw-r--r-- 1 runner runner 1672263 Dec 11 15:25 out/soundpad.apk
 + echo 'OK out/soundpad.apk'
 OK out/soundpad.apk
