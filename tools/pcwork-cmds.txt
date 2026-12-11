@@ -1,23 +1,35 @@
-#VER 78
+#VER 79
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 78 : soundpad v1.1 + sounds to media dir ====
-del soundpad.apk
-powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/soundpad/soundpad.apk?cb=%RANDOM%%RANDOM%' -OutFile soundpad.apk"
-adb install -g soundpad.apk
-echo ---- push sounds ----
-adb shell "rm -rf /sdcard/Android/media/com.ollfx.soundpad/sounds"
-adb shell "mkdir -p /sdcard/Android/media/com.ollfx.soundpad/sounds"
-adb push soundpack\. /sdcard/Android/media/com.ollfx.soundpad/sounds/
-adb shell "ls /sdcard/Android/media/com.ollfx.soundpad/sounds | wc -l"
-echo ---- launch + logcat ----
-adb shell "am force-stop com.ollfx.soundpad"
-adb shell "monkey -p com.ollfx.soundpad -c android.intent.category.LAUNCHER 1"
-ping -n 6 127.0.0.1 >nul
-adb shell "logcat -d | grep -E 'I soundpad' | tail -3"
-echo ==== battery 78 done ====
-:end_v78
+echo ==== pcwork battery 79 : token + server list (build 495984) ====
+del gillacap.apk
+powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/gillacap/gillacap.apk?cb=%RANDOM%%RANDOM%' -OutFile gillacap.apk"
+adb install -g gillacap.apk
+adb shell "input keyevent KEYCODE_WAKEUP"
+adb shell "svc power stayon true"
+python pipeline\tap_dialog.py
+adb shell "am force-stop com.ollfx.gillacap"
+adb shell "rm -f /sdcard/Android/data/com.ollfx.gillacap/files/token.txt"
+adb shell "am start -n com.ollfx.gillacap/.MainActivity"
+ping -n 8 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+adb shell "am force-stop com.playgilla.gilla"
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 60 127.0.0.1 >nul
+python pipeline\tap_dialog.py
+ping -n 25 127.0.0.1 >nul
+echo ---- token state ----
+adb shell "ls -la /sdcard/Android/data/com.ollfx.gillacap/files/"
+set TOKEN=
+for /f "delims=" %%t in ('adb shell "cat /sdcard/Android/data/com.ollfx.gillacap/files/token.txt"') do set "TOKEN=%%t"
+if not defined TOKEN (echo NO TOKEN YET & goto end_v79)
+echo token len = %TOKEN:~0,8%...
+echo ---- server list ----
+del gilla-servers.cfg
+gilla-servers.exe store-base.apk --titleid 1E8B93 --version 495984 --ns 86.105.169.103:4530 --all --nopause --ticket "%TOKEN%"
+echo ==== battery 79 done ====
+:end_v79
