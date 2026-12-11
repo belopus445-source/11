@@ -1,37 +1,17 @@
-#VER 90
+#VER 91
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 90 : region/ns sweep ====
+echo ==== pcwork battery 91 : read playfab/photon failure story ====
 taskkill /im gilla-servers.exe /f
-del gilla-servers.cfg
-set T1=AiSioc+eVASfYamnShyG9aB76lFnior5W54AavsAH5BGuLH7jcuT6b97ntEBxDX63u1OGRCiF4ld4wNV5M+eCFm3ykz6r5eEFNdnKsIHWSmFfZYVX7GZeK+qmGkUGWNykRd142UaM+WfN2IUhJWEFFoqeJsYBhsA5wYARWAY1u2RsfyTqmro6KQgKr5fgafiQyO83uOkmuo4nYApPTCxFi7rzQe6DdUYa+xjykzjg/dxzVkxpbuUjlpV2sGa4dN4koQOb11KQ0RcbTy0Ebr5NVnPLgrDtn6HTZxVpYxvYJppXfHAkcGelY5kaO8f6KR16rkbrWaLZeEkpsl3NjdH0hL8sKTAnk2Rr62vRufKtwCw8XONIHDNfe5ZyujwEbvT9X5vHzUN5qWlbjjVLmTK6OfuBSf/7I7lCSgNxzDIHaWwOZJ0WCC2h0LjU6uZNVGKIl75zCr04mJfXrcdDJhMoiyto8cIYY14SIP65k80a/h/5illJixwM2GHaC2cn5vnvA==
-echo --- ns 86.105.169.103:4530 region eu ---
-del gilla-servers.cfg
-gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.103:4530 --region eu
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 6"
-echo --- ns 86.105.169.103:4530 region use ---
-del gilla-servers.cfg
-gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.103:4530 --region use
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 6"
-echo --- ns 86.105.169.212:4530 region eu ---
-del gilla-servers.cfg
-gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.212:4530 --region eu
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 6"
-echo --- ns 86.105.169.212:4530 region usw ---
-del gilla-servers.cfg
-gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.212:4530 --region usw
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 6"
-echo --- ns 86.105.169.121:4530 region eu ---
-del gilla-servers.cfg
-gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.121:4530 --region eu
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 6"
-echo --- ns 86.105.169.103:4530 region asia ---
-del gilla-servers.cfg
-gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.103:4530 --region asia
-powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 6"
-echo ==== battery 90 done ====
-:end_v90
+echo --- log info ---
+dir gilla-servers.log
+echo --- findstr playfab/photon/token/session ---
+findstr /i "playfab photon token session login http" gilla-servers.log
+echo --- tail 60 ---
+powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 60"
+echo ==== battery 91 done ====
+:end_v91
