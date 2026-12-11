@@ -1,11 +1,17 @@
-#VER 73
+#VER 74
 @echo off
 chcp 65001 >nul
+set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 73 : full scan vs master 4530 ====
+echo ==== pcwork battery 74 : server system check ====
+echo ---- version endpoint ----
+curl -sk "https://auth.gillavr.com/version?cb=%RANDOM%%RANDOM%"
+echo ---- installed game ----
+adb shell "dumpsys package com.playgilla.gilla | grep -E 'versionName|versionCode|lastUpdateTime'"
+echo ---- master probe (old format, expect: token expired) ----
 del gilla-servers.cfg
 gilla-servers.exe store-base.apk --ticket "At3Unwn910xhvryJSWEZnyYOOQe8s7Nhp0fnl3hL2PXj/oSgkOVOhGmH1UNKQT8TfDCnBTcnGxjtjLHYaSP9XSIVQti0CUA6BVFiRVKniOWVGywKg6isZ2yFatLE81TRWimvmlwldBH5cY8nb58YZA8sRzepx4DoP3MH3ffeK0YiGyKcsMMfk0OUw7PUdvNI6qEmW9r0va6PJbXMclgn7AVjIGiDEyolmjpshEvk4d1rNvz0zCA3eT0gsjrs4k/9Pho44/qwcyl9G4sMGqORfwuonDIzwsGu8aIukBJB4xko1HBe1zUdU4ZdP9/NQt7vigmvaxEMLjCXWF/YODlraU+7i2YVVopOg9ECQdul+8erRwzM+8mVM3VtOeXHagh9Hra4IBBuU5vgNqdkFfGUmfTY/v2Nf7+MdyJRxvCmWGuMzC+UtnrK4BfmqazKggRDIg6s25IrNG0QxyRVE6+URzx9GSBwjGVv9aT27GuimW9/uHKVK9YgSwTE27c+5nJDOQds81H9500R2iYnk3RKhdk7zyKqk1cheuPqXk9OTEoSJWBuXHBFSAc3FJwIwJwTDg==" --titleid 1E8B93 --ns 86.105.169.103:4530 --nopause
-echo ==== battery 73 done ====
-:end_v73
+echo ==== battery 74 done ====
+:end_v74
