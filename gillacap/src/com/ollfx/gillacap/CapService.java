@@ -43,6 +43,13 @@ public class CapService extends VpnService {
 
     private final Map<String, Flow> flows = new HashMap<String, Flow>();
 
+    /** so PhotonClient can protect() its sockets while our VPN is up */
+    static CapService current;
+    static boolean protectSocket(Socket s) {
+        CapService c = current;
+        return c == null || c.protect(s);
+    }
+
     private static final class Flow {
         boolean udp;
         Socket tcp;
@@ -60,6 +67,7 @@ public class CapService extends VpnService {
     @Override
     public void onCreate() {
         super.onCreate();
+        current = this;
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         NotificationChannel ch = new NotificationChannel("cap", "Capture", NotificationManager.IMPORTANCE_LOW);
         nm.createNotificationChannel(ch);
@@ -98,6 +106,7 @@ public class CapService extends VpnService {
     @Override
     public void onDestroy() {
         running = false;
+        current = null;
         try { if (tun != null) tun.close(); } catch (IOException ignored) {}
         super.onDestroy();
     }
