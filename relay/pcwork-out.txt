@@ -1,52 +1,25 @@
-==== olliE pcwork output v87 | 11.12.2026 21:14:17,66 ====
+==== olliE pcwork output v88 | 11.12.2026 21:15:00,88 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 87 : exe run with 3 live tokens ====
+==== pcwork battery 88 : exe from platform-tools with apk ====
 ERROR: The process "gilla-servers.exe" not found.
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
---- try 1 (AiSioc 516) ---
-using --ticket (len 516)
-cannot open apk store-base.apk
-using --ticket (len 556)
-cannot open apk store-base.apk
-
-==== gilla-servers 2026-12-11 21:09:05 ====
-using --ticket (len 516)
-cannot open apk store-base.apk
-
-==== gilla-servers 2026-12-11 21:14:17 ====
-using --ticket (len 516)
-cannot open apk store-base.apk
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
---- try 2 (Ag5q 556) ---
-using --ticket (len 556)
-cannot open apk store-base.apk
-using --ticket (len 516)
-cannot open apk store-base.apk
-
-==== gilla-servers 2026-12-11 21:14:17 ====
-using --ticket (len 516)
-cannot open apk store-base.apk
-
-==== gilla-servers 2026-12-11 21:14:18 ====
-using --ticket (len 556)
-cannot open apk store-base.apk
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
---- try 3 (AqTz 516) ---
-using --ticket (len 516)
-cannot open apk store-base.apk
-using --ticket (len 516)
-cannot open apk store-base.apk
-
-==== gilla-servers 2026-12-11 21:14:17 ====
-using --ticket (len 516)
-cannot open apk store-base.apk
-
-==== gilla-servers 2026-12-11 21:14:18 ====
-using --ticket (len 556)
-cannot open apk store-base.apk
-
-==== gilla-servers 2026-12-11 21:14:18 ====
-using --ticket (len 516)
-cannot open apk store-base.apk
-==== battery 87 done ====
-==== end v87 ====
+File Not Found
+Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\gilla-servers.cfg
+--- try AiSioc 516 ---
+'gilla-servers.exe' is not recognized as an internal or external command,
+operable program or batch file.
+probing 886e731e-7071-4ae4-95c0-e61739dad6fd ...
+auth refused (32767) ApplicationNotFound
+probing ee3d0cd2-254e-47a7-a8cb-bc94d9658c54 ...
+auth refused (32767) ApplicationNotFound
+probing 8255d333-5683-4943-a58a-ccb207ff1dce ...
+auth refused (32767) ApplicationNotFound
+probing b3c1c7f0-bd20-4ee7-a0f1-899b24bca6d7 ...
+auth refused (32767) ApplicationNotFound
+probing cbac6039-9c09-46a1-b5f2-4e5124ccb5ed ...
+auth refused (32767) ApplicationNotFound
+probing e15ca19d-e649-4852-97d5-7fe8ccc44e94 ...
+auth refused (32767) ApplicationNotFound
+no candidate authenticated - is the network up? wrong region? try --region
+(full story in gilla-servers.log)
+==== battery 88 done ====
+==== end v88 ====
