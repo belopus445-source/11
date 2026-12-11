@@ -1,29 +1,39 @@
-==== olliE pcwork output v78 | 11.12.2026 20:28:19,87 ====
+==== olliE pcwork output v79 | 11.12.2026 20:33:20,92 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 78 : soundpad v1.1 + sounds to media dir ====
+==== pcwork battery 79 : token + server list (build 495984) ====
 Performing Streamed Install
 Success
----- push sounds ----
-soundpack\.\: 80 files pushed, 0 skipped. 20.3 MB/s (12410867 bytes in 0.582s)
-80
----- launch + logcat ----
+ui bytes 3385
+buttons: []
+no buttons found; interactive nodes:
+Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
+ui bytes 5624
+buttons: [('', '', '40', '288', '440', '343'), ('', '', '40', '353', '440', '408')]
+tap button '' at 240 380
   bash arg: -p
-  bash arg: com.ollfx.soundpad
+  bash arg: com.playgilla.gilla
   bash arg: -c
   bash arg: android.intent.category.LAUNCHER
   bash arg: 1
-args: [-p, com.ollfx.soundpad, -c, android.intent.category.LAUNCHER, 1]
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
  arg: "-p"
- arg: "com.ollfx.soundpad"
+ arg: "com.playgilla.gilla"
  arg: "-c"
  arg: "android.intent.category.LAUNCHER"
  arg: "1"
-data="com.ollfx.soundpad"
+data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=10ms (0ms mobile, 0ms wifi, 10ms not connected)
-12-11 20:24:08.556 31840 31840 I soundpad: SoundPadActivity onCreate
-12-11 20:28:31.577 32222 32222 I soundpad: SoundPadActivity onCreate
-12-11 20:28:31.594 32222 32222 I soundpad: loaded 88 sounds
-==== battery 78 done ====
-==== end v78 ====
+## Network stats: elapsed time=13ms (0ms mobile, 0ms wifi, 13ms not connected)
+ui bytes 2483
+buttons: []
+no buttons found; interactive nodes:
+---- token state ----
+total 560
+drwxrws--- 2 u0_a213 ext_data_rw   4096 2026-12-11 20:33 .
+drwxrws--- 3 u0_a213 ext_data_rw   4096 2026-12-10 21:13 ..
+-rw-rw---- 1 u0_a213 ext_data_rw 558595 2026-12-11 20:35 auth-frames.bin
+cat: /sdcard/Android/data/com.ollfx.gillacap/files/token.txt: No such file or directory
+NO TOKEN YET 
+The system cannot find the batch label specified - end_v79
+==== end v79 ====
