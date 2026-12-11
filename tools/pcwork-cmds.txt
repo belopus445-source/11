@@ -1,16 +1,32 @@
-#VER 93
+#VER 94
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 93 : UDP frame headers + UDP probe ====
-del hdr.b64 2>nul
-del hdr.py 2>nul
-echo aW1wb3J0IHN0cnVjdCxzb2NrZXQsc3lzCmZyb20gY29sbGVjdGlvbnMgaW1wb3J0IGRlZmF1bHRkaWN0CnA9b3BlbignZnJhbWVzNC5iaW4nLCdyYicpLnJlYWQoKQppPTA7IHJlY3M9W10Kd2hpbGUgaSs4PD1sZW4ocCk6CiAgICBrbCxkbD1zdHJ1Y3QudW5wYWNrKCc+SUknLHBbaTppKzhdKTsgaSs9OAogICAgaWYga2w+MzAwIG9yIGRsPjcwMDAwIG9yIGkra2wrZGw+bGVuKHApOgogICAgICAgIHByaW50KCdCQUQgYXQnLGktOCxrbCxkbCwndG90YWwnLGxlbihwKSk7IGJyZWFrCiAgICBrPXBbaTppK2tsXS5kZWNvZGUoJ2xhdGluMScpOyBpKz1rbAogICAgZD1wW2k6aStkbF07IGkrPWRsCiAgICByZWNzLmFwcGVuZCgoayxkKSkKcHJpbnQoJ3JlY29yZHMnLGxlbihyZWNzKSwndG90YWwnLGxlbihwKSkKZz1kZWZhdWx0ZGljdChsaXN0KQpmb3IgayxkIGluIHJlY3M6IGdba10uYXBwZW5kKGQpCmZvciBrIGluIGc6CiAgICBwcmludCgnS0VZJyxrLCdjb3VudCcsbGVuKGdba10pLCdsZW5zJyxzb3J0ZWQoc2V0KGxlbihkKSBmb3IgZCBpbiBnW2tdKSlbOjhdKQogICAgc2Vlbj1zZXQoKTsgbj0wCiAgICBmb3IgZCBpbiBnW2tdOgogICAgICAgIGg9ZFs6MTJdLmhleCgpCiAgICAgICAgaWYgaCBpbiBzZWVuOiBjb250aW51ZQogICAgICAgIHNlZW4uYWRkKGgpOyBuKz0xCiAgICAgICAgaWYgbj40OiBicmVhawogICAgICAgIHByaW50KCcgIGhlYWQnLGxlbihkKSxkWzozMl0uaGV4KCkpCmhpdHM9MApmb3IgdGFnIGluIChiJ0FpU2lvYycsYidBZzVxJyxiJ0FxVHonKToKICAgIGZvciBrLGQgaW4gcmVjczoKICAgICAgICBqPWQuZmluZCh0YWcpCiAgICAgICAgaWYgaj49MDoKICAgICAgICAgICAgcHJpbnQoJ1RPSycsdGFnLGssJ29mZicsaiwnbGVuJyxsZW4oZCkpCiAgICAgICAgICAgIHByaW50KCcgIHByZScsZFttYXgoMCxqLTMyKTpqXS5oZXgoKSkKICAgICAgICAgICAgcHJpbnQoJyAgdGFpbCcsZFstMTY6XS5oZXgoKSkKICAgICAgICAgICAgYnJlYWsKZm9yIGsgaW4gZzoKICAgIGlmIG5vdCAoay5lbmRzd2l0aCgnOjI3MDAxJykgb3Igay5lbmRzd2l0aCgnOjI3MDAyJykpOiBjb250aW51ZQogICAgZD1nW2tdWzBdCiAgICBpcCxwb3J0PWsucnNwbGl0KCc+JywxKVsxXS5yc3BsaXQoJzonLDEpCiAgICBzPXNvY2tldC5zb2NrZXQoc29ja2V0LkFGX0lORVQsc29ja2V0LlNPQ0tfREdSQU0pOyBzLnNldHRpbWVvdXQoMS4wKQogICAgdHJ5OgogICAgICAgIHMuc2VuZHRvKGQsKGlwLGludChwb3J0KSkpCiAgICAgICAgZ290PTAKICAgICAgICBpbXBvcnQgdGltZTsgdD10aW1lLnRpbWUoKQogICAgICAgIHdoaWxlIHRpbWUudGltZSgpLXQ8NDoKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgcixhPXMucmVjdmZyb20oNjU1MzUpOyBnb3QrPTEKICAgICAgICAgICAgICAgIHByaW50KCdVRFAtUkVTUCcsaXAscG9ydCwnbGVuJyxsZW4ocikscls6NDBdLmhleCgpKQogICAgICAgICAgICBleGNlcHQgc29ja2V0LnRpbWVvdXQ6CiAgICAgICAgICAgICAgICBwYXNzCiAgICAgICAgcHJpbnQoJ1VEUC1QUk9CRScsaXAscG9ydCwnc2VudCcsbGVuKGQpLCdyZXNwb25zZXMnLGdvdCkKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBwcmludCgnVURQLUVSUicsaXAscG9ydCxlKQogICAgcy5jbG9zZSgpCg==>>hdr.b64
-del hdr.py 2>nul
-certutil -decode hdr.b64 hdr.py
-python hdr.py
-echo ==== battery 93 done ====
-:end_v93
+echo ==== pcwork battery 94 : TCP 4530 usw sweep over game hosts ====
+taskkill /im gilla-servers.exe /f 2>nul
+set T1=AiSioc+eVASfYamnShyG9aB76lFnior5W54AavsAH5BGuLH7jcuT6b97ntEBxDX63u1OGRCiF4ld4wNV5M+eCFm3ykz6r5eEFNdnKsIHWSmFfZYVX7GZeK+qmGkUGWNykRd142UaM+WfN2IUhJWEFFoqeJsYBhsA5wYARWAY1u2RsfyTqmro6KQgKr5fgafiQyO83uOkmuo4nYApPTCxFi7rzQe6DdUYa+xjykzjg/dxzVkxpbuUjlpV2sGa4dN4koQOb11KQ0RcbTy0Ebr5NVnPLgrDtn6HTZxVpYxvYJppXfHAkcGelY5kaO8f6KR16rkbrWaLZeEkpsl3NjdH0hL8sKTAnk2Rr62vRufKtwCw8XONIHDNfe5ZyujwEbvT9X5vHzUN5qWlbjjVLmTK6OfuBSf/7I7lCSgNxzDIHaWwOZJ0WCC2h0LjU6uZNVGKIl75zCr04mJfXrcdDJhMoiyto8cIYY14SIP65k80a/h/5illJixwM2GHaC2cn5vnvA==
+echo --- ns 86.105.169.182:4530 region usw ---
+del gilla-servers.cfg 2>nul
+gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.182:4530 --region usw
+powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 4"
+echo --- ns 86.105.169.153:4530 region usw ---
+del gilla-servers.cfg 2>nul
+gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.153:4530 --region usw
+powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 4"
+echo --- ns 86.105.169.121:4530 region usw ---
+del gilla-servers.cfg 2>nul
+gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.121:4530 --region usw
+powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 4"
+echo --- ns 86.105.169.60:4530 region usw ---
+del gilla-servers.cfg 2>nul
+gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.60:4530 --region usw
+powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 4"
+echo --- ns 86.105.169.168:4530 region usw ---
+del gilla-servers.cfg 2>nul
+gilla-servers.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %T1% --titleid 1E8B93 --ns 86.105.169.168:4530 --region usw
+powershell -NoProfile -Command "Get-Content gilla-servers.log -Tail 4"
+echo ==== battery 94 done ====
+:end_v94
