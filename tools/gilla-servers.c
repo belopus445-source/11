@@ -1062,6 +1062,7 @@ static char g_session[1024];       /* playfab session ticket */
 static char g_userid[64];          /* playfab id */
 static char g_ptoken[1024];        /* photon custom auth token */
 static int  g_auth_variant = -1;   /* which auth param layout worked */
+static int  g_variant_override = -1; /* --variant N: force auth layout (debug) */
 static int  g_pf_429 = 0;          /* last playfab call hit the rate limit */
 
 /* rebuild the working auth extras (params/data are caller scratch) */
@@ -1529,6 +1530,7 @@ static int run_main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--version") && i + 1 < argc) strncpy(g_version, argv[++i], sizeof g_version - 1);
         else if (!strcmp(argv[i], "--region") && i + 1 < argc) strncpy(g_region, argv[++i], sizeof g_region - 1);
         else if (!strcmp(argv[i], "--ns") && i + 1 < argc) g_ns_override = argv[++i];
+        else if (!strcmp(argv[i], "--variant") && i + 1 < argc) g_variant_override = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--metaid") && i + 1 < argc) strncpy(g_metaid, argv[++i], sizeof g_metaid - 1);
         else if (!strcmp(argv[i], "--nonce") && i + 1 < argc) strncpy(g_nonce, argv[++i], sizeof g_nonce - 1);
         else if (!strcmp(argv[i], "--build") && i + 1 < argc) g_signin_build = atol(argv[++i]);
@@ -1795,7 +1797,7 @@ static int run_main(int argc, char **argv) {
                     /* the sign-in ticket is the PLAYFAB session ticket; the photon
                        token itself comes from GetPhotonAuthenticationToken below */
                     strncpy(g_session, g_signin_ticket, sizeof g_session - 1);
-                    g_auth_variant = 0;
+                    g_auth_variant = g_variant_override >= 0 ? g_variant_override : 0;
                 }
 
                 /* find the playfab title unless told */
