@@ -1,10 +1,11 @@
-==== olliE pcwork output v82 | 11.12.2026 20:47:57,62 ====
+==== olliE pcwork output v82 | 11.12.2026 20:48:42,68 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
 ==== pcwork battery 82 : walk frames4 via python ====
 Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\walk.b64
 Входная длина = 1099
-Выходная длина = 820
-CertUtil: -decode — команда успешно выполнена.
+Функция EncodeToFile возвратила Файл существует. 0x80070050 (WIN32: 80 ERROR_FILE_EXISTS)
+CertUtil: -decode команда НЕ ВЫПОЛНЕНА: 0x80070050 (WIN32: 80 ERROR_FILE_EXISTS)
+CertUtil: Файл существует.
 records 1735 bytes 588484 / 588484
 top flows:
   u10.77.0.2:56561>86.105.169.121:27002 x299
