@@ -31914,3 +31914,13 @@ using sign-in ticket directly (len 516)
 auth refused (32767) Non token authentication is not allowed
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 22:20:58 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=0 atype=-9 axtok=0 variant=-1
+auth refused (32767) Non token authentication is not allowed
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=0 atype=-9 axtok=0 variant=-1
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
