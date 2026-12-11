@@ -1,6 +1,12 @@
-==== olliE pcwork output v73 | 11.12.2026 12:44:24,64 ====
+==== olliE pcwork output v74 | 11.12.2026 19:52:26,76 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 73 : full scan vs master 4530 ====
+==== pcwork battery 74 : server system check ====
+---- version endpoint ----
+not found---- installed game ----
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+adb.exe: no devices/emulators found
+---- master probe (old format, expect: token expired) ----
 Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
 using --ticket (len 580)
 str near PlayFabSharedSettings @240 in assets/bin/Data/698b2db098268c640929a7b8090a31eb:
@@ -761,7 +767,7 @@ auth refused (32767) Cloud mismatch
   auth variant 4 ...
 auth refused (32767) Cloud mismatch
   auth variant 5 ...
-no auth response from 86.105.169.103:4530
+auth refused (32767) Cloud mismatch
 auth refused (32767) Cloud mismatch
 probing 3d840be1-61d4-452e-804a-195890327972 ...
   using sign-in ticket directly as photon token (len 580)
@@ -797,5 +803,5 @@ auth refused (32767) ApplicationNotFound
 auth refused (32767) ApplicationNotFound
 no candidate authenticated - is the network up? wrong region? try --region
 (full story in gilla-servers.log)
-==== battery 73 done ====
-==== end v73 ====
+==== battery 74 done ====
+==== end v74 ====
