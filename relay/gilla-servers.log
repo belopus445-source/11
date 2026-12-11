@@ -31714,3 +31714,11 @@ cannot open apk store-base.apk
 ==== gilla-servers 2026-12-11 21:14:18 ====
 using --ticket (len 516)
 cannot open apk store-base.apk
+
+==== gilla-servers 2026-12-11 21:17:31 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
