@@ -31778,3 +31778,51 @@ using sign-in ticket directly (len 516)
 auth refused (32767) Cloud mismatch
 auth refused (32756) Cloud gillavrfusionprod / Region asia is not available.
 nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 21:34:49 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 21:34:51 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32756) Cloud gillavrfusionprod / Region use is not available.
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 21:34:53 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Non token authentication is not allowed
+auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 21:34:54 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Non token authentication is not allowed
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 21:34:56 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Non token authentication is not allowed
+auth refused (32756) Cloud gillavrfusionprod / Region eu is not available.
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 21:34:59 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32756) Cloud gillavrfusionprod / Region asia is not available.
+nameserver auth failed on both hosts
