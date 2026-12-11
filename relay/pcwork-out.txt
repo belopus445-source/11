@@ -1,18 +1,11 @@
-==== olliE pcwork output v67 | 11.12.2026 11:54:44,86 ====
+==== olliE pcwork output v66 | 11.12.2026 11:55:21,56 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 67 : ship new exe + run ====
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\g.b64
-Входная длина = 366751
-Выходная длина = 274944
-CertUtil: -decode — команда успешно выполнена.
- Volume in drive C has no label.
- Volume Serial Number is 7076-0FCB
-
- Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-
-11.12.2026  11:54           274 944 gilla-servers.exe
-               1 File(s)        274 944 bytes
-               0 Dir(s)   7 927 054 336 bytes free
+==== pcwork battery 66 : static build + run ====
+'gcc' is not recognized as an internal or external command,
+operable program or batch file.
+BUILD FAILED - trying plain gcc 
+'gcc' is not recognized as an internal or external command,
+operable program or batch file.
 Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
 using --ticket (len 580)
 str near PlayFabSharedSettings @240 in assets/bin/Data/698b2db098268c640929a7b8090a31eb:
@@ -840,5 +833,5 @@ auth refused (32767) ApplicationNotFound
 auth refused (32767) ApplicationNotFound
 no candidate authenticated - is the network up? wrong region? try --region
 (full story in gilla-servers.log)
-==== battery 67 done ====
-==== end v67 ====
+==== battery 66 done ====
+==== end v66 ====
