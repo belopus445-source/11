@@ -1,19 +1,14 @@
-#VER 80
+#VER 81
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 80 : token now + frames walk ====
-adb shell "pidof com.playgilla.gilla"
-adb shell "ls -la /sdcard/Android/data/com.ollfx.gillacap/files/"
-set TOKEN=
-for /f "delims=" %%t in ('adb shell "cat /sdcard/Android/data/com.ollfx.gillacap/files/token.txt"') do set "TOKEN=%%t"
-if defined TOKEN (echo TOKEN FOUND & gilla-servers.exe store-base.apk --titleid 1E8B93 --version 495984 --ns 86.105.169.103:4530 --all --nopause --ticket "%TOKEN%" & goto done80)
-echo no token - walking frames for printable runs
-adb pull /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin frames4.bin
-powershell -Command "$b=[IO.File]::ReadAllBytes('frames4.bin'); $i=0; $found=0; while ($i+8 -le $b.Length) { $kl=$b[$i]*16777216+$b[$i+1]*65536+$b[$i+2]*256+$b[$i+3]; $dl=$b[$i+4]*16777216+$b[$i+5]*65536+$b[$i+6]*256+$b[$i+7]; if (($kl -gt 4000) -or ($i+8+$kl+$dl -gt $b.Length)) { Write-Output ('BAD at '+$i); break }; $k=[Text.Encoding]::ASCII.GetString($b[($i+8)..($i+7+$kl)]); $pay=$b[($i+8+$kl)..($i+7+$kl+$dl]); $txt=[Text.Encoding]::ASCII.GetString($pay); if ($txt -match '[A-Za-z0-9+/=]{40,}') { $m=$Matches[0]; if ($found -lt 6) { Write-Output ('RUN n='+$dl+' len='+$m.Length+' key='+$k+' tok='+$m.Substring(0,[Math]::Min(24,$m.Length))) }; $found++ }; $i=$i+8+$kl+$dl }; Write-Output ('total runs='+$found)"
-:done80
-echo ==== battery 80 done ====
-:end_v80
+echo ==== pcwork battery 81 : frames4 b64 ====
+certutil -encode frames4.bin frames4.b64
+echo BEGIN B64
+type frames4.b64
+echo END B64
+echo ==== battery 81 done ====
+:end_v81
