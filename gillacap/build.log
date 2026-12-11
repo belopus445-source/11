@@ -25,6 +25,8 @@ platform:    /usr/local/lib/android/sdk/platforms/android-37.2-beta3
 warning: [options] source value 8 is obsolete and will be removed in a future release
 warning: [options] target value 8 is obsolete and will be removed in a future release
 warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: src/com/ollfx/gillacap/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 Note: src/com/ollfx/gillacap/PhotonClient.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 3 warnings
@@ -56,6 +58,6 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 + ls -la out/gillacap.apk
--rw-r--r-- 1 runner runner 29097 Dec 11 15:04 out/gillacap.apk
+-rw-r--r-- 1 runner runner 29097 Dec 11 17:24 out/gillacap.apk
 + echo 'OK out/gillacap.apk'
 OK out/gillacap.apk
