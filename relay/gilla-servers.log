@@ -31826,3 +31826,43 @@ using sign-in ticket directly (len 516)
 auth refused (32767) Cloud mismatch
 auth refused (32756) Cloud gillavrfusionprod / Region asia is not available.
 nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 22:12:29 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Non token authentication is not allowed
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 22:12:32 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Non token authentication is not allowed
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 22:12:34 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Non token authentication is not allowed
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 22:12:36 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-11 22:12:38 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+auth refused (32767) Cloud mismatch
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
