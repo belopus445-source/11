@@ -1,39 +1,36 @@
-==== olliE pcwork output v79 | 11.12.2026 20:33:20,92 ====
+==== olliE pcwork output v80 | 11.12.2026 20:38:53,31 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 79 : token + server list (build 495984) ====
-Performing Streamed Install
-Success
-ui bytes 3385
-buttons: []
-no buttons found; interactive nodes:
-Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
-ui bytes 5624
-buttons: [('', '', '40', '288', '440', '343'), ('', '', '40', '353', '440', '408')]
-tap button '' at 240 380
-  bash arg: -p
-  bash arg: com.playgilla.gilla
-  bash arg: -c
-  bash arg: android.intent.category.LAUNCHER
-  bash arg: 1
-args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
- arg: "-p"
- arg: "com.playgilla.gilla"
- arg: "-c"
- arg: "android.intent.category.LAUNCHER"
- arg: "1"
-data="com.playgilla.gilla"
-data="android.intent.category.LAUNCHER"
-Events injected: 1
-## Network stats: elapsed time=13ms (0ms mobile, 0ms wifi, 13ms not connected)
-ui bytes 2483
-buttons: []
-no buttons found; interactive nodes:
----- token state ----
-total 560
+==== pcwork battery 80 : token now + frames walk ====
+1132
+total 588
 drwxrws--- 2 u0_a213 ext_data_rw   4096 2026-12-11 20:33 .
 drwxrws--- 3 u0_a213 ext_data_rw   4096 2026-12-10 21:13 ..
--rw-rw---- 1 u0_a213 ext_data_rw 558595 2026-12-11 20:35 auth-frames.bin
+-rw-rw---- 1 u0_a213 ext_data_rw 588484 2026-12-11 20:38 auth-frames.bin
 cat: /sdcard/Android/data/com.ollfx.gillacap/files/token.txt: No such file or directory
-NO TOKEN YET 
-The system cannot find the batch label specified - end_v79
-==== end v79 ====
+no token - walking frames for printable runs
+/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 32.5 MB/s (588484 bytes in 0.017s)
+At line:1 char:394
++ ... g($b[($i+8)..($i+7+$kl)]); $pay=$b[($i+8+$kl)..($i+7+$kl+$dl]); $txt= ...
++                                                                 ~
+Unexpected token ']' in expression or statement.
+At line:1 char:394
++ ... ng($b[($i+8)..($i+7+$kl)]); $pay=$b[($i+8+$kl)..($i+7+$kl+$dl]); $txt ...
++                                                                  ~
+Missing closing ')' in expression.
+At line:1 char:87
++ ... ('frames4.bin'); $i=0; $found=0; while ($i+8 -le $b.Length) { $kl=$b[ ...
++                                                                 ~
+Missing closing '}' in statement block or type definition.
+At line:1 char:395
++ ... ($b[($i+8)..($i+7+$kl)]); $pay=$b[($i+8+$kl)..($i+7+$kl+$dl]); $txt=[ ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+At line:1 char:658
++ ... ,[Math]::Min(24,$m.Length))) }; $found++ }; $i=$i+8+$kl+$dl }; Write- ...
++                                                                 ~
+Unexpected token '}' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 
+==== battery 80 done ====
+==== end v80 ====
