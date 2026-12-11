@@ -1,12 +1,18 @@
-==== olliE pcwork output v66 | 11.12.2026 11:47:43,78 ====
+==== olliE pcwork output v67 | 11.12.2026 11:54:44,86 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 66 : static build + run ====
-Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.c
-'gcc' is not recognized as an internal or external command,
-operable program or batch file.
-BUILD FAILED - trying plain gcc 
-'gcc' is not recognized as an internal or external command,
-operable program or batch file.
+==== pcwork battery 67 : ship new exe + run ====
+Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\g.b64
+Входная длина = 366751
+Выходная длина = 274944
+CertUtil: -decode — команда успешно выполнена.
+ Volume in drive C has no label.
+ Volume Serial Number is 7076-0FCB
+
+ Directory of C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
+
+11.12.2026  11:54           274 944 gilla-servers.exe
+               1 File(s)        274 944 bytes
+               0 Dir(s)   7 927 054 336 bytes free
 Could Not Find C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\gilla-servers.cfg
 using --ticket (len 580)
 str near PlayFabSharedSettings @240 in assets/bin/Data/698b2db098268c640929a7b8090a31eb:
@@ -753,10 +759,8 @@ apk scan: 48 candidate id(s), 44+48+24 title id candidate(s)
   title cand: FreshCounts
   title cand: FreshTurns
   title cand: GillaDarkness
-  (playfab code 403 NotAuthorizedByTitle) raw: {"code":403,"status":"Forbidden","error":"NotAuthorizedByTitle","errorCode":1191,"errorMessage":"Action not authorized by title"}
-playfab login failed (title 1E8B93) - full story in gilla-servers.log
 probing 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b ...
-  using sign-in ticket as photon token (len 580)
+  using sign-in ticket directly as photon token (len 580)
   photon token len 580
   auth variant 0 ...
 auth refused (32755) Missing token
@@ -772,7 +776,7 @@ auth refused (32755) Missing token
 auth refused (32755) Missing token
 auth refused (32755) Authentication type 'None' not supported
 probing 3d840be1-61d4-452e-804a-195890327972 ...
-  using sign-in ticket as photon token (len 580)
+  using sign-in ticket directly as photon token (len 580)
   photon token len 580
   auth variant 0 ...
 auth refused (32755) Missing token
@@ -788,7 +792,7 @@ auth refused (32755) Missing token
 auth refused (32755) Missing token
 auth refused (32755) Authentication type 'None' not supported
 probing 41a670cd-e5c3-4164-8d62-ab185061e6df ...
-  using sign-in ticket as photon token (len 580)
+  using sign-in ticket directly as photon token (len 580)
   photon token len 580
   auth variant 0 ...
 auth refused (32767) ApplicationNotFound
@@ -819,7 +823,7 @@ auth refused (32755) Missing token
 auth refused (32755) Missing token
 auth refused (32755) Authentication type 'None' not supported
 probing 41a670cd-e5c3-4164-8d62-ab185061e6df ...
-  using sign-in ticket as photon token (len 580)
+  using sign-in ticket directly as photon token (len 580)
   photon token len 580
   auth variant 0 ...
 auth refused (32767) ApplicationNotFound
@@ -836,5 +840,5 @@ auth refused (32767) ApplicationNotFound
 auth refused (32767) ApplicationNotFound
 no candidate authenticated - is the network up? wrong region? try --region
 (full story in gilla-servers.log)
-==== battery 66 done ====
-==== end v66 ====
+==== battery 67 done ====
+==== end v67 ====
