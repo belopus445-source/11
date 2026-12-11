@@ -1,27 +1,23 @@
-#VER 77
+#VER 78
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 77 : install soundpad + push sounds ====
+echo ==== pcwork battery 78 : soundpad v1.1 + sounds to media dir ====
 del soundpad.apk
 powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/soundpad/soundpad.apk?cb=%RANDOM%%RANDOM%' -OutFile soundpad.apk"
 adb install -g soundpad.apk
-adb shell "dumpsys package com.ollfx.soundpad | grep versionName"
-echo ---- copy pack to a clean folder ----
-rd /s /q soundpack
-robocopy "C:\Users\Компьютерный Мир\Desktop\пак звуков для саундпада" soundpack /E /NFL /NDL /NJH /NJS
-dir soundpack | findstr File
-echo ---- push to headset ----
-adb shell "rm -rf /sdcard/Android/data/com.ollfx.soundpad/files/sounds"
-adb push soundpack /sdcard/Android/data/com.ollfx.soundpad/files/
-adb shell "mv /sdcard/Android/data/com.ollfx.soundpad/files/soundpack /sdcard/Android/data/com.ollfx.soundpad/files/sounds"
-adb shell "ls /sdcard/Android/data/com.ollfx.soundpad/files/sounds | wc -l"
-echo ---- launch soundpad once ----
+echo ---- push sounds ----
+adb shell "rm -rf /sdcard/Android/media/com.ollfx.soundpad/sounds"
+adb shell "mkdir -p /sdcard/Android/media/com.ollfx.soundpad/sounds"
+adb push soundpack\. /sdcard/Android/media/com.ollfx.soundpad/sounds/
+adb shell "ls /sdcard/Android/media/com.ollfx.soundpad/sounds | wc -l"
+echo ---- launch + logcat ----
+adb shell "am force-stop com.ollfx.soundpad"
 adb shell "monkey -p com.ollfx.soundpad -c android.intent.category.LAUNCHER 1"
 ping -n 6 127.0.0.1 >nul
-adb shell "logcat -d | grep soundpad | tail -5"
-echo ==== battery 77 done ====
-:end_v77
+adb shell "logcat -d | grep -E 'I soundpad' | tail -3"
+echo ==== battery 78 done ====
+:end_v78
