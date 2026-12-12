@@ -1,20 +1,14 @@
-#VER 115
+#VER 116
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 115 : capture on step by step ====
-adb shell "input keyevent KEYCODE_WAKEUP"
-adb shell "am start -n com.ollfx.gillacap/.MainActivity"
-ping -n 5 127.0.0.1 >nul
-echo --- before ---
+echo ==== pcwork battery 116 : capture state after delay (no taps) ====
+ping -n 7 127.0.0.1 >nul
 python ui.py dump
-echo --- tap toggle ---
-python ui.py tap "toggle capture"
-ping -n 4 127.0.0.1 >nul
-echo --- after toggle (expect consent dialog) ---
-python ui.py dump
-echo ==== battery 115 done ====
-:end_v115
+adb shell "dumpsys activity activities | grep -i vpn"
+adb shell "dumpsys connectivity | grep -i \"VPN\" | head -5"
+echo ==== battery 116 done ====
+:end_v116
