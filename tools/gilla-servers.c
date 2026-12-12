@@ -1384,10 +1384,10 @@ static int server_round(conn_t *c, const char *host, const char *port,
             strncpy(master_addr, (char *)a.bytes, master_len - 1);
             val_free(&a);
         } else {
-            master_addr[0] = 0;
-            fprintf(stderr, "  [dbg] auth ok but no PK_ADDRESS: table_n=%d hex:", r.table_n);
-            for (int q = 0; q < r.table_n && q < 320; q++) fprintf(stderr, "%02x", r.table[q]);
-            fprintf(stderr, "\n");
+            /* new cluster: auth answers with a refreshed PK_TOKEN only; the master is the same host */
+            fprintf(stderr, "  auth ok, no PK_ADDRESS -> master is the same host %s:%s\n", host, port);
+            strncpy(master_addr, host, master_len - 1);
+            master_addr[master_len - 1] = 0;
         }
     }
     free(r.table);
