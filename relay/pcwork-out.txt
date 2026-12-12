@@ -1,22 +1,11 @@
-==== olliE pcwork output v115 | 12.12.2026 16:27:27,87 ====
+==== olliE pcwork output v116 | 12.12.2026 16:32:45,70 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 115 : capture on step by step ====
-Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
---- before ---
-TXT GillaCap 
-TXT Gilla Servers 
-TXT capture stopped |  
-TXT REFRESH LIST CLICK
-TXT all rooms CLICK
-TXT TOGGLE CAPTURE (VPN) CLICK
---- tap toggle ---
-TAP 'TOGGLE CAPTURE (VPN)' 250 312
---- after toggle (expect consent dialog) ---
-TXT GillaCap 
-TXT Gilla Servers 
-TXT capture stopped |  
-TXT REFRESH LIST CLICK
-TXT all rooms CLICK
-TXT TOGGLE CAPTURE (VPN) CLICK
-==== battery 115 done ====
-==== end v115 ====
+==== pcwork battery 116 : capture state after delay (no taps) ====
+  3: VpnNetworkProvider:0
+  NetworkAgentInfo{network{100}  handle{432902426637}  ni{WIFI CONNECTED extra: } created=2026-12-12T10:06:49.182Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 15990 firstValidated 17134 lastValidated 17134  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::b0ab:42ff:fe82:ef50/64,192.168.68.113/24 ] DnsAddresses: [ /79.140.16.68,/94.41.80.18 ] UsePrivateDns: true PrivateDnsServerName: dns.google ValidatedPrivateDnsAddresses: [8.8.4.4,8.8.8.8] Domains: null MTU: 0 ServerAddress: /192.168.68.1 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::62a4:b7ff:fe18:1e5c wlan0 mtu 0,192.168.68.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 192.168.68.1 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=2473Kbps LinkDnBandwidth>=48556Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="Focuslife-79", BSSID=60:a4:b7:18:1e:2b, band=2, mMatchLocalOnlySpecifiers=false]> TransportInfo: <SSID: "Focuslife-79", BSSID: 60:a4:b7:18:1e:2b, MAC: b2:ab:42:82:ef:50, IP: /192.168.68.113, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: 5, RSSI: -64, Link speed: 390Mbps, Tx Link speed: 390Mbps, Max Supported Tx Link speed: 866Mbps, Rx Link speed: 585Mbps, Max Supported Rx Link speed: 866Mbps, Frequency: 5180MHz, Net ID: 2, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"Focuslife-79"wpa2-pskMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>> SignalStrength: -64 OwnerUid: 10077 AdminUids: [10077] SSID: "Focuslife-79" UnderlyingNetworks: Null]}  factorySerialNumber=4}
+      NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=9, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND&NOT_VCN_MANAGED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=10, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&FOREGROUND&NOT_VCN_MANAGED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+Failed to write while dumping service connectivity: Broken pipe
+==== battery 116 done ====
+==== end v116 ====
