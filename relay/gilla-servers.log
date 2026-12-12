@@ -32132,3 +32132,13 @@ auth refused (32767) Invalid authentication token
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=49 variant=-1
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-12 15:25:55 ====
+using --ticket (len 580)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=580 variant=-1
+auth refused (32767) Cloud mismatch
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=580 variant=-1
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
