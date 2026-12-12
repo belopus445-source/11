@@ -3,10 +3,11 @@
 
 Pipeline (fail closed, every stage self-verifies):
   1. ZIP rebuild: copies all entries verbatim (compression preserved),
-     realigns stored entries (.so -> 16 KiB, others -> 4), adds
-     classes2.dex + lib/arm64-v8a/libmodmenu.so.
-  2. libmain.so: injects DT_NEEDED "libmodmenu.so" into .dynamic
-     (reuses dynstr slack; refuses to run without a spare DT_NULL).
+     realigns stored entries (.so -> 16 KiB, others -> 4), adds classes2.dex.
+  2. Preferred merged-loader path: replaces lib/arm64-v8a/libmain.so with
+     the locally built merged loader/menu library. No unlisted libmodmenu.so
+     dependency is added. The legacy --libmod path remains available for old
+     separate-library builds.
   3. classes.dex: neutralizes integrity/signature checks in
      com/gilla/guard/* by rewriting flagged method bodies to return
      true/1/void (void/Z/I return types only; anything else is skipped
@@ -19,9 +20,12 @@ Pipeline (fail closed, every stage self-verifies):
      content digest + signature from scratch.
 
 Usage:
-  python tools/patch_apk.py --apk app.apk --libmod libmodmenu.so \
+  python tools/patch_apk.py --apk app.apk --libmain modmenu/libmain.so \
       --classes2 classes2.dex -o gilla-mod.apk --key modmenu.pk8 \
       --cert modmenu.x509.der
+
+`--libmod` is retained for the legacy split-loader layout; new builds must
+use `--libmain` so the menu and Unity loader share the stock library name.
 """
 from __future__ import annotations
 
@@ -985,8 +989,12 @@ def verify_v2(apk: Path, cert_der: bytes | None = None) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apk", type=Path, required=True)
-    ap.add_argument("--libmod", type=Path, required=True)
-    ap.add_argument("--classes2", type=Path, required=True)
+    ap.add_argument("--libmain", type=Path,
+                    help="merged libmain.so containing the menu and loader")
+    ap.add_argument("--libmod", type=Path,
+                    help="legacy split menu library; use --libmain for new builds")
+    ap.add_argument("--classes2", type=Path,
+                    help="classes2.dex (required when building, not verifying)")
     ap.add_argument("--key", type=Path, required=True)
     ap.add_argument("--cert", type=Path, required=True, help="DER x509")
     ap.add_argument("-o", "--out", type=Path, required=True)
@@ -996,13 +1004,31 @@ def main() -> int:
     if args.verify_only:
         verify_v2(args.apk, args.cert.read_bytes())
         return 0
+    if bool(args.libmain) == bool(args.libmod):
+        raise SystemExit("choose exactly one of --libmain or legacy --libmod")
+    if not args.classes2:
+        raise SystemExit("--classes2 is required when building an APK")
 
     with zipfile.ZipFile(args.apk) as z:
-        libmain = z.read("lib/arm64-v8a/libmain.so")
+        stock_libmain = z.read("lib/arm64-v8a/libmain.so")
         classes = z.read("classes.dex")
         manifest = z.read("AndroidManifest.xml")
 
-    libmain = elf_dt_needed_inject(libmain, "libmodmenu.so")
+    if args.libmain:
+        libmain = args.libmain.read_bytes()
+        if (b"JNI_OnLoad" not in libmain or
+                b"Java_com_modmenu_Natives_preload" not in libmain):
+            raise SystemExit("--libmain is not the merged mod loader (JNI exports missing)")
+        log("using merged libmain.so: no libmodmenu.so dependency")
+        adds = {
+            "classes2.dex": args.classes2.read_bytes(),
+        }
+    else:
+        libmain = elf_dt_needed_inject(stock_libmain, "libmodmenu.so")
+        adds = {
+            "classes2.dex": args.classes2.read_bytes(),
+            "lib/arm64-v8a/libmodmenu.so": args.libmod.read_bytes(),
+        }
     classes, notes = dex_guard_patch(classes)
     classes, note = dex_unfinalize_class(classes,
                                         "Lcom/gilla/guard/GillaGameActivity;")
@@ -1019,10 +1045,6 @@ def main() -> int:
                                    "com.modmenu.ModActivity")
     log("manifest activity -> com.modmenu.ModActivity")
 
-    adds = {
-        "classes2.dex": args.classes2.read_bytes(),
-        "lib/arm64-v8a/libmodmenu.so": args.libmod.read_bytes(),
-    }
     replaces = {
         "lib/arm64-v8a/libmain.so": libmain,
         "classes.dex": classes,
@@ -1041,9 +1063,16 @@ def main() -> int:
     with zipfile.ZipFile(args.out) as z:
         names = z.namelist()
         assert "classes2.dex" in names, "classes2.dex missing"
-        assert "lib/arm64-v8a/libmodmenu.so" in names, "libmodmenu.so missing"
         lm = z.read("lib/arm64-v8a/libmain.so")
-        assert b"libmodmenu.so\x00" in lm, "DT_NEEDED lost"
+        if args.libmain:
+            assert "lib/arm64-v8a/libmodmenu.so" not in names, \
+                "merged path must not add an unlisted split library"
+            assert b"Java_com_modmenu_Natives_preload" in lm, \
+                "merged JNI preload export missing"
+        else:
+            assert "lib/arm64-v8a/libmodmenu.so" in names, \
+                "legacy libmodmenu.so missing"
+            assert b"libmodmenu.so\x00" in lm, "DT_NEEDED lost"
         man = z.read("AndroidManifest.xml")
         assert (b"com.modmenu.ModActivity" in man or
                 "com.modmenu.ModActivity".encode("utf-16-le") in man), "manifest swap lost"

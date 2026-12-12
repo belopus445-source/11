@@ -819,17 +819,18 @@ static unsigned long wire_resolved[64];
 
 static void *wire_fn(int wire) {
     const WireTarget *t;
+    unsigned long expected;
     if (wire < 0 || wire >= (int)(sizeof(wire_targets) / sizeof(wire_targets[0]))) return 0;
     t = &wire_targets[wire];
+    /* A generated row carries the exact method-pointer RVA from the same APK
+       dump. Without it, an index alone is stale data and stays inert. */
+    if (!g.il2cpp_base || !t->rva) return 0;
+    expected = g.il2cpp_base + t->rva;
     if (wire_resolved[wire]) {
         unsigned long cv = wire_resolved[wire];
-        /* cached value must re-validate: poisoned .bss once pre-filled this
-           table with garbage and call_void branched straight into it */
-        if (g.il2cpp_base && cv >= g.il2cpp_base + 0x29d8670UL &&
-            cv < g.il2cpp_base + 0x64ab7f8UL) return (void *)cv;
+        if (cv == expected) return (void *)cv;
         wire_resolved[wire] = 0;
     }
-    if (!g.il2cpp_base) return 0;
     unsigned long *slot = (unsigned long *)(g.il2cpp_base + WIRE_ARRAY_VA
                                            + (unsigned long)t->idx * 8);
     /* the method-pointer table page is not guaranteed readable: v37 died
@@ -846,10 +847,14 @@ static void *wire_fn(int wire) {
         return 0;
     }
     unsigned long v = *slot;
-    if (v >= g.il2cpp_base + 0x29d8670UL && v < g.il2cpp_base + 0x64ab7f8UL) {
+    /* Exact match prevents a stale row from turning into an arbitrary call.
+       call_void/call_f32 still verify that the target page is executable. */
+    if (v == expected) {
         wire_resolved[wire] = v;
         return (void *)v;
     }
+    LOGE("wire %s: idx=%d expected=%p got=%p - UNRESOLVED",
+         t->name, t->idx, (void *)expected, (void *)v);
     return 0;
 }
 

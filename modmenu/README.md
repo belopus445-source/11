@@ -20,12 +20,14 @@ locally and never committed.
 
 `tools/dump_il2cpp.py` (repo root `tools/`) parses the decrypted metadata
 (`tools/decrypt_metadata.py` output) into `dump/targets.json` /
-`dump/tables.json`. `tools/gen_wiring.py` then locates the
-`methodPointers` array in `libil2cpp.so` (tolerant code-pointer run in
-`.data.rel.ro`, length matched against the method-row count from the
-dump) and emits RVAs into `src/wiring.h`. A target whose RVA resolves to
-0 renders as `UNRESOLVED` in the menu footer and its button stays inert -
-fail closed, never a wild call.
+`dump/tables.json`. `tools/gen_wiring.py` consumes the current dump registration and, when
+`--apk` is supplied, validates every target RVA against the executable
+`PT_LOAD` ranges in that APK's `libil2cpp.so`. It emits the method-table VA,
+row count, method index, and exact expected RVA into `src/wiring.h`. At
+runtime a slot is callable only when it equals `il2cpp_base + expected_rva`;
+a missing or mismatched row renders as `UNRESOLVED` and stays inert. The
+checked-in header intentionally has no feature rows until a matching dump
+for the installed build is available - stale indices never become calls.
 
 Feature list lives in `tools/gen_wiring.py` (`FEATURES`). `set_timeScale`
 drives the time-scale slider (static float setter); the rest are no-arg
@@ -36,12 +38,12 @@ action buttons.
 `tools/patch_apk.py` runs five stages, each self-checked:
 
 1. **ZIP rebuild** - entries copied with compression preserved, stored
-   entries realigned (`.so` -> 16 KiB, rest -> 4), `classes2.dex` +
-   `libmodmenu.so` added.
-2. **`libmain.so` DT_NEEDED injection** - `libmodmenu.so` added to
-   `.dynamic` (dynstr slack reuse, keeps a `DT_NULL` terminator; refuses
-   to continue without one). The menu loads at `System.loadLibrary("main")`
-   time, i.e. before any game code.
+   entries realigned (`.so` -> 16 KiB, rest -> 4), and `classes2.dex` added.
+2. **Merged `libmain.so` replacement** - the locally built loader/menu
+   library keeps the stock filename and exports both Unity's loader ABI and
+   the menu preload entry. No unlisted `libmodmenu.so` dependency is added,
+   and the menu loads at `System.loadLibrary("main")` time, before game code.
+   The patcher still accepts `--libmod` for old split-loader builds.
 3. **Guard neutralizer** - methods in `com/gilla/guard/*` whose names look
    like integrity/signature checks (`check|verify|valid|detect|tamper|
    frida|root|sign|...`) get their bodies rewritten to `return true/1`
@@ -70,11 +72,11 @@ package verification only needs a consistent signer; it is not a secret.
 /tmp/venv/bin/python tools/gen_wiring.py --apk app.apk \
     --targets dump/targets.json --tables dump/tables.json -o modmenu/src/wiring.h
 /tmp/venv/bin/python tools/mkdex.py -o classes2.dex
-sh modmenu/build.sh                       # -> modmenu/libmodmenu.so
+sh modmenu/build.sh                       # -> modmenu/libmain.so
 
-# 3. repack + sign + verify
+# 3. repack + sign + verify (merged loader path)
 /tmp/venv/bin/python tools/patch_apk.py --apk app.apk \
-    --libmod modmenu/libmodmenu.so --classes2 classes2.dex \
+    --libmain modmenu/libmain.so --classes2 classes2.dex \
     --key modmenu/keys/modmenu.pk8 --cert modmenu/keys/modmenu.x509.der \
     -o gilla-mod.apk
 ```

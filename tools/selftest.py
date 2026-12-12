@@ -68,7 +68,9 @@ print('androguard dex asserts OK')
     print(out.strip())
 
     # --- 2. native .so link hygiene ---
-    sh(PY, "tools/socheck.py", "modmenu/libmodmenu.so")
+    # The current build is a merged libmain.so; the old split
+    # libmodmenu.so path remains only for legacy APKs.
+    sh(PY, "tools/socheck.py", "modmenu/libmain.so")
 
     # --- 3. optional pack+sign stage against a real base apk ---
     if args.apk:
@@ -77,9 +79,9 @@ print('androguard dex asserts OK')
         import patch_apk as P
         unsigned = work / "selftest-unsigned.apk"
         outapk = work / "selftest-mod.apk"
-        so = (ROOT / "modmenu/libmodmenu.so").read_bytes()
+        so = (ROOT / "modmenu/libmain.so").read_bytes()
         classes2 = dex.read_bytes()
-        replaces = {"classes2.dex": classes2, "lib/arm64-v8a/libmodmenu.so": so}
+        replaces = {"classes2.dex": classes2, "lib/arm64-v8a/libmain.so": so}
         P.rebuild_zip(base, unsigned, adds={}, replaces=replaces)
         cert = (ROOT / "modmenu/keys/modmenu.x509.der").read_bytes()
         P.sign_v2_unsigned(unsigned, outapk,

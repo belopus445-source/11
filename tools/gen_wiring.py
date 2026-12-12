@@ -31,11 +31,9 @@ FEATURES = [
     ("set_gravity", "F"),
 ]
 
-# The method pointer table in this build is NOT in the file: .data.rel.ro
-# pointer slots are RELA-relocated and the game's metadata init fills the
-# arrays at runtime (file bytes are zero). This VA (Il2CppMetadataRegistration
-# slot: count 181670 -> 0x65e0548) is read live by the menu after init;
-# entries outside the code range leave the target UNRESOLVED (fail closed).
+# These are only compatibility defaults for old dumps that predate the
+# registration record. A current dump carries both values in
+# targets.json["registration"] and wins over these defaults.
 WIRE_ARRAY_VA = 0x65E0548
 WIRE_ARRAY_LEN = 181670
 
@@ -90,36 +88,98 @@ def find_method_pointers(so: bytes, method_rows: int):
     return best, in_exec, v2o
 
 
+def executable_ranges(so: bytes) -> list[tuple[int, int]]:
+    """Return load-bias-relative executable ranges from an arm64 ELF.
+
+    The generated rva is later checked against the live method pointer. This
+    range check catches a name/index mismatch before it reaches the target
+    process; it does not replace the exact pointer comparison in modmenu.c.
+    """
+    from elftools.elf.elffile import ELFFile
+
+    elf = ELFFile(io.BytesIO(so))
+    ranges = []
+    for seg in elf.iter_segments():
+        if seg["p_type"] == "PT_LOAD" and (seg["p_flags"] & 1):
+            start = int(seg["p_vaddr"])
+            end = start + int(seg["p_memsz"])
+            if end > start:
+                ranges.append((start, end))
+    return ranges
+
+
+def parse_int(value, field: str) -> int:
+    if isinstance(value, bool):
+        raise SystemExit("%s: boolean is not an integer" % field)
+    try:
+        return int(value, 0) if isinstance(value, str) else int(value)
+    except (TypeError, ValueError):
+        raise SystemExit("%s: invalid integer %r" % (field, value))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--apk", type=Path,
+                    help="base APK; validates every generated RVA against libil2cpp.so")
     ap.add_argument("--targets", type=Path, required=True)
     ap.add_argument("--tables", type=Path, required=True)
     ap.add_argument("-o", "--out", type=Path, required=True)
     args = ap.parse_args()
 
     tables = json.loads(args.tables.read_text())
-    ftab = next((t for t in tables if t["region"] == "F"), None)
+    ftab = next((t for t in tables if t.get("region") == "F"), None)
     if not ftab:
         raise SystemExit("tables.json: region F missing")
 
-    targets = json.loads(args.targets.read_text())["targets"]
+    target_doc = json.loads(args.targets.read_text())
+    registration = target_doc.get("registration") or {}
+    if "method_pointers_va" not in registration or "count" not in registration:
+        raise SystemExit(
+            "targets.json: registration.method_pointers_va/count missing; "
+            "rerun dump_il2cpp.py against the current APK")
+    array_va = parse_int(registration["method_pointers_va"],
+                         "registration.method_pointers_va")
+    array_len = parse_int(registration["count"], "registration.count")
+    if array_va <= 0 or array_len <= 0:
+        raise SystemExit("targets.json: invalid method-pointer registration")
+
+    exec_ranges = []
+    if args.apk:
+        try:
+            with zipfile.ZipFile(args.apk) as z:
+                il2cpp = z.read("lib/arm64-v8a/libil2cpp.so")
+        except (OSError, KeyError, zipfile.BadZipFile) as exc:
+            raise SystemExit("APK: cannot read lib/arm64-v8a/libil2cpp.so: %s" % exc)
+        exec_ranges = executable_ranges(il2cpp)
+        if not exec_ranges:
+            raise SystemExit("libil2cpp.so: no executable PT_LOAD range")
+
+    targets = target_doc.get("targets") or {}
     rows = []
     for name, kind in FEATURES:
-        found = None
+        candidates = []
         for key, ents in targets.items():
             if not key.endswith(":" + name):
                 continue
             for e in ents:
-                if e["region"] == "F" and e["index"] < WIRE_ARRAY_LEN:
-                    found = e
-                    break
-            if found:
-                break
-        if not found:
-            raise SystemExit("feature %s: no F row in dump (or idx >= %d) - fix FEATURES"
-                             % (name, WIRE_ARRAY_LEN))
-        print("  %-24s idx=%-7d" % (name, found["index"]))
-        rows.append((name, kind, found["index"]))
+                idx = parse_int(e.get("index"), "%s.index" % name)
+                if e.get("region") != "F" or idx < 0 or idx >= array_len:
+                    continue
+                rva = parse_int(e.get("rva", 0), "%s.rva" % name)
+                if rva > 0:
+                    candidates.append((e, idx, rva))
+
+        if not candidates:
+            raise SystemExit(
+                "feature %s: no current F row with an RVA (array length %d); "
+                "fix FEATURES or refresh the dump" % (name, array_len))
+        found, idx, rva = candidates[0]
+        if exec_ranges and not any(lo <= rva < hi for lo, hi in exec_ranges):
+            raise SystemExit(
+                "feature %s: RVA 0x%x is outside libil2cpp executable PT_LOADs" %
+                (name, rva))
+        print("  %-24s idx=%-7d rva=0x%x" % (name, idx, rva))
+        rows.append((name, kind, idx, rva))
 
     with open(args.out, "w") as fh:
         fh.write("/* generated by tools/gen_wiring.py - do not edit */\n")
@@ -129,14 +189,16 @@ def main() -> int:
         fh.write("    const char *name;\n")
         fh.write("    int idx;\n")
         fh.write("    int kind;\n")
+        fh.write("    unsigned long rva;\n")
         fh.write("} WireTarget;\n\n")
         fh.write("/* runtime-filled method table (link-time VA; add il2cpp base) */\n")
-        fh.write("#define WIRE_ARRAY_VA 0x%xUL\n" % WIRE_ARRAY_VA)
-        fh.write("#define WIRE_ARRAY_LEN %d\n\n" % WIRE_ARRAY_LEN)
+        fh.write("#define WIRE_ARRAY_VA 0x%xUL\n" % array_va)
+        fh.write("#define WIRE_ARRAY_LEN %d\n\n" % array_len)
         fh.write("static const WireTarget wire_targets[] = {\n")
-        for name, kind, idx in rows:
+        for name, kind, idx, rva in rows:
             k = "WIRE_F32" if kind == "F" else "WIRE_VOID"
-            fh.write('    { "%s", %d, %s },\n' % (name, idx, k))
+            fh.write('    { "%s", %d, %s, 0x%xUL },\n' %
+                      (name, idx, k, rva))
         fh.write("};\n\n#endif\n")
     print("wrote %s (%d targets)" % (args.out, len(rows)))
     return 0
