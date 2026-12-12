@@ -1,23 +1,25 @@
-#VER 103
+#VER 104
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 103 : fresh 516 token from auth-frames -> exe on 182/153/103 ====
+echo ==== pcwork battery 104 : fresh token -> ns 78 region sweep ====
 taskkill /im gilla-servers.exe /f 2>nul
-del auth-frames.bin 2>nul
-del fresh.txt 2>nul
-adb pull /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin auth-frames.bin
-python extract.py auth-frames.bin
 set /p TF=<fresh.txt
+echo token head: %TF:~0,12%
+echo --- ns 86.105.169.78:4530 region usw ---
 del gilla-servers.cfg 2>nul
-echo --- 182 usw --all ---
-gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.182:4530 --region usw --all --nopause
-echo --- 153 usw --all ---
-gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.153:4530 --region usw --all --nopause
-echo --- 103 usw --all ---
-gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.103:4530 --region usw --all --nopause
-echo ==== battery 103 done ====
-:end_v103
+gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.78:4530 --region usw --all --nopause
+echo --- ns 86.105.169.78:4530 region eu ---
+del gilla-servers.cfg 2>nul
+gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.78:4530 --region eu --all --nopause
+echo --- ns 86.105.169.78:4530 region asia ---
+del gilla-servers.cfg 2>nul
+gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.78:4530 --region asia --all --nopause
+echo --- ns 86.105.169.78:4530 region use ---
+del gilla-servers.cfg 2>nul
+gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.78:4530 --region use --all --nopause
+echo ==== battery 104 done ====
+:end_v104
