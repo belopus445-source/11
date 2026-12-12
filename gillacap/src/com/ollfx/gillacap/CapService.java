@@ -512,6 +512,21 @@ public class CapService extends VpnService {
 
     private static String findToken(byte[] b) {
         int n = b.length;
+        // build-495984 photon token: string (0x07) of 516/556 base64 chars, e.g. the
+        // "Content-Length: 519" HTTP-init body (07 84 04 + token) or a table value
+        for (int i = 0; i + 3 < n; i++) {
+            if ((b[i] & 0xFF) != 0x07) continue;
+            int p = i + 1, slen = 0, sh = 0; boolean more = true;
+            while (p < n && more) {
+                int v = b[p] & 0xFF; p++;
+                slen |= (v & 0x7F) << sh; sh += 7;
+                if ((v & 0x80) == 0) more = false;
+            }
+            if ((slen == 516 || slen == 556) && p + slen <= n) {
+                String s = asciiIfClean(b, p, slen);
+                if (s != null && s.matches("[A-Za-z0-9+/=]+")) return s;
+            }
+        }
         for (int i = 0; i + 3 < n; i++) {
             if ((b[i] & 0xFF) == 0xDD && (b[i + 1] & 0xFF) == 0x07) {
                 int p = i + 2;
@@ -523,7 +538,7 @@ public class CapService extends VpnService {
                     sh += 7;
                     if ((v & 0x80) == 0) more = false;
                 }
-                if (slen > 20 && slen < 8000 && p + slen <= n) {
+                if (slen >= 400 && slen < 8000 && p + slen <= n) { // short strings (e.g. 49-char sign-in ticket) are not the photon token
                     String s = asciiIfClean(b, p, slen);
                     if (s != null) return s;
                 }
