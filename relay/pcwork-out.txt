@@ -1,44 +1,180 @@
-==== olliE pcwork output v97 | 11.12.2026 22:26:03,53 ====
+==== olliE pcwork output v98 | 12.12.2026 15:07:57,18 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 97 : mk_ax fix, variant sweep on 182 usw ====
-Входная длина = 366698
-Выходная длина = 274944
+==== pcwork battery 98 : install gillacap, capture on, launch game, token, refresh ====
+Входная длина = 1686
+Выходная длина = 1262
 CertUtil: -decode — команда успешно выполнена.
---- variant 0 ---
-photon token fetch failed - full story in gilla-servers.log
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-auth refused (32753) Authentication token expired
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-auth refused (32755) Missing token
---- variant 1 ---
-photon token fetch failed - full story in gilla-servers.log
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=-1 axtok=516 variant=-1
-auth refused (32753) Authentication token expired
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=-1 axtok=516 variant=-1
-auth refused (32755) Missing token
---- variant 2 ---
-photon token fetch failed - full story in gilla-servers.log
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-auth refused (32753) Authentication token expired
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-auth refused (32755) Missing token
---- variant 3 ---
-photon token fetch failed - full story in gilla-servers.log
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
-auth refused (32767) Non token authentication is not allowed
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
-auth refused (32755) Missing token
---- variant 4 ---
-photon token fetch failed - full story in gilla-servers.log
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
-auth refused (32767) Non token authentication is not allowed
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
-auth refused (32755) Missing token
---- variant 5 ---
-photon token fetch failed - full story in gilla-servers.log
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
-auth refused (32767) Non token authentication is not allowed
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=0 variant=-1
-auth refused (32755) Missing token
-==== battery 97 done ====
-==== end v97 ====
+Входная длина = 2902
+Выходная длина = 2173
+CertUtil: -decode — команда успешно выполнена.
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+Performing Streamed Install
+Success
+--- wake + launch gillacap ---
+Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
+TXT GillaCap 
+TXT Gilla Servers 
+TXT token: none (launch Gilla while capture is on) | capture: off | Capture running. Launch Gilla to get a token. |  
+TXT REFRESH LIST CLICK
+TXT all rooms CLICK
+TXT TOGGLE CAPTURE (VPN) CLICK
+--- toggle capture ---
+TAP 'TOGGLE CAPTURE (VPN)' 250 350
+ui bytes 5131
+buttons: [('REFRESH LIST', '', '48', '222', '195', '282'), ('TOGGLE CAPTURE (VPN)', '', '48', '282', '452', '342')]
+tap button 'TOGGLE CAPTURE (VPN)' at 250 312
+ui bytes 5131
+buttons: [('REFRESH LIST', '', '48', '222', '195', '282'), ('TOGGLE CAPTURE (VPN)', '', '48', '282', '452', '342')]
+tap button 'TOGGLE CAPTURE (VPN)' at 250 312
+TXT GillaCap 
+TXT Gilla Servers 
+TXT capture stopped |  
+TXT REFRESH LIST CLICK
+TXT all rooms CLICK
+TXT TOGGLE CAPTURE (VPN) CLICK
+--- launch game ---
+  bash arg: -p
+  bash arg: com.playgilla.gilla
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.playgilla.gilla"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.playgilla.gilla"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=15ms (0ms mobile, 0ms wifi, 15ms not connected)
+ui bytes 2483
+buttons: []
+no buttons found; interactive nodes:
+ui bytes 2483
+buttons: []
+no buttons found; interactive nodes:
+--- wait 90s for game session + token capture ---
+total 808
+drwxrws--- 2 u0_a213 ext_data_rw   4096 2026-12-11 20:33 .
+drwxrws--- 3 u0_a213 ext_data_rw   4096 2026-12-10 21:13 ..
+-rw-rw---- 1 u0_a213 ext_data_rw 813353 2026-12-12 15:09 auth-frames.bin
+wc: /sdcard/Android/data/com.ollfx.gillacap/files/token.txt: No such file or directory
+head: /sdcard/Android/data/com.ollfx.gillacap/files/token.txt: No such file or directory
+--- gillacap logcat ---
+12-12 15:06:43.852  1578  1677 D SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package com.ollfx.gillacap changed
+12-12 15:06:44.645  1578  1578 V StorageManagerService: Package com.ollfx.gillacap does not have legacy storage
+12-12 15:06:45.703  1578  1578 I AppsFilter: interaction: PackageSetting{9a824ae com.ollfx.gillacap/10213} -> PackageSetting{93989f3 com.android.wifi.resources/10017} BLOCKED
+12-12 15:06:52.150  1578  1711 I AppsFilter: interaction: PackageSetting{9a824ae com.ollfx.gillacap/10213} -> PackageSetting{7e01519 com.oculus.identitymanagement.service/10072} BLOCKED
+12-12 15:06:52.150  1578  1711 I AppsFilter: interaction: PackageSetting{9a824ae com.ollfx.gillacap/10213} -> PackageSetting{b2cc9de com.oculus.systemutilities/10059} BLOCKED
+12-12 15:06:52.151  1578  1711 I AppsFilter: interaction: PackageSetting{9a824ae com.ollfx.gillacap/10213} -> PackageSetting{747c7bf com.oculus.panelapp.library/10101} BLOCKED
+12-12 15:06:52.151  1578  1711 I AppsFilter: interaction: PackageSetting{9a824ae com.ollfx.gillacap/10213} -> PackageSetting{5266e8c com.oculus.hzosgallery/10073} BLOCKED
+12-12 15:08:06.890  1578  1682 I ActivityManager: Force stopping com.ollfx.gillacap appid=10213 user=-1: installPackageLI
+12-12 15:08:06.892  1578  1711 I PackageManager: Update package com.ollfx.gillacap code path from /data/app/~~hVf1TWlNdbkwDZDgcH0XQQ==/com.ollfx.gillacap-WL3lKGDVuHwRIN35vn55WA== to /data/app/~~z53if5VwX8WasIPdtBqiPA==/com.ollfx.gillacap-G6-b4Xyua4u5aZupt_aVXQ==; Retain data and using new
+12-12 15:08:06.893  1578  1711 I AppsFilter: interaction: PackageSetting{9d4a547 com.NewFolderGames.IAmCat/10175} -> PackageSetting{541f39e com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.893  1578  1711 I AppsFilter: interaction: PackageSetting{ee6d550 com.mydearest.devils_roulette/10159} -> PackageSetting{541f39e com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.893  1578  1711 I AppsFilter: interaction: PackageSetting{baaf831 mr.com.CyDream.BattleTalent/10158} -> PackageSetting{541f39e com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.893  1578  1711 I AppsFilter: interaction: PackageSetting{9d4a547 com.NewFolderGames.IAmCat/10175} -> PackageSetting{367b5b5 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.893  1578  1711 I AppsFilter: interaction: PackageSetting{ee6d550 com.mydearest.devils_roulette/10159} -> PackageSetting{367b5b5 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.893  1578  1711 I AppsFilter: interaction: PackageSetting{baaf831 mr.com.CyDream.BattleTalent/10158} -> PackageSetting{367b5b5 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.994  1578  1711 I AppsFilter: interaction: PackageSetting{9d4a547 com.NewFolderGames.IAmCat/10175} -> PackageSetting{367b5b5 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.994  1578  1711 I AppsFilter: interaction: PackageSetting{ee6d550 com.mydearest.devils_roulette/10159} -> PackageSetting{367b5b5 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.994  1578  1711 I AppsFilter: interaction: PackageSetting{baaf831 mr.com.CyDream.BattleTalent/10158} -> PackageSetting{367b5b5 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:06.995  1578  1711 D AppInfoRetrieverService: onPackageChanged: com.ollfx.gillacap
+12-12 15:08:06.995  1578  1879 D AppInfoRetriever: Not processing preferences schema for package lacking permission: com.ollfx.gillacap
+12-12 15:08:06.999  1578  1711 I ActivityManager: Force stopping com.ollfx.gillacap appid=10213 user=0: pkg removed
+12-12 15:08:07.018  1578  1793 W PackageConfigPersister: App-specific configuration not found for packageName: com.ollfx.gillacap and userId: 0
+12-12 15:08:07.060  1578  1578 I Telecom : CarModeTracker: Package com.ollfx.gillacap is not tracked.: SSH.oR@ABo
+12-12 15:08:07.101  1578  1578 W AlarmManager: Package com.ollfx.gillacap, uid 10213 lost permission to set exact alarms!
+12-12 15:08:08.399  1578  3291 I ActivityManager: Force stopping com.ollfx.gillacap appid=10213 user=0: from pid 7561
+12-12 15:08:08.403  1578  3291 I AppsFilter: interaction: PackageSetting{c682462 com.NewFolderGames.IAmCat/10175} -> PackageSetting{6f8260 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:08.403  1578  3291 I AppsFilter: interaction: PackageSetting{a79f6b0 com.mydearest.devils_roulette/10159} -> PackageSetting{6f8260 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:08.403  1578  3291 I AppsFilter: interaction: PackageSetting{b37d929 mr.com.CyDream.BattleTalent/10158} -> PackageSetting{6f8260 com.ollfx.gillacap/10213} BLOCKED
+12-12 15:08:08.478  1578  3291 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ollfx.gillacap/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-12 15:08:08.499  1578  1671 I VolumetricWindowManagerServiceImpl: Handling SWMS response: launch into NEW_VOLUMETRIC_WINDOW VolumetricWindowPlacementResponse { volumetricToken = VolumetricWindowToken { scope = 1, token = horizonos.view.VolumetricWindowToken$InternalVolumetricToken@28991ac, persistableToken = f4ce1b31-9d03-41e2-b325-43852166e7f1 }, pose = Pose { orientation = Vector4f { x = 0.0, y = 0.0, z = 0.0, w = 1.0 }, position = Vector3f { x = 0.0, y = 0.0, z = 0.0 } }, bounds = Extent3f { width = 0.1, height = 0.1, depth = 0.0 }, surfaceSize = 1x1, densityDpi = 0, visible = true } for launch request [ActivityInfo{2c3035f com.ollfx.gillacap.MainActivity}]
+12-12 15:08:08.519  1578  1671 I ActivityTaskManager: START u0 {flg=0x10010100 cmp=com.ollfx.gillacap/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (realCallingUid=1000) (BAL_ALLOW_PENDING_INTENT) result code=0
+12-12 15:08:08.525  1578  2612 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} ProcessName:com.ollfx.gillacap PerceptionState:(old):UNKNOWN_PERCEPTION->(new):CRITICAL_PERCEPTION
+12-12 15:08:08.526  1578  2612 W SpatialWindowResourceService: updateActivityManagerPerception(): Failed to setProcessAppPerception ComponentName:ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} ProcessName:com.ollfx.gillacap Uid:10213 AmPerceptionState:4
+12-12 15:08:08.536  1578  1938 D CoreBackPreview: Window{2c69462 u0 Splash Screen com.ollfx.gillacap}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@695e6b0, mPriority=0, mIsAnimationCallback=false}
+12-12 15:08:08.539  1578  1683 I ActivityManager: Start proc 7570:com.ollfx.gillacap/u0a213 for top-activity {com.ollfx.gillacap/com.ollfx.gillacap.MainActivity}
+12-12 15:08:08.545  1578  1711 I AppsFilter: interaction: PackageSetting{cf40ee5 com.ollfx.gillacap/10213} -> PackageSetting{beabddc com.oculus.identitymanagement.service/10072} BLOCKED
+12-12 15:08:08.612  1578  1670 V WindowManager: Sent Transition #22 createdAt=12-12 15:08:08.513 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=6324 displayId=0 isRunning=true baseIntent=Intent { flg=0x10010100 cmp=com.ollfx.gillacap/.MainActivity } baseActivity=ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} topActivity=ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} origActivity=null realActivity=ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} numActivities=1 numActivitiesPerUser={0=1} lastActiveTime=98924 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=1 token=WCT{RemoteToken{f8991b3 Task{e3f40d6 #6324 type=standard A=10213:com.ollfx.gillacap}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{b69c370 com.ollfx.gillacap.MainActivity} launchCookies=[] telemetryLaunchIds=[] positionInParent=Point(0, 0) parentTaskId=6323 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden finishingActivityExitReason=0}, remoteTransition = null, displayChange = null }
+12-12 15:08:08.612  1578  1670 V WindowManager:     info={id=22 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f8991b3 Task{e3f40d6 #6324 type=standard A=10213:com.ollfx.gillacap}}} m=OPEN f=NO_ANIMATION|MOVE_TO_TOP p=WCT{RemoteToken{a3e767b Task{5fd9e75 #6323 type=standard}}} leash=Surface(name=Task=6324)/@0x9245b17 sb=Rect(0, 0 - 500, 800) eb=Rect(0, 0 - 500, 800) d=0},{WCT{RemoteToken{a3e767b Task{5fd9e75 #6323 type=standard}}} m=TO_FRONT f=TRANSLUCENT|NO_ANIMATION|MOVE_TO_TOP leash=Surface(name=Task=6323)/@0xd0cb396 sb=Rect(0, 0 - 500, 800) eb=Rect(0, 0 - 500, 800) d=0}]}
+12-12 15:08:08.626  1578  1578 V WorldManagerService: VW Content Listener: com.ollfx.gillacap -1
+12-12 15:08:08.626  1578  1578 I SpatialAudioService: Processing spatial audio for app: com.ollfx.gillacap
+12-12 15:08:08.626  1578  1578 I SpatialAudioService: No preference found for app com.ollfx.gillacap, using default: enabled
+12-12 15:08:08.627  1578  1578 I SpatialAudioService: Applied spatial audio for app com.ollfx.gillacap to HAS: true
+12-12 15:08:08.845  1578  4843 I ActivityManager: Background started FGS: Allowed [callingPackage: com.ollfx.gillacap; callingUid: 10213; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.ollfx.gillacap/.CapService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-12 15:08:08.929  1578  2369 D CoreBackPreview: Window{168dd53 u0 com.ollfx.gillacap/com.ollfx.gillacap.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@537dbb5, mPriority=0, mIsAnimationCallback=false}
+12-12 15:08:08.995  1578  1925 D VolumetricContentMonitor: Focused window changed to RunningWindowInfo{  pid: 7570, uid: 10213, userId: 0, windowContainerToken: 142171268, windowToken: android.view.IWindow$Stub$Proxy@7f4cc6d, windowId: com.android.server.wm.WindowState$WindowId@2d270a2, displayId: 0, windowType: 1, activity: RunningActivityInfo { rootTask: 6323, uid: 10213, pid: 7570, userId: 0, activity: com.ollfx.gillacap.MainActivity, rootActivityPkg: com.ollfx.gillacap, rootActivityUserId: 0, windowId: com.android.server.wm.WindowState$WindowId@2d270a2, state: ACTIVITY_STATE_VISIBLE}}, from android.view.IWindow$Stub$Proxy@9902950
+12-12 15:08:08.996  1578  1578 V WorldManagerService: VW Content Listener: com.ollfx.gillacap -1
+12-12 15:08:08.996  1578  1578 D SpatialAudioService: Skipping processing for app: com.ollfx.gillacap (isNewApp: false, epsService: true)
+12-12 15:08:09.457  1578  1937 I HorizonOsWindowManagerUtils: setFocusedWindowSync: setting focus to ActivityRecord{a96acf1 u0 com.ollfx.gillacap/.MainActivity t6324}
+12-12 15:08:09.457  1578  2368 D CoreBackPreview: Window{2c69462 u0 Splash Screen com.ollfx.gillacap EXITING}: Setting back callback null
+12-12 15:08:10.091  1578  1711 I AppsFilter: interaction: PackageSetting{cf40ee5 com.ollfx.gillacap/10213} -> PackageSetting{83a8f62 com.oculus.identitymanagement.service/10072} BLOCKED
+12-12 15:08:28.144  1578  3444 I AppsFilter: interaction: PackageSetting{cf40ee5 com.ollfx.gillacap/10213} -> PackageSetting{9fc961e com.playgilla.gilla/10212} BLOCKED
+12-12 15:08:28.814  1578  1578 V WorldManagerService: VW Content Listener: com.ollfx.gillacap -1
+12-12 15:08:28.814  1578  1578 D SpatialAudioService: Skipping processing for app: com.ollfx.gillacap (isNewApp: false, epsService: true)
+12-12 15:08:29.082  1578  1670 V WindowManager:     info={id=28 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f8991b3 Task{e3f40d6 #6324 type=standard A=10213:com.ollfx.gillacap}}} m=TO_BACK f=NONE p=WCT{RemoteToken{a3e767b Task{5fd9e75 #6323 type=standard}}} leash=Surface(name=Task=6324)/@0x9245b17 sb=Rect(0, 0 - 500, 800) eb=Rect(0, 0 - 500, 800) d=0},{WCT{RemoteToken{a3e767b Task{5fd9e75 #6323 type=standard}}} m=TO_BACK f=TRANSLUCENT leash=Surface(name=Task=6323)/@0xd0cb396 sb=Rect(0, 0 - 500, 800) eb=Rect(0, 0 - 500, 800) d=0}]}
+12-12 15:08:29.095  1578  2612 I SpatialWindowResourceService: applyWindowPerceptionChange(): Setting Application State:ComponentInfo{com.ollfx.gillacap/com.ollfx.gillacap.MainActivity} ProcessName:com.ollfx.gillacap PerceptionState:(old):CRITICAL_PERCEPTION->(new):NO_PERCEPTION
+12-12 15:09:39.766  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43284>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 41777) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:40.826  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43282>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 35023) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:41.855  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49402>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 40575) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:42.886  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49408>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 58677) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:43.925  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49410>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 50839) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:44.943  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43284>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 56999) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:45.984  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44452>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 42241) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:47.023  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:47336>2a03:2880:f113:81:face:b00c:0:25de:443 java.net.ConnectException: failed to connect to /2a03:2880:f113:81:face:b00c:0:25de (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 36533) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:47.213  7570  7604 I gillacap: FLOW t10.77.0.2:57986>157.240.205.1:443
+12-12 15:09:47.219  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43282>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 46013) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:48.249  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:47336>2a03:2880:f113:81:face:b00c:0:25de:443 java.net.ConnectException: failed to connect to /2a03:2880:f113:81:face:b00c:0:25de (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 46647) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:49.284  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43284>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 55873) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:49.286  7570  7604 I gillacap: AUTHFRAME t10.77.0.2:54104>157.240.205.54:443 n=517
+12-12 15:09:50.326  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:47336>2a03:2880:f113:81:face:b00c:0:25de:443 java.net.ConnectException: failed to connect to /2a03:2880:f113:81:face:b00c:0:25de (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 48431) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:51.366  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44452>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 58543) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:52.408  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43282>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 37295) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:53.449  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43284>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 35787) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:54.494  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49402>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 56467) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:55.527  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49408>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 58663) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:56.566  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:47336>2a03:2880:f113:81:face:b00c:0:25de:443 java.net.ConnectException: failed to connect to /2a03:2880:f113:81:face:b00c:0:25de (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 43147) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:57.606  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:49410>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 36229) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:58.647  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44780>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 55257) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:59.693  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44780>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 45569) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:09:59.912  7570  7604 I gillacap: FLOW t10.77.0.2:41100>157.240.205.1:443
+12-12 15:10:00.944  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44784>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 35943) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:01.983  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:39982>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 39693) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:02.165  7570  7604 I gillacap: FLOW t10.77.0.2:52112>157.240.205.35:443
+12-12 15:10:02.171  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44780>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 45541) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:03.207  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44784>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 54703) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:04.253  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:39982>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 47995) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:04.344  7570  7604 I gillacap: FLOW t10.77.0.2:41394>157.240.205.54:443
+12-12 15:10:04.435  7570  7604 I gillacap: FLOW t10.77.0.2:41402>157.240.205.54:443
+12-12 15:10:05.475  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44784>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 35055) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:06.512  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43282>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 42721) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:07.553  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:39982>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 55621) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:07.692  7570  7604 I gillacap: FLOW t10.77.0.2:47260>34.160.81.0:443
+12-12 15:10:08.727  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:39364>2600:1901:0:5e8a:0:0:0:0:443 java.net.ConnectException: failed to connect to /2600:1901:0:5e8a:: (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 42507) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:09.765  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:44784>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 35597) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:10.780  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:39364>2600:1901:0:5e8a:0:0:0:0:443 java.net.ConnectException: failed to connect to /2600:1901:0:5e8a:: (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 49425) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:11.822  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:39982>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 55005) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:12.864  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:55514>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 60269) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:13.898  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:39364>2600:1901:0:5e8a:0:0:0:0:443 java.net.ConnectException: failed to connect to /2600:1901:0:5e8a:: (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 33991) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:14.943  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:55514>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 46249) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:15.985  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:52928>2a03:2880:f113:81:face:b00c:0:25de:443 java.net.ConnectException: failed to connect to /2a03:2880:f113:81:face:b00c:0:25de (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 38643) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:16.081  7570  7604 I gillacap: FLOW t10.77.0.2:38378>157.240.205.21:443
+12-12 15:10:16.087  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:52928>2a03:2880:f113:81:face:b00c:0:25de:443 java.net.ConnectException: failed to connect to /2a03:2880:f113:81:face:b00c:0:25de (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 43337) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:16.171  7570  7604 I gillacap: FLOW t10.77.0.2:52544>157.240.205.54:443
+12-12 15:10:16.260  7570  7604 I gillacap: FLOW t10.77.0.2:52554>157.240.205.54:443
+12-12 15:10:17.285  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:55514>2a03:2880:f013:0:face:b00c:0:2:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:0:face:b00c:0:2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 39449) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:17.371  7570  7604 I gillacap: FLOW t10.77.0.2:38382>157.240.205.21:443
+12-12 15:10:18.405  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:60392>2a03:2880:f213:c9:face:b00c:0:32c2:443 java.net.ConnectException: failed to connect to /2a03:2880:f213:c9:face:b00c:0:32c2 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 38229) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:19.416  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:54596>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 34991) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+12-12 15:10:19.501  7570  7604 I gillacap: FLOW t10.77.0.2:38398>157.240.205.21:443
+12-12 15:10:19.587  7570  7604 I gillacap: FLOW t10.77.0.2:38414>157.240.205.21:443
+12-12 15:10:20.619  7570  7604 E gillacap: upstream connect failed tfd77:0:0:0:0:0:0:2:43206>2a03:2880:f013:16:face:b00c:0:6206:443 java.net.ConnectException: failed to connect to /2a03:2880:f013:16:face:b00c:0:6206 (port 443) from /fe80::b0ab:42ff:fe82:ef50 (port 49801) after 8000ms: isConnected failed: ENETUNREACH (Network is unreachable)
+--- refresh list ---
+Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
+TAP NOT FOUND: refresh
+==== battery 98 done ====
+==== end v98 ====
