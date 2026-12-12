@@ -1383,7 +1383,12 @@ static int server_round(conn_t *c, const char *host, const char *port,
         if (!table_get(r.table, r.table_n, PK_ADDRESS, &a) && a.t == T_STR && a.bytes) {
             strncpy(master_addr, (char *)a.bytes, master_len - 1);
             val_free(&a);
-        } else master_addr[0] = 0;
+        } else {
+            master_addr[0] = 0;
+            fprintf(stderr, "  [dbg] auth ok but no PK_ADDRESS: table_n=%d hex:", r.table_n);
+            for (int q = 0; q < r.table_n && q < 320; q++) fprintf(stderr, "%02x", r.table[q]);
+            fprintf(stderr, "\n");
+        }
     }
     free(r.table);
     return 0;
