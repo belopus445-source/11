@@ -1,13 +1,20 @@
-#VER 114
+#VER 115
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 114 : verify capture state (no taps) ====
+echo ==== pcwork battery 115 : capture on step by step ====
+adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "am start -n com.ollfx.gillacap/.MainActivity"
 ping -n 5 127.0.0.1 >nul
+echo --- before ---
 python ui.py dump
-echo ==== battery 114 done ====
-:end_v114
+echo --- tap toggle ---
+python ui.py tap "toggle capture"
+ping -n 4 127.0.0.1 >nul
+echo --- after toggle (expect consent dialog) ---
+python ui.py dump
+echo ==== battery 115 done ====
+:end_v115
