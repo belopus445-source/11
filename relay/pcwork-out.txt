@@ -1,47 +1,26 @@
-==== olliE pcwork output v108 | 12.12.2026 15:55:59,67 ====
+==== olliE pcwork output v109 | 12.12.2026 16:00:05,66 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-Входная длина = 1946
-Выходная длина = 1457
-CertUtil: -decode — команда успешно выполнена.
-Performing Streamed Install
-Success
-Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
---- ensure capture ---
-TAP NOT FOUND: toggle
-TAP 'token: captured 33 min ago\ncapture: off\nCapture running. Launch Gilla to get a token.\n' 250 220
-TXT GillaCap 
-TXT Gilla Servers 
-TXT token: captured 33 min ago | capture: off | Capture running. Launch Gilla to get a token. |  
-TXT REFRESH LIST CLICK
-TXT all rooms CLICK
-TXT TOGGLE CAPTURE (VPN) CLICK
-  bash arg: -p
-  bash arg: com.playgilla.gilla
-  bash arg: -c
-  bash arg: android.intent.category.LAUNCHER
-  bash arg: 1
-args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
- arg: "-p"
- arg: "com.playgilla.gilla"
- arg: "-c"
- arg: "android.intent.category.LAUNCHER"
- arg: "1"
-data="com.playgilla.gilla"
-data="android.intent.category.LAUNCHER"
-Events injected: 1
-## Network stats: elapsed time=8ms (0ms mobile, 0ms wifi, 8ms not connected)
-ui bytes 2483
-buttons: []
-no buttons found; interactive nodes:
-ui bytes 2483
-buttons: []
-no buttons found; interactive nodes:
---- wait 120s game session ---
-Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
-TAP NOT FOUND: all rooms
-TAP NOT FOUND: refresh list
---- device token.txt (len + head) ---
-/sdcard/Android/data/com.ollfx.gillacap/files/token.txt: 1 file pulled, 0 skipped. 0.4 MB/s (581 bytes in 0.001s)
-len 580 head AuxXarZPBh9n
-==== battery 108 done ====
-==== end v108 ====
+--- 78 usw, device token 580 ---
+using --ticket (len 580)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=580 variant=-1
+  auth ok, no PK_ADDRESS -> master is the same host 86.105.169.78:4530
+master: 86.105.169.78
+  [dbg] do_auth ns=0 tok=1 tokn=583 ax=0 atype=-9 axtok=0 variant=-1
+lobby stats empty - trying known name shapes
+gilla rooms - region usw, build 495984 - 0 room(s) listed
+  (no rooms)
+--- 78 usw, fresh 516 token ---
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+  auth ok, no PK_ADDRESS -> master is the same host 86.105.169.78:4530
+master: 86.105.169.78
+  [dbg] do_auth ns=0 tok=1 tokn=519 ax=0 atype=-9 axtok=0 variant=-1
+lobby stats empty - trying known name shapes
+gilla rooms - region usw, build 495984 - 0 room(s) listed
+  (no rooms)
+==== battery 109 done ====
+==== end v109 ====
