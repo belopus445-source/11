@@ -1,15 +1,22 @@
-==== olliE pcwork output v99 | 12.12.2026 15:11:45,67 ====
+==== olliE pcwork output v100 | 12.12.2026 15:17:00,63 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-Входная длина = 1274
-Выходная длина = 952
-CertUtil: -decode — команда успешно выполнена.
 Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
 --- state before ---
-TXT Нажмите кнопку питания, чтобы включить камеры и микрофоны 
-TAP NOT FOUND: toggle
+TXT GillaCap 
+TXT Gilla Servers 
+TXT token: none (launch Gilla while capture is on) | capture: off | Capture running. Launch Gilla to get a token. |  
+TXT REFRESH LIST CLICK
+TXT all rooms CLICK
+TXT TOGGLE CAPTURE (VPN) CLICK
+TAP 'TOGGLE CAPTURE (VPN)' 250 350
 TAP NOT FOUND: ok
 --- state after toggle ---
-TXT Нажмите кнопку питания, чтобы включить камеры и микрофоны 
+TXT GillaCap 
+TXT Gilla Servers 
+TXT capture stopped |  
+TXT REFRESH LIST CLICK
+TXT all rooms CLICK
+TXT TOGGLE CAPTURE (VPN) CLICK
   bash arg: -p
   bash arg: com.playgilla.gilla
   bash arg: -c
@@ -24,16 +31,16 @@ args: [-p, com.playgilla.gilla, -c, android.intent.category.LAUNCHER, 1]
 data="com.playgilla.gilla"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=12ms (0ms mobile, 0ms wifi, 12ms not connected)
-ui bytes 3385
+## Network stats: elapsed time=11ms (0ms mobile, 0ms wifi, 11ms not connected)
+ui bytes 2483
 buttons: []
 no buttons found; interactive nodes:
-ui bytes 3385
+ui bytes 2483
 buttons: []
 no buttons found; interactive nodes:
---- wait 120s game session ---
-/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 34.4 MB/s (1052323 bytes in 0.029s)
-records 2186 tokens 3 lens [516, 556, 516]
+--- wait 150s game session ---
+/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 39.5 MB/s (1965139 bytes in 0.047s)
+records 3179 tokens 3 lens [516, 556, 516]
 fresh written len 516 prefix AqTzS+MojT
 --- list via exe with fresh token (182 usw) ---
 using --ticket (len 516)
@@ -46,7 +53,13 @@ auth refused (32755) Missing token
 nameserver auth failed on both hosts
 --- refresh in app ---
 Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
-TAP NOT FOUND: refresh
-TXT Нажмите кнопку питания, чтобы включить камеры и микрофоны 
-==== battery 99 done ====
-==== end v99 ====
+TAP 'REFRESH LIST' 121 252
+TXT GillaCap 
+TXT Gilla Servers 
+TXT token: captured 0 min ago | capture: running |  
+TXT REFRESH LIST CLICK
+TXT all rooms CLICK
+TXT TOGGLE CAPTURE (VPN) CLICK
+TXT no rooms |  
+==== battery 100 done ====
+==== end v100 ====
