@@ -1,29 +1,10 @@
-==== olliE pcwork output v104 | 12.12.2026 15:33:27,55 ====
+==== olliE pcwork output v105 | 12.12.2026 15:34:04,74 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-token head: AiviVUWOHVCB
---- ns 86.105.169.78:4530 region usw ---
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
+==== pcwork battery 105 : verbose auth response from ns 78 and 103 ====
+--- ns 78 usw verbose ---
+no master address in auth response
+--- ns 103 usw verbose ---
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
 no master address in auth response
---- ns 86.105.169.78:4530 region eu ---
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-no master address in auth response
---- ns 86.105.169.78:4530 region asia ---
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-no master address in auth response
---- ns 86.105.169.78:4530 region use ---
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-no master address in auth response
-==== battery 104 done ====
-==== end v104 ====
+==== battery 105 done ====
+==== end v105 ====
