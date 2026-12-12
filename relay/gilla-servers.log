@@ -32266,3 +32266,17 @@ photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
 no master address in auth response
+
+==== gilla-servers 2026-12-12 15:34:04 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+no master address in auth response
+
+==== gilla-servers 2026-12-12 15:34:06 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+no master address in auth response
