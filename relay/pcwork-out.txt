@@ -1,29 +1,31 @@
-==== olliE pcwork output v104 | 12.12.2026 15:29:45,95 ====
+==== olliE pcwork output v103 | 12.12.2026 15:30:23,50 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-token head: AiviVUWOHVCB
---- ns 86.105.169.78:4530 region usw ---
+/sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin: 1 file pulled, 0 skipped. 41.5 MB/s (2756719 bytes in 0.063s)
+records 4217 tokens 4 lens [516, 556, 516, 516]
+fresh written len 516 prefix AiviVUWOHV
+--- 182 usw --all ---
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32767) Cloud mismatch
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+--- 153 usw --all ---
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32767) Cloud mismatch
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+--- 103 usw --all ---
 using --ticket (len 516)
 photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
 no master address in auth response
---- ns 86.105.169.78:4530 region eu ---
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-no master address in auth response
---- ns 86.105.169.78:4530 region asia ---
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-no master address in auth response
---- ns 86.105.169.78:4530 region use ---
-using --ticket (len 516)
-photon token fetch failed - full story in gilla-servers.log
-using sign-in ticket directly (len 516)
-  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
-no master address in auth response
-==== battery 104 done ====
-==== end v104 ====
+==== battery 103 done ====
+==== end v103 ====
