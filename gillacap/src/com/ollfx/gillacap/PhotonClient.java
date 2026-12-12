@@ -493,21 +493,21 @@ public class PhotonClient {
         Round r1 = serverRound(host, port, null, ticket, appid, version, region, prot);
         if (r1.error != null) { lastError = r1.error; r1.conn.close(); return rooms; }
 
-        Conn mc;
+        // new cluster: the auth answers with a refreshed token and no PK_ADDRESS;
+        // the master is then the same host. Always do the master round with the new token.
+        String mh = host; int mp = port;
         if (r1.master != null && r1.master.length() > 0) {
-            String mh = r1.master; int mp = 4530;
+            mh = r1.master;
             int ci = mh.lastIndexOf(':');
             if (ci > 0 && mh.substring(ci + 1).matches("\\d+")) {
                 mp = Integer.parseInt(mh.substring(ci + 1));
                 mh = mh.substring(0, ci);
             }
-            r1.conn.close();
-            Round r2 = serverRound(mh, mp, r1.newToken, null, appid, version, region, prot);
-            if (r2.error != null) { lastError = r2.error; r2.conn.close(); return rooms; }
-            mc = r2.conn;
-        } else {
-            mc = r1.conn; // self-hosted: master is the same node
         }
+        r1.conn.close();
+        Round r2 = serverRound(mh, mp, r1.newToken, null, appid, version, region, prot);
+        if (r2.error != null) { lastError = r2.error; r2.conn.close(); return rooms; }
+        Conn mc = r2.conn;
 
         try {
             // lobby stats: discover live lobby names

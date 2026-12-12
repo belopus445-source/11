@@ -167,7 +167,7 @@ public class MainActivity extends Activity {
         final boolean all = showAll.isChecked();
         new Thread(new Runnable() {
             public void run() {
-                String[] hosts = {"86.105.169.182", "86.105.169.153", "86.105.169.103"}; // .182 accepts the build-495984 token
+                String[] hosts = {"86.105.169.78", "86.105.169.182", "86.105.169.153", "86.105.169.103"}; // .78 = new cluster (no PK_ADDRESS, token refresh)
                 List<PhotonClient.Room> rooms = null;
                 String err = "";
                 for (String h : hosts) {
