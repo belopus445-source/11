@@ -32382,3 +32382,15 @@ master: 86.105.169.78
 lobby stats empty - trying known name shapes
 gilla rooms - region usw, build 495984 - 0 room(s) listed
   (no rooms)
+
+==== gilla-servers 2026-12-12 16:58:47 ====
+using --ticket (len 580)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 580)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=580 variant=-1
+  auth ok, no PK_ADDRESS -> master is the same host 86.105.169.78:4530
+master: 86.105.169.78
+  [dbg] do_auth ns=0 tok=1 tokn=583 ax=0 atype=-9 axtok=0 variant=-1
+lobby stats empty - trying known name shapes
+gilla rooms - region usw, build 495984 - 0 room(s) listed
+  (no rooms)
