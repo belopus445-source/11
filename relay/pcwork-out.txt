@@ -1,12 +1,10 @@
-==== olliE pcwork output v112 | 12.12.2026 16:15:42,87 ====
+==== olliE pcwork output v113 | 12.12.2026 16:17:53,94 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-==== pcwork battery 112 : headset state check (no taps) ====
+==== pcwork battery 113 : turn capture (VPN) on for game ====
 Starting: Intent { cmp=com.ollfx.gillacap/.MainActivity }
-TXT GillaCap 
-TXT Gilla Servers 
-TXT token: captured 14 min ago | capture: off | Capture running. Launch Gilla to get a token. |  
-TXT REFRESH LIST CLICK
-TXT all rooms CLICK
-TXT TOGGLE CAPTURE (VPN) CLICK
-==== battery 112 done ====
-==== end v112 ====
+TAP NOT FOUND: toggle
+ui bytes 5624
+buttons: [('', '', '40', '288', '440', '343'), ('', '', '40', '353', '440', '408')]
+tap button '' at 240 380
+==== battery 113 done ====
+==== end v113 ====
