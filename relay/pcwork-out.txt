@@ -1,7 +1,7 @@
-==== olliE pcwork output v120 | 12.12.2026 16:58:47,68 ====
+==== olliE pcwork output v121 | 12.12.2026 17:03:23,59 ====
 ==== host: DESKTOP-4J042LV | user: Компьютерный Мир | dir: C:\Users\Компьютерный Мир\Desktop\platform-tools\hi\ ====
-/sdcard/Android/data/com.ollfx.gillacap/files/token.txt: 1 file pulled, 0 skipped. 0.3 MB/s (581 bytes in 0.002s)
-token bytes 581
+==== pcwork battery 121 : verbose join trace on 78 ====
+/sdcard/Android/data/com.ollfx.gillacap/files/token.txt: 1 file pulled, 0 skipped. 0.1 MB/s (581 bytes in 0.004s)
 using --ticket (len 580)
 photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 580)
@@ -10,7 +10,11 @@ using sign-in ticket directly (len 580)
 master: 86.105.169.78
   [dbg] do_auth ns=0 tok=1 tokn=583 ax=0 atype=-9 axtok=0 variant=-1
 lobby stats empty - trying known name shapes
+lobby Gilla70lobby
+lobby Gilla70MONSTER-lobby
+lobby Gilla70SPLASH-lobby
+lobby Gilla70SANDBOX-lobby
 gilla rooms - region usw, build 495984 - 0 room(s) listed
   (no rooms)
-==== battery 120 done ====
-==== end v120 ====
+==== battery 121 done ====
+==== end v121 ====
