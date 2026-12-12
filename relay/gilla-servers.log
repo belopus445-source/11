@@ -32142,3 +32142,30 @@ auth refused (32767) Cloud mismatch
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=580 variant=-1
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-12 15:27:51 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32767) Cloud mismatch
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-12 15:27:53 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32767) Cloud mismatch
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-12 15:27:55 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+no master address in auth response
