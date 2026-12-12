@@ -32112,3 +32112,13 @@ auth refused (32753) Authentication token expired
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
 auth refused (32755) Missing token
 nameserver auth failed on both hosts
+
+==== gilla-servers 2026-12-12 15:20:12 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32753) Authentication token expired
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+auth refused (32755) Missing token
+nameserver auth failed on both hosts
