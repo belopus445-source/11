@@ -1,32 +1,23 @@
-#VER 102
+#VER 103
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 102 : diagnose capture/token state ====
-del ext2.b64 2>nul
-del ext2.py 2>nul
-echo aW1wb3J0IHN0cnVjdCwgc3lzLCByZSwgY29sbGVjdGlvbnMKcCA9IG9wZW4oc3lzLmFyZ3ZbMV0sICdyYicpLnJlYWQoKQppID0gMDsgY250ID0gY29sbGVjdGlvbnMuQ291bnRlcigpOyBsYXN0ID0gTm9uZTsgbnJlYyA9IDAKd2hpbGUgaSArIDggPD0gbGVuKHApOgogICAga2wsIGRsID0gc3RydWN0LnVucGFjaygnPklJJywgcFtpOmkrOF0pOyBpICs9IDgKICAgIGlmIGtsID4gMzAwIG9yIGRsID4gNzAwMDAgb3IgaSArIGtsICsgZGwgPiBsZW4ocCk6CiAgICAgICAgYnJlYWsKICAgIGtleSA9IHBbaTppK2tsXS5kZWNvZGUoJ2xhdGluMScpOyBpICs9IGtsCiAgICBkID0gcFtpOmkrZGxdOyBpICs9IGRsOyBucmVjICs9IDEKICAgIGogPSBkLmZpbmQoYidcclxuXHJcbicpCiAgICBpZiBqIDwgMDogY29udGludWUKICAgIGJvZHkgPSBkW2orNDpdCiAgICBpZiBsZW4oYm9keSkgPj0gNCBhbmQgYm9keVswXSA9PSA3OgogICAgICAgIG4gPSAwOyBzaCA9IDA7IGsgPSAxCiAgICAgICAgd2hpbGUgVHJ1ZToKICAgICAgICAgICAgYiA9IGJvZHlba107IGsgKz0gMQogICAgICAgICAgICBuIHw9IChiICYgMHg3ZikgPDwgc2g7IHNoICs9IDcKICAgICAgICAgICAgaWYgbm90IChiICYgMHg4MCk6IGJyZWFrCiAgICAgICAgY250W25dICs9IDE7IGxhc3QgPSAobnJlYywga2V5LCBuLCBib2R5W2s6aysxMl0pCnByaW50KCdyZWNvcmRzJywgbnJlYywgJ2JvZHktdG9rZW4gbGVuZ3RocycsIGRpY3QoY250KSkKcHJpbnQoJ2xhc3QgdG9rZW4gYm9keScsIGxhc3QpCg==>>ext2.b64
-certutil -decode ext2.b64 ext2.py
-echo --- devtoken (full) ---
-type devtoken.txt
-echo.
-echo --- device files ---
-adb shell "ls -la /sdcard/Android/data/com.ollfx.gillacap/files/"
-adb shell "cat /sdcard/Android/data/com.ollfx.gillacap/files/token.txt"
-echo.
-echo --- game process ---
-adb shell "pidof com.playgilla.gilla"
-adb shell "pidof com.ollfx.gillacap"
-echo --- logcat recent AUTHFRAME/TOKEN/gillacap ---
-adb logcat -d | findstr /i "AUTHFRAME TOKEN token"
-echo --- pull auth-frames + analyze ---
+echo ==== pcwork battery 103 : fresh 516 token from auth-frames -> exe on 182/153/103 ====
+taskkill /im gilla-servers.exe /f 2>nul
 del auth-frames.bin 2>nul
+del fresh.txt 2>nul
 adb pull /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin auth-frames.bin
-python ext2.py auth-frames.bin
-echo --- ui ---
-python ui.py dump
-echo ==== battery 102 done ====
-:end_v102
+python extract.py auth-frames.bin
+set /p TF=<fresh.txt
+del gilla-servers.cfg 2>nul
+echo --- 182 usw --all ---
+gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.182:4530 --region usw --all --nopause
+echo --- 153 usw --all ---
+gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.153:4530 --region usw --all --nopause
+echo --- 103 usw --all ---
+gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.103:4530 --region usw --all --nopause
+echo ==== battery 103 done ====
+:end_v103
