@@ -1,48 +1,26 @@
-#VER 100
+#VER 101
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 100 : capture on -> game -> fresh token -> exe list + app refresh ====
+echo ==== pcwork battery 101 : fresh device token -> exe all rooms + app all rooms ====
 taskkill /im gilla-servers.exe /f 2>nul
-del fresh.txt 2>nul
-adb shell "input keyevent KEYCODE_WAKEUP"
-adb shell "am force-stop com.ollfx.gillacap"
-adb shell "am start -n com.ollfx.gillacap/.MainActivity"
-ping -n 6 127.0.0.1 >nul
-echo --- state before ---
-python ui.py dump
-python ui.py tap toggle
-ping -n 4 127.0.0.1 >nul
-python ui.py tap ok
-ping -n 3 127.0.0.1 >nul
-echo --- state after toggle ---
-python ui.py dump
-adb shell "am force-stop com.playgilla.gilla"
-adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
-ping -n 9 127.0.0.1 >nul
-python tapdlg.py
-ping -n 9 127.0.0.1 >nul
-python tapdlg.py
-echo --- wait 150s game session ---
-ping -n 151 127.0.0.1 >nul
-del auth-frames.bin 2>nul
-adb pull /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin auth-frames.bin
-python extract.py auth-frames.bin
-if not exist fresh.txt echo NO FRESH TOKEN
-if not exist fresh.txt goto :skip_exe
-set /p TF=<fresh.txt
-echo --- list via exe with fresh token (182 usw) ---
+del devtoken.txt 2>nul
+adb pull /sdcard/Android/data/com.ollfx.gillacap/files/token.txt devtoken.txt
+powershell -NoProfile -Command "$t=(Get-Content devtoken.txt -Raw).Trim(); Write-Output ('len '+$t.Length+' head '+$t.Substring(0,12))"
+set /p TF=<devtoken.txt
 del gilla-servers.cfg 2>nul
+echo --- exe --all (182 usw, device token) ---
 gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.182:4530 --region usw --all --nopause
-:skip_exe
-echo --- refresh in app ---
+echo --- app: all rooms + refresh ---
 adb shell "am start -n com.ollfx.gillacap/.MainActivity"
 ping -n 4 127.0.0.1 >nul
+python ui.py tap "all rooms"
+ping -n 3 127.0.0.1 >nul
 python ui.py tap "refresh list"
-ping -n 30 127.0.0.1 >nul
+ping -n 40 127.0.0.1 >nul
 python ui.py dump
-echo ==== battery 100 done ====
-:end_v100
+echo ==== battery 101 done ====
+:end_v101
