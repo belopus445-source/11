@@ -1,56 +1,49 @@
-#VER 98
+#VER 99
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 98 : install gillacap, capture on, launch game, token, refresh ====
+echo ==== pcwork battery 99 : capture on -> game -> fresh token from auth-frames -> exe list ====
 taskkill /im gilla-servers.exe /f 2>nul
-del ui.py 2>nul
-del tapdlg.py 2>nul
-del ui.b64 2>nul
-echo aW1wb3J0IHJlLCBzdWJwcm9jZXNzLCBzeXMsIHhtbC5ldHJlZS5FbGVtZW50VHJlZSBhcyBFVApkZWYgc2goKmEpOgogICAgcmV0dXJuIHN1YnByb2Nlc3MucnVuKFsiYWRiIiwgInNoZWxsIiwgKmFdLCBjYXB0dXJlX291dHB1dD1UcnVlLCB0ZXh0PVRydWUpLnN0ZG91dApkZWYgZHVtcCgpOgogICAgc2goInVpYXV0b21hdG9yIiwgImR1bXAiLCAiL3NkY2FyZC91aS54bWwiKQogICAgcmV0dXJuIEVULmZyb21zdHJpbmcoc2goImNhdCIsICIvc2RjYXJkL3VpLnhtbCIpKQpkZWYgcGFyc2VfYm91bmRzKHMpOgogICAgcmV0dXJuIFtpbnQoeCkgZm9yIHggaW4gcmUuZmluZGFsbChyIlxkKyIsIHMpXQpjbWQgPSBzeXMuYXJndlsxXQpyb290ID0gZHVtcCgpCm5vZGVzID0gbGlzdChyb290Lml0ZXIoIm5vZGUiKSkKaWYgY21kID09ICJkdW1wIjoKICAgIGZvciBuIGluIG5vZGVzOgogICAgICAgIHQgPSBuLmdldCgidGV4dCIpIG9yIG4uZ2V0KCJjb250ZW50LWRlc2NyaXB0aW9uIikgb3IgIiIKICAgICAgICBpZiB0LnN0cmlwKCk6CiAgICAgICAgICAgIHByaW50KCJUWFQiLCB0WzoxNjBdLnJlcGxhY2UoIlxuIiwgIiB8ICIpLCAiQ0xJQ0siIGlmIG4uZ2V0KCJjbGlja2FibGUiKSA9PSAidHJ1ZSIgZWxzZSAiIikKZWxpZiBjbWQgPT0gInRhcCI6CiAgICB3YW50ID0gc3lzLmFyZ3ZbMl0ubG93ZXIoKQogICAgZGVmIGxhYmVsKG4pOgogICAgICAgIHJldHVybiAoKG4uZ2V0KCJ0ZXh0Iikgb3IgIiIpICsgIiAiICsgKG4uZ2V0KCJjb250ZW50LWRlc2NyaXB0aW9uIikgb3IgIiIpKS5sb3dlcigpCiAgICBoaXQgPSBuZXh0KChuIGZvciBuIGluIG5vZGVzIGlmIHdhbnQgaW4gbGFiZWwobikgYW5kIG4uZ2V0KCJjbGlja2FibGUiKSA9PSAidHJ1ZSIpLCBOb25lKQogICAgaWYgaGl0IGlzIE5vbmU6CiAgICAgICAgaGl0ID0gbmV4dCgobiBmb3IgbiBpbiBub2RlcyBpZiB3YW50IGluIGxhYmVsKG4pKSwgTm9uZSkKICAgIGlmIGhpdCBpcyBOb25lOgogICAgICAgIHByaW50KCJUQVAgTk9UIEZPVU5EOiIsIHdhbnQpCiAgICBlbHNlOgogICAgICAgIGwsIHQsIHIsIGIgPSBwYXJzZV9ib3VuZHMoaGl0LmdldCgiYm91bmRzIikpCiAgICAgICAgeCwgeSA9IChsICsgcikgLy8gMiwgKHQgKyBiKSAvLyAyCiAgICAgICAgcHJpbnQoIlRBUCIsIHJlcHIoaGl0LmdldCgidGV4dCIpIG9yIGhpdC5nZXQoImNvbnRlbnQtZGVzY3JpcHRpb24iKSksIHgsIHkpCiAgICAgICAgc2goImlucHV0IiwgInRhcCIsIHN0cih4KSwgc3RyKHkpKQo=>>ui.b64
-certutil -decode ui.b64 ui.py
-del tapdlg.b64 2>nul
-echo IiIiVGFwIHRocm91Z2ggTWV0YSdzIHN5c3RlbSBkaWFsb2dzICh1bm9mZmljaWFsLWFwcCAvIHRyYWNraW5nIC8gbG9jayk6CmR1bXAgVUksIGxpc3QgYnV0dG9ucywgdGFwIHRoZSBwb3NpdGl2ZSBvbmUgKG9yIGJ1dHRvbjEgLyByaWdodG1vc3QpLiIiIgppbXBvcnQgcmUKaW1wb3J0IHN1YnByb2Nlc3MKCgpkZWYgc2goKmEpOgogICAgcmV0dXJuIHN1YnByb2Nlc3MucnVuKFsiYWRiIiwgInNoZWxsIiwgKmFdLCBjYXB0dXJlX291dHB1dD1UcnVlLCB0ZXh0PVRydWUpLnN0ZG91dAoKCmRlZiBtYWluKCkgLT4gTm9uZToKICAgIHNoKCJ1aWF1dG9tYXRvciIsICJkdW1wIiwgIi9zZGNhcmQvdWkueG1sIikKICAgIHhtbCA9IHNoKCJjYXQiLCAiL3NkY2FyZC91aS54bWwiKQogICAgcHJpbnQoInVpIGJ5dGVzIiwgbGVuKHhtbCkpCiAgICBidG5zID0gcmUuZmluZGFsbCgKICAgICAgICByJ3RleHQ9IihbXiJdKikiW14+XSo/Y2xhc3M9IihbXiJdKkJ1dHRvblteIl0qKSJbXj5dKj8nCiAgICAgICAgcidyZXNvdXJjZS1pZD0iKFteIl0qKSJbXj5dKj9ib3VuZHM9IlxbKFxkKyksKFxkKylcXVxbKFxkKyksKFxkKylcXSInLAogICAgICAgIHhtbCkKICAgIGlmIG5vdCBidG5zOgogICAgICAgIGJ0bnMgPSByZS5maW5kYWxsKAogICAgICAgICAgICByJ3RleHQ9IihbXiJdKikiW14+XSo/cmVzb3VyY2UtaWQ9IihbXiJdKikiW14+XSo/JwogICAgICAgICAgICByJ2NsYXNzPSIoW14iXSpCdXR0b25bXiJdKikiW14+XSo/Ym91bmRzPSJcWyhcZCspLChcZCspXF1cWyhcZCspLChcZCspXF0iJywKICAgICAgICAgICAgeG1sKQogICAgICAgIGJ0bnMgPSBbKHQsIGMsIHIsIHgxLCB5MSwgeDIsIHkyKSBmb3IgKHQsIHIsIGMsIHgxLCB5MSwgeDIsIHkyKSBpbiBidG5zXQogICAgcHJpbnQoImJ1dHRvbnM6IiwgWyhiWzBdWzo0OF0sIGJbMl0sIGJbM10sIGJbNF0sIGJbNV0sIGJbNl0pIGZvciBiIGluIGJ0bnNdKQogICAgcG9zX3dvcmRzID0gKCJjb250aW51ZSIsICJvcGVuIiwgIm9rIiwgImxhdW5jaCIsICJydW4iLCAic3RhcnQiLCAicHJvY2VlZCIsCiAgICAgICAgICAgICAgICAgInJlc3VtZSIsICLQt9Cw0L/Rg9GB0YLQuNGC0YwiLCAi0L/RgNC+0LTQvtC70LbQuNGC0YwiLCAi0L7RgtC60YDRi9GC0YwiLCAi0L7QuiIsCiAgICAgICAgICAgICAgICAgItC/0L7QvdGP0YLQvdC+IiwgItC00LDQu9C10LUiLCAi0LHQtdC3INC+0YLRgdC70LXQttC40LLQsNC90LjRjyIsICLQuNCz0YDQsNGC0YwiKQogICAgYmVzdCA9IE5vbmUKICAgIGZvciB0LCBjbHMsIHJpZCwgeDEsIHkxLCB4MiwgeTIgaW4gYnRuczoKICAgICAgICBpZiBhbnkodyBpbiB0LnN0cmlwKCkubG93ZXIoKSBmb3IgdyBpbiBwb3Nfd29yZHMpOgogICAgICAgICAgICBiZXN0ID0gKHQsIGludCh4MSksIGludCh5MSksIGludCh4MiksIGludCh5MikpCiAgICAgICAgICAgIGJyZWFrCiAgICBpZiBub3QgYmVzdCBhbmQgYnRuczoKICAgICAgICBiMSA9IFtiIGZvciBiIGluIGJ0bnMgaWYgYlsyXS5lbmRzd2l0aCgiYnV0dG9uMSIpXQogICAgICAgIHBpY2sgPSBiMVswXSBpZiBiMSBlbHNlIHNvcnRlZChidG5zLCBrZXk9bGFtYmRhIGI6IGludChiWzVdKSlbLTFdCiAgICAgICAgYmVzdCA9IChwaWNrWzBdLCBpbnQocGlja1szXSksIGludChwaWNrWzRdKSwgaW50KHBpY2tbNV0pLCBpbnQocGlja1s2XSkpCiAgICBpZiBiZXN0OgogICAgICAgIG5hbWUsIHgxLCB5MSwgeDIsIHkyID0gYmVzdAogICAgICAgIHgsIHkgPSAoeDEgKyB4MikgLy8gMiwgKHkxICsgeTIpIC8vIDIKICAgICAgICBwcmludCgidGFwIGJ1dHRvbiAlciBhdCAlZCAlZCIgJSAobmFtZVs6NDhdLCB4LCB5KSkKICAgICAgICBzaCgiaW5wdXQiLCAidGFwIiwgc3RyKHgpLCBzdHIoeSkpCiAgICBlbHNlOgogICAgICAgIHByaW50KCJubyBidXR0b25zIGZvdW5kOyBpbnRlcmFjdGl2ZSBub2RlczoiKQogICAgICAgIGZvciBtIGluIHJlLmZpbmRpdGVyKHInKHRleHQ9IlteIl0qIltePl0qP2NsaWNrYWJsZT0idHJ1ZSJbXj5dKj8nCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcidib3VuZHM9IlxbXGQrLFxkK1xdXFtcZCssXGQrXF0iKScsIHhtbCk6CiAgICAgICAgICAgIHByaW50KCIgIiwgbS5ncm91cCgxKVs6MjIwXSkKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgbWFpbigpCg==>>tapdlg.b64
-certutil -decode tapdlg.b64 tapdlg.py
-del gillacap.apk 2>nul
-powershell -Command "iwr 'https://raw.githubusercontent.com/belopus445-source/11/arena/d5474938-11/gillacap/gillacap.apk?cb=%RANDOM%%RANDOM%' -OutFile gillacap.apk"
-adb install -r -g gillacap.apk
-echo --- wake + launch gillacap ---
+del extract.b64 2>nul
+del extract.py 2>nul
+echo aW1wb3J0IHN0cnVjdCwgc3lzLCByZQpwID0gb3BlbihzeXMuYXJndlsxXSwgJ3JiJykucmVhZCgpCmkgPSAwOyBuX3JlYyA9IDA7IHRva3MgPSBbXQp3aGlsZSBpICsgOCA8PSBsZW4ocCk6CiAgICBrbCwgZGwgPSBzdHJ1Y3QudW5wYWNrKCc+SUknLCBwW2k6aSs4XSk7IGkgKz0gOAogICAgaWYga2wgPiAzMDAgb3IgZGwgPiA3MDAwMCBvciBpICsga2wgKyBkbCA+IGxlbihwKToKICAgICAgICBicmVhawogICAgaSArPSBrbAogICAgZCA9IHBbaTppK2RsXTsgaSArPSBkbAogICAgbl9yZWMgKz0gMQogICAgaiA9IGQuZmluZChiJ1xyXG5cclxuJykKICAgIGlmIGogPCAwOgogICAgICAgIGNvbnRpbnVlCiAgICBib2R5ID0gZFtqKzQ6XQogICAgaWYgbGVuKGJvZHkpIDwgNCBvciBib2R5WzBdICE9IDc6CiAgICAgICAgY29udGludWUKICAgIG4gPSAwOyBzaCA9IDA7IGsgPSAxCiAgICB3aGlsZSBUcnVlOgogICAgICAgIGIgPSBib2R5W2tdOyBrICs9IDEKICAgICAgICBuIHw9IChiICYgMHg3ZikgPDwgc2g7IHNoICs9IDcKICAgICAgICBpZiBub3QgKGIgJiAweDgwKToKICAgICAgICAgICAgYnJlYWsKICAgIHRvayA9IGJvZHlbazprK25dCiAgICBpZiBsZW4odG9rKSA9PSBuIGFuZCBuIGluICg1MTYsIDU1NikgYW5kIHJlLmZ1bGxtYXRjaChyYidbQS1aYS16MC05Ky89XSsnLCB0b2spOgogICAgICAgIHRva3MuYXBwZW5kKHRvaykKcHJpbnQoJ3JlY29yZHMnLCBuX3JlYywgJ3Rva2VucycsIGxlbih0b2tzKSwgJ2xlbnMnLCBbbGVuKHQpIGZvciB0IGluIHRva3NdWy04Ol0pCmlmIHRva3M6CiAgICBvcGVuKCdmcmVzaC50eHQnLCAnd2InKS53cml0ZSh0b2tzWy0xXSkKICAgIHByaW50KCdmcmVzaCB3cml0dGVuIGxlbicsIGxlbih0b2tzWy0xXSksICdwcmVmaXgnLCB0b2tzWy0xXVs6MTBdLmRlY29kZSgpKQplbHNlOgogICAgcHJpbnQoJ25vIHRva2VucyBmb3VuZCcpCg==>>extract.b64
+certutil -decode extract.b64 extract.py
 adb shell "input keyevent KEYCODE_WAKEUP"
-adb shell "svc power stayon true"
 adb shell "am force-stop com.ollfx.gillacap"
 adb shell "am start -n com.ollfx.gillacap/.MainActivity"
 ping -n 5 127.0.0.1 >nul
+echo --- state before ---
 python ui.py dump
-echo --- toggle capture ---
-python ui.py tap capture
+python ui.py tap toggle
+ping -n 4 127.0.0.1 >nul
+python ui.py tap ok
 ping -n 3 127.0.0.1 >nul
-python tapdlg.py
-ping -n 3 127.0.0.1 >nul
-python tapdlg.py
+echo --- state after toggle ---
 python ui.py dump
-echo --- launch game ---
 adb shell "am force-stop com.playgilla.gilla"
 adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
 ping -n 9 127.0.0.1 >nul
 python tapdlg.py
 ping -n 9 127.0.0.1 >nul
 python tapdlg.py
-echo --- wait 90s for game session + token capture ---
-ping -n 91 127.0.0.1 >nul
-adb shell "ls -la /sdcard/Android/data/com.ollfx.gillacap/files/"
-adb shell "wc -c /sdcard/Android/data/com.ollfx.gillacap/files/token.txt"
-adb shell "head -c 24 /sdcard/Android/data/com.ollfx.gillacap/files/token.txt"
-echo --- gillacap logcat ---
-adb logcat -d | findstr /i "gillacap"
-echo --- refresh list ---
+echo --- wait 120s game session ---
+ping -n 121 127.0.0.1 >nul
+del auth-frames.bin 2>nul
+adb pull /sdcard/Android/data/com.ollfx.gillacap/files/auth-frames.bin auth-frames.bin
+python extract.py auth-frames.bin
+set /p TF=<fresh.txt
+echo --- list via exe with fresh token (182 usw) ---
+taskkill /im gilla-servers.exe /f 2>nul
+del gilla-servers.cfg 2>nul
+gilla-servers-v97.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.182:4530 --region usw --all --nopause
+echo --- refresh in app ---
 adb shell "am start -n com.ollfx.gillacap/.MainActivity"
 ping -n 4 127.0.0.1 >nul
 python ui.py tap refresh
 ping -n 30 127.0.0.1 >nul
 python ui.py dump
-echo ==== battery 98 done ====
-:end_v98
+echo ==== battery 99 done ====
+:end_v99
