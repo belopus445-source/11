@@ -1,19 +1,41 @@
-#VER 109
+#VER 110
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 109 : device token (580) and fresh 516 -> exe on 78 ====
+echo ==== pcwork battery 110 : app verify (capture, game session, all rooms, refresh) ====
 taskkill /im gilla-servers.exe /f 2>nul
-set /p TD=<devtoken.txt
-del gilla-servers.cfg 2>nul
-echo --- 78 usw, device token 580 ---
-gilla-servers-v107.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TD% --titleid 1E8B93 --ns 86.105.169.78:4530 --region usw --all --nopause
-echo --- 78 usw, fresh 516 token ---
-del gilla-servers.cfg 2>nul
-set /p TF=<fresh.txt
-gilla-servers-v107.exe --appid 5b556c07-784d-4c1a-9c56-1a5fc0a3c47b --version 495984 --ticket %TF% --titleid 1E8B93 --ns 86.105.169.78:4530 --region usw --all --nopause
-echo ==== battery 109 done ====
-:end_v109
+adb shell "input keyevent KEYCODE_WAKEUP"
+adb shell "svc power stayon true"
+adb shell "am force-stop com.ollfx.gillacap"
+adb shell "am start -n com.ollfx.gillacap/.MainActivity"
+ping -n 6 127.0.0.1 >nul
+echo --- state ---
+python ui.py dump
+python ui.py ensure_capture
+ping -n 4 127.0.0.1 >nul
+python ui.py tap ok
+ping -n 3 127.0.0.1 >nul
+python ui.py dump
+adb shell "am force-stop com.playgilla.gilla"
+adb shell "monkey -p com.playgilla.gilla -c android.intent.category.LAUNCHER 1"
+ping -n 9 127.0.0.1 >nul
+python tapdlg.py
+ping -n 9 127.0.0.1 >nul
+python tapdlg.py
+echo --- wait 120s game session ---
+ping -n 121 127.0.0.1 >nul
+adb shell "am start -n com.ollfx.gillacap/.MainActivity"
+ping -n 4 127.0.0.1 >nul
+python ui.py tap "all rooms"
+ping -n 3 127.0.0.1 >nul
+python ui.py tap "refresh list"
+ping -n 45 127.0.0.1 >nul
+python ui.py dump
+del devtoken.txt 2>nul
+adb pull /sdcard/Android/data/com.ollfx.gillacap/files/token.txt devtoken.txt
+powershell -NoProfile -Command "$t=(Get-Content devtoken.txt -Raw).Trim(); Write-Output ('token len '+$t.Length+' head '+$t.Substring(0,12))"
+echo ==== battery 110 done ====
+:end_v110
