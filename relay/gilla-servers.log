@@ -32302,3 +32302,23 @@ photon token fetch failed - full story in gilla-servers.log
 using sign-in ticket directly (len 516)
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
 no master address in auth response
+
+==== gilla-servers 2026-12-12 15:37:30 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+  [dbg] auth ok but no PK_ADDRESS: table_n=523 hex:02df1edd078404416c69422f6b32687871586e6f754b7765434f4f7653394e7a2f667a58784a4b6a6d77537a5048616f664255496743723444716c346f79426e764a3433364156443164386d6655455353363958475434507a4236685748566a3354656d50516c762b3052507758754131666e2f674e38545970326e314769345a77386a4f6a724e56455332374d4b704a342b616e68756f536b546a6d64414548577a6b47365257647a3459546249344b786f484c356d444e4458692b303941586a4365716b664d764f526b486d504d474b425a69326878765667625644564a5743444d554e5263662f537a50537964754775366979316535756b6935316d6b504d474d42754246524d764731373278496c51476c6547614338412b7367506c6e372f48384a6f2f3842565a644b64736859676573734a5a552b434a79677043
+no master address in auth response
+
+==== gilla-servers 2026-12-12 15:40:18 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+  auth ok, no PK_ADDRESS -> master is the same host 86.105.169.78:4530
+master: 86.105.169.78
+  [dbg] do_auth ns=0 tok=1 tokn=519 ax=0 atype=-9 axtok=0 variant=-1
+lobby stats empty - trying known name shapes
+gilla rooms - region usw, build 495984 - 0 room(s) listed
+  (no rooms)
