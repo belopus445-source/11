@@ -1,14 +1,18 @@
-#VER 112
+#VER 113
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 112 : headset state check (no taps) ====
+echo ==== pcwork battery 113 : turn capture (VPN) on for game ====
 adb shell "input keyevent KEYCODE_WAKEUP"
 adb shell "am start -n com.ollfx.gillacap/.MainActivity"
 ping -n 5 127.0.0.1 >nul
+python ui.py ensure_capture
+ping -n 4 127.0.0.1 >nul
+python tapdlg.py
+ping -n 3 127.0.0.1 >nul
 python ui.py dump
-echo ==== battery 112 done ====
-:end_v112
+echo ==== battery 113 done ====
+:end_v113
