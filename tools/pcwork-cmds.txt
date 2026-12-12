@@ -1,19 +1,16 @@
-#VER 117
+#VER 118
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Users\Компьютерный Мир\Desktop\platform-tools;%PATH%"
 set RELAYDIR=.
 set RELAYTOKEN=
 cd /d C:\Users\Компьютерный Мир\Desktop\platform-tools\hi
-echo ==== pcwork battery 117 : why capture does not start (diagnose) ====
-adb shell "input keyevent KEYCODE_WAKEUP"
-echo --- gillacap/vpn logcat (last) ---
-adb logcat -d | findstr /i "gillacap VpnService vpn establish"
-echo --- services ---
-adb shell "dumpsys activity services com.ollfx.gillacap | grep -i -E \"ServiceRecord|isForeground|createTime|startRequested\" | head -12"
-echo --- vpn state ---
-adb shell "dumpsys vpn | head -30"
-adb shell "settings get secure always_on_vpn_app"
-adb shell "dumpsys connectivity | grep -i -E \"VPN|VpnNetworkProvider\" | head -8"
-echo ==== battery 117 done ====
-:end_v117
+echo ==== pcwork battery 118 : capture service lifecycle in logcat ====
+date /t & time /t
+adb logcat -d -s gillacap:V | findstr /i "capture started vpn establish destroy onCreate TOKEN" 
+echo --- last FLOW lines ---
+adb logcat -d -s gillacap:V | findstr /i "FLOW" 
+echo --- process ---
+adb shell "pidof com.ollfx.gillacap"
+echo ==== battery 118 done ====
+:end_v118
