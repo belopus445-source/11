@@ -56,8 +56,7 @@ public class MainActivity extends Activity {
         row.addView(showAll);
         root.addView(row);
 
-        Button capBtn = new Button(this);
-        capBtn.setText("Toggle capture (VPN)");
+        capBtn = new Button(this);
         capBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) { toggleCapture(); }
@@ -76,6 +75,9 @@ public class MainActivity extends Activity {
         tryStart();
     }
 
+    private Button capBtn;
+    private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+
     private void refreshStatus() {
         File tok = tokenFile();
         String t = "token: none (launch Gilla while capture is on)";
@@ -83,7 +85,15 @@ public class MainActivity extends Activity {
             long ageMin = (System.currentTimeMillis() - tok.lastModified()) / 60000;
             t = "token: captured " + ageMin + " min ago";
         }
-        status.setText(t + "\ncapture: " + (CapService.current != null ? "running" : "off") + "\n");
+        boolean on = CapService.current != null;
+        status.setText(t + "\ncapture: " + (on ? "running" : "off") + "\n");
+        if (capBtn != null) capBtn.setText(on ? "STOP capture (VPN)" : "START capture (VPN)");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshStatus();
     }
 
     private File tokenFile() {
@@ -125,7 +135,8 @@ public class MainActivity extends Activity {
     private void toggleCapture() {
         if (CapService.current != null) {
             stopService(new Intent(this, CapService.class));
-            status.setText("capture stopped\n");
+            // the service clears CapService.current in onDestroy: refresh a moment later
+            ui.postDelayed(new Runnable() { public void run() { refreshStatus(); } }, 700);
         } else {
             tryStart();
         }
@@ -153,7 +164,7 @@ public class MainActivity extends Activity {
     private void start() {
         Intent i = new Intent(this, CapService.class);
         startForegroundService(i);
-        status.append("Capture running. Launch Gilla to get a token.\n");
+        ui.postDelayed(new Runnable() { public void run() { refreshStatus(); } }, 700);
     }
 
     private void runQuery() {
