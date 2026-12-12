@@ -32288,3 +32288,17 @@ using sign-in ticket directly (len 516)
   [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
   [dbg] auth ok but no PK_ADDRESS: table_n=523 hex:02df1edd078404416a4a584453394d6e755a477348734f4444394b2b574f494e53556d717242614c463554694b702b6573416633636b70484f78575a49306c475a48536c4462524a6c437a4f2b446247456b786c416b3252426f4f2b304c6537426d384e7179544550653972546951725447397854633839356f564f7a793356685a5259376369316d5a457569767a694864323862356d466c435a6f5051784e4855554d7a523372495071564f6a4e6c72646d3568303558463249576d4c7a412b746e59797a4663634437392b484c6f55645652574d4a763746674f36494f4b5663677757726b7136343342654a5576776a4c794161424e6b432b30354939493667564b39312b7457634c35565a5153746b5249464f38495a4a56434746746d696472673649743336337352587839344945645430726c4a5a7a2b644b376f67
 no master address in auth response
+
+==== gilla-servers 2026-12-12 15:37:00 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+no master address in auth response
+
+==== gilla-servers 2026-12-12 15:37:02 ====
+using --ticket (len 516)
+photon token fetch failed - full story in gilla-servers.log
+using sign-in ticket directly (len 516)
+  [dbg] do_auth ns=1 tok=0 tokn=0 ax=1 atype=0 axtok=516 variant=-1
+no master address in auth response
