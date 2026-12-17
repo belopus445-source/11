@@ -1,6 +1,11 @@
 name: download-youtube-video
 
 on:
+  push:
+    branches:
+      - arena/d707f29e-11
+    paths:
+      - ".github/workflows/download-video.yml"
   workflow_dispatch:
     inputs:
       url:
@@ -23,7 +28,7 @@ jobs:
     steps:
       - name: Validate URL
         env:
-          VIDEO_URL: ${{ inputs.url }}
+          VIDEO_URL: ${{ inputs.url || 'https://youtu.be/LXYMa45krME?si=7CjpMfQyQ9Va6DW8' }}
         run: |
           python3 - "$VIDEO_URL" <<'PY'
           import sys
@@ -44,8 +49,8 @@ jobs:
 
       - name: Download video
         env:
-          VIDEO_URL: ${{ inputs.url }}
-          MAX_FILESIZE: ${{ inputs.max_filesize }}
+          VIDEO_URL: ${{ inputs.url || 'https://youtu.be/LXYMa45krME?si=7CjpMfQyQ9Va6DW8' }}
+          MAX_FILESIZE: ${{ inputs.max_filesize || '500M' }}
         run: |
           mkdir -p video
           yt-dlp \
