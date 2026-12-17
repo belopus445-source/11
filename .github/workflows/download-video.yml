@@ -47,6 +47,11 @@ jobs:
           print(f"validated host: {host}")
           PY
 
+      - name: Set up JavaScript runtime
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
       - name: Install downloader
         run: python3 -m pip install --disable-pip-version-check --no-cache-dir yt-dlp
 
@@ -59,6 +64,8 @@ jobs:
           set +e
           yt-dlp \
             --verbose \
+            --js-runtimes deno \
+            --extractor-args "youtube:player_client=android,web" \
             --no-playlist \
             --max-filesize "$MAX_FILESIZE" \
             --format "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" \
