@@ -1,0 +1,57 @@
+name: import-release-video
+
+on:
+  push:
+    branches:
+      - arena/d707f29e-11
+    paths:
+      - ".github/workflows/import-release-video.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
+      - name: Download release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p video
+          gh release download 6 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern 'CasualtiesUnknown.VNV.LAST.content.showcase.get-save.com.mp4' \
+            --dir video \
+            --clobber
+          test -s video/CasualtiesUnknown.VNV.LAST.content.showcase.get-save.com.mp4
+
+      - name: Record media metadata
+        run: |
+          if command -v ffprobe >/dev/null 2>&1; then
+            ffprobe -v error \
+              -show_entries format=filename,format_name,duration,size \
+              -show_entries stream=index,codec_name,width,height,duration \
+              -of json \
+              video/CasualtiesUnknown.VNV.LAST.content.showcase.get-save.com.mp4 \
+              > video/metadata.json
+          else
+            stat -c 'size=%s bytes' \
+              video/CasualtiesUnknown.VNV.LAST.content.showcase.get-save.com.mp4 \
+              > video/metadata.txt
+          fi
+
+      - name: Commit video to current branch
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video/
+          git commit -m "import release video asset" || true
+          git push origin "HEAD:$BRANCH_NAME"
