@@ -19,13 +19,16 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   download:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
       - name: Validate URL
         env:
           VIDEO_URL: ${{ inputs.url || 'https://youtu.be/LXYMa45krME?si=7CjpMfQyQ9Va6DW8' }}
@@ -81,3 +84,25 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
+
+      - name: Publish a small result and preview to the branch
+        if: always()
+        env:
+          VIDEO_URL: ${{ inputs.url || 'https://youtu.be/LXYMa45krME?si=7CjpMfQyQ9Va6DW8' }}
+          RESULT_DIR: video-results/${{ github.run_id }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          mkdir -p "$RESULT_DIR"
+          if [ -f video/download.log ]; then
+            cp video/download.log "$RESULT_DIR/download.log"
+          fi
+          if [ -f video/video.mp4 ]; then
+            ffmpeg -y -loglevel error -ss 00:00:03 -i video/video.mp4 \
+              -frames:v 1 -vf "scale=960:-2" "$RESULT_DIR/preview.jpg" || true
+          fi
+          printf 'run=%s\nurl=%s\n' "$GITHUB_RUN_ID" "$VIDEO_URL" > "$RESULT_DIR/result.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RESULT_DIR"
+          git commit -m "ci: publish video download result $GITHUB_RUN_ID" || true
+          git push origin "HEAD:$BRANCH_NAME"
