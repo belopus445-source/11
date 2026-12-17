@@ -53,19 +53,27 @@ jobs:
           MAX_FILESIZE: ${{ inputs.max_filesize || '500M' }}
         run: |
           mkdir -p video
+          set +e
           yt-dlp \
+            --verbose \
             --no-playlist \
-            --no-warnings \
             --max-filesize "$MAX_FILESIZE" \
             --format "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" \
             --merge-output-format mp4 \
+            --recode-video mp4 \
             --output "video/video.%(ext)s" \
             --write-info-json \
-            -- "$VIDEO_URL"
-          test -s video/video.mp4
+            -- "$VIDEO_URL" 2>&1 | tee video/download.log
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            echo "yt-dlp exited with $rc"
+            exit "$rc"
+          fi
+          test -s video/video.mp4 || { echo "video.mp4 was not produced"; find video -maxdepth 1 -type f -ls; exit 1; }
           ls -lh video
 
-      - name: Upload downloaded video
+      - name: Upload download diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: youtube-video-${{ github.run_id }}
