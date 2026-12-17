@@ -1,0 +1,70 @@
+name: download-youtube-video
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "HTTPS YouTube video URL"
+        required: true
+        type: string
+      max_filesize:
+        description: "Maximum download size, for example 500M"
+        required: false
+        default: "500M"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Validate URL
+        env:
+          VIDEO_URL: ${{ inputs.url }}
+        run: |
+          python3 - "$VIDEO_URL" <<'PY'
+          import sys
+          from urllib.parse import urlparse
+
+          url = urlparse(sys.argv[1])
+          host = (url.hostname or "").lower().rstrip(".")
+          allowed = {"youtu.be", "youtube.com", "www.youtube.com", "m.youtube.com"}
+          if url.scheme != "https" or host not in allowed:
+              raise SystemExit("only HTTPS YouTube URLs are accepted")
+          if not url.netloc or not url.path:
+              raise SystemExit("the URL must identify a video")
+          print(f"validated host: {host}")
+          PY
+
+      - name: Install downloader
+        run: python3 -m pip install --disable-pip-version-check --no-cache-dir yt-dlp
+
+      - name: Download video
+        env:
+          VIDEO_URL: ${{ inputs.url }}
+          MAX_FILESIZE: ${{ inputs.max_filesize }}
+        run: |
+          mkdir -p video
+          yt-dlp \
+            --no-playlist \
+            --no-warnings \
+            --max-filesize "$MAX_FILESIZE" \
+            --format "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" \
+            --merge-output-format mp4 \
+            --output "video/video.%(ext)s" \
+            --write-info-json \
+            -- "$VIDEO_URL"
+          test -s video/video.mp4
+          ls -lh video
+
+      - name: Upload downloaded video
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-video-${{ github.run_id }}
+          path: video/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
